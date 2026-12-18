@@ -115,7 +115,7 @@
     "@tailwindcss/postcss": "4.2.2",
     "@types/plotly.js-dist-min": "2.3.4",
     "@types/prismjs": "1.26.6",
-    "glob": "13.0.6",
+    "glob": "14.0.6",
     "postcss-import": "16.1.1",
     "tsx": "4.21.0"
   }
