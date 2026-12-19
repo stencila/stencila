@@ -29,7 +29,6 @@ mod appendix_break;
 mod article;
 mod bibliography;
 mod call_block;
-mod chat;
 mod citation;
 mod citation_group;
 mod code_block;
@@ -43,16 +42,11 @@ mod for_block;
 mod heading;
 mod if_block;
 mod include_block;
-mod instruction_block;
-mod instruction_inline;
 mod island;
 mod link;
 mod math_block;
 mod math_inline;
-mod model_utils;
 mod parameter;
-mod prompt;
-mod prompt_block;
 mod raw_block;
 mod styled_block;
 mod styled_inline;
@@ -365,47 +359,7 @@ pub struct ExecuteOptions {
     #[arg(long, help_heading = "Execution Options")]
     pub skip_code: bool,
 
-    /// Skip executing instructions
-    ///
-    /// By default, instructions with no suggestions, or with suggestions that have
-    /// been rejected will be executed. Use this flag to skip executing all instructions.
-    #[arg(long, alias = "skip-inst", help_heading = "Execution Options")]
-    pub skip_instructions: bool,
-
-    /// Retain existing suggestions for instructions
-    ///
-    /// By default, when you execute an instruction, the existing suggestions for the instruction
-    /// are deleted. Use this flag to retain existing suggestions, for example, so that you can
-    /// use a previous one if a revision is worse.
-    #[arg(long, help_heading = "Execution Options")]
-    pub retain_suggestions: bool,
-
-    /// Re-execute instructions with suggestions that have not yet been reviewed
-    ///
-    /// By default, an instruction that has a suggestion that has not yet be reviewed
-    /// (i.e. has a suggestion status that is empty) will not be re-executed. Use this
-    /// flag to force these instructions to be re-executed.
-    #[arg(long, help_heading = "Execution Options")]
-    pub force_unreviewed: bool,
-
-    /// Re-execute instructions with suggestions that have been accepted.
-    ///
-    /// By default, an instruction that has a suggestion that has been accepted, will
-    /// not be re-executed. Use this flag to force these instructions to be re-executed.
-    #[arg(long, help_heading = "Execution Options")]
-    pub force_accepted: bool,
-
-    /// Skip re-executing instructions with suggestions that have been rejected
-    ///
-    /// By default, instructions that have a suggestion that has been rejected, will be
-    /// re-executed. Use this flag to skip re-execution of these instructions.
-    #[arg(long, help_heading = "Execution Options")]
-    pub skip_rejected: bool,
-
     /// Prepare, but do not actually perform, execution tasks
-    ///
-    /// Currently only supported by instructions where it is useful for debugging the
-    /// rendering of prompts without making a potentially slow generative model API request.
     #[arg(long, help_heading = "Execution Options")]
     pub dry_run: bool,
 }
@@ -1205,7 +1159,6 @@ impl Executor {
 
         let ExecuteOptions {
             force_all,
-            skip_instructions,
             skip_code,
             ..
         } = self.execute_options.clone().unwrap_or_default();
@@ -1231,14 +1184,7 @@ impl Executor {
             return Some(ExecutionStatus::Skipped);
         }
 
-        if matches!(
-            node_type,
-            NodeType::InstructionBlock | NodeType::InstructionInline
-        ) {
-            if skip_instructions {
-                return Some(ExecutionStatus::Skipped);
-            }
-        } else if skip_code {
+        if skip_code {
             return Some(ExecutionStatus::Skipped);
         }
 
@@ -1367,8 +1313,6 @@ impl VisitorAsync for Executor {
         use Node::*;
         Ok(match node {
             Article(node) => self.visit_executable(node).await,
-            Prompt(node) => self.visit_executable(node).await,
-            Chat(node) => self.visit_executable(node).await,
             // Visit nodes in outputs of code chunks
             CodeChunk(node) => self.visit_executable(node).await,
             Excerpt(node) => self.visit_executable(node).await,
@@ -1381,7 +1325,6 @@ impl VisitorAsync for Executor {
         Ok(match block {
             AppendixBreak(node) => self.visit_executable(node).await,
             CallBlock(node) => self.visit_executable(node).await,
-            Chat(node) => self.visit_executable(node).await,
             CodeBlock(node) => self.visit_executable(node).await,
             CodeChunk(node) => self.visit_executable(node).await,
             Datatable(node) => self.visit_executable(node).await,
@@ -1390,10 +1333,8 @@ impl VisitorAsync for Executor {
             Heading(node) => self.visit_executable(node).await,
             IfBlock(node) => self.visit_executable(node).await,
             IncludeBlock(node) => self.visit_executable(node).await,
-            InstructionBlock(node) => self.visit_executable(node).await,
             Island(node) => self.visit_executable(node).await,
             MathBlock(node) => self.visit_executable(node).await,
-            PromptBlock(node) => self.visit_executable(node).await,
             RawBlock(node) => self.visit_executable(node).await,
             StyledBlock(node) => self.visit_executable(node).await,
             SuggestionBlock(node) => self.visit_executable(node).await,
@@ -1417,7 +1358,6 @@ impl VisitorAsync for Executor {
             Citation(node) => self.visit_executable(node).await,
             CitationGroup(node) => self.visit_executable(node).await,
             CodeExpression(node) => self.visit_executable(node).await,
-            InstructionInline(node) => self.visit_executable(node).await,
             MathInline(node) => self.visit_executable(node).await,
             Link(node) => self.visit_executable(node).await,
             Parameter(node) => self.visit_executable(node).await,
