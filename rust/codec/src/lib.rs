@@ -967,14 +967,6 @@ pub enum StructuringOperation {
     /// captions like "Table 1. Summary of results".
     TablesWithCaptions,
 
-    /// Convert table images to table rows using OCR
-    ///
-    /// Uses AI models to perform OCR on images within table blocks that have
-    /// no rows but contain images. The extracted table data is parsed and
-    /// converted to structured TableRow elements, enabling proper table
-    /// processing and display of image-based tabular content.
-    TableImagesToRows,
-
     /// Transform tables into datatables if possible
     ///
     /// Converts tables to typed datatables when they meet strict uniformity
@@ -1027,14 +1019,6 @@ pub enum StructuringOperation {
     /// converted to proper citation references for consistent document
     /// structure and linking.
     MathToCitations,
-
-    /// Convert math images to TeX code using OCR
-    ///
-    /// Uses AI models to perform OCR on images within math blocks and inline
-    /// math that have empty code but contain images. The extracted mathematical
-    /// expressions are converted to TeX notation, enabling proper rendering
-    /// and processing of image-based mathematical content.
-    MathImagesToTex,
 
     /// Convert links to citations
     ///

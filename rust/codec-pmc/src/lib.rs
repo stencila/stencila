@@ -31,10 +31,7 @@ impl Codec for PmcCodec {
     fn structuring_options(&self, format: &Format) -> StructuringOptions {
         use StructuringOperation::*;
         match format {
-            Format::PmcOa => StructuringOptions::new(
-                [NormalizeCitations, TableImagesToRows, MathImagesToTex],
-                [],
-            ),
+            Format::PmcOa => StructuringOptions::new([NormalizeCitations], []),
             Format::Html => StructuringOptions::new([LinksToCitations, NormalizeCitations], []),
             _ => StructuringOptions::default(),
         }

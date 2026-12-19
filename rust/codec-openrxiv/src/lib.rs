@@ -23,10 +23,7 @@ impl Codec for OpenRxivCodec {
     fn structuring_options(&self, format: &Format) -> StructuringOptions {
         use StructuringOperation::*;
         match format {
-            Format::Meca => StructuringOptions::new(
-                [NormalizeCitations, TableImagesToRows, MathImagesToTex],
-                [],
-            ),
+            Format::Meca => StructuringOptions::new([NormalizeCitations], []),
             _ => StructuringOptions::default(),
         }
     }
