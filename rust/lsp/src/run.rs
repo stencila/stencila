@@ -18,11 +18,10 @@ use tracing_subscriber::filter::LevelFilter;
 use crate::{
     ServerState, ServerStatus, code_lens,
     commands::{
-        self, INSERT_CLONES, INSERT_INSTRUCTION, MERGE_DOC, PULL_DOC, PUSH_DOC, PUSH_DOCS,
-        UNWATCH_DOC, WATCH_DOC,
+        self, INSERT_CLONES, MERGE_DOC, PULL_DOC, PUSH_DOC, PUSH_DOCS, UNWATCH_DOC, WATCH_DOC,
     },
-    completion, content, documents, dom, formatting, hover, kernels_, lifecycle, logging, models_,
-    node_ids, prompts_, symbols, text_document,
+    completion, content, documents, dom, formatting, hover, kernels_, lifecycle, logging, node_ids,
+    symbols, text_document,
 };
 
 /// Run the language server
@@ -146,8 +145,7 @@ pub async fn run(log_level: LevelFilter, log_filter: &str) -> Result<()> {
                         })
                 };
 
-                let source_doc =
-                    if matches!(params.command.as_str(), INSERT_CLONES | INSERT_INSTRUCTION) {
+                let source_doc = if matches!(params.command.as_str(), INSERT_CLONES) {
                         params
                             .arguments
                             .get(2)
@@ -287,14 +285,6 @@ pub async fn run(log_level: LevelFilter, log_filter: &str) -> Result<()> {
 
         router.request::<kernels_::ListKernels, _>(|_state, _params| async {
             Ok(kernels_::list().await)
-        });
-
-        router.request::<prompts_::ListPrompts, _>(|_state, _params| async {
-            Ok(prompts_::list().await)
-        });
-
-        router.request::<models_::ListModels, _>(|_state, _params| async {
-            Ok(models_::list().await)
         });
 
         router.request::<documents::ListDocumentTracking, _>(|_state, _params| async {

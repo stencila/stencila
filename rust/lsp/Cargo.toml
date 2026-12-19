@@ -29,10 +29,8 @@ stencila-codecs = { path = "../codecs" }
 stencila-dirs = { path = "../dirs" }
 stencila-document = { path = "../document" }
 stencila-kernels = { path = "../kernels" }
-stencila-models = { path = "../models" }
 stencila-node-execute = { path = "../node-execute" }
 stencila-node-find = { path = "../node-find" }
-stencila-prompts = { path = "../prompts" }
 stencila-remotes = { path = "../remotes" }
 stencila-schema = { path = "../schema" }
 tokio = { workspace = true }

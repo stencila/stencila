@@ -29,10 +29,8 @@ use stencila_document::{Command, CommandNodes, CommandScope, CommandStatus, Docu
 use stencila_node_execute::ExecuteOptions;
 use stencila_node_find::find;
 use stencila_schema::{
-    AuthorRole, AuthorRoleName, Block, Chat, ContentType, ExecutionMode, InstructionBlock,
-    InstructionMessage, InstructionType, ModelParameters, Node, NodeId, NodePath, NodeProperty,
-    NodeType, Patch, PatchNode, PatchOp, PatchValue, PromptBlock, SuggestionBlock, Timestamp, diff,
-    replicate,
+    AuthorRole, AuthorRoleName, Block, ContentType, ExecutionMode, Node, NodeId, NodePath,
+    NodeProperty, NodeType, Patch, PatchNode, PatchOp, PatchValue, Timestamp, diff, replicate,
 };
 
 use crate::{
@@ -55,16 +53,13 @@ use progress::create_progress;
 pub(super) const PATCH_VALUE: &str = "stencila.patch-value";
 pub(super) const PATCH_VALUE_EXECUTE: &str = "stencila.patch-value-execute";
 pub(super) const PATCH_CLONE: &str = "stencila.patch-clone";
-pub(super) const PATCH_CHAT_FOCUS: &str = "stencila.patch-chat-focus";
 pub(super) const PATCH_NODE_FORMAT: &str = "stencila.patch-node-format";
 pub(super) const VERIFY_NODE: &str = "stencila.verify-node";
 
 pub(super) const RUN_NODE: &str = "stencila.run-node";
 pub(super) const RUN_CURR: &str = "stencila.run-curr";
-pub(super) const RUN_CHAT: &str = "stencila.run-chat";
 pub(super) const RUN_DOC: &str = "stencila.run-doc";
 pub(super) const RUN_CODE: &str = "stencila.run-code";
-pub(super) const RUN_INSTRUCT: &str = "stencila.run-instruct";
 pub(super) const RUN_ABOVE: &str = "stencila.run-above";
 pub(super) const RUN_BELOW: &str = "stencila.run-below";
 
@@ -75,19 +70,10 @@ pub(super) const CANCEL_DOC: &str = "stencila.cancel-doc";
 pub(super) const LOCK_CURR: &str = "stencila.lock-curr";
 pub(super) const UNLOCK_CURR: &str = "stencila.unlock-curr";
 
-pub(super) const PREV_NODE: &str = "stencila.prev-node";
-pub(super) const NEXT_NODE: &str = "stencila.next-node";
-pub(super) const ARCHIVE_NODE: &str = "stencila.archive-node";
-pub(super) const REVISE_NODE: &str = "stencila.revise-node";
-
-pub(super) const INSERT_NODE: &str = "stencila.insert-node";
 pub(super) const INSERT_CLONES: &str = "stencila.insert-clones";
-pub(super) const INSERT_INSTRUCTION: &str = "stencila.insert-instruction";
 
 pub(super) const MERGE_NODE: &str = "stencila.merge-node";
 pub(super) const DELETE_NODE: &str = "stencila.delete-node";
-
-pub(super) const CREATE_CHAT: &str = "stencila.create-chat";
 
 pub(super) const EXPORT_DOC: &str = "stencila.export-doc";
 pub(super) const MERGE_DOC: &str = "stencila.merge-doc";
@@ -103,15 +89,12 @@ pub(super) fn commands() -> Vec<String> {
         PATCH_VALUE,
         PATCH_VALUE_EXECUTE,
         PATCH_CLONE,
-        PATCH_CHAT_FOCUS,
         PATCH_NODE_FORMAT,
         VERIFY_NODE,
         RUN_NODE,
         RUN_CURR,
-        RUN_CHAT,
         RUN_DOC,
         RUN_CODE,
-        RUN_INSTRUCT,
         RUN_ABOVE,
         RUN_BELOW,
         CANCEL_NODE,
@@ -119,16 +102,9 @@ pub(super) fn commands() -> Vec<String> {
         CANCEL_DOC,
         LOCK_CURR,
         UNLOCK_CURR,
-        PREV_NODE,
-        NEXT_NODE,
-        ARCHIVE_NODE,
-        REVISE_NODE,
-        INSERT_NODE,
         INSERT_CLONES,
-        INSERT_INSTRUCTION,
         MERGE_NODE,
         DELETE_NODE,
-        CREATE_CHAT,
         EXPORT_DOC,
         MERGE_DOC,
         PUSH_DOC,
@@ -203,7 +179,7 @@ pub(super) async fn doc_command(
     let mut return_value = None;
 
     let (title, command, cancellable, update_after) = match command {
-        PATCH_VALUE | PATCH_CLONE | PATCH_CHAT_FOCUS => {
+        PATCH_VALUE | PATCH_CLONE => {
             let node_type = node_type_arg(args.next())?;
 
             let node_position_or_id = args
@@ -227,7 +203,7 @@ pub(super) async fn doc_command(
                 .map_err(invalid_request)?;
 
             let value = match command {
-                PATCH_CLONE | PATCH_CHAT_FOCUS => {
+                PATCH_CLONE => {
                     let node_id = node_id_arg(args.next())?;
 
                     let clone = doc
@@ -239,17 +215,7 @@ pub(super) async fn doc_command(
                         .and_then(|node| replicate(&node))
                         .map_err(invalid_request)?;
 
-                    match command {
-                        PATCH_CHAT_FOCUS => Block::try_from(clone).and_then(|block| {
-                            SuggestionBlock {
-                                content: vec![block],
-                                ..Default::default()
-                            }
-                            .to_value()
-                        }),
-                        _ => clone.to_value(),
-                    }
-                    .map_err(invalid_request)?
+                    clone.to_value().map_err(invalid_request)?
                 }
                 _ => args
                     .next()
@@ -257,10 +223,7 @@ pub(super) async fn doc_command(
                     .unwrap_or(PatchValue::None),
             };
 
-            let op = match command {
-                PATCH_CHAT_FOCUS => PatchOp::Push(value),
-                _ => PatchOp::Set(value),
-            };
+            let op = PatchOp::Set(value);
 
             (
                 "Patching node".to_string(),
@@ -366,13 +329,6 @@ pub(super) async fn doc_command(
                 .and_then(|value| serde_json::from_value(value).ok())
                 .unwrap_or_default();
 
-            // Only update if running an instruction or chat message (since these update
-            // the content of the document)
-            let update = matches!(
-                node_type,
-                NodeType::InstructionBlock | NodeType::InstructionInline | NodeType::ChatMessage
-            );
-
             (
                 format!("Running node {node_type}"),
                 Command::ExecuteNodes((
@@ -380,7 +336,7 @@ pub(super) async fn doc_command(
                     ExecuteOptions::default(),
                 )),
                 true,
-                update,
+                false,
             )
         }
         RUN_CURR => {
@@ -398,15 +354,6 @@ pub(super) async fn doc_command(
                     node_id = if_block_node_id;
                 }
 
-                // Only update if running an instruction or chat message (in a standalone chat) since
-                // these update the content of the document
-                let update = matches!(
-                    node_type,
-                    NodeType::InstructionBlock
-                        | NodeType::InstructionInline
-                        | NodeType::ChatMessage
-                );
-
                 // Return the node type and id so that the client can do something with it if
                 // necessary (e.g. opening a view)
                 return_value = Some(json!([node_type.to_string(), node_id.to_string()]));
@@ -418,40 +365,18 @@ pub(super) async fn doc_command(
                         ExecuteOptions::default(),
                     )),
                     true,
-                    update,
+                    false,
                 )
             } else {
                 tracing::error!("No node to run at current position");
                 return Ok(None);
             }
         }
-        RUN_CHAT => {
-            let chat_id = node_id_arg(args.next())?;
-
-            let text = args
-                .next()
-                .and_then(|arg| arg.as_str().map(String::from))
-                .unwrap_or_default();
-
-            let files = args.next().and_then(|arg| serde_json::from_value(arg).ok());
-
-            (
-                "Adding chat message".to_string(),
-                Command::PatchExecuteChat {
-                    chat_id,
-                    text,
-                    files,
-                },
-                false,
-                true,
-            )
-        }
         RUN_DOC => (
             format!("Running {file_name}"),
             Command::ExecuteDocument(ExecuteOptions::default()),
             true,
-            // Always update because document may include instructions that were executed
-            true,
+            false,
         ),
         CANCEL_NODE => {
             args.next(); // Skip the currently unused node type arg
@@ -509,204 +434,13 @@ pub(super) async fn doc_command(
                 true,
             )
         }
-        PREV_NODE | NEXT_NODE | ARCHIVE_NODE => {
-            // Second arg (after document URI) is either current position (when invoked
-            // via keybinding) or node type (when invoked via code lens). So resolve
-            // instruction id on that basis
-            let instruction_id = match position_arg(args.next()) {
-                Ok(position) => match root.read().await.instruction_ancestor(position) {
-                    Some(id) => id,
-                    None => {
-                        tracing::error!("No command at current position");
-                        return Ok(None);
-                    }
-                },
-                Err(..) => node_id_arg(args.next())?,
-            };
-
-            let (title, path, op) = match command {
-                PREV_NODE => (
-                    "Previous suggestion".to_string(),
-                    NodePath::from(NodeProperty::ActiveSuggestion),
-                    PatchOp::Decrement,
-                ),
-                NEXT_NODE => (
-                    "Next suggestion".to_string(),
-                    NodePath::from(NodeProperty::ActiveSuggestion),
-                    PatchOp::Increment,
-                ),
-                ARCHIVE_NODE => (
-                    "Accepting suggestion and archiving command".to_string(),
-                    NodePath::new(),
-                    PatchOp::Archive,
-                ),
-                _ => unreachable!(),
-            };
-
-            (
-                title,
-                Command::PatchNode(Patch {
-                    node_id: Some(instruction_id),
-                    ops: vec![(path, op)],
-                    authors: Some(vec![author]),
-                    ..Default::default()
-                }),
-                false,
-                true,
-            )
-        }
-        REVISE_NODE => {
-            // As above, get instruction id
-            let instruction_id = match position_arg(args.next()) {
-                Ok(position) => match root.read().await.instruction_ancestor(position) {
-                    Some(id) => id,
-                    None => {
-                        tracing::error!("No command at current position");
-                        return Ok(None);
-                    }
-                },
-                Err(..) => node_id_arg(args.next())?,
-            };
-
-            // Next arg is the feedback for the instruction's active suggestion
-            // it may be empty (e.g. just a plain retry without the entering any feedback)
-            let feedback = args
-                .next()
-                .map(PatchValue::Json)
-                .unwrap_or(PatchValue::None);
-
-            (
-                "Revising suggestion".to_string(),
-                Command::PatchExecuteNodes((
-                    Patch {
-                        node_id: Some(instruction_id.clone()),
-                        ops: vec![(
-                            // Instructions do not have a feedback property but have
-                            // a custom patch implem that will intercept this and apply
-                            // it to the active suggestion
-                            NodePath::from(NodeProperty::Feedback),
-                            PatchOp::Set(feedback),
-                        )],
-                        authors: Some(vec![author]),
-                        ..Default::default()
-                    },
-                    CommandNodes::new(vec![instruction_id], CommandScope::Only),
-                    ExecuteOptions {
-                        retain_suggestions: true,
-                        ..Default::default()
-                    },
-                )),
-                false,
-                true,
-            )
-        }
-        INSERT_NODE => {
-            // Required args
-            let position = position_arg(args.next())?;
-            let node_type = node_type_arg(args.next())?;
-
-            // Optional args for `InstructionBlock`s
-            let instruction_type = args
-                .next()
-                .and_then(|value| serde_json::from_value(value).ok())
-                .unwrap_or_default();
-            let prompt = args
-                .next()
-                .and_then(|value| serde_json::from_value(value).ok())
-                .map(|value: String| PromptBlock {
-                    target: Some(value),
-                    ..Default::default()
-                })
-                .unwrap_or_default();
-            let message = args
-                .next()
-                .and_then(|value| serde_json::from_value(value).ok())
-                .map(|msg: String| InstructionMessage::from(msg))
-                .unwrap_or_default();
-            let model_parameters = args
-                .next()
-                .and_then(|value| serde_json::from_value(value).ok())
-                .map(|model_ids| {
-                    Box::new(ModelParameters {
-                        model_ids,
-                        ..Default::default()
-                    })
-                })
-                .unwrap_or_default();
-
-            // Create the new node
-            let block = match node_type {
-                NodeType::Chat => Block::Chat(Chat {
-                    is_embedded: Some(true),
-                    content: Vec::new(),
-                    ..Default::default()
-                }),
-                NodeType::InstructionBlock => Block::InstructionBlock(InstructionBlock {
-                    instruction_type,
-                    prompt,
-                    message,
-                    model_parameters,
-                    ..Default::default()
-                }),
-                _ => return Err(invalid_request(format!("Unhandled node type: {node_type}"))),
-            };
-
-            // Return the node's id so that the client can subscribe to its DOM
-            return_value = block
-                .node_id()
-                .map(|id| serde_json::Value::String(id.to_string()));
-
-            // Create a patch to add to chat to the document's `content`
-            let value = block.to_value().map_err(|error| {
-                internal_error(format!("While converting block to patch value: {error}"))
-            })?;
-
-            // Find where to insert the block based on the position in the text document
-            // falling back to appending to the end of the document's root node's content.
-            let (node_id, op) = match root.read().await.block_content_index(position) {
-                Some((node_id, index)) => {
-                    let op = match block {
-                        // For edit and fix instructions, wrap the node at the index
-                        Block::InstructionBlock(InstructionBlock {
-                            instruction_type: InstructionType::Edit | InstructionType::Fix,
-                            ..
-                        }) => PatchOp::Wrap((index..(index + 1), value, NodeProperty::Content)),
-                        // For all other blocks, insert at the index
-                        _ => PatchOp::Insert(vec![(index, value)]),
-                    };
-                    (Some(node_id), op)
-                }
-                None => (None, PatchOp::Push(value)),
-            };
-
-            // Patch the `content` of the document
-            let patch = Patch {
-                node_id,
-                ops: vec![(NodePath::from(NodeProperty::Content), op)],
-                ..Default::default()
-            };
-
-            (
-                format!("Inserting {node_type}"),
-                Command::PatchNode(patch),
-                false,
-                true,
-            )
-        }
-        INSERT_CLONES | INSERT_INSTRUCTION => {
+        INSERT_CLONES => {
             let position = position_arg(args.next())?;
             args.next(); // Skip the argument for the URI of the source document (already used)
             let node_ids: Vec<NodeId> = args
                 .next()
                 .and_then(|value| serde_json::from_value(value).ok())
                 .ok_or_else(|| invalid_request("node ids arg missing"))?;
-            let instruction_type = args
-                .next()
-                .and_then(|value| serde_json::from_value(value).ok())
-                .unwrap_or_default();
-            let execution_mode = args
-                .next()
-                .and_then(|value| serde_json::from_value(value).ok());
 
             // Get the root node from the source document
             let source_doc = source_doc
@@ -742,18 +476,6 @@ pub(super) async fn doc_command(
                 })
                 .try_collect()
                 .map_err(internal_error)?;
-
-            // If appropriate, wrap in a command
-            let blocks = if matches!(command, INSERT_INSTRUCTION) {
-                vec![Block::InstructionBlock(InstructionBlock {
-                    instruction_type,
-                    execution_mode,
-                    content: Some(blocks),
-                    ..Default::default()
-                })]
-            } else {
-                blocks
-            };
 
             // Convert blocks to patch values
             let values = blocks.into_iter().map(PatchValue::Block);
@@ -822,175 +544,6 @@ pub(super) async fn doc_command(
                 }),
                 false,
                 true,
-            )
-        }
-        CREATE_CHAT => {
-            let range = args
-                .next()
-                .and_then(|value| serde_json::from_value(value).ok());
-            let instruction_type = args
-                .next()
-                .and_then(|value| serde_json::from_value(value).ok());
-            let node_type = node_type_arg(args.next()).ok();
-            let prompt = args
-                .next()
-                .and_then(|value| serde_json::from_value::<String>(value).ok());
-            let execute_chat: bool = args
-                .next()
-                .and_then(|value| serde_json::from_value::<bool>(value).ok())
-                .unwrap_or_default();
-
-            let root = root.read().await;
-
-            // Get the ids and types of any blocks spanning the range to infer prompt
-            let (node_ids, node_types) =
-                if matches!(instruction_type, Some(InstructionType::Create)) {
-                    // If an explicit create instruction, then ignore nodes spanning
-                    // range (likely that cursor accidentally on boundary and user does not
-                    // want to use them as suggestions etc)
-                    (
-                        Vec::new(),
-                        node_type
-                            .map(|node_type| vec![node_type])
-                            .unwrap_or_default(),
-                    )
-                } else if let Some(range) = range {
-                    // Get any blocks spanning the range
-                    let node_ids = root.block_ids_spanning(range);
-
-                    let node_types: Vec<NodeType> = node_ids
-                        .iter()
-                        .map(NodeType::try_from)
-                        .try_collect()
-                        .map_err(internal_error)?;
-
-                    (node_ids, node_types)
-                } else {
-                    (Vec::new(), Vec::new())
-                };
-
-            // Infer the instruction type based on the number of blocks selected
-            // and whether they have any errors
-            let instruction_type = if instruction_type.is_some() {
-                instruction_type
-            } else if node_types.is_empty() {
-                None
-            } else if let (1, Some(NodeType::CodeChunk | NodeType::MathBlock)) =
-                (node_types.len(), node_types.first())
-            {
-                // Check if the node has warnings or errors and
-                if let Some(node_id) = node_ids.first() {
-                    if match doc.read().await.find(node_id.clone()).await {
-                        Some(Node::CodeChunk(node)) => node.has_warnings_errors_or_exceptions(),
-                        Some(Node::MathBlock(node)) => node.has_warnings_errors_or_exceptions(),
-                        _ => false,
-                    } {
-                        Some(InstructionType::Fix)
-                    } else {
-                        Some(InstructionType::Edit)
-                    }
-                } else {
-                    Some(InstructionType::Edit)
-                }
-            } else {
-                Some(InstructionType::Edit)
-            };
-
-            let node_types = (!node_types.is_empty()).then_some(
-                node_types
-                    .iter()
-                    .map(|node_type| node_type.to_string())
-                    .collect_vec(),
-            );
-
-            // If nodes selected, replicate them into the chat.
-            let (target_nodes, content) = if !node_ids.is_empty() {
-                let target_nodes = node_ids.iter().map(|id| id.to_string()).collect_vec();
-
-                // Get clones of the blocks
-                let content = {
-                    let doc = doc.read().await;
-                    let mut content = Vec::new();
-                    for node_id in node_ids {
-                        if let Some(block) = doc
-                            .find(node_id)
-                            .await
-                            .and_then(|node| Block::try_from(node).ok())
-                        {
-                            content.push(block);
-                        }
-                    }
-                    content
-                };
-
-                // Replicate to avoid duplicate ids
-                let content = replicate(&content).map_err(internal_error)?;
-
-                (Some(target_nodes), content)
-            } else {
-                (None, Vec::new())
-            };
-
-            // If no prompt provided then infer one from the instruction type, node type etc
-            let target = match prompt {
-                Some(prompt) => Some(prompt),
-                None => stencila_prompts::infer(&instruction_type, &node_types, &None)
-                    .await
-                    .map(|prompt| [&prompt.name, "?"].concat()),
-            };
-
-            let chat = Chat {
-                prompt: PromptBlock {
-                    // Do not set `node_types` since already used to infer prompt
-                    // if necessary and can be confusing, especially if more than
-                    // on node is selected
-                    instruction_type,
-                    target,
-                    ..Default::default()
-                },
-                is_embedded: Some(true),
-                target_nodes,
-                content,
-                ..Default::default()
-            };
-
-            let chat_id = chat.node_id().clone();
-
-            return_value = Some(serde_json::Value::String(chat_id.to_string()));
-
-            // Find where to insert the chat based on the position in the text document
-            // falling back to appending to the end of the document's root node's content.
-
-            let chat = Block::Chat(chat).to_value().map_err(internal_error)?;
-            let (node_id, op) = match range
-                .map(|range| range.start)
-                .and_then(|position| root.block_content_index(position))
-            {
-                Some((node_id, index)) => (
-                    Some(node_id),
-                    // Insert before the selected range
-                    PatchOp::Insert(vec![(index.saturating_sub(1), chat)]),
-                ),
-                None => (None, PatchOp::Push(chat)),
-            };
-
-            // Patch the content of the destination document
-            let patch = Patch {
-                node_id,
-                ops: vec![(NodePath::from(NodeProperty::Content), op)],
-                // Run compile so that that chat's prompt block is compiled
-                // to infer the target prompt
-                compile: true,
-                // Execute if specified
-                execute: execute_chat.then_some(vec![chat_id]),
-                ..Default::default()
-            };
-
-            (
-                "Creating chat".to_string(),
-                Command::PatchNode(patch),
-                false,
-                true, // Update after so that the new embedded chat is visible
             )
         }
         EXPORT_DOC => {

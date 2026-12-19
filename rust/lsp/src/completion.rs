@@ -2,7 +2,7 @@
 //!
 //! https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_completion
 
-use std::{ops::Deref, path::PathBuf, sync::Arc};
+use std::{path::PathBuf, sync::Arc};
 
 use async_lsp::{
     ResponseError,
@@ -16,7 +16,6 @@ use tokio::{fs::read_dir, sync::RwLock};
 
 use stencila_codecs::{Format, Positions};
 use stencila_kernels::KernelType;
-use stencila_schema::{InstructionType, Prompt, StringOrNumber};
 
 use crate::utils::position_to_position16;
 
@@ -67,28 +66,7 @@ pub(super) async fn request(
         }
     }
 
-    if line.starts_with("/") || line.starts_with(":::") {
-        if line.contains("create")
-            || line.contains("edit")
-            || line.contains("fix")
-            || line.contains("describe")
-            || line.contains("prompt")
-        {
-            if line.ends_with('@') {
-                return prompt_completion(&line).await;
-            }
-
-            if line.ends_with('[')
-                || (line.contains('[') && !line.contains(']') && line.ends_with(','))
-            {
-                return model_completion().await;
-            }
-
-            if line.contains("create") && !line.contains("@") {
-                return create_node_type_completion(&line).await;
-            }
-        }
-
+    if line.starts_with(":::") {
         return smd_snippets(&line, position.line);
     }
 
@@ -111,144 +89,6 @@ pub(super) async fn resolve_item(item: CompletionItem) -> Result<CompletionItem,
     };
 
     Ok(item)
-}
-
-/// Provide completion list of prompts
-async fn prompt_completion(before: &str) -> Result<Option<CompletionResponse>, ResponseError> {
-    let instruction_type = if before.contains("create ") {
-        Some(InstructionType::Create)
-    } else if before.contains("edit ") {
-        Some(InstructionType::Edit)
-    } else if before.contains("fix ") {
-        Some(InstructionType::Fix)
-    } else if before.contains("describe ") {
-        Some(InstructionType::Describe)
-    } else {
-        None
-    };
-
-    let items = stencila_prompts::list()
-        .await
-        .iter()
-        .filter_map(|prompt| {
-            let Prompt {
-                name,
-                version,
-                description,
-                instruction_types,
-                ..
-            } = prompt.deref();
-
-            if let Some(instruction_type) = &instruction_type
-                && !instruction_types.contains(instruction_type)
-            {
-                return None;
-            }
-
-            // This attempts to maintain consistency with the symbols used for
-            // `DocumentSymbols` for various node types
-            let kind = if name.contains("code") {
-                CompletionItemKind::EVENT
-            } else if name.contains("math") {
-                CompletionItemKind::OPERATOR
-            } else if name.contains("styled") {
-                CompletionItemKind::COLOR
-            } else if name.contains("table") {
-                CompletionItemKind::STRUCT
-            } else if name.contains("block") {
-                CompletionItemKind::CONSTRUCTOR
-            } else {
-                CompletionItemKind::INTERFACE
-            };
-
-            let label = stencila_prompts::shorten(name, &instruction_type);
-
-            let version = match version {
-                StringOrNumber::String(version) => version.to_string(),
-                StringOrNumber::Number(version) => version.to_string(),
-            };
-
-            let detail = Some(name.to_string());
-
-            let documentation = Some(Documentation::MarkupContent(MarkupContent {
-                kind: MarkupKind::Markdown,
-                value: format!("{description}\n\n{name} v{version}"),
-            }));
-
-            Some(CompletionItem {
-                kind: Some(kind),
-                label,
-                detail,
-                documentation,
-                ..Default::default()
-            })
-        })
-        .collect();
-
-    Ok(Some(CompletionResponse::Array(items)))
-}
-
-/// Provide completion list of node types that can be created
-async fn create_node_type_completion(
-    line: &str,
-) -> Result<Option<CompletionResponse>, ResponseError> {
-    const TYPES: &[&str] = &[
-        "code",
-        "figure",
-        "heading",
-        "list",
-        "math",
-        "equation",
-        "paragraph",
-        "quote",
-        "table",
-    ];
-
-    // No completion if one of the node types is already on the line
-    for node_type in TYPES {
-        if line.contains(node_type) {
-            return Ok(None);
-        }
-    }
-
-    let items = TYPES
-        .iter()
-        .map(|item| CompletionItem {
-            label: item.to_string(),
-            ..Default::default()
-        })
-        .collect();
-
-    Ok(Some(CompletionResponse::Array(items)))
-}
-
-/// Provide completion list of models
-async fn model_completion() -> Result<Option<CompletionResponse>, ResponseError> {
-    let items = stencila_models::list()
-        .await
-        .iter()
-        .filter_map(|model| {
-            if !model.is_available() {
-                return None;
-            }
-
-            let label = model.id();
-            let detail = Some(format!(
-                "{} {} {}",
-                model.provider(),
-                model.name(),
-                model.version()
-            ));
-
-            Some(CompletionItem {
-                label,
-                detail,
-                ..Default::default()
-            })
-        })
-        .collect();
-
-    Ok(Some(CompletionResponse::Array(items)))
 }
 
 /// Provide completion list of kernels
@@ -567,134 +407,6 @@ A caption for the table.
 ...
 
 :::
-```
-",
-        ),
-        (
-            "/create ",
-            "/create ${0}",
-            "AI chat to create new content",
-            "AI Chat: Create",
-            "Start an AI chat to create new content, e.g.
-            
-```smd
-/create code to summarize data
-
-/create list of highest mountains
-```          
-",
-        ),
-        (
-            "::: create ",
-            "::: create ${0} :::",
-            "AI command to create new content",
-            "AI Command: Create",
-            "Insert an AI command to create new content, e.g.
-            
-```smd
-::: create code to summarize data
-```          
-",
-        ),
-        (
-            "/edit ",
-            "/edit ${0}",
-            "AI chat to edit exiting content",
-            "AI Chat: Edit",
-            "Start an AI chat to edit existing content, e.g.
-            
-```smd
-/edit more concise
-
-An existing paragraph.
-```          
-",
-        ),
-        (
-            "::: edit ",
-            "::: edit ${0} >>>",
-            "AI command to edit existing content",
-            "AI Command: Edit",
-            "Insert an AI command to edit existing content, e.g.
-            
-```smd
-::: edit more concise >>>
-
-An existing paragraph.
-```
-",
-        ),
-        (
-            "/fix ",
-            "/fix ${0}",
-            "AI chat to fix code or math",
-            "AI Chat: Fix",
-            "Start an AI command to fix code or math that has an error, e.g.
-            
-````smd
-/fix
-
-```python exec
-err!
-```
-````
-",
-        ),
-        (
-            "::: fix ",
-            "::: fix ${0} >>>",
-            "AI command to fix code or math",
-            "AI Command: Fix",
-            "Insert an AI command to fix code or math that has an error, e.g.
-            
-````smd
-::: fix >>>
-
-```python exec
-err!
-```
-````
-",
-        ),
-        (
-            "/describe ",
-            "/describe ${0}",
-            "AI chat to describe other content",
-            "AI Chat: Describe",
-            "Start an AI chat to describe other content, e.g.
-            
-```smd
-/describe next table
-```
-",
-        ),
-        (
-            "::: describe ",
-            "::: describe ${0} :::",
-            "AI command to describe other content",
-            "AI Command: Describe",
-            "Insert an AI command to describe other content, e.g.
-            
-```smd
-::: describe next table :::
-```
-",
-        ),
-        (
-            "::: prompt ",
-            "::: prompt ",
-            "Preview an AI prompt",
-            "Prompt Preview",
-            "Mainly for prompt authors to preview when a prompt is selected (based on keywords and query) and how it is rendered.
-
-```smd
-::: prompt plot of data
-
-::: prompt create figure svg
-
-::: prompt @create/figure-svg
-
-::: prompt edit above table
 ```
 ",
         ),

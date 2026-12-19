@@ -316,33 +316,6 @@ impl TextNode {
         (previous, next)
     }
 
-    /// Get the [`NodeId`] of the [`NodeType::InstructionBlock`] or [`NodeType::InstructionInline`]
-    /// at a position if any
-    ///
-    /// Find the ancestor node to the position that is an instruction. Unlike
-    /// `node_id_at`, this will take the shallowest instruction with a range
-    /// spanning the position.
-    pub fn instruction_ancestor(&self, position: Position) -> Option<NodeId> {
-        // Check if this is an instruction and spans the position
-        if matches!(
-            self.node_type,
-            NodeType::InstructionBlock | NodeType::InstructionInline
-        ) && position >= self.range.start
-            && position < self.range.end
-        {
-            return Some(self.node_id.clone());
-        }
-
-        // Search through children
-        for child in &self.children {
-            if let Some(node_id) = child.instruction_ancestor(position) {
-                return Some(node_id);
-            }
-        }
-
-        None
-    }
-
     /// Get the [`NodeId`] of the [`NodeType`] at a position if any
     pub fn node_type_ancestor(&self, node_type: NodeType, position: Position) -> Option<NodeId> {
         // Check if this is the desired type and spans the position
@@ -374,8 +347,6 @@ impl TextNode {
             // This list can be updated by searching for `content: Vec<Block>` in `schema/src/types/*.rs`
             Admonition
                 | Article
-                | Chat
-                | ChatMessage
                 | Claim
                 | Comment
                 | Figure
@@ -384,7 +355,6 @@ impl TextNode {
                 | IfBlockClause
                 | ListItem
                 | Note
-                | Prompt
                 | QuoteBlock
                 | Section
                 | StyledBlock
@@ -873,11 +843,7 @@ pub(super) fn did_open(
     let format = params.text_document.language_id;
     let source = params.text_document.text;
 
-    let node_type = if source.starts_with("---\ntype: Chat\n") {
-        NodeType::Chat
-    } else {
-        NodeType::Article
-    };
+    let node_type = NodeType::Article;
 
     let client = state.client.clone();
     let options = state.options.clone();

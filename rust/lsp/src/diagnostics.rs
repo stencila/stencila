@@ -85,7 +85,7 @@ fn statuses(node: &TextNode) -> Vec<Status> {
     if node.range == Range::default()
         && !matches!(
             node.node_type,
-            NodeType::Article | NodeType::Prompt | NodeType::Chat
+            NodeType::Article
         )
     {
         return items;
@@ -239,10 +239,7 @@ fn execution_status(node: &TextNode, execution: &TextNodeExecution) -> Option<St
             // Succeeded nodes: construct message including duration and authors
             let mut message = if matches!(
                 node.node_type,
-                NodeType::InstructionBlock
-                    | NodeType::InstructionInline
-                    | NodeType::SuggestionBlock
-                    | NodeType::SuggestionInline
+                NodeType::SuggestionBlock | NodeType::SuggestionInline
             ) {
                 "Generated"
             } else {

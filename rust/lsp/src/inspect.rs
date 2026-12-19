@@ -74,9 +74,7 @@ impl<'source, 'generated> Inspector<'source, 'generated> {
         );
 
         let name = name.unwrap_or_else(|| match node_type {
-            NodeType::InstructionBlock | NodeType::InstructionInline => "Command".to_string(),
             NodeType::SuggestionBlock | NodeType::SuggestionInline => "Suggestion".to_string(),
-            NodeType::PromptBlock => "Prompt Preview".to_string(),
             NodeType::WalkthroughStep => "Step".to_string(),
             _ => node_type.to_string(),
         });
@@ -118,8 +116,6 @@ impl Visitor for Inspector<'_, '_> {
         #[allow(clippy::single_match)]
         match node {
             Node::Article(node) => node.inspect(self),
-            Node::Chat(node) => node.inspect(self),
-            Node::Prompt(node) => node.inspect(self),
             _ => {
                 tracing::trace!("Node type `{node}` not inspected");
             }
@@ -143,9 +139,6 @@ impl Visitor for Inspector<'_, '_> {
             AppendixBreak,
             AudioObject,
             CallBlock,
-            Chat,
-            ChatMessage,
-            ChatMessageGroup,
             Claim,
             CodeBlock,
             CodeChunk,
@@ -161,13 +154,11 @@ impl Visitor for Inspector<'_, '_> {
             ImageObject,
             IncludeBlock,
             InlinesBlock,
-            InstructionBlock,
             Island,
             List,
             MathBlock,
             Page,
             Paragraph,
-            PromptBlock,
             Protocol,
             Question,
             QuoteBlock,
@@ -209,7 +200,6 @@ impl Visitor for Inspector<'_, '_> {
             Emphasis,
             Icon,
             ImageObject,
-            InstructionInline,
             Link,
             MathInline,
             MediaObject,
@@ -402,81 +392,6 @@ trait Inspect {
     fn inspect(&self, inspector: &mut Inspector);
 }
 
-impl Inspect for Chat {
-    fn inspect(&self, inspector: &mut Inspector) {
-        let node_id = self.node_id();
-
-        let code_range = inspector
-            .poshmap
-            .node_property_to_range16(&node_id, NodeProperty::Frontmatter)
-            .map(range16_to_range);
-
-        let execution = Some(TextNodeExecution {
-            compilation_messages: self.options.compilation_messages.clone(),
-            execution_messages: self.options.execution_messages.clone(),
-            code_range,
-            ..Default::default()
-        });
-
-        inspector.enter_node(self.node_type(), node_id, None, None, execution, None);
-
-        // Do not visit the messages of embedded chats otherwise can get phantom
-        // code lenses for blocks that are not rendered in content
-        if !self.is_embedded.unwrap_or_default() {
-            inspector.walk(self);
-        }
-
-        inspector.exit_node();
-    }
-}
-
-impl Inspect for ChatMessage {
-    fn inspect(&self, inspector: &mut Inspector) {
-        let execution = Some(TextNodeExecution {
-            mode: self.execution_mode,
-            status: self.options.execution_status,
-            required: self.options.execution_required,
-            duration: self.options.execution_duration.clone(),
-            ended: self.options.execution_ended.clone(),
-            compilation_messages: self.options.compilation_messages.clone(),
-            execution_messages: self.options.execution_messages.clone(),
-            ..Default::default()
-        });
-
-        inspector.enter_node(
-            self.node_type(),
-            self.node_id(),
-            Some("Message".into()),
-            Some(self.role.to_string()),
-            execution,
-            None,
-        );
-        inspector.walk(self);
-        inspector.exit_node();
-    }
-}
-
-impl Inspect for ChatMessageGroup {
-    fn inspect(&self, inspector: &mut Inspector) {
-        inspector.enter_node(
-            self.node_type(),
-            self.node_id(),
-            Some("Message Group".into()),
-            None,
-            None,
-            None,
-        );
-
-        // Although messages are walked over there is no visitor method
-        // to visit them so do it here explicitly
-        for message in self.messages.iter() {
-            message.inspect(inspector);
-        }
-
-        inspector.exit_node();
-    }
-}
-
 impl Inspect for CodeChunk {
     fn inspect(&self, inspector: &mut Inspector) {
         let name = match &self.label_type {
@@ -582,64 +497,6 @@ impl Inspect for CodeExpression {
             execution,
             provenance,
         );
-        inspector.walk(self);
-        inspector.exit_node();
-    }
-}
-
-impl Inspect for InstructionBlock {
-    fn inspect(&self, inspector: &mut Inspector) {
-        let mut execution = Some(TextNodeExecution {
-            mode: self.execution_mode,
-            status: self.options.execution_status,
-            required: self.options.execution_required,
-            duration: self.options.execution_duration.clone(),
-            ended: self.options.execution_ended.clone(),
-            compilation_messages: self.options.compilation_messages.clone(),
-            execution_messages: self.options.execution_messages.clone(),
-            ..Default::default()
-        });
-        let mut index_of = None;
-
-        if let Some(suggestions) = &self.suggestions
-            && !suggestions.is_empty()
-        {
-            // If there is an active suggestion and the instruction is not running, then
-            // show the suggestion's duration, authors etc as the status
-            if !matches!(
-                self.options.execution_status,
-                Some(ExecutionStatus::Running)
-            ) && let Some(index) = self.active_suggestion
-                && let Some(suggestion) = suggestions.get(index as usize)
-                && suggestion.execution_duration.is_some()
-            {
-                execution = Some(TextNodeExecution {
-                    // Although suggestions do not have a status we need to add
-                    // on here so that a status notification is generated
-                    status: Some(ExecutionStatus::Succeeded),
-                    duration: suggestion.execution_duration.clone(),
-                    ended: suggestion.execution_ended.clone(),
-                    authors: suggestion.authors.clone(),
-                    ..Default::default()
-                });
-            }
-
-            // Note that 0 = the original, 1 = the first suggestion, and so on...
-            let index = self.active_suggestion.map(|index| index + 1).unwrap_or(0) as usize;
-            let of = suggestions.len();
-            index_of = Some((index, of));
-        }
-
-        let node = inspector.enter_node(
-            self.node_type(),
-            self.node_id(),
-            None,
-            None,
-            execution,
-            None,
-        );
-        node.index_of = index_of;
-
         inspector.walk(self);
         inspector.exit_node();
     }
@@ -924,7 +781,7 @@ macro_rules! root {
         })*
     };
 }
-root!(Article, Prompt);
+root!(Article);
 
 /// Implementation for nodes with compilation messages
 macro_rules! compiled_options {
@@ -1028,7 +885,7 @@ macro_rules! executable {
         })*
     };
 }
-executable!(IfBlock, Parameter, InstructionInline);
+executable!(IfBlock, Parameter);
 
 /// Implementation for executable nodes but not recursing into
 /// `content` to avoid lenses for content not rendered in source documents (e.g. Markdown)
@@ -1063,4 +920,4 @@ macro_rules! executable_not_content {
         })*
     };
 }
-executable_not_content!(CallBlock, IncludeBlock, PromptBlock);
+executable_not_content!(CallBlock, IncludeBlock);

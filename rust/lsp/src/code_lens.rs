@@ -17,10 +17,7 @@ use stencila_codecs::Format;
 use stencila_schema::NodeType;
 
 use crate::{
-    commands::{
-        ARCHIVE_NODE, CANCEL_NODE, DELETE_NODE, NEXT_NODE, PATCH_VALUE, PREV_NODE, REVISE_NODE,
-        RUN_NODE, VERIFY_NODE,
-    },
+    commands::{CANCEL_NODE, DELETE_NODE, PATCH_VALUE, RUN_NODE, VERIFY_NODE},
     text_document::TextNode,
 };
 
@@ -103,32 +100,13 @@ pub(crate) async fn request(
                     | NodeType::CodeChunk
                     | NodeType::ForBlock
                     | NodeType::IfBlock
-                    | NodeType::IncludeBlock
-                    | NodeType::PromptBlock => {
+                    | NodeType::IncludeBlock => {
                         // It would be nice to show/hide the run and cancel buttons
                         // based on the execution status of the node but doing this
                         // while avoiding race conditions is difficult.
                         // TODO: A cancel lens is not provided because this is currently
                         // not fully implemented
                         vec![lens(RUN_NODE), lens(VIEW_NODE)]
-                    }
-                    NodeType::Chat => {
-                        vec![lens(ARCHIVE_NODE), lens(VIEW_NODE)]
-                    }
-                    NodeType::InstructionBlock => {
-                        let mut lenses = vec![lens(RUN_NODE), lens(VIEW_NODE)];
-                        if let Some((index, of)) = index_of {
-                            lenses.append(&mut vec![
-                                lens(PREV_NODE),
-                                lens_index_of(index, of),
-                                lens(NEXT_NODE),
-                                lens(ARCHIVE_NODE),
-                            ]);
-                            if *index > 0 {
-                                lenses.push(lens(REVISE_NODE));
-                            }
-                        }
-                        lenses
                     }
                     NodeType::MathBlock | NodeType::StyledBlock => {
                         vec![lens(VIEW_NODE)]
@@ -157,10 +135,8 @@ pub(crate) async fn request(
                     // Only show provenance code lens for certain node types
                     // (e.g. not for paragraphs or list in list items, or in captions of
                     // code chunks, tables etc)
-                    if !(matches!(
-                        node_type,
-                        NodeType::InstructionBlock | NodeType::SuggestionBlock
-                    ) || matches!(parent_type, NodeType::ListItem)
+                    if !(matches!(node_type, NodeType::SuggestionBlock)
+                        || matches!(parent_type, NodeType::ListItem)
                         || (matches!(node_type, NodeType::Paragraph)
                             && matches!(
                                 parent_type,
@@ -260,33 +236,10 @@ pub(crate) async fn resolve(
     let command = match command.as_str() {
         RUN_NODE => Command::new("$(run) Run".to_string(), command, arguments),
         CANCEL_NODE => Command::new("$(stop-circle) Cancel".to_string(), command, arguments),
-        PREV_NODE | NEXT_NODE => {
-            let title = match command.as_str() {
-                PREV_NODE => "$(arrow-left)",
-                NEXT_NODE => "$(arrow-right)",
-                _ => unreachable!(),
-            }
-            .to_string();
-
-            Command::new(title, command, arguments)
-        }
         INDEX_OF => Command::new(
             data.next().unwrap_or_default().to_string(),
             String::new(),
             None,
-        ),
-        ARCHIVE_NODE => {
-            let title = match node_type {
-                "InstructionBlock" => "$(pass) Accept".to_string(),
-                _ => "$(archive) Archive".to_string(),
-            };
-            Command::new(title, command, arguments)
-        }
-        REVISE_NODE => Command::new(
-            "$(refresh) Revise".to_string(),
-            // Call corresponding `invoke` command on the client to collect any feedback from user
-            "stencila.invoke.revise-node".to_string(),
-            arguments,
         ),
         DELETE_NODE => Command::new("$(trash) Delete".to_string(), command, arguments),
         VIEW_NODE => Command::new("$(preview) View".to_string(), command, arguments),
