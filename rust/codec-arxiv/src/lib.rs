@@ -9,7 +9,6 @@ mod decode;
 pub mod decode_html;
 mod decode_html_blocks;
 mod decode_html_inlines;
-mod decode_pdf;
 mod decode_src;
 
 /// A codec for decoding https://arXiv.org preprints
@@ -22,14 +21,13 @@ impl Codec for ArxivCodec {
     }
 
     fn supports_from_format(&self, format: &Format) -> bool {
-        matches!(format, Format::Html | Format::Latex | Format::Pdf)
+        matches!(format, Format::Html | Format::Latex)
     }
 
     fn structuring_options(&self, format: &Format) -> StructuringOptions {
         match format {
             Format::Html => StructuringOptions::new([StructuringOperation::NormalizeCitations], []),
             Format::Latex => StructuringOptions::none(),
-            Format::Pdf => StructuringOptions::all(),
             _ => StructuringOptions::default(),
         }
     }

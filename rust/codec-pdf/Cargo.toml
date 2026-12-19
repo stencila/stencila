@@ -6,21 +6,10 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-lopdf = { workspace = true }
-seahash = { workspace = true }
 stencila-codec = { path = "../codec" }
 stencila-codec-dom = { path = "../codec-dom" }
 stencila-codec-latex = { path = "../codec-latex" }
-stencila-codec-markdown = { path = "../codec-markdown" }
-stencila-codec-utils = { path = "../codec-utils" }
 stencila-convert = { path = "../convert" }
-stencila-dirs = { path = "../dirs" }
-stencila-models = { path = "../models" }
-stencila-node-media = { path = "../node-media" }
-stencila-schema-json = { path = "../schema-json" }
-tempfile = { workspace = true }
-tokio = { workspace = true }
-tracing = { workspace = true }
 
 [lints]
 workspace = true

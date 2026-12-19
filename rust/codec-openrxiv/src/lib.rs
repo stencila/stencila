@@ -17,7 +17,7 @@ impl Codec for OpenRxivCodec {
     }
 
     fn supports_from_format(&self, format: &Format) -> bool {
-        matches!(format, Format::Meca | Format::Pdf)
+        matches!(format, Format::Meca)
     }
 
     fn structuring_options(&self, format: &Format) -> StructuringOptions {
@@ -27,7 +27,6 @@ impl Codec for OpenRxivCodec {
                 [NormalizeCitations, TableImagesToRows, MathImagesToTex],
                 [],
             ),
-            Format::Pdf => StructuringOptions::all(),
             _ => StructuringOptions::default(),
         }
     }

@@ -13,10 +13,8 @@ reqwest = { workspace = true }
 stencila-cloud = { path = "../cloud" }
 stencila-codec = { path = "../codec" }
 stencila-codec-meca = { path = "../codec-meca" }
-stencila-codec-pdf = { path = "../codec-pdf" }
 stencila-codec-utils = { path = "../codec-utils" }
 stencila-dirs = { path = "../dirs" }
-stencila-version = { path = "../version" }
 tempfile = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }

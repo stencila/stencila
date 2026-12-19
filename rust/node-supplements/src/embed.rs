@@ -7,7 +7,6 @@ use stencila_codec_csv::CsvCodec;
 use stencila_codec_docx::DocxCodec;
 use stencila_codec_ipynb::IpynbCodec;
 use stencila_codec_latex::LatexCodec;
-use stencila_codec_pdf::PdfCodec;
 use stencila_codec_xlsx::XlsxCodec;
 use stencila_node_media::embed_media;
 use stencila_schema::{
@@ -148,7 +147,6 @@ impl Embedder {
                 Format::Docx => DocxCodec.from_path(&path, None),
                 Format::Ipynb => IpynbCodec.from_path(&path, None),
                 Format::Latex => LatexCodec.from_path(&path, None),
-                Format::Pdf => PdfCodec.from_path(&path, None),
                 Format::Xlsx | Format::Xls => XlsxCodec.from_path(&path, None),
                 _ => {
                     let name = path.file_name().map_or_else(

@@ -14,7 +14,6 @@ stencila-codec-csv = { path = "../codec-csv" }
 stencila-codec-docx = { path = "../codec-docx" }
 stencila-codec-ipynb = { path = "../codec-ipynb" }
 stencila-codec-latex = { path = "../codec-latex" }
-stencila-codec-pdf = { path = "../codec-pdf" }
 stencila-codec-xlsx = { path = "../codec-xlsx" }
 stencila-node-media = { path = "../node-media" }
 stencila-schema = { path = "../schema" }

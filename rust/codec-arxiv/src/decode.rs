@@ -19,7 +19,6 @@ use stencila_dirs::closest_artifacts_for;
 use stencila_version::STENCILA_USER_AGENT;
 
 use super::decode_html::decode_arxiv_html;
-use super::decode_pdf::decode_arxiv_pdf;
 use super::decode_src::decode_arxiv_src;
 
 const MODERN_ARXIV_ID_REGEX: &str = r"[0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?";
@@ -133,7 +132,6 @@ async fn download_arxiv_file(arxiv_id: &str, format: &Format, to_path: &Path) ->
     let url = match format {
         Format::Html => format!("https://export.arxiv.org/html/{arxiv_id}"),
         Format::Latex => format!("https://export.arxiv.org/src/{arxiv_id}"),
-        Format::Pdf => format!("https://export.arxiv.org/pdf/{arxiv_id}.pdf"),
         _ => bail!("Unsupported format: {format}"),
     };
 
@@ -185,7 +183,6 @@ async fn decode_arxiv_path(
     match path.extension().and_then(|ext| ext.to_str()) {
         Some("html") => decode_arxiv_html(arxiv_id, path, options).await,
         Some("gz") => decode_arxiv_src(arxiv_id, path, options).await,
-        Some("pdf") => decode_arxiv_pdf(arxiv_id, path, options).await,
         _ => bail!("Unhandled file extension for {}", path.display()),
     }
 }
@@ -229,18 +226,16 @@ pub(super) async fn decode_arxiv_id(
     let file_stem = arxiv_id_to_file_stem(arxiv_id);
     let html_filename = format!("{file_stem}.html");
     let src_filename = format!("{file_stem}.tar.gz");
-    let pdf_filename = format!("{file_stem}.pdf");
 
     // Create temporary directory (must be kept alive for entire function)
     let temp_dir = tempdir()?;
 
     // Determine where to store/look for the downloaded files
-    let (html_path, src_path, pdf_path) = if no_artifacts {
+    let (html_path, src_path) = if no_artifacts {
         // Don't cache, use temporary directory
         (
             temp_dir.path().join(&html_filename),
             temp_dir.path().join(&src_filename),
-            temp_dir.path().join(&pdf_filename),
         )
     } else {
         let artifacts_key = format!("arxiv-{file_stem}");
@@ -248,16 +243,11 @@ pub(super) async fn decode_arxiv_id(
         (
             artifacts_dir.join(&html_filename),
             artifacts_dir.join(&src_filename),
-            artifacts_dir.join(&pdf_filename),
         )
     };
 
     // Try each format in order of preference
-    for (format, path) in [
-        (Format::Html, &html_path),
-        (Format::Latex, &src_path),
-        (Format::Pdf, &pdf_path),
-    ] {
+    for (format, path) in [(Format::Html, &html_path), (Format::Latex, &src_path)] {
         let should_download = !path.exists() || ignore_artifacts;
 
         if should_download {

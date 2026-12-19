@@ -5,7 +5,7 @@ use url::Url;
 use eyre::{OptionExt, Result, bail};
 use futures::StreamExt;
 use regex::Regex;
-use reqwest::{Client, Response};
+use reqwest::Response;
 use tempfile::tempdir;
 use tokio::time::timeout;
 use tokio::{fs::File, io::AsyncWriteExt};
@@ -14,10 +14,8 @@ use stencila_codec::{
     Codec, DecodeInfo, DecodeOptions, stencila_format::Format, stencila_schema::Node,
 };
 use stencila_codec_meca::MecaCodec;
-use stencila_codec_pdf::PdfCodec;
 use stencila_codec_utils::temp_file_for_atomic_write;
 use stencila_dirs::closest_artifacts_for;
-use stencila_version::STENCILA_USER_AGENT;
 
 const BIORXIV: &str = "biorxiv.org";
 const MEDRXIV: &str = "medrxiv.org";
@@ -135,46 +133,16 @@ pub(super) async fn decode_openrxiv_id(
 ) -> Result<(Node, DecodeInfo, Format)> {
     tracing::debug!("Attempting to decode openRxiv preprint `{openrxiv_id}`");
 
-    let (first, second) = if let Some(MEDRXIV) = server {
-        (MEDRXIV, BIORXIV)
-    } else {
-        (BIORXIV, MEDRXIV)
-    };
+    let format = Format::Meca;
+    let url = format!("https://api.stencila.cloud/v1/remotes/openrxiv/{openrxiv_id}");
 
-    for (format, url) in [
-        (
-            Format::Meca,
-            format!("https://api.stencila.cloud/v1/remotes/openrxiv/{openrxiv_id}"),
-        ),
-        (
-            Format::Pdf,
-            format!("https://www.{first}/content/{doi_prefix}/{openrxiv_id}.full.pdf"),
-        ),
-        (
-            Format::Pdf,
-            format!("https://www.{second}/content/{doi_prefix}/{openrxiv_id}.full.pdf"),
-        ),
-    ] {
-        tracing::debug!("Trying `{format}` format: {url}");
+    tracing::debug!("Trying `{format}` format: {url}");
 
-        let client = if url.contains("stencila.cloud") {
-            match stencila_cloud::client().await {
-                Ok(client) => client,
-                Err(error) => {
-                    tracing::debug!("Unable to use Stencila Cloud for `{openrxiv_id}`: {error}");
-                    continue;
-                }
-            }
-        } else {
-            Client::builder().user_agent(STENCILA_USER_AGENT).build()?
-        };
-
-        match timeout(RESPONSE_TIMEOUT, client.get(&url).send()).await {
+    match stencila_cloud::client().await {
+        Ok(client) => match timeout(RESPONSE_TIMEOUT, client.get(&url).send()).await {
             Ok(Ok(response)) if response.status().is_success() => {
-                tracing::debug!("Successfully fetched `{format}` for `{openrxiv_id}`",);
-                match decode_preprint(doi_prefix, openrxiv_id, server, response, options.clone())
-                    .await
-                {
+                tracing::debug!("Successfully fetched `{format}` for `{openrxiv_id}`");
+                match decode_preprint(doi_prefix, openrxiv_id, server, response, options).await {
                     Ok((node, info)) => return Ok((node, info, format)),
                     Err(error) => {
                         tracing::warn!("Failed to decode `{format}`: {error}");
@@ -188,6 +156,9 @@ pub(super) async fn decode_openrxiv_id(
                 tracing::debug!("Failed to fetch `{format}`: {error}");
             }
             Err(error) => tracing::debug!("Timed out fetching `{format}`: {error}"),
+        },
+        Err(error) => {
+            tracing::debug!("Unable to use Stencila Cloud for `{openrxiv_id}`: {error}");
         }
     }
 
@@ -214,17 +185,7 @@ pub(super) async fn decode_preprint(
         .and_then(|opts| opts.no_artifacts)
         .unwrap_or_default();
 
-    let format = response
-        .headers()
-        .get("content-type")
-        .and_then(|ct| ct.to_str().ok())
-        .unwrap_or_default();
-
-    let format = if format.contains("application/pdf") {
-        Format::Pdf
-    } else {
-        Format::Meca
-    };
+    let format = Format::Meca;
 
     let filename = format!("{openrxiv_id}.{}", format.extension());
 
@@ -262,11 +223,7 @@ pub(super) async fn decode_preprint(
         temp_path.persist(&file_path)?;
     }
 
-    let (mut node, .., info) = match format {
-        Format::Meca => MecaCodec.from_path(&file_path, options).await?,
-        Format::Pdf => PdfCodec.from_path(&file_path, options).await?,
-        _ => bail!("Unhandled format `{format}`"),
-    };
+    let (mut node, .., info) = MecaCodec.from_path(&file_path, options).await?;
 
     // Set DOI, and other metadata
     if let Node::Article(article) = &mut node {
