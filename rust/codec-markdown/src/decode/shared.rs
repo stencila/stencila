@@ -14,8 +14,7 @@ use winnow::{
 };
 
 use stencila_codec::stencila_schema::{
-    Author, Date, DateTime, Duration, ExecutionBounds, ExecutionMode, InstructionType,
-    ModelParameters, Node, RelativePosition, Time, Timestamp,
+    Author, Date, DateTime, Duration, ExecutionBounds, ExecutionMode, Node, Time, Timestamp,
 };
 use stencila_codec_json5_trait::Json5Codec;
 use stencila_codec_text_trait::TextCodec;
@@ -67,110 +66,6 @@ pub(super) fn execution_bounds(input: &mut Located<&str>) -> ModalResult<Executi
         "box".value(ExecutionBounds::Box),
     ))
     .parse_next(input)
-}
-
-/// Parse an instruction type
-pub(super) fn instruction_type(input: &mut Located<&str>) -> ModalResult<InstructionType> {
-    terminated(
-        alt((
-            "create".value(InstructionType::Create),
-            "edit".value(InstructionType::Edit),
-            "fix".value(InstructionType::Fix),
-            "describe".value(InstructionType::Describe),
-            "discuss".value(InstructionType::Discuss),
-        )),
-        peek(not(alphanumeric1)),
-    )
-    .parse_next(input)
-}
-
-/// Parse a relative position
-pub(super) fn relative_position(input: &mut Located<&str>) -> ModalResult<RelativePosition> {
-    alt((
-        alt(("above", "previous", "prev")).value(RelativePosition::Previous),
-        alt(("below", "next")).value(RelativePosition::Next),
-    ))
-    .parse_next(input)
-}
-
-/// Parse a node type
-///
-/// This list of aliases for various block node types should be kept consistent
-/// with the `NodeType::from_str` function and `vscode/syntaxes/smd/tmGrammar.yaml`
-pub(super) fn block_node_type(input: &mut Located<&str>) -> ModalResult<String> {
-    alt((
-        alt(("code", "chunk", "cell")),
-        alt(("figure", "fig")),
-        "heading",
-        "list",
-        alt(("math", "equation", "eqn")),
-        alt(("paragraph", "para")),
-        "quote",
-        "section",
-        "table",
-    ))
-    .map(String::from)
-    .parse_next(input)
-}
-
-/// Parse instruction options
-pub(super) fn model_parameters<'s>(input: &mut Located<&'s str>) -> ModalResult<ModelParameters> {
-    (
-        opt(delimited(
-            (multispace0, '['),
-            take_until(0.., ']'),
-            (']', multispace0),
-        )),
-        separated(
-            0..,
-            (alt(('x', 'q', 'c', 's', 'm', 't', 'r')), digit1).take(),
-            multispace1,
-        ),
-    )
-        .map(|(ids, pars): (Option<&str>, Vec<&'s str>)| {
-            let model_ids = ids.map(|ids| ids.split(",").map(|id| id.trim().to_string()).collect());
-
-            let mut replicates: Option<u64> = None;
-            let mut quality_weight: Option<u64> = None;
-            let mut speed_weight: Option<u64> = None;
-            let mut cost_weight: Option<u64> = None;
-            let mut minimum_score: Option<u64> = None;
-            let mut temperature: Option<u64> = None;
-            let mut random_seed: Option<i64> = None;
-            for par in pars {
-                let mut chars = par.chars();
-                let letter = chars.next().expect("Should be at least one char");
-                let value = chars.collect::<String>().parse().ok();
-                match letter {
-                    'x' => replicates = value,
-                    'q' => quality_weight = value,
-                    'c' => cost_weight = value,
-                    's' => speed_weight = value,
-                    'm' => minimum_score = value,
-                    't' => temperature = value,
-                    'r' => random_seed = value.map(|value| value as i64),
-                    _ => {}
-                };
-            }
-
-            ModelParameters {
-                model_ids,
-                replicates,
-                quality_weight,
-                cost_weight,
-                speed_weight,
-                minimum_score,
-                temperature,
-                random_seed,
-                ..Default::default()
-            }
-        })
-        .parse_next(input)
-}
-
-/// Parse a specified prompt id
-pub(super) fn prompt<'s>(input: &mut Located<&'s str>) -> ModalResult<&'s str> {
-    preceded('@', take_while(1.., |c: char| !c.is_whitespace())).parse_next(input)
 }
 
 /// Take characters until `opening` and `closing` are unbalanced

@@ -5,10 +5,7 @@ use serde_json::json;
 use stencila_codec::{
     NodeType,
     stencila_format::Format,
-    stencila_schema::{
-        Agent, Article, Chat, CodeLocation, CompilationMessage, MessageLevel, Node, Prompt, Skill,
-        Workflow, shortcuts::t,
-    },
+    stencila_schema::{Article, CodeLocation, CompilationMessage, MessageLevel, Node},
 };
 
 use super::{Context, decode_blocks, decode_inlines};
@@ -33,16 +30,9 @@ pub fn frontmatter(yaml: &str, node_type: Option<NodeType>) -> (Node, Vec<Compil
             let node_type = if let Some(node_type) = node_type {
                 // Ensure that the right type and `content` is present for types that
                 // require it, so that `serde_json::from_value` succeeds
-                if matches!(
-                    node_type,
-                    NodeType::Article | NodeType::Prompt | NodeType::Chat | NodeType::Skill
-                ) && value.get("content").is_none()
-                {
+                if matches!(node_type, NodeType::Article) && value.get("content").is_none() {
                     value.insert("type".into(), json!(node_type.to_string()));
                     value.insert("content".to_string(), json!([]));
-                } else if matches!(node_type, NodeType::Agent | NodeType::Workflow) {
-                    // Agent and Workflow have optional content — only inject `type`, not `content`
-                    value.insert("type".into(), json!(node_type.to_string()));
                 }
                 node_type
             } else {
@@ -78,21 +68,7 @@ pub fn frontmatter(yaml: &str, node_type: Option<NodeType>) -> (Node, Vec<Compil
                 }
             }
 
-            let node_type = if let Some(node_type) = node_type {
-                node_type
-            } else if yaml.contains("type: Agent") {
-                NodeType::Agent
-            } else if yaml.contains("type: Workflow") {
-                NodeType::Workflow
-            } else if yaml.contains("type: Prompt") {
-                NodeType::Prompt
-            } else if yaml.contains("type: Skill") {
-                NodeType::Skill
-            } else if yaml.contains("type: Chat") {
-                NodeType::Chat
-            } else {
-                NodeType::Article
-            };
+            let node_type = node_type.unwrap_or(NodeType::Article);
 
             (
                 json!({"type": node_type.to_string(), "content": []}),
@@ -118,114 +94,22 @@ pub fn frontmatter(yaml: &str, node_type: Option<NodeType>) -> (Node, Vec<Compil
         (None, None)
     };
 
-    // Prompts require a title but the above stanza removes it, so add a placeholder
-    // (replaced below) to ensure value gets deserialized as a prompt
-    if let Some("Prompt") = value.get("type").and_then(|typ| typ.as_str()) {
-        value["title"] = json!([]);
-    }
-
-    // For Skills and Agents, hoist `metadata` entries to top level so they
-    // map to CreativeWork fields (per Agent Skills Spec §metadata)
-    if matches!(node_type, NodeType::Skill | NodeType::Agent)
-        && let Some(object) = value.as_object_mut()
-        && let Some(serde_json::Value::Object(meta)) = object.remove("metadata")
-    {
-        for (key, val) in meta {
-            object.entry(&key).or_insert(val);
-        }
-    }
-
     // Deserialize value to the node type
-    let mut node = match node_type {
-        NodeType::Agent => serde_json::from_value::<Agent>(value).map_or_else(
-            |error| {
-                messages.push(CompilationMessage::new(
-                    MessageLevel::Error,
-                    format!("{error} in YAML frontmatter"),
-                ));
-                Node::Agent(Agent::default())
-            },
-            Node::Agent,
-        ),
-        NodeType::Workflow => serde_json::from_value::<Workflow>(value).map_or_else(
-            |error| {
-                messages.push(CompilationMessage::new(
-                    MessageLevel::Error,
-                    format!("{error} in YAML frontmatter"),
-                ));
-                Node::Workflow(Workflow::default())
-            },
-            Node::Workflow,
-        ),
-        NodeType::Prompt => serde_json::from_value::<Prompt>(value).map_or_else(
-            |error| {
-                messages.push(CompilationMessage::new(
-                    MessageLevel::Error,
-                    format!("{error} in YAML frontmatter"),
-                ));
-                Node::Prompt(Prompt::default())
-            },
-            Node::Prompt,
-        ),
-        NodeType::Skill => serde_json::from_value::<Skill>(value).map_or_else(
-            |error| {
-                messages.push(CompilationMessage::new(
-                    MessageLevel::Error,
-                    format!("{error} in YAML frontmatter"),
-                ));
-                Node::Skill(Skill::default())
-            },
-            Node::Skill,
-        ),
-        NodeType::Chat => serde_json::from_value::<Chat>(value).map_or_else(
-            |error| {
-                messages.push(CompilationMessage::new(
-                    MessageLevel::Error,
-                    format!("{error} in YAML frontmatter"),
-                ));
-                Node::Chat(Chat::default())
-            },
-            Node::Chat,
-        ),
-        _ => serde_json::from_value::<Article>(value).map_or_else(
-            |error| {
-                messages.push(CompilationMessage::new(
-                    MessageLevel::Error,
-                    format!("{error} in YAML frontmatter"),
-                ));
-                Node::Article(Article::default())
-            },
-            Node::Article,
-        ),
-    };
+    let mut node = serde_json::from_value::<Article>(value).map_or_else(
+        |error| {
+            messages.push(CompilationMessage::new(
+                MessageLevel::Error,
+                format!("{error} in YAML frontmatter"),
+            ));
+            Node::Article(Article::default())
+        },
+        Node::Article,
+    );
 
     // Set title and abstract for node types that have them
-    match &mut node {
-        Node::Article(article) => {
-            article.title = title;
-            article.r#abstract = abs;
-        }
-        Node::Prompt(prompt) => {
-            prompt.title = title.unwrap_or_else(|| vec![t("Untitled")]);
-            prompt.options.r#abstract = abs;
-        }
-        Node::Agent(agent) => {
-            agent.options.title = title;
-            agent.options.r#abstract = abs;
-        }
-        Node::Skill(skill) => {
-            skill.options.title = title;
-            skill.options.r#abstract = abs;
-        }
-        Node::Workflow(workflow) => {
-            workflow.options.title = title;
-            workflow.options.r#abstract = abs;
-        }
-        Node::Chat(chat) => {
-            chat.title = title;
-            chat.options.r#abstract = abs;
-        }
-        _ => {}
+    if let Node::Article(article) = &mut node {
+        article.title = title;
+        article.r#abstract = abs;
     }
 
     (node, messages)

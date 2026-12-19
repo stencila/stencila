@@ -18,17 +18,15 @@ use winnow::{
 use stencila_codec::{
     stencila_format::Format,
     stencila_schema::{
-        Admonition, AdmonitionType, AppendixBreak, Author, Block, CallArgument, CallBlock, Chat,
-        ChatMessage, ChatMessageGroup, ChatMessageOptions, Claim, CodeBlock, CodeChunk,
-        CodeExpression, Datatable, Evidence, ExecutionBounds, ExecutionMode, Figure, FigureOptions,
-        ForBlock, Heading, HorizontalAlignment, IfBlock, IfBlockClause, ImageObject, IncludeBlock,
-        Inline, InstructionBlock, InstructionMessage, LabelType, List, ListItem, ListOrder,
-        MathBlock, Node, Object, Page, Paragraph, Primitive, PromptBlock, Protocol, Question,
-        QuoteBlock, RawBlock, Request, ResearchObjectFieldsMut, ResearchObjectRelation,
-        ResearchObjectRelationKind, Section, SoftwareApplication, StyledBlock, SuggestionBlock,
-        SuggestionStatus, SuggestionType, Table, TableCell, TableCellOptions, TableCellType,
-        TableRow, TableRowType, Text, ThematicBreak, Walkthrough, WalkthroughStep,
-        research_relation_targets,
+        Admonition, AdmonitionType, AppendixBreak, Block, CallArgument, CallBlock, Claim,
+        CodeBlock, CodeChunk, CodeExpression, Datatable, Evidence, ExecutionBounds, ExecutionMode,
+        Figure, FigureOptions, ForBlock, Heading, HorizontalAlignment, IfBlock, IfBlockClause,
+        ImageObject, IncludeBlock, Inline, LabelType, List, ListItem, ListOrder, MathBlock, Node,
+        Object, Page, Paragraph, Primitive, Protocol, Question, QuoteBlock, RawBlock, Request,
+        ResearchObjectFieldsMut, ResearchObjectRelation, ResearchObjectRelationKind, Section,
+        StyledBlock, SuggestionBlock, SuggestionStatus, SuggestionType, Table, TableCell,
+        TableCellOptions, TableCellType, TableRow, TableRowType, Text, ThematicBreak, Walkthrough,
+        WalkthroughStep, research_relation_targets,
     },
 };
 use stencila_codec_text_trait::to_text;
@@ -39,9 +37,8 @@ use super::{
     Context, decode_blocks, decode_inlines,
     inlines::{inlines, mds_to_inlines, mds_to_string},
     shared::{
-        Attrs, attrs, attrs_list, block_node_type, execution_bounds, execution_mode,
-        instruction_type, is_executable_language, model_parameters, name, node_to_string,
-        primitive_node, prompt, relative_position,
+        Attrs, attrs, attrs_list, execution_bounds, execution_mode, is_executable_language, name,
+        node_to_string, primitive_node,
     },
 };
 
@@ -238,31 +235,15 @@ pub(super) fn mds_to_blocks(mds: Vec<mdast::Node>, context: &mut Context) -> Vec
                 // This clause must come after `::: else` and others above to avoid `section`
                 // prematurely matching.
 
-                if !should_fold
-                    & matches!(
-                        block,
-                        Block::InstructionBlock(..) | Block::SuggestionBlock(..)
-                    )
-                {
+                if !should_fold & matches!(block, Block::SuggestionBlock(..)) {
                     should_fold = true;
                 };
 
                 // Only add a boundary for blocks that are expected to have a closing fence
-                let add_boundary =
-                    if let Block::InstructionBlock(InstructionBlock { content, .. }) = &block {
-                        match content {
-                            Some(content) => content.capacity() != 1,
-                            None => false,
-                        }
-                    } else {
-                        !matches!(
-                            block,
-                            Block::AppendixBreak(..)
-                                | Block::IncludeBlock(..)
-                                | Block::CallBlock(..)
-                                | Block::PromptBlock(..)
-                        )
-                    };
+                let add_boundary = !matches!(
+                    block,
+                    Block::AppendixBreak(..) | Block::IncludeBlock(..) | Block::CallBlock(..)
+                );
 
                 // Add boundary and map position
                 if add_boundary {
@@ -309,12 +290,7 @@ pub(super) fn mds_to_blocks(mds: Vec<mdast::Node>, context: &mut Context) -> Vec
 
         // MDAST nodes that can be directly translated into blocks
         if let Some((block, position)) = md_to_block(md, context) {
-            if !should_fold
-                & matches!(
-                    block,
-                    Block::InstructionBlock(..) | Block::SuggestionBlock(..)
-                )
-            {
+            if !should_fold & matches!(block, Block::SuggestionBlock(..)) {
                 should_fold = true;
             };
 
@@ -334,18 +310,10 @@ pub(super) fn mds_to_blocks(mds: Vec<mdast::Node>, context: &mut Context) -> Vec
             // Used to avoid incrementing index when the next block has been removed
             let mut step = true;
 
-            // If the current block is an instruction or suggestion with content capacity == 1
+            // If the current block is a suggestion with content capacity == 1
             // but length == 0, fold the next block into its content (unless it is a suggestion)
-            if let (
-                Some(
-                    Block::SuggestionBlock(SuggestionBlock { content, .. })
-                    | Block::InstructionBlock(InstructionBlock {
-                        content: Some(content),
-                        ..
-                    }),
-                ),
-                Some(next),
-            ) = (blocks.get(index), blocks.get(index + 1))
+            if let (Some(Block::SuggestionBlock(SuggestionBlock { content, .. })), Some(next)) =
+                (blocks.get(index), blocks.get(index + 1))
                 && !matches!(next, Block::SuggestionBlock(..))
                 && content.capacity() == 1
                 && content.is_empty()
@@ -359,89 +327,14 @@ pub(super) fn mds_to_blocks(mds: Vec<mdast::Node>, context: &mut Context) -> Vec
                     context.map_extend(current_id, next_id);
                 }
 
-                match blocks.get_mut(index) {
-                    Some(Block::InstructionBlock(InstructionBlock {
-                        content: Some(content),
-                        ..
-                    })) => content.push(next),
-                    Some(Block::SuggestionBlock(suggestion)) => {
-                        suggestion_content_mut(suggestion).push(next)
-                    }
-                    _ => {}
+                if let Some(Block::SuggestionBlock(suggestion)) = blocks.get_mut(index) {
+                    suggestion_content_mut(suggestion).push(next)
                 }
 
                 step = false;
             }
 
-            // If the current block is an instruction and the next is a suggestion, fold
-            // the suggestion into the instruction's suggestion
-            if let (Some(Block::InstructionBlock(..)), Some(Block::SuggestionBlock(..))) =
-                (blocks.get(index), blocks.get(index + 1))
-            {
-                if let (Some(current_id), Some(next_id)) = (
-                    blocks.get(index).and_then(|block| block.node_id()),
-                    blocks.get(index + 1).and_then(|block| block.node_id()),
-                ) {
-                    context.map_extend(current_id, next_id);
-                }
-
-                if let (
-                    Block::SuggestionBlock(suggestion),
-                    Some(Block::InstructionBlock(InstructionBlock { suggestions, .. })),
-                ) = (blocks.remove(index + 1), blocks.get_mut(index))
-                {
-                    match suggestions {
-                        Some(suggestions) => {
-                            suggestions.push(suggestion);
-                        }
-                        None => {
-                            suggestions.replace(vec![suggestion]);
-                        }
-                    }
-
-                    step = false;
-                }
-            }
-
-            // If the current block is an instruction and its last suggestion has content capacity == 1
-            // but length == 0, fold the next block into the suggestion's content (unless it is a suggestion)
-            if let (
-                Some(Block::InstructionBlock(InstructionBlock {
-                    suggestions: Some(suggestions),
-                    ..
-                })),
-                Some(next),
-            ) = (blocks.get(index), blocks.get(index + 1))
-                && !matches!(next, Block::SuggestionBlock(..))
-                && let Some(suggestion) = suggestions.last()
-                && suggestion_content_is_placeholder(suggestion)
-            {
-                if let (Some(current_id), Some(next_id)) = (
-                    blocks.get(index).and_then(|block| block.node_id()),
-                    blocks.get(index + 1).and_then(|block| block.node_id()),
-                ) && let Some(suggestion) = suggestions.last()
-                {
-                    let suggestion_id = suggestion.node_id();
-                    context.map_extend(suggestion_id.clone(), next_id.clone());
-                    context.map_extend(current_id, suggestion_id);
-                }
-
-                let next = blocks.remove(index + 1);
-
-                if let Some(Block::InstructionBlock(InstructionBlock {
-                    suggestions: Some(suggestions),
-                    ..
-                })) = blocks.get_mut(index)
-                    && let Some(suggestion) = suggestions.last_mut()
-                {
-                    suggestion_content_mut(suggestion).push(next);
-                }
-
-                step = false;
-            }
-
-            // Recurse into blocks the have block content so any instructions
-            // or suggestions in them are also folded if needed
+            // Recurse into blocks that have block content so any suggestions in them are also folded if needed
             if let Some(block) = blocks.get_mut(index) {
                 if let Block::Admonition(Admonition {
                     content: blocks, ..
@@ -469,17 +362,6 @@ pub(super) fn mds_to_blocks(mds: Vec<mdast::Node>, context: &mut Context) -> Vec
                 } else if let Block::IfBlock(IfBlock { clauses, .. }) = block {
                     for clause in clauses {
                         fold_blocks(&mut clause.content, context);
-                    }
-                } else if let Block::InstructionBlock(InstructionBlock {
-                    suggestions: Some(suggestions),
-                    ..
-                }) = block
-                {
-                    for suggestion in suggestions {
-                        if let Some(original) = &mut suggestion.original {
-                            fold_blocks(original, context);
-                        }
-                        fold_blocks(&mut suggestion.content, context);
                     }
                 } else if let Block::Walkthrough(Walkthrough { steps, .. }) = block {
                     for step in steps {
@@ -525,19 +407,9 @@ fn suggestion_content_mut(suggestion: &mut SuggestionBlock) -> &mut Vec<Block> {
     }
 }
 
-fn suggestion_content_is_placeholder(suggestion: &SuggestionBlock) -> bool {
-    let content = if suggestion_waiting_for_original(suggestion) {
-        suggestion.original.as_ref().unwrap_or(&suggestion.content)
-    } else {
-        &suggestion.content
-    };
-    content.capacity() == 1 && content.is_empty()
-}
-
 /// Parse a "div": a paragraph starting with at least three colons, or `:++`/`:--`/`:~~` for suggestions
 fn block(input: &mut Located<&str>) -> ModalResult<Block> {
     alt((
-        chat,
         suggestion_block_critic,
         preceded(
             (take_while(3.., ':'), space0),
@@ -548,7 +420,6 @@ fn block(input: &mut Located<&str>) -> ModalResult<Block> {
                     appendix_break,
                     call_block,
                     include_block,
-                    prompt_block,
                     code_chunk,
                     figure,
                     table,
@@ -556,10 +427,8 @@ fn block(input: &mut Located<&str>) -> ModalResult<Block> {
                 alt((
                     datatable,
                     for_block,
-                    instruction_block,
                     page,
                     suggestion_block,
-                    chat_message,
                     alt((
                         research_block,
                         claim,
@@ -697,40 +566,6 @@ fn include_block(input: &mut Located<&str>) -> ModalResult<Block> {
             ..Default::default()
         })
     })
-    .parse_next(input)
-}
-
-/// Parse a [`PromptBlock`] node
-fn prompt_block(input: &mut Located<&str>) -> ModalResult<Block> {
-    preceded(
-        "prompt",
-        (
-            opt(preceded(multispace1, instruction_type)),
-            opt(preceded(multispace1, relative_position)),
-            opt(preceded(multispace1, block_node_type)),
-            opt(preceded(multispace1, prompt)),
-            opt(take_while(1.., |_| true)),
-        ),
-    )
-    .map(
-        |(instruction_type, relative_position, node_type, target, query)| {
-            let node_types = node_type.map(|node_type| vec![node_type]);
-
-            let query = query.and_then(|query| {
-                let query = query.trim();
-                (!query.is_empty()).then_some(query.to_string())
-            });
-
-            Block::PromptBlock(PromptBlock {
-                instruction_type,
-                relative_position,
-                node_types,
-                target: target.map(String::from),
-                query,
-                ..Default::default()
-            })
-        },
-    )
     .parse_next(input)
 }
 
@@ -1091,94 +926,6 @@ fn code_chunk(input: &mut Located<&str>) -> ModalResult<Block> {
     .parse_next(input)
 }
 
-/// Parse a [`Chat`] node
-fn chat(input: &mut Located<&str>) -> ModalResult<Block> {
-    preceded(
-        "/",
-        (
-            opt(preceded(multispace0, instruction_type)),
-            opt(preceded(multispace1, relative_position)),
-            opt(preceded(multispace1, block_node_type)),
-            opt(preceded(multispace1, prompt)),
-            opt(preceded(multispace1, model_parameters)),
-            opt(take_while(1.., |_| true)),
-        ),
-    )
-    .map(
-        |(instruction_type, relative_position, node_type, target, model_parameters, query)| {
-            let node_types = node_type.map(|node_type| vec![node_type]);
-
-            let query = query.and_then(|query| {
-                let query = query.trim();
-                (!query.is_empty()).then_some(query)
-            });
-
-            let prompt = PromptBlock {
-                instruction_type,
-                relative_position,
-                node_types,
-                target: target.map(String::from),
-                query: query.map(String::from),
-                ..Default::default()
-            };
-
-            let model_parameters = model_parameters.map(Box::new).unwrap_or_default();
-
-            Block::Chat(Chat {
-                prompt,
-                model_parameters,
-                is_embedded: Some(true),
-                ..Default::default()
-            })
-        },
-    )
-    .parse_next(input)
-}
-
-/// Parse a [`ChatMessage`] or [`ChatMessageGroup`] node
-fn chat_message(input: &mut Located<&str>) -> ModalResult<Block> {
-    (
-        preceded(
-            Caseless("msg/"),
-            alt((
-                Caseless("system"),
-                Caseless("user"),
-                Caseless("model"),
-                Caseless("group"),
-            )),
-        ),
-        opt(delimited(
-            (multispace0, '['),
-            take_until(0.., ']'),
-            (']', multispace0),
-        )),
-    )
-        .map(|(role, author): (&str, Option<&str>)| {
-            if role == "group" {
-                Block::ChatMessageGroup(ChatMessageGroup {
-                    ..Default::default()
-                })
-            } else {
-                let author = author.map(|author| {
-                    Author::SoftwareApplication(SoftwareApplication {
-                        id: Some(author.into()),
-                        ..Default::default()
-                    })
-                });
-
-                Block::ChatMessage(ChatMessage {
-                    role: role.parse().ok().unwrap_or_default(),
-                    options: Box::new(ChatMessageOptions {
-                        author,
-                        ..Default::default()
-                    }),
-                    ..Default::default()
-                })
-            }
-        })
-        .parse_next(input)
-}
-
 /// A property parsed from a figure or table opening fence line.
 enum FenceProperty<'s> {
     Id(&'s str),
@@ -1403,84 +1150,6 @@ fn if_elif(input: &mut Located<&str>) -> ModalResult<(bool, IfBlockClause)> {
         )
     })
     .parse_next(input)
-}
-
-/// Start an [`InstructionBlock`]
-fn instruction_block(input: &mut Located<&str>) -> ModalResult<Block> {
-    (
-        instruction_type,
-        opt(preceded(multispace1, execution_mode)),
-        opt(preceded(multispace1, relative_position)),
-        opt(preceded(multispace1, block_node_type)),
-        opt(preceded(multispace1, prompt)),
-        opt(preceded(multispace1, model_parameters)),
-        opt(take_while(1.., |_| true)),
-    )
-        .map(
-            |(
-                instruction_type,
-                execution_mode,
-                relative_position,
-                node_type,
-                prompt,
-                model_parameters,
-                query,
-            )| {
-                let node_types = node_type.map(|node_type| vec![node_type.to_string()]);
-
-                let mut prompt = PromptBlock {
-                    instruction_type: Some(instruction_type),
-                    relative_position,
-                    node_types,
-                    target: prompt.map(String::from),
-                    query: query.map(String::from),
-                    ..Default::default()
-                };
-
-                let model_parameters = model_parameters.map(Box::new).unwrap_or_default();
-
-                let (message, capacity) = match query {
-                    Some(message) => {
-                        let message = message.trim();
-
-                        let (message, capacity) = if let Some(message) = message.strip_suffix(":::")
-                        {
-                            (message.trim_end(), None)
-                        } else if let Some(message) = message.strip_suffix(">>>") {
-                            (message.trim_end(), Some(1))
-                        } else {
-                            (message, Some(2))
-                        };
-
-                        let message = (!message.is_empty()).then_some(message);
-
-                        // Use the message as the query for the target prompt
-                        prompt.query = message.map(String::from);
-
-                        (message, capacity)
-                    }
-                    None => (None, Some(2)),
-                };
-
-                let message = InstructionMessage::new(decode_inlines(
-                    message.unwrap_or_default(),
-                    &mut Context::new(Format::Markdown),
-                ));
-
-                let content = capacity.map(Vec::with_capacity);
-
-                Block::InstructionBlock(InstructionBlock {
-                    instruction_type,
-                    prompt,
-                    message,
-                    model_parameters,
-                    content,
-                    execution_mode,
-                    ..Default::default()
-                })
-            },
-        )
-        .parse_next(input)
 }
 
 /// Parse a [`SuggestionBlock`] node using Critic Markup fence syntax (`:++`, `:--`, or `:~~`)
@@ -1753,23 +1422,13 @@ fn finalize(parent: &mut Block, mut children: Vec<Block>, context: &mut Context)
         }
     } else if let Some(mut research) = parent.as_research_object_mut() {
         finalize_research_block(children, context, research.fields());
-    } else if let Block::ChatMessage(ChatMessage { content, .. })
-    | Block::Page(Page { content, .. })
+    } else if let Block::Page(Page { content, .. })
     | Block::Section(Section { content, .. })
     | Block::StyledBlock(StyledBlock { content, .. }) = parent
     {
         // Parent div is a node type where we just have to assign children
         // to content.
         *content = children;
-    } else if let Block::ChatMessageGroup(ChatMessageGroup { messages, .. }) = parent {
-        // Filter to only include chat messages
-        *messages = children
-            .into_iter()
-            .filter_map(|block| match block {
-                Block::ChatMessage(message) => Some(message),
-                _ => None,
-            })
-            .collect();
     } else if let Block::Admonition(admonition) = parent {
         if matches!(context.format, Format::Qmd) {
             for block in children {
@@ -1886,16 +1545,6 @@ fn finalize(parent: &mut Block, mut children: Vec<Block>, context: &mut Context)
             last_clause.content = children;
         } else {
             tracing::error!("Expected if block to have at least one clause but there was none");
-        }
-    } else if let Block::InstructionBlock(InstructionBlock { content, .. }) = parent {
-        if let Some(blocks) = content {
-            if blocks.is_empty() && children.is_empty() {
-                *content = None;
-            } else {
-                blocks.append(&mut children);
-            }
-        } else {
-            *content = (!children.is_empty()).then_some(children);
         }
     } else if let Block::Table(table) = parent {
         if children
@@ -2495,35 +2144,6 @@ fn myst_to_block(code: &mdast::Code, context: &mut Context) -> Option<Block> {
             select: options.get("select").map(|select| select.to_string()),
             ..Default::default()
         }),
-        "create" | "edit" | "fix" | "describe" => {
-            let prompt = options
-                .get("prompt")
-                .map(|prompt| PromptBlock {
-                    target: Some(prompt.to_string()),
-                    ..Default::default()
-                })
-                .unwrap_or_default();
-
-            // Use deserialization aliases inherent in schema to permissively
-            // parse model_parameters
-            let model_parameters = serde_json::from_value(json!(options)).unwrap_or_default();
-
-            let execution_mode = options.get("mode").and_then(|value| value.parse().ok());
-
-            Block::InstructionBlock(InstructionBlock {
-                instruction_type: name.parse().unwrap_or_default(),
-                prompt,
-                message: args.map(InstructionMessage::from).unwrap_or_default(),
-                model_parameters,
-                execution_mode,
-                content: if !value.trim().is_empty() {
-                    Some(decode_blocks(&value, context))
-                } else {
-                    None
-                },
-                ..Default::default()
-            })
-        }
         "suggest" => Block::SuggestionBlock(SuggestionBlock {
             feedback: args.map(|value| value.to_string()),
             suggestion_status: options

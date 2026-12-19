@@ -466,7 +466,7 @@ async fn examples() -> Result<()> {
                     if let Some(entry) = mapping.entries().last() {
                         assert!(matches!(
                             entry.node_type,
-                            NodeType::Article | NodeType::Prompt | NodeType::Chat | NodeType::Skill
+                            NodeType::Article
                         ));
                     }
                 } else {
@@ -538,7 +538,7 @@ async fn examples() -> Result<()> {
                 if let Some(entry) = mapping.entries().last() {
                     assert!(matches!(
                         entry.node_type,
-                        NodeType::Article | NodeType::Prompt | NodeType::Chat | NodeType::Skill
+                        NodeType::Article
                     ));
                 }
 

@@ -19,9 +19,6 @@ fn child_properties(node_type: NodeType) -> &'static [&'static str] {
     match node_type {
         Admonition => &["content"],
         CallBlock => &["content"],
-        Chat => &["content"],
-        ChatMessage => &["content"],
-        ChatMessageGroup => &["messages"],
         CitationGroup => &["items"],
         Claim => &["content"],
         CodeChunk => &["caption", "outputs"],

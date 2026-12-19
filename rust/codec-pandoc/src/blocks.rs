@@ -77,10 +77,8 @@ pub fn block_to_pandoc(block: &Block, context: &mut PandocEncodeContext) -> Vec<
         Block::AppendixBreak(block) => appendix_break_to_pandoc(block, context),
         Block::Claim(block) => claim_to_pandoc(block, context),
         Block::CallBlock(block) => call_block_to_pandoc(block, context),
-        Block::ChatMessage(block) => chat_message_to_pandoc(block, context),
         Block::IfBlock(block) => if_block_to_pandoc(block, context),
         Block::IncludeBlock(block) => include_block_to_pandoc(block, context),
-        Block::InstructionBlock(block) => instruction_block_to_pandoc(block, context),
         Block::Excerpt(block) => excerpt_to_pandoc(block, context),
         Block::ForBlock(block) => for_block_to_pandoc(block, context),
         Block::QuoteBlock(block) => quote_block_to_pandoc(block, context),
@@ -1068,20 +1066,6 @@ fn call_block_from_pandoc(
     })
 }
 
-fn chat_message_to_pandoc(
-    message: &ChatMessage,
-    context: &mut PandocEncodeContext,
-) -> pandoc::Block {
-    let attrs = pandoc::Attr {
-        classes: vec!["chat-message".into()],
-        ..attrs_empty()
-    };
-
-    let blocks = blocks_to_pandoc(NodeProperty::Content, &message.content, context);
-
-    pandoc::Block::Div(attrs, blocks)
-}
-
 fn admonition_to_pandoc(admon: &Admonition, context: &mut PandocEncodeContext) -> pandoc::Block {
     let class = [
         "callout-",
@@ -1427,44 +1411,6 @@ fn include_block_from_pandoc(
     })
 }
 
-fn instruction_block_to_pandoc(
-    block: &InstructionBlock,
-    context: &mut PandocEncodeContext,
-) -> pandoc::Block {
-    let mut attributes = vec![(
-        "type".into(),
-        block.instruction_type.to_string().to_lowercase(),
-    )];
-
-    if let Some(prompt) = &block.prompt.target {
-        attributes.push(("prompt".into(), prompt.to_string()));
-    }
-
-    // TODO: encode message content
-    context.losses.add("InstructionBlock.message");
-
-    if let Some(mode) = &block.execution_mode {
-        attributes.push(("execution-mode".into(), mode.to_string()));
-    }
-
-    if let Some(active_suggestion) = &block.active_suggestion {
-        attributes.push(("active-suggestion".into(), active_suggestion.to_string()));
-    }
-
-    let attrs = pandoc::Attr {
-        classes: vec!["instruction".into()],
-        attributes,
-        ..attrs_empty()
-    };
-
-    let content = &block.content.clone().unwrap_or_default();
-
-    pandoc::Block::Div(
-        attrs,
-        blocks_to_pandoc(NodeProperty::Content, content, context),
-    )
-}
-
 fn excerpt_to_pandoc(block: &Excerpt, context: &mut PandocEncodeContext) -> pandoc::Block {
     let attrs = pandoc::Attr {
         classes: vec!["excerpt".into()],
@@ -1729,65 +1675,6 @@ fn div_from_pandoc(
             ..Default::default()
         });
     };
-
-    if attrs.classes.iter().any(|class| class == "chat-message") {
-        return Block::ChatMessage(ChatMessage {
-            content,
-            ..Default::default()
-        });
-    }
-
-    if attrs.classes.iter().any(|class| class == "instruction") {
-        let instruction_type = attrs
-            .attributes
-            .iter()
-            .find_map(|(name, value)| {
-                (name == "type").then_some(InstructionType::from_str(value).unwrap_or_default())
-            })
-            .unwrap_or_default();
-
-        let prompt = attrs
-            .attributes
-            .iter()
-            .find_map(|(name, value)| {
-                (name == "prompt").then_some(PromptBlock {
-                    target: Some(value.into()),
-                    ..Default::default()
-                })
-            })
-            .unwrap_or_default();
-
-        let message = attrs
-            .attributes
-            .iter()
-            .find_map(|(name, value)| {
-                (name == "message").then_some(InstructionMessage {
-                    content: vec![Inline::Text(value.into())],
-                    ..Default::default()
-                })
-            })
-            .unwrap_or_default();
-
-        let execution_mode = attrs.attributes.iter().find_map(|(name, value)| {
-            (name == "execution-mode").then_some(ExecutionMode::from_str(value).unwrap_or_default())
-        });
-
-        let active_suggestion = attrs.attributes.iter().find_map(|(name, value)| {
-            (name == "active-suggestion").then_some(value.clone().parse().unwrap_or_default())
-        });
-
-        let content = (!content.is_empty()).then_some(content);
-
-        return Block::InstructionBlock(InstructionBlock {
-            instruction_type,
-            prompt,
-            message,
-            execution_mode,
-            active_suggestion,
-            content,
-            ..Default::default()
-        });
-    }
 
     if let Some(section_type) = attrs
         .classes

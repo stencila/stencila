@@ -451,21 +451,9 @@ pub async fn from_url(input: &str, options: Option<DecodeOptions>) -> Result<Nod
     }
 }
 
-/// Infer a [`NodeType`] from a file's stem (name without extension)
-///
-/// Allows files like `AGENT.md`, `CHAT.smd`, `PROMPT.md`, `SKILL.md`,
-/// `WORKFLOW.md` etc to be decoded as the corresponding node type
-/// without requiring an explicit `type` field in frontmatter.
+/// Infer a [`NodeType`] from a file's path
 pub fn node_type_from_path(path: &Path) -> Option<NodeType> {
-    let stem = path.file_stem()?.to_str()?;
-    match stem.to_ascii_lowercase().as_str() {
-        "agent" => Some(NodeType::Agent),
-        "chat" => Some(NodeType::Chat),
-        "prompt" => Some(NodeType::Prompt),
-        "skill" => Some(NodeType::Skill),
-        "workflow" => Some(NodeType::Workflow),
-        _ => node_type_from_format(&Format::from_path(path)),
-    }
+    node_type_from_format(&Format::from_path(path))
 }
 
 /// Infer a [`NodeType`] from a format.

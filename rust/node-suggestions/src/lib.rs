@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 
 use schema::{
-    Block, Chat, ChatMessage, Claim, Evidence, Excerpt, Form, Heading, Inline, Island, Node,
+    Block, Claim, Evidence, Excerpt, Form, Heading, Inline, Island, Node,
     NodeId, Page, Paragraph, Protocol, Question, QuoteBlock, Request, Section, StyledBlock,
     SuggestionBlock, SuggestionInline, SuggestionType,
 };
@@ -184,9 +184,7 @@ fn resolve_suggestion_inline(mut si: SuggestionInline, action: &SuggestionAction
 impl ResolveSuggestions for Block {
     fn resolve_suggestions(&mut self, action: &SuggestionAction) {
         match self {
-            Block::Chat(Chat { content, .. })
-            | Block::ChatMessage(ChatMessage { content, .. })
-            | Block::Claim(Claim { content, .. })
+            Block::Claim(Claim { content, .. })
             | Block::Evidence(Evidence { content, .. })
             | Block::Excerpt(Excerpt { content, .. })
             | Block::Form(Form { content, .. })
@@ -209,11 +207,6 @@ impl ResolveSuggestions for Block {
                     title.resolve_suggestions(action);
                 }
                 n.content.resolve_suggestions(action);
-            }
-            Block::ChatMessageGroup(n) => {
-                for msg in &mut n.messages {
-                    msg.content.resolve_suggestions(action);
-                }
             }
             Block::Figure(n) => {
                 if let Some(caption) = &mut n.caption {
@@ -273,9 +266,7 @@ impl ResolveSuggestions for Block {
             | Block::ImageObject(_)
             | Block::IncludeBlock(_)
             | Block::InlinesBlock(_)
-            | Block::InstructionBlock(_)
             | Block::MathBlock(_)
-            | Block::PromptBlock(_)
             | Block::RawBlock(_)
             | Block::Supplement(_)
             | Block::ThematicBreak(_)
@@ -322,7 +313,6 @@ impl ResolveSuggestions for Inline {
             | Inline::Duration(_)
             | Inline::Icon(_)
             | Inline::ImageObject(_)
-            | Inline::InstructionInline(_)
             | Inline::Integer(_)
             | Inline::MathInline(_)
             | Inline::MediaObject(_)

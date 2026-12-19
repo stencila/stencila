@@ -24,8 +24,8 @@ use stencila_node_execute::CompileOptions;
 use stencila_node_find::find;
 use stencila_node_first::first;
 use stencila_schema::{
-    Article, AuthorRole, Chat, ContentType, ExecutionBounds, File, Node, NodeId, NodeProperty,
-    NodeType, Null, Patch, Prompt,
+    Article, AuthorRole, ContentType, ExecutionBounds, Node, NodeId, NodeProperty, NodeType, Null,
+    Patch,
 };
 
 #[allow(clippy::print_stderr)]
@@ -114,16 +114,6 @@ pub enum Command {
     /// immediately execute as it avoid race conditions associated with
     /// sending separate patch and execute commands.
     PatchExecuteNodes((Patch, CommandNodes, ExecuteOptions)),
-
-    /// Patch and then execute a chat
-    ///
-    /// Adds a new user [`ChatMessage`] to the chat and then executes the
-    /// chat thereby creating a new model message.
-    PatchExecuteChat {
-        chat_id: NodeId,
-        text: String,
-        files: Option<Vec<File>>,
-    },
 }
 
 /// The node ids for commands that require them
@@ -315,8 +305,6 @@ impl Document {
             // merge function to signal that root should be written over.
             let root_default = || match node_type.unwrap_or(NodeType::Null) {
                 NodeType::Article => Node::Article(Article::default()),
-                NodeType::Chat => Node::Chat(Chat::default()),
-                NodeType::Prompt => Node::Prompt(Prompt::default()),
                 _ => Node::Null(Null),
             };
 

@@ -1,3 +1,0 @@
-pandoc:
-  encode:
-    skip: true

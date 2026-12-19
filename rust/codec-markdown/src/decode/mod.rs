@@ -16,9 +16,8 @@ use stencila_codec::{
     eyre::{Result, eyre},
     stencila_format::Format,
     stencila_schema::{
-        Agent, Article, Author, Block, Chat, CodeBlock, CodeChunk, Comment, CommentOptions,
-        DateTime, Inline, Node, NodeId, NodeType, Null, Prompt, Skill, VisitorMut, WalkControl,
-        Workflow,
+        Article, Author, Block, Comment, CommentOptions, DateTime, Inline, Node, NodeId, NodeType,
+        Null, VisitorMut, WalkControl,
     },
 };
 
@@ -95,41 +94,6 @@ pub fn decode(content: &str, options: Option<DecodeOptions>) -> Result<(Node, De
                 frontmatter: Some(yaml),
                 ..rest
             }),
-            Node::Prompt(rest) => Node::Prompt(Prompt {
-                content,
-                frontmatter: Some(yaml),
-                ..rest
-            }),
-            Node::Agent(rest) => {
-                let mut agent = Agent {
-                    frontmatter: Some(yaml),
-                    ..rest
-                };
-                if !content.is_empty() {
-                    agent.content = Some(content);
-                }
-                Node::Agent(agent)
-            }
-            Node::Workflow(rest) => {
-                let pipeline = extract_dot_pipeline(&content);
-                let mut workflow = Workflow {
-                    frontmatter: Some(yaml),
-                    ..rest
-                };
-                if !content.is_empty() {
-                    workflow.content = Some(content);
-                }
-                if workflow.pipeline.is_none() {
-                    workflow.pipeline = pipeline;
-                }
-                Node::Workflow(workflow)
-            }
-            Node::Skill(rest) => Node::Skill(Skill {
-                content,
-                frontmatter: Some(yaml),
-                ..rest
-            }),
-            Node::Chat(rest) => Node::Chat(Chat { content, ..rest }),
             _ => Node::Article(Article {
                 frontmatter: Some(yaml),
                 content,
@@ -264,32 +228,6 @@ fn decode_inlines(md: &str, context: &mut Context) -> Vec<Inline> {
         }
         _ => vec![],
     }
-}
-
-/// Extract the raw DOT source from the first ```dot code block/chunk in the content blocks.
-fn extract_dot_pipeline(blocks: &[Block]) -> Option<String> {
-    for block in blocks {
-        let (lang, code) = match block {
-            Block::CodeBlock(CodeBlock {
-                programming_language: Some(lang),
-                code,
-                ..
-            }) => (lang.as_str(), code),
-            Block::CodeChunk(CodeChunk {
-                programming_language: Some(lang),
-                code,
-                ..
-            }) => (lang.as_str(), code),
-            _ => continue,
-        };
-        if lang == "dot" {
-            let source = code.to_string();
-            if !source.is_empty() {
-                return Some(source);
-            }
-        }
-    }
-    None
 }
 
 /// Preprocess Markdown

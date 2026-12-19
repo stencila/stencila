@@ -156,7 +156,6 @@ pub async fn encode(
 
         let node_title = match node {
             Node::Article(article) => article.title.as_ref().map(to_text),
-            Node::Prompt(prompt) => Some(to_text(&prompt.title)),
             _ => None,
         };
 
@@ -166,7 +165,6 @@ pub async fn encode(
                 .description
                 .as_ref()
                 .map(|cord| cord.to_string()),
-            Node::Prompt(prompt) => Some(prompt.description.to_string()),
             _ => None,
         };
 

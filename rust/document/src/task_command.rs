@@ -1,15 +1,13 @@
 use std::path::PathBuf;
 
-use eyre::{Result, bail};
+use eyre::bail;
 use itertools::Itertools;
 use tokio::task::JoinHandle;
 
 use stencila_codecs::DecodeOptions;
-use stencila_format::Format;
 use stencila_node_execute::{ExecuteOptions, compile, execute, interrupt};
 use stencila_schema::{
-    Article, Block, ChatMessage, ChatMessageOptions, CodeChunk, CodeExpression, File, Inline, Node,
-    NodeId, NodePath, NodeProperty, Paragraph, Patch, PatchNode, PatchOp,
+    Block, Inline, Node, NodePath, NodeProperty, Patch, PatchNode, PatchOp,
     transforms::blocks_to_inlines,
 };
 
@@ -231,33 +229,12 @@ impl Document {
                     current_command_details = Some((command, status_sender, task));
                 }
 
-                ExecuteNodes(..) | PatchExecuteNodes(..) | PatchExecuteChat { .. } => {
+                ExecuteNodes(..) | PatchExecuteNodes(..) => {
                     // Extract or generate the patch if necessary
                     let (patch, node_ids, options) = match command {
                         ExecuteNodes((nodes, options)) => (None, nodes.node_ids, options),
                         PatchExecuteNodes((patch, nodes, options)) => {
                             (Some(patch), nodes.node_ids, options)
-                        }
-                        PatchExecuteChat {
-                            chat_id,
-                            text,
-                            files,
-                        } => {
-                            let patch = match chat_patch(&chat_id, text, files).await {
-                                Ok(patch) => patch,
-                                Err(error) => {
-                                    send_status(
-                                        &status_sender,
-                                        CommandStatus::Failed(format!(
-                                            "While creating chat patch: {error}"
-                                        )),
-                                    )
-                                    .await;
-                                    continue;
-                                }
-                            };
-
-                            (Some(patch), vec![chat_id], ExecuteOptions::default())
                         }
                         _ => unreachable!(),
                     };
@@ -314,94 +291,4 @@ impl Document {
 
         tracing::debug!("Document command task stopped");
     }
-}
-
-/// Create a patch for a chat from the fields of a [`Command::PatchExecuteChat`]
-async fn chat_patch(chat_id: &NodeId, text: String, files: Option<Vec<File>>) -> Result<Patch> {
-    let Ok(Node::Article(Article { content, .. })) = stencila_codecs::from_str(
-        &text,
-        Some(DecodeOptions {
-            format: Some(Format::Markdown),
-            ..Default::default()
-        }),
-    )
-    .await
-    else {
-        bail!("Error or unexpected node type when decoding")
-    };
-
-    let content = unwrap_jinja_expressions(content);
-
-    let chat_message = Block::ChatMessage(ChatMessage {
-        content,
-        options: Box::new(ChatMessageOptions {
-            files,
-            ..Default::default()
-        }),
-        ..Default::default()
-    });
-
-    Ok(Patch {
-        node_id: Some(chat_id.clone()),
-        ops: vec![(
-            NodePath::from(NodeProperty::Content),
-            PatchOp::Push(chat_message.to_value()?),
-        )],
-        ..Default::default()
-    })
-}
-
-/// Unwrap Jinja [`CodeExpression`] inlines into [`CodeChunk`] blocks so that
-/// they may produce rich outputs.
-///
-/// Applied so that users can write messages with double brace enclosed Jinja
-/// expressions within them.
-fn unwrap_jinja_expressions(blocks: Vec<Block>) -> Vec<Block> {
-    let mut expanded = Vec::with_capacity(blocks.len());
-
-    for block in blocks {
-        if let Block::Paragraph(Paragraph { content, .. }) = block {
-            let mut inlines = Vec::with_capacity(content.len());
-            for inline in content {
-                if let Inline::CodeExpression(
-                    CodeExpression {
-                        programming_language: Some(lang),
-                        code,
-                        ..
-                    },
-                    ..,
-                ) = &inline
-                {
-                    if lang == "jinja" {
-                        if !inlines.is_empty() {
-                            expanded.push(Block::Paragraph(Paragraph {
-                                content: std::mem::take(&mut inlines),
-                                ..Default::default()
-                            }));
-                        }
-
-                        expanded.push(Block::CodeChunk(CodeChunk {
-                            programming_language: Some(lang.clone()),
-                            code: code.clone(),
-                            ..Default::default()
-                        }));
-                    } else {
-                        inlines.push(inline)
-                    }
-                } else {
-                    inlines.push(inline);
-                }
-            }
-            if !inlines.is_empty() {
-                expanded.push(Block::Paragraph(Paragraph {
-                    content: inlines,
-                    ..Default::default()
-                }));
-            }
-        } else {
-            expanded.push(block)
-        }
-    }
-
-    expanded
 }

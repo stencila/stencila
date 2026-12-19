@@ -579,18 +579,13 @@ impl Visitor for Collector {
                 }
             }
             Node::CallBlock(node) => cms_ems!(self, node, None, None, None),
-            Node::Chat(node) => cms_ems!(self, node, None, None, None),
-            Node::ChatMessage(node) => cms_ems!(self, node, None, None, None),
             Node::CodeBlock(node) => cms!(self, node, Some(NodeProperty::Code), node.programming_language.as_deref(), Some(&node.code)),
             Node::CodeChunk(node) => code_chunk!(self, node),
             Node::Figure(node) => cms!(self, node, Some(NodeProperty::Overlay), Some("svg"), node.options.overlay.as_deref()),
             Node::ForBlock(node) => cms_ems!(self, node, Some(NodeProperty::Code), node.programming_language.as_deref(), Some(&node.code)),
             Node::IfBlock(node) => cms_ems!(self, node, None, None, None),
             Node::IncludeBlock(node) => cms_ems!(self, node, Some(NodeProperty::Source), None, None),
-            Node::InstructionBlock(node) => cms_ems!(self, node, None, None, None),
             Node::MathBlock(node) => cms!(self, node, Some(NodeProperty::Code), node.math_language.as_deref(), Some(&node.code)),
-            Node::Prompt(node) => cms_ems!(self, node, None, None, None),
-            Node::PromptBlock(node) => cms_ems!(self, node, None, None, None),
             Node::StyledBlock(node) => cms!(self, node, Some(NodeProperty::Code), node.style_language.as_deref(), Some(&node.code)),
             _ => {}
         }
@@ -603,7 +598,6 @@ impl Visitor for Collector {
         match block {
             Block::AppendixBreak(block) => cms!(self, block, None, None, None),
             Block::CallBlock(block) => cms_ems!(self, block, None, None, None),
-            Block::ChatMessage(block) => cms_ems!(self, block, None, None, None),
             Block::CodeChunk(block) => code_chunk!(self, block),
             Block::Figure(block) => cms!(self, block, Some(NodeProperty::Overlay), Some("svg"), block.options.overlay.as_deref()),
             Block::ForBlock(block) => cms_ems!(self, block, Some(NodeProperty::Code), block.programming_language.as_deref(), Some(&block.code)),
@@ -620,9 +614,7 @@ impl Visitor for Collector {
                 // Break walk because content already walked over
                 return WalkControl::Break
             },
-            Block::InstructionBlock(block) => cms_ems!(self, block, None, None, None),
             Block::MathBlock(block) => cms!(self, block, Some(NodeProperty::Code), block.math_language.as_deref(), Some(&block.code)),
-            Block::PromptBlock(block) => cms_ems!(self, block, None, None, None),
             Block::StyledBlock(block) => cms!(self, block, Some(NodeProperty::Code), block.style_language.as_deref(), Some(&block.code)),
             _ => {}
         }
@@ -634,7 +626,6 @@ impl Visitor for Collector {
     fn visit_inline(&mut self, inline: &Inline) -> WalkControl {
         match inline {
             Inline::CodeExpression(inline) => cms_ems!(self, inline, Some(NodeProperty::Code), inline.programming_language.as_deref(), Some(&inline.code)),
-            Inline::InstructionInline(inline) => cms_ems!(self, inline, None, None, None),
             Inline::MathInline(inline) => cms!(self, inline, Some(NodeProperty::Code), inline.math_language.as_deref(), Some(&inline.code)),
             Inline::StyledInline(inline) => cms!(self, inline, Some(NodeProperty::Code), inline.style_language.as_deref(), Some(&inline.code)),
             Inline::Link(inline) => cms_core!(self, inline, Some(NodeProperty::Target), None, None),

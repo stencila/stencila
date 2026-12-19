@@ -422,10 +422,7 @@ fn is_executable(node_type: NodeType) -> bool {
             | NodeType::IfBlock
             | NodeType::IfBlockClause
             | NodeType::IncludeBlock
-            | NodeType::InstructionBlock
-            | NodeType::InstructionInline
             | NodeType::Parameter
-            | NodeType::PromptBlock
     )
 }
 
