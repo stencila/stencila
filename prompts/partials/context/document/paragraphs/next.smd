@@ -1,9 +1,0 @@
-::: if document.paragraphs.next?.markdown
-
-### Next paragraph
-
-The next paragraph, after the current position in the document, is:
-
-{{ document.paragraphs.next.markdown }}
-
-:::
