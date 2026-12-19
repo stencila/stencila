@@ -1,4 +1,4 @@
-import { ExecutionMode, File, InstructionType, NodeType } from '@stencila/types'
+import { NodeType } from '@stencila/types'
 
 import type { NodeId } from '../types'
 
@@ -65,15 +65,6 @@ export const patchClone = (
   })
 
 /**
- * Create a `patch-chat-focus` command event
- */
-export const patchChatFocus = (chatId: NodeId, cloneId: NodeId) =>
-  documentCommandEvent({
-    command: 'patch-chat-focus',
-    args: ['Chat', chatId, ['suggestions'], cloneId],
-  })
-
-/**
  * Create an `invoke.insert-clones` command event
  */
 export const insertClones = (nodeIds: NodeId[]) =>
@@ -89,19 +80,6 @@ export const mergeNode = (oldNodeId: NodeId, newNodeId: NodeId) =>
   documentCommandEvent({
     command: 'merge-node',
     args: [oldNodeId, newNodeId],
-  })
-
-/**
- * Create an `invoke.insert-instruction` command event
- */
-export const insertInstructions = (
-  nodeIds: NodeId[],
-  instructionType: InstructionType,
-  executionMode: ExecutionMode
-) =>
-  documentCommandEvent({
-    command: 'invoke.insert-instruction',
-    args: [nodeIds, instructionType, executionMode],
   })
 
 /**
@@ -127,41 +105,10 @@ export const cancelNode = (nodeType: NodeType, nodeId: NodeId) =>
   })
 
 /**
- * Create a `run-chat` command event
- */
-export const runChat = (nodeId: NodeId, text: string, files: Array<File>) =>
-  documentCommandEvent({
-    command: 'run-chat',
-    args: [nodeId, text, files],
-  })
-
-/**
- * Create an `archive-node` command event
- */
-export const archiveNode = (nodeType: NodeType, nodeId: NodeId) =>
-  documentCommandEvent({
-    command: 'archive-node',
-    args: [nodeType, nodeId],
-  })
-
-/**
  * Create an `delete-node` command event
  */
 export const deleteNode = (nodeType: NodeType, nodeId: NodeId) =>
   documentCommandEvent({
     command: 'delete-node',
     args: [nodeType, nodeId],
-  })
-
-/**
- * Create a `revise-node` command event
- */
-export const reviseNode = (
-  nodeType: NodeType,
-  nodeId: NodeId,
-  feedback?: string
-) =>
-  documentCommandEvent({
-    command: 'revise-node',
-    args: [nodeType, nodeId, feedback],
   })

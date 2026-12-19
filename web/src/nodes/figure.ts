@@ -197,12 +197,8 @@ export class Figure extends Entity {
   }
 
   override render() {
-    if (this.isWithin('StyledBlock') || this.isWithinUserChatMessage()) {
+    if (this.isWithin('StyledBlock')) {
       return this.renderContent()
-    }
-
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
     }
 
     return this.renderCard()

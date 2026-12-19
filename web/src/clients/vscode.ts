@@ -1,7 +1,7 @@
 import { Idiomorph } from 'idiomorph/dist/idiomorph.esm.js'
 
 import { Entity } from '../nodes/entity'
-import { Kernel, Model, Prompt, data } from '../system'
+import { Kernel, data } from '../system'
 import { NodeId } from '../types'
 import { MarkerToggleInterface } from '../ui/nodes/mixins/toggle-marker'
 import { UIBaseClass } from '../ui/nodes/mixins/ui-base-class'
@@ -39,8 +39,6 @@ interface ScrollSyncMessage {
 interface SystemDataMessage {
   type: 'system-data'
   kernels?: Kernel[]
-  prompts?: Prompt[]
-  models?: Model[]
 }
 
 /**
@@ -478,16 +476,10 @@ window.addEventListener(
       return
     }
 
-    const { kernels, prompts, models }: SystemDataMessage = message
+    const { kernels }: SystemDataMessage = message
 
     if (kernels) {
       data.kernels = kernels
-    }
-    if (prompts) {
-      data.prompts = prompts
-    }
-    if (models) {
-      data.models = models
     }
 
     vscode.postMessage({ type: 'system-data-received' })

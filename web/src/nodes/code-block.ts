@@ -22,15 +22,11 @@ export class CodeBlock extends CodeStatic {
   isDemo?: boolean
 
   override render() {
-    if (this.isWithin('StyledBlock') || this.isWithinUserChatMessage()) {
+    if (this.isWithin('StyledBlock')) {
       return this.renderContent()
     }
 
     // render with the `insert` chip in model chat response
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
-    }
-
     return this.renderCard()
   }
 

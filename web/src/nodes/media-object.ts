@@ -111,12 +111,8 @@ export abstract class MediaObject extends Entity {
       return this.renderMediaElem()
     }
 
-    if (this.isWithin('StyledBlock') || this.isWithinUserChatMessage()) {
+    if (this.isWithin('StyledBlock')) {
       return this.renderErrorOrContent()
-    }
-
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
     }
 
     return this.renderBlockOnDemand()

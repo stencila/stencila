@@ -11,7 +11,7 @@ import 'prismjs/components/prism-markdown'
  * - Exec code chunks (```lang exec)
  * - Code expressions (`code`{exec})
  * - Include/call blocks
- * - Instruction and suggestion blocks
+ * - Suggestion blocks
  * - Parameters (&[name])
  */
 
@@ -233,44 +233,6 @@ Prism.languages.insertBefore('smd', 'code', {
         'colon-delimiter': /^:{3,}/,
         keyword: /\bstyle\b/,
         'attr-value': /(?<=\bstyle\s+).+/,
-      },
-    },
-    {
-      // ::: prompt [type] [position] [node-type] [@target] [hint]
-      pattern: /^([ \t]*)(:{3,})[ \t]+(prompt)(?:[ \t]+(.+))?$/m,
-      lookbehind: true,
-      inside: {
-        'colon-delimiter': /^:{3,}/,
-        keyword:
-          /\b(?:prompt|create|edit|fix|describe|discuss|previous|prev|above|next|below|heading|paragraph|para|table|figure|fig|code|chunk|cell|list|math|eqn|equation|quote|section)\b/,
-        function: /@\S+/,
-      },
-    },
-    {
-      // ::: create/edit/fix/describe [mode] [position] [node-type] [@agent] [model] message [:::]
-      pattern:
-        /^([ \t]*)(:{3,})[ \t]+(create|edit|fix|describe|discuss)(?:[ \t]+(.+?))?(?:[ \t]*:{3,}|[ \t]*>>>)?[ \t]*$/m,
-      lookbehind: true,
-      inside: {
-        'colon-delimiter': /:{3,}/,
-        punctuation: />>>/,
-        keyword:
-          /\b(?:create|edit|fix|describe|discuss|always|auto|demand|need|lock|previous|prev|above|next|below|heading|paragraph|para|table|figure|fig|code|chunk|cell|list|math|eqn|equation|quote|section)\b/,
-        function: /@\S+/,
-        string: /\[[^\]]*\]/,
-      },
-    },
-    {
-      // ::: msg/system|user|model|group
-      pattern:
-        /^([ \t]*)(:{3,})[ \t]+(msg)\/(system|user|model|group)(?:[ \t]+(.+))?$/m,
-      lookbehind: true,
-      inside: {
-        'colon-delimiter': /^:{3,}/,
-        punctuation: /(?<=msg)\//,
-        keyword: /\bmsg\b/,
-        function: /\b(?:system|user|model|group)\b/,
-        string: /\[[^\]]*\]/,
       },
     },
     {

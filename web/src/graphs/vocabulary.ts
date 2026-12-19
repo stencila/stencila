@@ -176,11 +176,7 @@ export function nodeKind(node: GraphNode | undefined): GraphViewNodeKind {
     return 'resource'
   }
 
-  if (
-    nodeType === 'Article' ||
-    nodeType === 'Collection' ||
-    nodeType === 'Prompt'
-  ) {
+  if (nodeType === 'Article' || nodeType === 'Collection') {
     return 'document'
   }
 

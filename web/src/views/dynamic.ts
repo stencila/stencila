@@ -40,7 +40,7 @@ export class DynamicView extends DocumentView {
   access: DocumentAccess = 'code'
 
   /**
-   * The type of the root node of the document e.g. Article, Prompt
+   * The type of the root node of the document e.g. Article
    */
   @property()
   type: NodeType = 'Article'

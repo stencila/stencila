@@ -1,6 +1,6 @@
 import { NodeType, SuggestionStatus } from '@stencila/types'
 import { css, html } from 'lit'
-import { customElement, property, state } from 'lit/decorators'
+import { customElement, property } from 'lit/decorators'
 
 import { withTwind } from '../twind'
 import { closestGlobally } from '../utilities/closestGlobally'
@@ -39,7 +39,6 @@ export class SuggestionBlock extends Entity {
       'ForBlock',
       'IfBlock',
       'IncludeBlock',
-      'InstructionBlock',
       'MathBlock',
       'RawBlock',
       'StyledBlock',
@@ -52,15 +51,6 @@ export class SuggestionBlock extends Entity {
     )
   }
 
-  /**
-   * Toggle the visibility of this suggestion so it can
-   * not be seen or interacted with when inactive.
-   *
-   * Needs to default to `true` so that the first suggestion is shown.
-   */
-  @state()
-  public isActive: boolean = true
-
   static override styles = css`
     :host {
       height: 100%;
@@ -72,22 +62,6 @@ export class SuggestionBlock extends Entity {
   `
 
   override render() {
-    return this.isWithin('Chat')
-      ? this.renderInChat()
-      : this.renderInInstruction()
-  }
-
-  private renderInChat() {
-    return html`
-      ${this.suggestionStatus
-        ? html`<sl-tag class="font-sans">${this.suggestionStatus}</sl-tag>`
-        : ''}
-      <slot name="authors"></slot>
-      <slot name="content"></slot>
-    `
-  }
-
-  private renderInInstruction() {
-    return html`<slot name="content"></slot> `
+    return html`<slot name="content"></slot>`
   }
 }

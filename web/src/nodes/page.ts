@@ -19,14 +19,6 @@ import { Styled } from './styled'
 @withTwind()
 export class Page extends Styled {
   override render() {
-    if (this.isWithinUserChatMessage()) {
-      return html`<slot></slot>`
-    }
-
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
-    }
-
     return this.renderCard()
   }
 

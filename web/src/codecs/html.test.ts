@@ -74,11 +74,9 @@ function getTestCases(): Array<{
     .map((dirent) => dirent.name)
 
   for (const dir of dirs) {
-    // Filter out complex article and chat test cases for now
+    // Filter out complex article test cases for now
     if (
       dir.startsWith('article-') ||
-      dir.startsWith('chat') ||
-      dir === 'instruction-inline' ||
       SKIPPED_GOLDEN_TEST_CASES.has(dir)
     ) {
       continue

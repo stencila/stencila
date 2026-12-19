@@ -56,10 +56,6 @@ export class CodeChunk extends CodeExecutable {
       return this.renderOutputs()
     }
 
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
-    }
-
     return this.renderCard()
   }
 

@@ -108,11 +108,8 @@ const nodeTypeUIMap: Partial<Record<NodeType, NodeTypeUI>> = {
   IncludeBlock:     { icon: 'filePlus',       ...nodeColours('sky')},
   CallBlock:        { icon: 'filePlay',       ...nodeColours('lime')},
   
-  InstructionBlock:   { icon: 'chatRightDots', ...nodeColours('violet'), title: 'Command' },
-  InstructionMessage: { icon: 'chatRightText', ...nodeColours('violet')},
   SuggestionBlock:    { icon: 'chatSquareText',...nodeColours('indigo'),  title: 'Suggestion' },
 
-  PromptBlock:        { icon: 'cardText',      ...nodeColours('purple'),  title: 'Prompt Preview'},
   Excerpt:            { icon: 'quote',         ...nodeColours('fuchsia')},
 }
 /* eslint-enable */

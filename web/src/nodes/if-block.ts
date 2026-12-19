@@ -30,12 +30,8 @@ export class IfBlock extends Executable {
   }
 
   override render() {
-    if (this.isWithin('StyledBlock') || this.isWithinUserChatMessage()) {
+    if (this.isWithin('StyledBlock')) {
       return html`<slot name="clauses"></slot>`
-    }
-
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
     }
 
     return this.renderCard()

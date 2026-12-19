@@ -35,12 +35,8 @@ export class ForBlock extends CodeExecutable {
   }
 
   override render() {
-    if (this.isWithin('StyledBlock') || this.isWithinUserChatMessage()) {
+    if (this.isWithin('StyledBlock')) {
       return html`<slot name="iterations"></slot>`
-    }
-
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
     }
 
     return this.renderCard()

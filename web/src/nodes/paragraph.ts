@@ -90,14 +90,9 @@ export class Paragraph extends Entity {
   override render() {
     if (
       Paragraph.parentNodeTypesSubscribedTo.includes(this.parentNodeType) ||
-      this.isWithin('StyledBlock') ||
-      this.isWithinUserChatMessage()
+      this.isWithin('StyledBlock')
     ) {
       return html`<slot name="content"></slot>`
-    }
-
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
     }
 
     return this.renderCard()

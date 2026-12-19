@@ -6,7 +6,6 @@ import { customElement, property } from 'lit/decorators'
 
 import { cancelNode, runNode } from '../../../clients/commands'
 import { withTwind } from '../../../twind'
-import { closestGlobally } from '../../../utilities/closestGlobally'
 import { UIBaseClass } from '../mixins/ui-base-class'
 
 import '../../buttons/icon'
@@ -73,9 +72,7 @@ export class UINodeExecutionCommands extends UIBaseClass {
       `text-${this.ui.textColour}`,
     ])
 
-    const showDropdown =
-      (this.depth > 0 || !this.hasRoot) &&
-      closestGlobally(this, 'stencila-chat-message') === null
+    const showDropdown = this.depth > 0 || !this.hasRoot
 
     const executionInProgress =
       this.status === 'Pending' || this.status === 'Running'

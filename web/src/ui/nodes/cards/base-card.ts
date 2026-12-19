@@ -3,7 +3,6 @@ import { apply } from '@twind/core'
 import { PropertyValueMap, html } from 'lit'
 import { customElement, property, state } from 'lit/decorators'
 
-import { ChatMessage } from '../../../nodes/chat-message'
 import { SuggestionBlock } from '../../../nodes/suggestion-block'
 import { withTwind } from '../../../twind'
 import { IconName } from '../../icons/icon'
@@ -103,10 +102,7 @@ export class UIBaseCard extends UIBaseClass {
 
     const canClose =
       ((this.depth > 0 || !this.hasRoot) &&
-        !(
-          ChatMessage.shouldExpand(this, this.type) ||
-          SuggestionBlock.shouldExpand(this, this.type)
-        )) ||
+        !SuggestionBlock.shouldExpand(this, this.type)) ||
       InlineTypeList.includes(this.type)
 
     const icon = this.headerIcon ?? this.ui.icon

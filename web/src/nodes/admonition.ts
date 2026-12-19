@@ -32,7 +32,7 @@ export class Admonition extends Entity {
   isFolded?: boolean
 
   override render() {
-    if (this.isWithin('StyledBlock') || this.isWithinUserChatMessage()) {
+    if (this.isWithin('StyledBlock')) {
       return this.renderContent()
     }
 

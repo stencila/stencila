@@ -4,7 +4,6 @@ import { apply } from '@twind/core'
 import { html } from 'lit'
 import { property, state } from 'lit/decorators'
 
-import { ChatMessage } from '../../../nodes/chat-message'
 import { Excerpt } from '../../../nodes/excerpt'
 import { SuggestionBlock } from '../../../nodes/suggestion-block'
 import { getModeParam } from '../../../utilities/getModeParam'
@@ -111,7 +110,6 @@ export const ToggleMarkerMixin = <T extends Constructor<UIBaseCard>>(
       // Expand certain nodes types in certain contexts
       if (
         Excerpt.shouldExpand(this, this.type) ||
-        ChatMessage.shouldExpand(this, this.type) ||
         SuggestionBlock.shouldExpand(this, this.type)
       ) {
         return true

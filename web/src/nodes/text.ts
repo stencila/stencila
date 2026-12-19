@@ -6,8 +6,7 @@ import { withTwind } from '../twind'
 /**
  * Web component representing a Stencila Schema `Text` node
  *
- * Similar to an HTML <span>. This component currently only exists to allow for
- * editing of a `Text` node when it one of the `parts` of an `InstructionMessage`.
+ * Similar to an HTML <span>.
  *
  * Important: This element serves as parts of more contextual Stencila node entities
  * (e.g. `Paragraph`, `Heading`, `List`). It should NEVER subclass the abstract `Entity` class,

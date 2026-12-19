@@ -46,7 +46,6 @@ import type {
   Heading,
   ImageObject,
   Inline,
-  InstructionMessage,
   LabelType,
   Link,
   List,
@@ -364,20 +363,6 @@ const NODE_SCHEMAS: Partial<Record<NodeType, NodeSchema>> = {
     },
   },
 
-  InstructionBlock: {
-    fields: {
-      prompt: { element: 'div', force: 'PromptBlock', position: -30 },
-      message: { element: 'div', force: 'InstructionMessage', position: -20 },
-      modelParameters: {
-        element: 'div',
-        force: 'ModelParameters',
-        position: -10,
-      },
-      content: { element: 'div' },
-      suggestions: { element: 'div' },
-    },
-  },
-
   MathBlock: {
     fields: {
       code: { attribute: 'code', position: 10 },
@@ -443,16 +428,6 @@ const NODE_SCHEMAS: Partial<Record<NodeType, NodeSchema>> = {
     fields: {
       title: { element: 'h1' },
       depth: { skip: true },
-      content: { element: 'section' },
-    },
-  },
-
-  Skill: {
-    fields: {
-      description: { position: -10 },
-      name: { position: -9 },
-      authors: { element: 'section', position: -1 },
-      provenance: { element: 'div', position: -1 },
       content: { element: 'section' },
     },
   },
@@ -935,19 +910,6 @@ const MANUAL_ENCODERS: Partial<
         'caption',
         encodeInlines(node.caption, ancestors)
       )
-    }
-
-    context.exitNode()
-  },
-
-  InstructionMessage: (node: InstructionMessage, context: EncodeContext) => {
-    context.enterNode('InstructionMessage', { role: node.role })
-
-    const ancestors = [...context.ancestors, 'InstructionMessage' as NodeType]
-
-    // Encode content field (Vec<Inline>) as a div slot
-    if (node.content && node.content.length > 0) {
-      context.pushSlot('div', 'content', encodeInlines(node.content, ancestors))
     }
 
     context.exitNode()

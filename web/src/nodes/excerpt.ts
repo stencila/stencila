@@ -47,10 +47,6 @@ export class Excerpt extends Entity {
       return this.renderContent()
     }
 
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
-    }
-
     return this.renderCard()
   }
 

@@ -79,10 +79,6 @@ export class Supplement extends Entity {
       return this.renderContent()
     }
 
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
-    }
-
     return this.renderCard()
   }
 

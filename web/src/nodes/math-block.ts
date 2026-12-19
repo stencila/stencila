@@ -4,7 +4,6 @@ import { customElement, property } from 'lit/decorators'
 import { withTwind } from '../twind'
 
 import '../ui/nodes/cards/block-on-demand'
-import '../ui/nodes/commands/chat-commands'
 import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/code/code'
 import '../ui/nodes/properties/provenance'
@@ -18,12 +17,8 @@ export class MathBlock extends Math {
   label?: string
 
   override render() {
-    if (this.isWithin('StyledBlock') || this.isWithinUserChatMessage()) {
+    if (this.isWithin('StyledBlock')) {
       return this.renderContent()
-    }
-
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
     }
 
     return this.renderCard()

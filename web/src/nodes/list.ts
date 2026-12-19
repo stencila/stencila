@@ -20,14 +20,9 @@ export class List extends Entity {
   override render() {
     if (
       this.closestGlobally('nav[slot=headings]') ||
-      this.isWithin('StyledBlock') ||
-      this.isWithinUserChatMessage()
+      this.isWithin('StyledBlock')
     ) {
       return html`<slot name="items"></slot>`
-    }
-
-    if (this.isWithinModelChatMessage()) {
-      return this.renderCardWithChatAction()
     }
 
     return this.renderCard()
