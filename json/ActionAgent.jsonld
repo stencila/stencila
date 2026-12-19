@@ -12,7 +12,7 @@
       "@id": "stencila:ActionAgent",
       "@type": "rdfs:Class",
       "rdfs:label": "ActionAgent",
-      "rdfs:comment": "A human, organization, software application, or Stencila AI agent that performs, provides, or participates in an action."
+      "rdfs:comment": "A human, organization, or software application that performs, provides, or participates in an action."
     }
   ]
 }

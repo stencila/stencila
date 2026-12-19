@@ -2,12 +2,11 @@
 
 use crate::prelude::*;
 
-use super::agent::Agent;
 use super::organization::Organization;
 use super::person::Person;
 use super::software_application::SoftwareApplication;
 
-/// A human, organization, software application, or Stencila AI agent that performs, provides, or participates in an action.
+/// A human, organization, or software application that performs, provides, or participates in an action.
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, SmartDefault, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
 #[serde(untagged)]
 pub enum ActionAgent {
@@ -20,7 +19,4 @@ pub enum ActionAgent {
 
     /// A software tool or application that performed or assisted the action.
     SoftwareApplication(SoftwareApplication),
-
-    /// A Stencila AI agent definition that performed or directed the action.
-    Agent(Agent),
 }

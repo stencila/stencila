@@ -6,8 +6,6 @@ export type ExecutableType =
   | "Button"
   | "CallArgument"
   | "CallBlock"
-  | "Chat"
-  | "ChatMessage"
   | "CodeChunk"
   | "CodeExecutable"
   | "CodeExpression"
@@ -16,12 +14,7 @@ export type ExecutableType =
   | "IfBlock"
   | "IfBlockClause"
   | "IncludeBlock"
-  | "Instruction"
-  | "InstructionBlock"
-  | "InstructionInline"
-  | "Parameter"
-  | "Prompt"
-  | "PromptBlock";
+  | "Parameter";
 
 export const ExecutableTypeList = [
   "Article",
@@ -29,8 +22,6 @@ export const ExecutableTypeList = [
   "Button",
   "CallArgument",
   "CallBlock",
-  "Chat",
-  "ChatMessage",
   "CodeChunk",
   "CodeExecutable",
   "CodeExpression",
@@ -39,10 +30,5 @@ export const ExecutableTypeList = [
   "IfBlock",
   "IfBlockClause",
   "IncludeBlock",
-  "Instruction",
-  "InstructionBlock",
-  "InstructionInline",
   "Parameter",
-  "Prompt",
-  "PromptBlock",
 ];

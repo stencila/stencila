@@ -4,7 +4,6 @@ use crate::prelude::*;
 
 use super::action::Action;
 use super::admonition::Admonition;
-use super::agent::Agent;
 use super::annotation::Annotation;
 use super::appendix_break::AppendixBreak;
 use super::array::Array;
@@ -21,9 +20,6 @@ use super::brand::Brand;
 use super::button::Button;
 use super::call_argument::CallArgument;
 use super::call_block::CallBlock;
-use super::chat::Chat;
-use super::chat_message::ChatMessage;
-use super::chat_message_group::ChatMessageGroup;
 use super::citation::Citation;
 use super::citation_group::CitationGroup;
 use super::claim::Claim;
@@ -82,9 +78,6 @@ use super::if_block_clause::IfBlockClause;
 use super::image_object::ImageObject;
 use super::include_block::IncludeBlock;
 use super::inlines_block::InlinesBlock;
-use super::instruction_block::InstructionBlock;
-use super::instruction_inline::InstructionInline;
-use super::instruction_message::InstructionMessage;
 use super::integer::Integer;
 use super::integer_validator::IntegerValidator;
 use super::island::Island;
@@ -94,7 +87,6 @@ use super::list_item::ListItem;
 use super::math_block::MathBlock;
 use super::math_inline::MathInline;
 use super::media_object::MediaObject;
-use super::model_parameters::ModelParameters;
 use super::monetary_grant::MonetaryGrant;
 use super::note::Note;
 use super::null::Null;
@@ -110,8 +102,6 @@ use super::periodical::Periodical;
 use super::person::Person;
 use super::postal_address::PostalAddress;
 use super::product::Product;
-use super::prompt::Prompt;
-use super::prompt_block::PromptBlock;
 use super::property_value::PropertyValue;
 use super::protocol::Protocol;
 use super::provenance_count::ProvenanceCount;
@@ -127,7 +117,6 @@ use super::research_object_relation::ResearchObjectRelation;
 use super::review::Review;
 use super::section::Section;
 use super::sentence::Sentence;
-use super::skill::Skill;
 use super::software_application::SoftwareApplication;
 use super::software_source_code::SoftwareSourceCode;
 use super::strikeout::Strikeout;
@@ -161,7 +150,6 @@ use super::variable::Variable;
 use super::video_object::VideoObject;
 use super::walkthrough::Walkthrough;
 use super::walkthrough_step::WalkthroughStep;
-use super::workflow::Workflow;
 
 /// Union type for all types in this schema, including primitives and entities
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, SmartDefault, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
@@ -185,8 +173,6 @@ pub enum Node {
     Action(Action),
 
     Admonition(Admonition),
-
-    Agent(Agent),
 
     Annotation(Annotation),
 
@@ -215,12 +201,6 @@ pub enum Node {
     CallArgument(CallArgument),
 
     CallBlock(CallBlock),
-
-    Chat(Chat),
-
-    ChatMessage(ChatMessage),
-
-    ChatMessageGroup(ChatMessageGroup),
 
     Citation(Citation),
 
@@ -336,12 +316,6 @@ pub enum Node {
 
     InlinesBlock(InlinesBlock),
 
-    InstructionBlock(InstructionBlock),
-
-    InstructionInline(InstructionInline),
-
-    InstructionMessage(InstructionMessage),
-
     IntegerValidator(IntegerValidator),
 
     Island(Island),
@@ -357,8 +331,6 @@ pub enum Node {
     MathInline(MathInline),
 
     MediaObject(MediaObject),
-
-    ModelParameters(ModelParameters),
 
     MonetaryGrant(MonetaryGrant),
 
@@ -383,10 +355,6 @@ pub enum Node {
     PostalAddress(PostalAddress),
 
     Product(Product),
-
-    Prompt(Prompt),
-
-    PromptBlock(PromptBlock),
 
     PropertyValue(PropertyValue),
 
@@ -417,8 +385,6 @@ pub enum Node {
     Section(Section),
 
     Sentence(Sentence),
-
-    Skill(Skill),
 
     SoftwareApplication(SoftwareApplication),
 
@@ -481,8 +447,6 @@ pub enum Node {
     Walkthrough(Walkthrough),
 
     WalkthroughStep(WalkthroughStep),
-
-    Workflow(Workflow),
 
     Cord(Cord),
 

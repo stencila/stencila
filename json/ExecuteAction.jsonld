@@ -12,7 +12,7 @@
       "@id": "stencila:ExecuteAction",
       "@type": "rdfs:Class",
       "rdfs:label": "ExecuteAction",
-      "rdfs:comment": "An action that executes code, a prompt, a workflow, or another executable node.",
+      "rdfs:comment": "An action that executes code or another executable node.",
       "rdfs:subClassOf": {
         "@id": "schema:Action"
       }
@@ -98,9 +98,6 @@
           "@id": "schema:Thing"
         },
         {
-          "@id": "stencila:Agent"
-        },
-        {
           "@id": "stencila:Button"
         },
         {
@@ -128,9 +125,6 @@
           "@id": "stencila:Parameter"
         },
         {
-          "@id": "stencila:Skill"
-        },
-        {
           "@id": "stencila:SymbolicLink"
         },
         {
@@ -138,9 +132,6 @@
         },
         {
           "@id": "stencila:Variable"
-        },
-        {
-          "@id": "stencila:Workflow"
         }
       ],
       "schema:rangeIncludes": {

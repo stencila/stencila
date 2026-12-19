@@ -17,7 +17,6 @@ pub enum NodeType {
     Array,
     Action,
     Admonition,
-    Agent,
     Annotation,
     AppendixBreak,
     ArrayHint,
@@ -32,9 +31,6 @@ pub enum NodeType {
     Button,
     CallArgument,
     CallBlock,
-    Chat,
-    ChatMessage,
-    ChatMessageGroup,
     Citation,
     CitationGroup,
     Claim,
@@ -92,9 +88,6 @@ pub enum NodeType {
     ImageObject,
     IncludeBlock,
     InlinesBlock,
-    InstructionBlock,
-    InstructionInline,
-    InstructionMessage,
     IntegerValidator,
     Island,
     Link,
@@ -103,7 +96,6 @@ pub enum NodeType {
     MathBlock,
     MathInline,
     MediaObject,
-    ModelParameters,
     MonetaryGrant,
     Note,
     NumberValidator,
@@ -116,8 +108,6 @@ pub enum NodeType {
     Person,
     PostalAddress,
     Product,
-    Prompt,
-    PromptBlock,
     PropertyValue,
     Protocol,
     ProvenanceCount,
@@ -133,7 +123,6 @@ pub enum NodeType {
     Review,
     Section,
     Sentence,
-    Skill,
     SoftwareApplication,
     SoftwareSourceCode,
     Strikeout,
@@ -165,7 +154,6 @@ pub enum NodeType {
     VideoObject,
     Walkthrough,
     WalkthroughStep,
-    Workflow,
     Cord,
     Object,
 
@@ -177,19 +165,19 @@ impl NodeType {
     /// Is the node type a creative work type?
     pub fn is_creative_work(&self) -> bool {
         use NodeType::*;
-        matches!(self, Agent|Article|AudioObject|Chat|Claim|Collection|Comment|Datatable|Evidence|Figure|File|Graph|ImageObject|MediaObject|Periodical|Prompt|Protocol|PublicationIssue|PublicationVolume|Question|Request|Review|Skill|SoftwareApplication|SoftwareSourceCode|Table|VideoObject|Workflow)
+        matches!(self, Article|AudioObject|Claim|Collection|Comment|Datatable|Evidence|Figure|File|Graph|ImageObject|MediaObject|Periodical|Protocol|PublicationIssue|PublicationVolume|Question|Request|Review|SoftwareApplication|SoftwareSourceCode|Table|VideoObject)
     }
 
     /// Is the node type a block content type?
     pub fn is_block(&self) -> bool {
         use NodeType::*;
-        matches!(self, Admonition|AppendixBreak|AudioObject|CallBlock|Chat|ChatMessage|ChatMessageGroup|Claim|CodeBlock|CodeChunk|Datatable|Excerpt|Evidence|Figure|File|ForBlock|Form|Heading|IfBlock|ImageObject|IncludeBlock|InlinesBlock|InstructionBlock|Island|List|MathBlock|Page|Paragraph|PromptBlock|Protocol|Question|QuoteBlock|RawBlock|Request|Section|StyledBlock|SuggestionBlock|Supplement|Table|ThematicBreak|VideoObject|Walkthrough)
+        matches!(self, Admonition|AppendixBreak|AudioObject|CallBlock|Claim|CodeBlock|CodeChunk|Datatable|Excerpt|Evidence|Figure|File|ForBlock|Form|Heading|IfBlock|ImageObject|IncludeBlock|InlinesBlock|Island|List|MathBlock|Page|Paragraph|Protocol|Question|QuoteBlock|RawBlock|Request|Section|StyledBlock|SuggestionBlock|Supplement|Table|ThematicBreak|VideoObject|Walkthrough)
     }
 
     /// Is the node type an inline content type?
     pub fn is_inline(&self) -> bool {
         use NodeType::*;
-        matches!(self, Annotation|Boundary|AudioObject|Button|Citation|CitationGroup|CodeExpression|CodeInline|Date|DateTime|Duration|Emphasis|ImageObject|Icon|InstructionInline|Link|MathInline|MediaObject|Note|Parameter|QuoteInline|Sentence|StyledInline|Strikeout|Strong|Subscript|SuggestionInline|Superscript|Text|Time|Timestamp|Underline|VideoObject|Null|Boolean|Integer|UnsignedInteger|Number)
+        matches!(self, Annotation|Boundary|AudioObject|Button|Citation|CitationGroup|CodeExpression|CodeInline|Date|DateTime|Duration|Emphasis|ImageObject|Icon|Link|MathInline|MediaObject|Note|Parameter|QuoteInline|Sentence|StyledInline|Strikeout|Strong|Subscript|SuggestionInline|Superscript|Text|Time|Timestamp|Underline|VideoObject|Null|Boolean|Integer|UnsignedInteger|Number)
     }
 
     /// Is the node type a primitive type?
@@ -208,7 +196,6 @@ impl TryFrom<&NodeId> for NodeType {
         Ok(match value.nick() {
             "act" => Action,
             "adm" => Admonition,
-            "agt" => Agent,
             "ann" => Annotation,
             "apb" => AppendixBreak,
             "arr" => Array,
@@ -225,9 +212,6 @@ impl TryFrom<&NodeId> for NodeType {
             "but" => Button,
             "cla" => CallArgument,
             "clb" => CallBlock,
-            "cht" => Chat,
-            "chm" => ChatMessage,
-            "cmg" => ChatMessageGroup,
             "cit" => Citation,
             "ctg" => CitationGroup,
             "clm" => Claim,
@@ -286,9 +270,6 @@ impl TryFrom<&NodeId> for NodeType {
             "img" => ImageObject,
             "inc" => IncludeBlock,
             "inb" => InlinesBlock,
-            "isb" => InstructionBlock,
-            "isi" => InstructionInline,
-            "ime" => InstructionMessage,
             "int" => Integer,
             "inv" => IntegerValidator,
             "isl" => Island,
@@ -298,7 +279,6 @@ impl TryFrom<&NodeId> for NodeType {
             "mtb" => MathBlock,
             "mti" => MathInline,
             "med" => MediaObject,
-            "mdp" => ModelParameters,
             "mon" => MonetaryGrant,
             "not" => Note,
             "nul" => Null,
@@ -314,8 +294,6 @@ impl TryFrom<&NodeId> for NodeType {
             "per" => Person,
             "pos" => PostalAddress,
             "prd" => Product,
-            "pro" => Prompt,
-            "prb" => PromptBlock,
             "prv" => PropertyValue,
             "ptc" => Protocol,
             "prc" => ProvenanceCount,
@@ -331,7 +309,6 @@ impl TryFrom<&NodeId> for NodeType {
             "rev" => Review,
             "sec" => Section,
             "sen" => Sentence,
-            "skl" => Skill,
             "sap" => SoftwareApplication,
             "ssc" => SoftwareSourceCode,
             "stk" => Strikeout,
@@ -365,7 +342,6 @@ impl TryFrom<&NodeId> for NodeType {
             "vid" => VideoObject,
             "wkt" => Walkthrough,
             "wks" => WalkthroughStep,
-            "wfl" => Workflow,
             nick => bail!("Unknown node nick `{nick}`")
         })
     }

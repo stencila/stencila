@@ -239,13 +239,11 @@ class CreativeWorkType(StrEnum):
     A category of creative work.
     """
 
-    Agent = "Agent"
     Article = "Article"
     AudioObject = "AudioObject"
     Blog = "Blog"
     Book = "Book"
     Chapter = "Chapter"
-    Chat = "Chat"
     Claim = "Claim"
     Collection = "Collection"
     Comment = "Comment"
@@ -265,7 +263,6 @@ class CreativeWorkType(StrEnum):
     Photograph = "Photograph"
     Poster = "Poster"
     Presentation = "Presentation"
-    Prompt = "Prompt"
     Protocol = "Protocol"
     PublicationIssue = "PublicationIssue"
     PublicationVolume = "PublicationVolume"
@@ -273,7 +270,6 @@ class CreativeWorkType(StrEnum):
     Report = "Report"
     Request = "Request"
     Review = "Review"
-    Skill = "Skill"
     SoftwareApplication = "SoftwareApplication"
     SoftwareRepository = "SoftwareRepository"
     SoftwareSourceCode = "SoftwareSourceCode"
@@ -281,7 +277,6 @@ class CreativeWorkType(StrEnum):
     Thesis = "Thesis"
     VideoObject = "VideoObject"
     WebPage = "WebPage"
-    Workflow = "Workflow"
 
 
 class ExecutionBounds(StrEnum):
@@ -467,18 +462,6 @@ class HorizontalAlignment(StrEnum):
     AlignCharacter = "AlignCharacter"
 
 
-class InstructionType(StrEnum):
-    """
-    An operation requested by an instruction.
-    """
-
-    Discuss = "Discuss"
-    Create = "Create"
-    Describe = "Describe"
-    Edit = "Edit"
-    Fix = "Fix"
-
-
 class LabelType(StrEnum):
     """
     An automatic labeling category.
@@ -513,16 +496,6 @@ class MessageLevel(StrEnum):
     Exception = "Exception"
 
 
-class MessageRole(StrEnum):
-    """
-    A role in a message exchange.
-    """
-
-    System = "System"
-    User = "User"
-    Model = "Model"
-
-
 class NoteType(StrEnum):
     """
     A category of note placement.
@@ -555,15 +528,6 @@ class ProvenanceCategory(StrEnum):
     MwMv = "MwMv"
     MwMe = "MwMe"
     MwMeMv = "MwMeMv"
-
-
-class RelativePosition(StrEnum):
-    """
-    The position of one node relative to another.
-    """
-
-    Previous = "Previous"
-    Next = "Next"
 
 
 class ResearchObjectRelationKind(StrEnum):
@@ -1079,30 +1043,6 @@ class IncludeBlock(Executable):
 
 
 @dataclass(kw_only=True, repr=False)
-class Instruction(Executable):
-    """
-    An abstract base type for document editing instructions.
-    """
-
-    type: Literal["Instruction"] = "Instruction"
-
-    instruction_type: InstructionType
-    """The type of instruction describing the operation to be performed."""
-
-    prompt: PromptBlock
-    """The prompt selected, rendered and provided to the model"""
-
-    message: InstructionMessage
-    """The instruction message, possibly including images, audio, or other media."""
-
-    model_parameters: ModelParameters
-    """Model selection and inference parameters."""
-
-    active_suggestion: UnsignedInteger | None = None
-    """The index of the suggestion that is currently active"""
-
-
-@dataclass(kw_only=True, repr=False)
 class Labelled():
     """
     Abstract base for document nodes with labels.
@@ -1340,90 +1280,6 @@ class Admonition(Entity):
 
     provenance: list[ProvenanceCount] | None = None
     """A summary of the provenance of the content within the admonition."""
-
-
-@dataclass(kw_only=True, repr=False)
-class Agent(CreativeWork):
-    """
-    An AI agent definition.
-    """
-
-    type: Literal["Agent"] = "Agent"
-
-    name: str
-    """The name of the agent."""
-
-    when_to_use: list[str] | None = None
-    """Positive selection signals describing when this agent should be used."""
-
-    when_not_to_use: list[str] | None = None
-    """Negative selection signals describing when this agent should not be used."""
-
-    frontmatter: str | None = None
-    """Frontmatter containing agent metadata."""
-
-    content: list[Block] | None = None
-    """The content of the agent (the Markdown body providing system instructions)."""
-
-    models: list[str] | None = None
-    """Model identifiers for the agent."""
-
-    providers: list[str] | None = None
-    """Provider identifiers for the agent."""
-
-    model_size: str | None = None
-    """Model size preference for the agent."""
-
-    reasoning_effort: str | None = None
-    """Reasoning effort level for the agent."""
-
-    history_thinking_replay: str | None = None
-    """Whether to replay assistant thinking and reasoning in conversation history."""
-
-    truncation_preset: str | None = None
-    """Named preset for tool output truncation limits."""
-
-    compaction_trigger_percent: UnsignedInteger | None = None
-    """Projected context usage percentage that triggers proactive history compaction."""
-
-    trust_level: str | None = None
-    """Trust level controlling how strictly the agent's operations are guarded."""
-
-    allowed_skills: list[str] | None = None
-    """Skill names this agent can use."""
-
-    allowed_tools: list[str] | None = None
-    """Tool names available to the agent."""
-
-    allowed_domains: list[str] | None = None
-    """Domain allowlist for web_fetch."""
-
-    disallowed_domains: list[str] | None = None
-    """Domain denylist for web_fetch."""
-
-    enable_mcp: bool | None = None
-    """Whether to enable MCP tools."""
-
-    enable_mcp_codemode: bool | None = None
-    """Whether to enable MCP codemode orchestration."""
-
-    allowed_mcp_servers: list[str] | None = None
-    """MCP server IDs this agent is allowed to use."""
-
-    max_turns: int | None = None
-    """Maximum conversation turns (0 = unlimited)."""
-
-    tool_timeout: int | None = None
-    """Default timeout for tool execution in seconds."""
-
-    max_tool_rounds: int | None = None
-    """Maximum tool-call rounds per user input."""
-
-    max_subagent_depth: int | None = None
-    """Maximum subagent nesting depth."""
-
-    compatibility: str | None = None
-    """Environment requirements for the agent."""
 
 
 @dataclass(kw_only=True, repr=False)
@@ -1667,66 +1523,6 @@ class CallBlock(IncludeBlock):
 
     arguments: list[CallArgument]
     """The value of the source document's parameters to call it with"""
-
-
-@dataclass(kw_only=True, repr=False)
-class Chat(CreativeWork, Executable):
-    """
-    A chat conversation, usually with a generative AI model.
-    """
-
-    type: Literal["Chat"] = "Chat"
-
-    is_embedded: bool | None = None
-    """Whether the chat is embedded within a document (i.e. is not standalone)."""
-
-    prompt: PromptBlock
-    """The prompt selected, rendered and provided to the model"""
-
-    model_parameters: ModelParameters
-    """Model selection and inference parameters."""
-
-    target_nodes: list[str] | None = None
-    """The ids of the nodes that this chat is targeting"""
-
-    content: list[Block]
-    """The messages, and optionally other content, that make up the chat."""
-
-
-@dataclass(kw_only=True, repr=False)
-class ChatMessage(Executable):
-    """
-    A message within a `Chat`.
-    """
-
-    type: Literal["ChatMessage"] = "ChatMessage"
-
-    author: Author | None = None
-    """The author of the message"""
-
-    role: MessageRole
-    """The role of the message in the conversation."""
-
-    content: list[Block]
-    """The content of the message."""
-
-    files: list[File] | None = None
-    """The content of the message."""
-
-    is_selected: bool | None = None
-    """Whether this message is the selected message in the parent `ChatMessageGroup`"""
-
-
-@dataclass(kw_only=True, repr=False)
-class ChatMessageGroup(Entity):
-    """
-    A group of messages, usually alternative model messages, within a `Chat`.
-    """
-
-    type: Literal["ChatMessageGroup"] = "ChatMessageGroup"
-
-    messages: list[ChatMessage]
-    """The messages within the group."""
 
 
 @dataclass(kw_only=True, repr=False)
@@ -2290,7 +2086,7 @@ class Excerpt(Entity):
 @dataclass(kw_only=True, repr=False)
 class ExecuteAction(Action):
     """
-    An action that executes code, a prompt, a workflow, or another executable node.
+    An action that executes code or another executable node.
     """
 
     type: Literal["ExecuteAction"] = "ExecuteAction"
@@ -2717,60 +2513,6 @@ class InlinesBlock(Entity):
 
 
 @dataclass(kw_only=True, repr=False)
-class InstructionBlock(Instruction):
-    """
-    An instruction to edit some block content.
-    """
-
-    type: Literal["InstructionBlock"] = "InstructionBlock"
-
-    content: list[Block] | None = None
-    """The content to which the instruction applies."""
-
-    suggestions: list[SuggestionBlock] | None = None
-    """Suggestions for the instruction"""
-
-
-@dataclass(kw_only=True, repr=False)
-class InstructionInline(Instruction):
-    """
-    An instruction to edit some inline content.
-    """
-
-    type: Literal["InstructionInline"] = "InstructionInline"
-
-    content: list[Inline] | None = None
-    """The content to which the instruction applies."""
-
-    suggestions: list[SuggestionInline] | None = None
-    """Suggestions for the instruction"""
-
-
-@dataclass(kw_only=True, repr=False)
-class InstructionMessage(Entity):
-    """
-    A message within an `Instruction`.
-    """
-
-    type: Literal["InstructionMessage"] = "InstructionMessage"
-
-    role: MessageRole | None = None
-    """The role of the message in the conversation."""
-
-    content: list[Inline]
-    """The content of the message as inline nodes."""
-
-    files: list[File] | None = None
-    """Files attached to the message."""
-
-    authors: list[Author] | None = None
-    """The authors of the message."""
-
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the messages and content within the instruction."""
-
-
-@dataclass(kw_only=True, repr=False)
 class IntegerValidator(NumberValidator):
     """
     A validator for integer values.
@@ -2897,48 +2639,6 @@ class MathInline(Math):
     """
 
     type: Literal["MathInline"] = "MathInline"
-
-
-@dataclass(kw_only=True, repr=False)
-class ModelParameters(Entity):
-    """
-    Model selection and inference parameters for generative AI models.
-    """
-
-    type: Literal["ModelParameters"] = "ModelParameters"
-
-    model_ids: list[str] | None = None
-    """The ids of the models to select."""
-
-    replicates: UnsignedInteger | None = None
-    """The number of replicate inferences to run per model id."""
-
-    quality_weight: UnsignedInteger | None = None
-    """The relative weighting given to model quality (0-100)."""
-
-    cost_weight: UnsignedInteger | None = None
-    """The relative weighting given to model cost (0-100)."""
-
-    speed_weight: UnsignedInteger | None = None
-    """The relative weighting given to model speed (0-100)."""
-
-    minimum_score: UnsignedInteger | None = None
-    """The minimum score for models to be selected (0-100)."""
-
-    temperature: UnsignedInteger | None = None
-    """The temperature option for model inference (0-100)."""
-
-    random_seed: int | None = None
-    """The random seed used for the model (if possible)"""
-
-    execute_content: bool | None = None
-    """Automatically execute generated content."""
-
-    execution_bounds: ExecutionBounds | None = None
-    """The environment in which code should be executed."""
-
-    maximum_retries: UnsignedInteger | None = None
-    """When executing content, the maximum number of retries."""
 
 
 @dataclass(kw_only=True, repr=False)
@@ -3161,63 +2861,6 @@ class Product(Thing):
 
     product_id: str | None = None
     """Product identification code."""
-
-
-@dataclass(kw_only=True, repr=False)
-class Prompt(CreativeWork, Executable):
-    """
-    A prompt for creating or editing document content.
-    """
-
-    type: Literal["Prompt"] = "Prompt"
-
-    frontmatter: str | None = None
-    """Frontmatter containing document metadata."""
-
-    instruction_types: list[InstructionType]
-    """The types of instructions that the prompt supports"""
-
-    node_types: list[str] | None = None
-    """The types of nodes that the prompt supports"""
-
-    node_count: UnsignedInteger | str | None = None
-    """The number of nodes that the prompt supports"""
-
-    query_patterns: list[str] | None = None
-    """Regular expressions used to match the prompt with a user query"""
-
-    content: list[Block]
-    """The content of the prompt."""
-
-
-@dataclass(kw_only=True, repr=False)
-class PromptBlock(Executable):
-    """
-    A preview of a rendered prompt at a location in a document.
-    """
-
-    type: Literal["PromptBlock"] = "PromptBlock"
-
-    instruction_type: InstructionType | None = None
-    """The type of instruction the  being used for"""
-
-    node_types: list[str] | None = None
-    """The type of nodes the prompt is being used for"""
-
-    relative_position: RelativePosition | None = None
-    """The relative position of the node being edited, described etc."""
-
-    query: str | None = None
-    """A user text query used to infer the `target` prompt"""
-
-    target: str | None = None
-    """An identifier for the prompt to be rendered"""
-
-    directory: str | None = None
-    """The home directory of the prompt"""
-
-    content: list[Block] | None = None
-    """The executed content of the prompt"""
 
 
 @dataclass(kw_only=True, repr=False)
@@ -3509,30 +3152,6 @@ class Sentence(Entity):
 
     content: list[Inline]
     """The content of the sentence."""
-
-
-@dataclass(kw_only=True, repr=False)
-class Skill(CreativeWork):
-    """
-    An agent skill providing instructions for AI agents.
-    """
-
-    type: Literal["Skill"] = "Skill"
-
-    name: str
-    """The name of the skill."""
-
-    frontmatter: str | None = None
-    """Frontmatter containing skill metadata."""
-
-    content: list[Block]
-    """The content of the skill (the Markdown body)."""
-
-    compatibility: str | None = None
-    """Environment requirements for the skill."""
-
-    allowed_tools: list[str] | None = None
-    """Pre-approved tools for the skill."""
 
 
 @dataclass(kw_only=True, repr=False)
@@ -3984,62 +3603,13 @@ class WalkthroughStep(Entity):
     content: list[Block]
     """The content of the step."""
 
-
-@dataclass(kw_only=True, repr=False)
-class Workflow(CreativeWork):
-    """
-    An AI workflow definition.
-    """
-
-    type: Literal["Workflow"] = "Workflow"
-
-    name: str
-    """The name of the workflow."""
-
-    when_to_use: list[str] | None = None
-    """Positive selection signals describing when this workflow should be used."""
-
-    when_not_to_use: list[str] | None = None
-    """Negative selection signals describing when this workflow should not be used."""
-
-    frontmatter: str | None = None
-    """Frontmatter containing workflow metadata."""
-
-    content: list[Block] | None = None
-    """The content of the workflow (Markdown body containing the DOT pipeline and documentation)."""
-
-    pipeline: str | None = None
-    """The raw DOT source defining the pipeline digraph."""
-
-    goal: str | None = None
-    """A fixed, predetermined high-level goal for the pipeline."""
-
-    goal_hint: str | None = None
-    """Hint text displayed in user interfaces to guide the user to provide a specific goal."""
-
-    overrides: str | None = None
-    """CSS-like rules for per-node agent overrides across the pipeline."""
-
-    default_max_retry: int | None = None
-    """Global retry ceiling for nodes that omit max_retries."""
-
-    retry_target: str | None = None
-    """Node ID to jump to if exit is reached with unsatisfied goal gates."""
-
-    fallback_retry_target: str | None = None
-    """Secondary jump target if retryTarget is missing or invalid."""
-
-    default_fidelity: str | None = None
-    """Default context fidelity mode for LLM sessions."""
-
 ActionAgent = Union[
     Person,
     Organization,
     SoftwareApplication,
-    Agent,
 ]
 """
-A human, organization, software application, or Stencila AI agent that performs, provides, or participates in an action.
+A human, organization, or software application that performs, provides, or participates in an action.
 """
 
 
@@ -4070,9 +3640,6 @@ Block = Union[
     AppendixBreak,
     AudioObject,
     CallBlock,
-    Chat,
-    ChatMessage,
-    ChatMessageGroup,
     Claim,
     CodeBlock,
     CodeChunk,
@@ -4088,13 +3655,11 @@ Block = Union[
     ImageObject,
     IncludeBlock,
     InlinesBlock,
-    InstructionBlock,
     Island,
     List,
     MathBlock,
     Page,
     Paragraph,
-    PromptBlock,
     Protocol,
     Question,
     QuoteBlock,
@@ -4115,10 +3680,8 @@ A union type for block content.
 
 
 CreativeWorkVariant = Union[
-    Agent,
     Article,
     AudioObject,
-    Chat,
     Claim,
     Collection,
     Comment,
@@ -4130,19 +3693,16 @@ CreativeWorkVariant = Union[
     ImageObject,
     MediaObject,
     Periodical,
-    Prompt,
     Protocol,
     PublicationIssue,
     PublicationVolume,
     Question,
     Request,
     Review,
-    Skill,
     SoftwareApplication,
     SoftwareSourceCode,
     Table,
     VideoObject,
-    Workflow,
 ]
 """
 Union type for all types that are descended from `CreativeWork`
@@ -4191,7 +3751,6 @@ Inline = Union[
     Emphasis,
     ImageObject,
     Icon,
-    InstructionInline,
     Link,
     MathInline,
     MediaObject,
@@ -4221,18 +3780,6 @@ Union type for valid inline content.
 """
 
 
-MessagePart = Union[
-    Text,
-    ImageObject,
-    AudioObject,
-    VideoObject,
-    File,
-]
-"""
-A union type for message parts.
-"""
-
-
 Node = Union[
     None,
     bool,
@@ -4243,7 +3790,6 @@ Node = Union[
     Array,
     Action,
     Admonition,
-    Agent,
     Annotation,
     AppendixBreak,
     ArrayHint,
@@ -4258,9 +3804,6 @@ Node = Union[
     Button,
     CallArgument,
     CallBlock,
-    Chat,
-    ChatMessage,
-    ChatMessageGroup,
     Citation,
     CitationGroup,
     Claim,
@@ -4318,9 +3861,6 @@ Node = Union[
     ImageObject,
     IncludeBlock,
     InlinesBlock,
-    InstructionBlock,
-    InstructionInline,
-    InstructionMessage,
     IntegerValidator,
     Island,
     Link,
@@ -4329,7 +3869,6 @@ Node = Union[
     MathBlock,
     MathInline,
     MediaObject,
-    ModelParameters,
     MonetaryGrant,
     Note,
     NumberValidator,
@@ -4342,8 +3881,6 @@ Node = Union[
     Person,
     PostalAddress,
     Product,
-    Prompt,
-    PromptBlock,
     PropertyValue,
     Protocol,
     ProvenanceCount,
@@ -4359,7 +3896,6 @@ Node = Union[
     Review,
     Section,
     Sentence,
-    Skill,
     SoftwareApplication,
     SoftwareSourceCode,
     Strikeout,
@@ -4391,7 +3927,6 @@ Node = Union[
     VideoObject,
     Walkthrough,
     WalkthroughStep,
-    Workflow,
     Cord,
     Object,
 ]
@@ -4402,11 +3937,9 @@ Union type for all types in this schema, including primitives and entities
 
 ThingVariant = Union[
     Action,
-    Agent,
     Article,
     AudioObject,
     Brand,
-    Chat,
     Claim,
     Collection,
     Comment,
@@ -4433,7 +3966,6 @@ ThingVariant = Union[
     Person,
     PostalAddress,
     Product,
-    Prompt,
     PropertyValue,
     Protocol,
     PublicationIssue,
@@ -4441,12 +3973,10 @@ ThingVariant = Union[
     Question,
     Request,
     Review,
-    Skill,
     SoftwareApplication,
     SoftwareSourceCode,
     Table,
     VideoObject,
-    Workflow,
 ]
 """
 Union type for all types that are descended from `Thing`
@@ -4485,7 +4015,6 @@ TYPES = [
     ContactPoint,
     Grant,
     IncludeBlock,
-    Instruction,
     Labelled,
     Mark,
     Math,
@@ -4497,7 +4026,6 @@ TYPES = [
     StyledBlock,
     Suggestion,
     Admonition,
-    Agent,
     Annotation,
     AppendixBreak,
     ArrayHint,
@@ -4512,9 +4040,6 @@ TYPES = [
     Button,
     CallArgument,
     CallBlock,
-    Chat,
-    ChatMessage,
-    ChatMessageGroup,
     Citation,
     CitationGroup,
     Claim,
@@ -4568,9 +4093,6 @@ TYPES = [
     IfBlockClause,
     ImageObject,
     InlinesBlock,
-    InstructionBlock,
-    InstructionInline,
-    InstructionMessage,
     IntegerValidator,
     Island,
     Link,
@@ -4578,7 +4100,6 @@ TYPES = [
     ListItem,
     MathBlock,
     MathInline,
-    ModelParameters,
     MonetaryGrant,
     Note,
     ObjectHint,
@@ -4589,8 +4110,6 @@ TYPES = [
     Person,
     PostalAddress,
     Product,
-    Prompt,
-    PromptBlock,
     PropertyValue,
     Protocol,
     ProvenanceCount,
@@ -4606,7 +4125,6 @@ TYPES = [
     Review,
     Section,
     Sentence,
-    Skill,
     SoftwareApplication,
     SoftwareSourceCode,
     Strikeout,
@@ -4636,7 +4154,6 @@ TYPES = [
     VideoObject,
     Walkthrough,
     WalkthroughStep,
-    Workflow,
 ]
 
 
@@ -4649,7 +4166,6 @@ UNIONS = [
     GraphAction,
     Hint,
     Inline,
-    MessagePart,
     Node,
     Primitive,
     ThingVariant,
@@ -4669,7 +4185,6 @@ ANON_UNIONS = [
     SoftwareApplication | SoftwareSourceCode | str,
     SoftwareSourceCode | SoftwareApplication | str,
     ThingVariant | str,
-    UnsignedInteger | str,
     int | str,
     str | float,
 ]

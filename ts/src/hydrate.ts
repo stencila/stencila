@@ -39,8 +39,6 @@ export function hydrate(value: types.Node): types.Node {
       return Object.setPrototypeOf(value, types.Action.prototype);
     case "Admonition":
       return Object.setPrototypeOf(value, types.Admonition.prototype);
-    case "Agent":
-      return Object.setPrototypeOf(value, types.Agent.prototype);
     case "Annotation":
       return Object.setPrototypeOf(value, types.Annotation.prototype);
     case "AppendixBreak":
@@ -69,12 +67,6 @@ export function hydrate(value: types.Node): types.Node {
       return Object.setPrototypeOf(value, types.CallArgument.prototype);
     case "CallBlock":
       return Object.setPrototypeOf(value, types.CallBlock.prototype);
-    case "Chat":
-      return Object.setPrototypeOf(value, types.Chat.prototype);
-    case "ChatMessage":
-      return Object.setPrototypeOf(value, types.ChatMessage.prototype);
-    case "ChatMessageGroup":
-      return Object.setPrototypeOf(value, types.ChatMessageGroup.prototype);
     case "Citation":
       return Object.setPrototypeOf(value, types.Citation.prototype);
     case "CitationGroup":
@@ -197,14 +189,6 @@ export function hydrate(value: types.Node): types.Node {
       return Object.setPrototypeOf(value, types.IncludeBlock.prototype);
     case "InlinesBlock":
       return Object.setPrototypeOf(value, types.InlinesBlock.prototype);
-    case "Instruction":
-      return Object.setPrototypeOf(value, types.Instruction.prototype);
-    case "InstructionBlock":
-      return Object.setPrototypeOf(value, types.InstructionBlock.prototype);
-    case "InstructionInline":
-      return Object.setPrototypeOf(value, types.InstructionInline.prototype);
-    case "InstructionMessage":
-      return Object.setPrototypeOf(value, types.InstructionMessage.prototype);
     case "IntegerValidator":
       return Object.setPrototypeOf(value, types.IntegerValidator.prototype);
     case "Island":
@@ -227,8 +211,6 @@ export function hydrate(value: types.Node): types.Node {
       return Object.setPrototypeOf(value, types.MathInline.prototype);
     case "MediaObject":
       return Object.setPrototypeOf(value, types.MediaObject.prototype);
-    case "ModelParameters":
-      return Object.setPrototypeOf(value, types.ModelParameters.prototype);
     case "MonetaryGrant":
       return Object.setPrototypeOf(value, types.MonetaryGrant.prototype);
     case "Note":
@@ -253,10 +235,6 @@ export function hydrate(value: types.Node): types.Node {
       return Object.setPrototypeOf(value, types.PostalAddress.prototype);
     case "Product":
       return Object.setPrototypeOf(value, types.Product.prototype);
-    case "Prompt":
-      return Object.setPrototypeOf(value, types.Prompt.prototype);
-    case "PromptBlock":
-      return Object.setPrototypeOf(value, types.PromptBlock.prototype);
     case "PropertyValue":
       return Object.setPrototypeOf(value, types.PropertyValue.prototype);
     case "Protocol":
@@ -291,8 +269,6 @@ export function hydrate(value: types.Node): types.Node {
       return Object.setPrototypeOf(value, types.Section.prototype);
     case "Sentence":
       return Object.setPrototypeOf(value, types.Sentence.prototype);
-    case "Skill":
-      return Object.setPrototypeOf(value, types.Skill.prototype);
     case "SoftwareApplication":
       return Object.setPrototypeOf(value, types.SoftwareApplication.prototype);
     case "SoftwareSourceCode":
@@ -359,8 +335,6 @@ export function hydrate(value: types.Node): types.Node {
       return Object.setPrototypeOf(value, types.Walkthrough.prototype);
     case "WalkthroughStep":
       return Object.setPrototypeOf(value, types.WalkthroughStep.prototype);
-    case "Workflow":
-      return Object.setPrototypeOf(value, types.Workflow.prototype);
     // TYPE-CASES:STOP
     default:
       return value;

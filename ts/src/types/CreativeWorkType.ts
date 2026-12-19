@@ -3,13 +3,11 @@
  * A category of creative work.
  */
 export type CreativeWorkType =
-  'Agent' |
   'Article' |
   'AudioObject' |
   'Blog' |
   'Book' |
   'Chapter' |
-  'Chat' |
   'Claim' |
   'Collection' |
   'Comment' |
@@ -29,7 +27,6 @@ export type CreativeWorkType =
   'Photograph' |
   'Poster' |
   'Presentation' |
-  'Prompt' |
   'Protocol' |
   'PublicationIssue' |
   'PublicationVolume' |
@@ -37,14 +34,12 @@ export type CreativeWorkType =
   'Report' |
   'Request' |
   'Review' |
-  'Skill' |
   'SoftwareApplication' |
   'SoftwareRepository' |
   'SoftwareSourceCode' |
   'Table' |
   'Thesis' |
   'VideoObject' |
-  'WebPage' |
-  'Workflow';
+  'WebPage';
 
 

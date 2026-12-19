@@ -6,9 +6,6 @@
       "$ref": "Action.schema.json"
     },
     {
-      "$ref": "Agent.schema.json"
-    },
-    {
       "$ref": "Article.schema.json"
     },
     {
@@ -16,9 +13,6 @@
     },
     {
       "$ref": "Brand.schema.json"
-    },
-    {
-      "$ref": "Chat.schema.json"
     },
     {
       "$ref": "Claim.schema.json"
@@ -99,9 +93,6 @@
       "$ref": "Product.schema.json"
     },
     {
-      "$ref": "Prompt.schema.json"
-    },
-    {
       "$ref": "PropertyValue.schema.json"
     },
     {
@@ -123,9 +114,6 @@
       "$ref": "Review.schema.json"
     },
     {
-      "$ref": "Skill.schema.json"
-    },
-    {
       "$ref": "SoftwareApplication.schema.json"
     },
     {
@@ -136,9 +124,6 @@
     },
     {
       "$ref": "VideoObject.schema.json"
-    },
-    {
-      "$ref": "Workflow.schema.json"
     }
   ]
 }

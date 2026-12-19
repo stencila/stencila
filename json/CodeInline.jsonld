@@ -100,9 +100,6 @@
           "@id": "stencila:Heading"
         },
         {
-          "@id": "stencila:InstructionMessage"
-        },
-        {
           "@id": "stencila:Math"
         },
         {
@@ -154,9 +151,6 @@
         },
         {
           "@id": "stencila:Heading"
-        },
-        {
-          "@id": "stencila:InstructionMessage"
         },
         {
           "@id": "stencila:Math"

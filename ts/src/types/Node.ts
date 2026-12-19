@@ -4,7 +4,6 @@ import { hydrate } from "../hydrate.js";
 
 import { type Action } from "./Action.js";
 import { type Admonition } from "./Admonition.js";
-import { type Agent } from "./Agent.js";
 import { type Annotation } from "./Annotation.js";
 import { type AppendixBreak } from "./AppendixBreak.js";
 import { type Array } from "./Array.js";
@@ -20,9 +19,6 @@ import { type Brand } from "./Brand.js";
 import { type Button } from "./Button.js";
 import { type CallArgument } from "./CallArgument.js";
 import { type CallBlock } from "./CallBlock.js";
-import { type Chat } from "./Chat.js";
-import { type ChatMessage } from "./ChatMessage.js";
-import { type ChatMessageGroup } from "./ChatMessageGroup.js";
 import { type Citation } from "./Citation.js";
 import { type CitationGroup } from "./CitationGroup.js";
 import { type Claim } from "./Claim.js";
@@ -81,9 +77,6 @@ import { type IfBlockClause } from "./IfBlockClause.js";
 import { type ImageObject } from "./ImageObject.js";
 import { type IncludeBlock } from "./IncludeBlock.js";
 import { type InlinesBlock } from "./InlinesBlock.js";
-import { type InstructionBlock } from "./InstructionBlock.js";
-import { type InstructionInline } from "./InstructionInline.js";
-import { type InstructionMessage } from "./InstructionMessage.js";
 import { type Integer } from "./Integer.js";
 import { type IntegerValidator } from "./IntegerValidator.js";
 import { type Island } from "./Island.js";
@@ -93,7 +86,6 @@ import { type ListItem } from "./ListItem.js";
 import { type MathBlock } from "./MathBlock.js";
 import { type MathInline } from "./MathInline.js";
 import { type MediaObject } from "./MediaObject.js";
-import { type ModelParameters } from "./ModelParameters.js";
 import { type MonetaryGrant } from "./MonetaryGrant.js";
 import { type Note } from "./Note.js";
 import { type NumberValidator } from "./NumberValidator.js";
@@ -107,8 +99,6 @@ import { type Periodical } from "./Periodical.js";
 import { type Person } from "./Person.js";
 import { type PostalAddress } from "./PostalAddress.js";
 import { type Product } from "./Product.js";
-import { type Prompt } from "./Prompt.js";
-import { type PromptBlock } from "./PromptBlock.js";
 import { type PropertyValue } from "./PropertyValue.js";
 import { type Protocol } from "./Protocol.js";
 import { type ProvenanceCount } from "./ProvenanceCount.js";
@@ -124,7 +114,6 @@ import { type ResearchObjectRelation } from "./ResearchObjectRelation.js";
 import { type Review } from "./Review.js";
 import { type Section } from "./Section.js";
 import { type Sentence } from "./Sentence.js";
-import { type Skill } from "./Skill.js";
 import { type SoftwareApplication } from "./SoftwareApplication.js";
 import { type SoftwareSourceCode } from "./SoftwareSourceCode.js";
 import { type Strikeout } from "./Strikeout.js";
@@ -157,7 +146,6 @@ import { type Variable } from "./Variable.js";
 import { type VideoObject } from "./VideoObject.js";
 import { type Walkthrough } from "./Walkthrough.js";
 import { type WalkthroughStep } from "./WalkthroughStep.js";
-import { type Workflow } from "./Workflow.js";
 
 /**
  * Union type for all types in this schema, including primitives and entities
@@ -172,7 +160,6 @@ export type Node =
   Array |
   Action |
   Admonition |
-  Agent |
   Annotation |
   AppendixBreak |
   ArrayHint |
@@ -187,9 +174,6 @@ export type Node =
   Button |
   CallArgument |
   CallBlock |
-  Chat |
-  ChatMessage |
-  ChatMessageGroup |
   Citation |
   CitationGroup |
   Claim |
@@ -247,9 +231,6 @@ export type Node =
   ImageObject |
   IncludeBlock |
   InlinesBlock |
-  InstructionBlock |
-  InstructionInline |
-  InstructionMessage |
   IntegerValidator |
   Island |
   Link |
@@ -258,7 +239,6 @@ export type Node =
   MathBlock |
   MathInline |
   MediaObject |
-  ModelParameters |
   MonetaryGrant |
   Note |
   NumberValidator |
@@ -271,8 +251,6 @@ export type Node =
   Person |
   PostalAddress |
   Product |
-  Prompt |
-  PromptBlock |
   PropertyValue |
   Protocol |
   ProvenanceCount |
@@ -288,7 +266,6 @@ export type Node =
   Review |
   Section |
   Sentence |
-  Skill |
   SoftwareApplication |
   SoftwareSourceCode |
   Strikeout |
@@ -320,7 +297,6 @@ export type Node =
   VideoObject |
   Walkthrough |
   WalkthroughStep |
-  Workflow |
   Cord |
   Object;
 
@@ -334,7 +310,6 @@ export function node(other: Node): Node {
   switch(other.type) {
     case "Action":
     case "Admonition":
-    case "Agent":
     case "Annotation":
     case "AppendixBreak":
     case "ArrayHint":
@@ -349,9 +324,6 @@ export function node(other: Node): Node {
     case "Button":
     case "CallArgument":
     case "CallBlock":
-    case "Chat":
-    case "ChatMessage":
-    case "ChatMessageGroup":
     case "Citation":
     case "CitationGroup":
     case "Claim":
@@ -409,9 +381,6 @@ export function node(other: Node): Node {
     case "ImageObject":
     case "IncludeBlock":
     case "InlinesBlock":
-    case "InstructionBlock":
-    case "InstructionInline":
-    case "InstructionMessage":
     case "IntegerValidator":
     case "Island":
     case "Link":
@@ -420,7 +389,6 @@ export function node(other: Node): Node {
     case "MathBlock":
     case "MathInline":
     case "MediaObject":
-    case "ModelParameters":
     case "MonetaryGrant":
     case "Note":
     case "NumberValidator":
@@ -433,8 +401,6 @@ export function node(other: Node): Node {
     case "Person":
     case "PostalAddress":
     case "Product":
-    case "Prompt":
-    case "PromptBlock":
     case "PropertyValue":
     case "Protocol":
     case "ProvenanceCount":
@@ -450,7 +416,6 @@ export function node(other: Node): Node {
     case "Review":
     case "Section":
     case "Sentence":
-    case "Skill":
     case "SoftwareApplication":
     case "SoftwareSourceCode":
     case "Strikeout":
@@ -482,7 +447,6 @@ export function node(other: Node): Node {
     case "VideoObject":
     case "Walkthrough":
     case "WalkthroughStep":
-    case "Workflow":
       return hydrate(other) as Node
     default:
       throw new Error(`Unexpected type for Node: ${other.type}`);

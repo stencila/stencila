@@ -100,9 +100,6 @@
           "@id": "stencila:Heading"
         },
         {
-          "@id": "stencila:InstructionMessage"
-        },
-        {
           "@id": "stencila:Math"
         },
         {
@@ -154,9 +151,6 @@
         },
         {
           "@id": "stencila:Heading"
-        },
-        {
-          "@id": "stencila:InstructionMessage"
         },
         {
           "@id": "stencila:Math"
@@ -288,15 +282,6 @@
           "@id": "stencila:Admonition"
         },
         {
-          "@id": "stencila:Agent"
-        },
-        {
-          "@id": "stencila:Chat"
-        },
-        {
-          "@id": "stencila:ChatMessage"
-        },
-        {
           "@id": "stencila:Citation"
         },
         {
@@ -333,15 +318,6 @@
           "@id": "stencila:InlinesBlock"
         },
         {
-          "@id": "stencila:InstructionBlock"
-        },
-        {
-          "@id": "stencila:InstructionInline"
-        },
-        {
-          "@id": "stencila:InstructionMessage"
-        },
-        {
           "@id": "stencila:Island"
         },
         {
@@ -355,12 +331,6 @@
         },
         {
           "@id": "stencila:Paragraph"
-        },
-        {
-          "@id": "stencila:Prompt"
-        },
-        {
-          "@id": "stencila:PromptBlock"
         },
         {
           "@id": "stencila:QuoteBlock"
@@ -381,9 +351,6 @@
           "@id": "stencila:Sentence"
         },
         {
-          "@id": "stencila:Skill"
-        },
-        {
           "@id": "stencila:StyledBlock"
         },
         {
@@ -400,9 +367,6 @@
         },
         {
           "@id": "stencila:WalkthroughStep"
-        },
-        {
-          "@id": "stencila:Workflow"
         }
       ],
       "schema:rangeIncludes": {

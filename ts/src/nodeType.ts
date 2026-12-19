@@ -10,7 +10,6 @@ export type NodeType =
   | "Array"
   | "Action"
   | "Admonition"
-  | "Agent"
   | "Annotation"
   | "AppendixBreak"
   | "ArrayHint"
@@ -25,9 +24,6 @@ export type NodeType =
   | "Button"
   | "CallArgument"
   | "CallBlock"
-  | "Chat"
-  | "ChatMessage"
-  | "ChatMessageGroup"
   | "Citation"
   | "CitationGroup"
   | "Claim"
@@ -85,9 +81,6 @@ export type NodeType =
   | "ImageObject"
   | "IncludeBlock"
   | "InlinesBlock"
-  | "InstructionBlock"
-  | "InstructionInline"
-  | "InstructionMessage"
   | "IntegerValidator"
   | "Island"
   | "Link"
@@ -96,7 +89,6 @@ export type NodeType =
   | "MathBlock"
   | "MathInline"
   | "MediaObject"
-  | "ModelParameters"
   | "MonetaryGrant"
   | "Note"
   | "NumberValidator"
@@ -109,8 +101,6 @@ export type NodeType =
   | "Person"
   | "PostalAddress"
   | "Product"
-  | "Prompt"
-  | "PromptBlock"
   | "PropertyValue"
   | "Protocol"
   | "ProvenanceCount"
@@ -126,7 +116,6 @@ export type NodeType =
   | "Review"
   | "Section"
   | "Sentence"
-  | "Skill"
   | "SoftwareApplication"
   | "SoftwareSourceCode"
   | "Strikeout"
@@ -158,7 +147,6 @@ export type NodeType =
   | "VideoObject"
   | "Walkthrough"
   | "WalkthroughStep"
-  | "Workflow"
   | "Cord"
   | "Object";
 
@@ -172,7 +160,6 @@ export const NodeTypeList = [
   "Array",
   "Action",
   "Admonition",
-  "Agent",
   "Annotation",
   "AppendixBreak",
   "ArrayHint",
@@ -187,9 +174,6 @@ export const NodeTypeList = [
   "Button",
   "CallArgument",
   "CallBlock",
-  "Chat",
-  "ChatMessage",
-  "ChatMessageGroup",
   "Citation",
   "CitationGroup",
   "Claim",
@@ -247,9 +231,6 @@ export const NodeTypeList = [
   "ImageObject",
   "IncludeBlock",
   "InlinesBlock",
-  "InstructionBlock",
-  "InstructionInline",
-  "InstructionMessage",
   "IntegerValidator",
   "Island",
   "Link",
@@ -258,7 +239,6 @@ export const NodeTypeList = [
   "MathBlock",
   "MathInline",
   "MediaObject",
-  "ModelParameters",
   "MonetaryGrant",
   "Note",
   "NumberValidator",
@@ -271,8 +251,6 @@ export const NodeTypeList = [
   "Person",
   "PostalAddress",
   "Product",
-  "Prompt",
-  "PromptBlock",
   "PropertyValue",
   "Protocol",
   "ProvenanceCount",
@@ -288,7 +266,6 @@ export const NodeTypeList = [
   "Review",
   "Section",
   "Sentence",
-  "Skill",
   "SoftwareApplication",
   "SoftwareSourceCode",
   "Strikeout",
@@ -320,7 +297,6 @@ export const NodeTypeList = [
   "VideoObject",
   "Walkthrough",
   "WalkthroughStep",
-  "Workflow",
   "Cord",
   "Object",
 ];

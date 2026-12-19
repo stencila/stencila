@@ -4,16 +4,10 @@
   "description": "Union type for all types that are descended from `CreativeWork`",
   "anyOf": [
     {
-      "$ref": "Agent.schema.json"
-    },
-    {
       "$ref": "Article.schema.json"
     },
     {
       "$ref": "AudioObject.schema.json"
-    },
-    {
-      "$ref": "Chat.schema.json"
     },
     {
       "$ref": "Claim.schema.json"
@@ -49,9 +43,6 @@
       "$ref": "Periodical.schema.json"
     },
     {
-      "$ref": "Prompt.schema.json"
-    },
-    {
       "$ref": "Protocol.schema.json"
     },
     {
@@ -70,9 +61,6 @@
       "$ref": "Review.schema.json"
     },
     {
-      "$ref": "Skill.schema.json"
-    },
-    {
       "$ref": "SoftwareApplication.schema.json"
     },
     {
@@ -83,9 +71,6 @@
     },
     {
       "$ref": "VideoObject.schema.json"
-    },
-    {
-      "$ref": "Workflow.schema.json"
     }
   ]
 }

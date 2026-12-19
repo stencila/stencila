@@ -47,14 +47,7 @@ impl NodeType {
         use NodeType::*;
         matches!(
             self,
-            CallBlock
-                | CodeChunk
-                | CodeExpression
-                | ForBlock
-                | IfBlock
-                | IncludeBlock
-                | InstructionBlock
-                | InstructionInline
+            CallBlock | CodeChunk | CodeExpression | ForBlock | IfBlock | IncludeBlock
         )
     }
 

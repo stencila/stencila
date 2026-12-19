@@ -8,7 +8,7 @@
     "Action"
   ],
   "category": "flow",
-  "description": "An action that executes code, a prompt, a workflow, or another executable node.",
+  "description": "An action that executes code or another executable node.",
   "$comment": "This is a Stencila extension of schema.org [`Action`](./action.md).\n\nIt represents computational execution as a first-class provenance activity.\nIn graphs, execution actions are usually attached to `Generated` edges from\nexecutable nodes to their recorded outputs.\n",
   "analogues": [
     {

@@ -235,9 +235,6 @@
           "@id": "schema:Thing"
         },
         {
-          "@id": "stencila:Agent"
-        },
-        {
           "@id": "stencila:Button"
         },
         {
@@ -265,9 +262,6 @@
           "@id": "stencila:Parameter"
         },
         {
-          "@id": "stencila:Skill"
-        },
-        {
           "@id": "stencila:SymbolicLink"
         },
         {
@@ -275,9 +269,6 @@
         },
         {
           "@id": "stencila:Variable"
-        },
-        {
-          "@id": "stencila:Workflow"
         }
       ],
       "schema:rangeIncludes": {

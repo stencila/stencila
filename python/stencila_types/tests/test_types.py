@@ -12,8 +12,7 @@ from stencila_types.utilities import (
 
 
 @pytest.mark.skip_relaxed_json(
-    lambda json_example: json_example.name()
-    in ["list", "instruction-block", "instruction-inline"],
+    lambda json_example: json_example.name() in ["list"],
 )
 def test_load_json_example(json_example):
     # Load

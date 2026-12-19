@@ -6,9 +6,6 @@ use super::admonition::Admonition;
 use super::appendix_break::AppendixBreak;
 use super::audio_object::AudioObject;
 use super::call_block::CallBlock;
-use super::chat::Chat;
-use super::chat_message::ChatMessage;
-use super::chat_message_group::ChatMessageGroup;
 use super::claim::Claim;
 use super::code_block::CodeBlock;
 use super::code_chunk::CodeChunk;
@@ -24,13 +21,11 @@ use super::if_block::IfBlock;
 use super::image_object::ImageObject;
 use super::include_block::IncludeBlock;
 use super::inlines_block::InlinesBlock;
-use super::instruction_block::InstructionBlock;
 use super::island::Island;
 use super::list::List;
 use super::math_block::MathBlock;
 use super::page::Page;
 use super::paragraph::Paragraph;
-use super::prompt_block::PromptBlock;
 use super::protocol::Protocol;
 use super::question::Question;
 use super::quote_block::QuoteBlock;
@@ -67,24 +62,6 @@ pub enum Block {
 
     #[cfg_attr(feature = "proptest-min", proptest(skip))]
     CallBlock(CallBlock),
-
-    #[cfg_attr(feature = "proptest-min", proptest(skip))]
-    #[cfg_attr(feature = "proptest-low", proptest(skip))]
-    #[cfg_attr(feature = "proptest-high", proptest(skip))]
-    #[cfg_attr(feature = "proptest-max", proptest(skip))]
-    Chat(Chat),
-
-    #[cfg_attr(feature = "proptest-min", proptest(skip))]
-    #[cfg_attr(feature = "proptest-low", proptest(skip))]
-    #[cfg_attr(feature = "proptest-high", proptest(skip))]
-    #[cfg_attr(feature = "proptest-max", proptest(skip))]
-    ChatMessage(ChatMessage),
-
-    #[cfg_attr(feature = "proptest-min", proptest(skip))]
-    #[cfg_attr(feature = "proptest-low", proptest(skip))]
-    #[cfg_attr(feature = "proptest-high", proptest(skip))]
-    #[cfg_attr(feature = "proptest-max", proptest(skip))]
-    ChatMessageGroup(ChatMessageGroup),
 
     #[cfg_attr(feature = "proptest-min", proptest(skip))]
     Claim(Claim),
@@ -151,12 +128,6 @@ pub enum Block {
     #[cfg_attr(feature = "proptest-low", proptest(skip))]
     #[cfg_attr(feature = "proptest-high", proptest(skip))]
     #[cfg_attr(feature = "proptest-max", proptest(skip))]
-    InstructionBlock(InstructionBlock),
-
-    #[cfg_attr(feature = "proptest-min", proptest(skip))]
-    #[cfg_attr(feature = "proptest-low", proptest(skip))]
-    #[cfg_attr(feature = "proptest-high", proptest(skip))]
-    #[cfg_attr(feature = "proptest-max", proptest(skip))]
     Island(Island),
 
     List(List),
@@ -171,12 +142,6 @@ pub enum Block {
 
     #[default]
     Paragraph(Paragraph),
-
-    #[cfg_attr(feature = "proptest-min", proptest(skip))]
-    #[cfg_attr(feature = "proptest-low", proptest(skip))]
-    #[cfg_attr(feature = "proptest-high", proptest(skip))]
-    #[cfg_attr(feature = "proptest-max", proptest(skip))]
-    PromptBlock(PromptBlock),
 
     #[cfg_attr(feature = "proptest-min", proptest(skip))]
     Protocol(Protocol),

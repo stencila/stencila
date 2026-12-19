@@ -3,7 +3,7 @@
 import { Action } from "./Action.js";
 
 /**
- * An action that executes code, a prompt, a workflow, or another executable node.
+ * An action that executes code or another executable node.
  */
 export class ExecuteAction extends Action {
   // @ts-expect-error 'not assignable to the same property in base type'

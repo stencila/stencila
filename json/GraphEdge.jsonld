@@ -74,9 +74,6 @@
           "@id": "stencila:Link"
         },
         {
-          "@id": "stencila:PromptBlock"
-        },
-        {
           "@id": "stencila:ResearchObjectRelation"
         },
         {
@@ -172,16 +169,10 @@
       "rdfs:comment": "A role narrowing the relationship without weakening its kind.",
       "schema:domainIncludes": [
         {
-          "@id": "stencila:ChatMessage"
-        },
-        {
           "@id": "stencila:GraphEdge"
         },
         {
           "@id": "stencila:GraphGapTarget"
-        },
-        {
-          "@id": "stencila:InstructionMessage"
         }
       ],
       "schema:rangeIncludes": {

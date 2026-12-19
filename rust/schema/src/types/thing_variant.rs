@@ -3,11 +3,9 @@
 use crate::prelude::*;
 
 use super::action::Action;
-use super::agent::Agent;
 use super::article::Article;
 use super::audio_object::AudioObject;
 use super::brand::Brand;
-use super::chat::Chat;
 use super::claim::Claim;
 use super::collection::Collection;
 use super::comment::Comment;
@@ -34,7 +32,6 @@ use super::periodical::Periodical;
 use super::person::Person;
 use super::postal_address::PostalAddress;
 use super::product::Product;
-use super::prompt::Prompt;
 use super::property_value::PropertyValue;
 use super::protocol::Protocol;
 use super::publication_issue::PublicationIssue;
@@ -42,12 +39,10 @@ use super::publication_volume::PublicationVolume;
 use super::question::Question;
 use super::request::Request;
 use super::review::Review;
-use super::skill::Skill;
 use super::software_application::SoftwareApplication;
 use super::software_source_code::SoftwareSourceCode;
 use super::table::Table;
 use super::video_object::VideoObject;
-use super::workflow::Workflow;
 
 /// Union type for all types that are descended from `Thing`
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, SmartDefault, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
@@ -56,15 +51,11 @@ pub enum ThingVariant {
     #[default]
     Action(Action),
 
-    Agent(Agent),
-
     Article(Article),
 
     AudioObject(AudioObject),
 
     Brand(Brand),
-
-    Chat(Chat),
 
     Claim(Claim),
 
@@ -118,8 +109,6 @@ pub enum ThingVariant {
 
     Product(Product),
 
-    Prompt(Prompt),
-
     PropertyValue(PropertyValue),
 
     Protocol(Protocol),
@@ -134,8 +123,6 @@ pub enum ThingVariant {
 
     Review(Review),
 
-    Skill(Skill),
-
     SoftwareApplication(SoftwareApplication),
 
     SoftwareSourceCode(SoftwareSourceCode),
@@ -143,6 +130,4 @@ pub enum ThingVariant {
     Table(Table),
 
     VideoObject(VideoObject),
-
-    Workflow(Workflow),
 }

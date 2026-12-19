@@ -140,10 +140,6 @@
   },
   "anyOf": [
     {
-      "@id": "stencila:AgentCreativeWorkType",
-      "const": "Agent"
-    },
-    {
       "@id": "stencila:ArticleCreativeWorkType",
       "const": "Article"
     },
@@ -162,10 +158,6 @@
     {
       "@id": "stencila:ChapterCreativeWorkType",
       "const": "Chapter"
-    },
-    {
-      "@id": "stencila:ChatCreativeWorkType",
-      "const": "Chat"
     },
     {
       "@id": "stencila:ClaimCreativeWorkType",
@@ -244,10 +236,6 @@
       "const": "Presentation"
     },
     {
-      "@id": "stencila:PromptCreativeWorkType",
-      "const": "Prompt"
-    },
-    {
       "@id": "stencila:ProtocolCreativeWorkType",
       "const": "Protocol"
     },
@@ -276,10 +264,6 @@
       "const": "Review"
     },
     {
-      "@id": "stencila:SkillCreativeWorkType",
-      "const": "Skill"
-    },
-    {
       "@id": "stencila:SoftwareApplicationCreativeWorkType",
       "const": "SoftwareApplication"
     },
@@ -306,10 +290,6 @@
     {
       "@id": "stencila:WebPageCreativeWorkType",
       "const": "WebPage"
-    },
-    {
-      "@id": "stencila:WorkflowCreativeWorkType",
-      "const": "Workflow"
     }
   ],
   "default": "Article"

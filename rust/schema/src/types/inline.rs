@@ -17,7 +17,6 @@ use super::duration::Duration;
 use super::emphasis::Emphasis;
 use super::icon::Icon;
 use super::image_object::ImageObject;
-use super::instruction_inline::InstructionInline;
 use super::integer::Integer;
 use super::link::Link;
 use super::math_inline::MathInline;
@@ -106,11 +105,6 @@ pub enum Inline {
     #[cfg_attr(feature = "proptest-high", proptest(skip))]
     #[cfg_attr(feature = "proptest-max", proptest(skip))]
     Icon(Icon),
-
-    #[cfg_attr(feature = "proptest-min", proptest(skip))]
-    #[cfg_attr(feature = "proptest-low", proptest(skip))]
-    #[cfg_attr(feature = "proptest-high", proptest(skip))]
-    InstructionInline(InstructionInline),
 
     Link(Link),
 

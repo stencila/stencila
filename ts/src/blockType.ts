@@ -5,9 +5,6 @@ export type BlockType =
   | "AppendixBreak"
   | "AudioObject"
   | "CallBlock"
-  | "Chat"
-  | "ChatMessage"
-  | "ChatMessageGroup"
   | "Claim"
   | "CodeBlock"
   | "CodeChunk"
@@ -23,13 +20,11 @@ export type BlockType =
   | "ImageObject"
   | "IncludeBlock"
   | "InlinesBlock"
-  | "InstructionBlock"
   | "Island"
   | "List"
   | "MathBlock"
   | "Page"
   | "Paragraph"
-  | "PromptBlock"
   | "Protocol"
   | "Question"
   | "QuoteBlock"
@@ -49,9 +44,6 @@ export const BlockTypeList = [
   "AppendixBreak",
   "AudioObject",
   "CallBlock",
-  "Chat",
-  "ChatMessage",
-  "ChatMessageGroup",
   "Claim",
   "CodeBlock",
   "CodeChunk",
@@ -67,13 +59,11 @@ export const BlockTypeList = [
   "ImageObject",
   "IncludeBlock",
   "InlinesBlock",
-  "InstructionBlock",
   "Island",
   "List",
   "MathBlock",
   "Page",
   "Paragraph",
-  "PromptBlock",
   "Protocol",
   "Question",
   "QuoteBlock",

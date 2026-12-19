@@ -144,9 +144,6 @@
           "@id": "stencila:Link"
         },
         {
-          "@id": "stencila:PromptBlock"
-        },
-        {
           "@id": "stencila:ResearchObjectRelation"
         },
         {

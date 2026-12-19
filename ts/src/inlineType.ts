@@ -15,7 +15,6 @@ export type InlineType =
   | "Emphasis"
   | "ImageObject"
   | "Icon"
-  | "InstructionInline"
   | "Link"
   | "MathInline"
   | "MediaObject"
@@ -55,7 +54,6 @@ export const InlineTypeList = [
   "Emphasis",
   "ImageObject",
   "Icon",
-  "InstructionInline",
   "Link",
   "MathInline",
   "MediaObject",

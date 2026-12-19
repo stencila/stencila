@@ -30,9 +30,6 @@
       "$ref": "Admonition.schema.json"
     },
     {
-      "$ref": "Agent.schema.json"
-    },
-    {
       "$ref": "Annotation.schema.json"
     },
     {
@@ -73,15 +70,6 @@
     },
     {
       "$ref": "CallBlock.schema.json"
-    },
-    {
-      "$ref": "Chat.schema.json"
-    },
-    {
-      "$ref": "ChatMessage.schema.json"
-    },
-    {
-      "$ref": "ChatMessageGroup.schema.json"
     },
     {
       "$ref": "Citation.schema.json"
@@ -255,15 +243,6 @@
       "$ref": "InlinesBlock.schema.json"
     },
     {
-      "$ref": "InstructionBlock.schema.json"
-    },
-    {
-      "$ref": "InstructionInline.schema.json"
-    },
-    {
-      "$ref": "InstructionMessage.schema.json"
-    },
-    {
       "$ref": "IntegerValidator.schema.json"
     },
     {
@@ -286,9 +265,6 @@
     },
     {
       "$ref": "MediaObject.schema.json"
-    },
-    {
-      "$ref": "ModelParameters.schema.json"
     },
     {
       "$ref": "MonetaryGrant.schema.json"
@@ -325,12 +301,6 @@
     },
     {
       "$ref": "Product.schema.json"
-    },
-    {
-      "$ref": "Prompt.schema.json"
-    },
-    {
-      "$ref": "PromptBlock.schema.json"
     },
     {
       "$ref": "PropertyValue.schema.json"
@@ -376,9 +346,6 @@
     },
     {
       "$ref": "Sentence.schema.json"
-    },
-    {
-      "$ref": "Skill.schema.json"
     },
     {
       "$ref": "SoftwareApplication.schema.json"
@@ -472,9 +439,6 @@
     },
     {
       "$ref": "WalkthroughStep.schema.json"
-    },
-    {
-      "$ref": "Workflow.schema.json"
     },
     {
       "$ref": "Cord.schema.json"

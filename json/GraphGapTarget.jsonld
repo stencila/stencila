@@ -83,16 +83,10 @@
       "rdfs:comment": "An optional relationship role narrowing its scope.",
       "schema:domainIncludes": [
         {
-          "@id": "stencila:ChatMessage"
-        },
-        {
           "@id": "stencila:GraphEdge"
         },
         {
           "@id": "stencila:GraphGapTarget"
-        },
-        {
-          "@id": "stencila:InstructionMessage"
         }
       ],
       "schema:rangeIncludes": {

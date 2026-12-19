@@ -288,14 +288,9 @@
       "@type": "rdfs:Property",
       "rdfs:label": "executionBounds",
       "rdfs:comment": "The environment in which code should be executed.",
-      "schema:domainIncludes": [
-        {
-          "@id": "stencila:CodeExecutable"
-        },
-        {
-          "@id": "stencila:ModelParameters"
-        }
-      ],
+      "schema:domainIncludes": {
+        "@id": "stencila:CodeExecutable"
+      },
       "schema:rangeIncludes": {
         "@id": "stencila:ExecutionBounds"
       }
@@ -335,9 +330,6 @@
         },
         {
           "@id": "stencila:Heading"
-        },
-        {
-          "@id": "stencila:InstructionMessage"
         },
         {
           "@id": "stencila:Math"
@@ -391,9 +383,6 @@
         },
         {
           "@id": "stencila:Heading"
-        },
-        {
-          "@id": "stencila:InstructionMessage"
         },
         {
           "@id": "stencila:Math"

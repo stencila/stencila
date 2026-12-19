@@ -6,8 +6,6 @@ use crate::prelude::*;
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, SmartDefault, Copy, EnumString, Eq, PartialOrd, Ord, Hash, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
 #[strum(ascii_case_insensitive)]
 pub enum CreativeWorkType {
-    Agent,
-
     #[default]
     Article,
 
@@ -18,8 +16,6 @@ pub enum CreativeWorkType {
     Book,
 
     Chapter,
-
-    Chat,
 
     Claim,
 
@@ -59,8 +55,6 @@ pub enum CreativeWorkType {
 
     Presentation,
 
-    Prompt,
-
     Protocol,
 
     PublicationIssue,
@@ -75,8 +69,6 @@ pub enum CreativeWorkType {
 
     Review,
 
-    Skill,
-
     SoftwareApplication,
 
     SoftwareRepository,
@@ -90,6 +82,4 @@ pub enum CreativeWorkType {
     VideoObject,
 
     WebPage,
-
-    Workflow,
 }

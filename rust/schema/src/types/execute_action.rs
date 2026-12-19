@@ -13,7 +13,7 @@ use super::property_value_or_string::PropertyValueOrString;
 use super::string::String;
 use super::thing_variant_or_string::ThingVariantOrString;
 
-/// An action that executes code, a prompt, a workflow, or another executable node.
+/// An action that executes code or another executable node.
 #[skip_serializing_none]
 #[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
