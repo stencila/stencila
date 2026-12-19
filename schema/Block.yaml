@@ -53,24 +53,6 @@ anyOf:
         description: Generate `CallBlock` nodes in block content.
         skip: false
 
-  - $ref: Chat
-    proptest:
-      min:
-        description: Do not generate `Chat` nodes in block content.
-        skip: true
-
-  - $ref: ChatMessage
-    proptest:
-      min:
-        description: Do not generate `ChatMessage` nodes in block content.
-        skip: true
-
-  - $ref: ChatMessageGroup
-    proptest:
-      min:
-        description: Do not generate `ChatMessageGroup` nodes in block content.
-        skip: true
-
   - $ref: Claim
     proptest:
       min:
@@ -174,12 +156,6 @@ anyOf:
         description: Do not generate `InlinesBlock` nodes in block content.
         skip: true
 
-  - $ref: InstructionBlock
-    proptest:
-      min:
-        description: Do not generate `InstructionBlock` nodes in block content.
-        skip: true
-
   - $ref: Island
     proptest:
       min:
@@ -197,12 +173,6 @@ anyOf:
         skip: true
 
   - $ref: Paragraph
-
-  - $ref: PromptBlock
-    proptest:
-      min:
-        description: Do not generate `PromptBlock` nodes in block content.
-        skip: true
 
   - $ref: Protocol
     proptest:

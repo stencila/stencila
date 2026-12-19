@@ -16,8 +16,6 @@ $comment: |
   where this enumeration is used.
 default: Article
 anyOf:
-  - const: Agent
-    "@id": stencila:AgentCreativeWorkType
   - const: Article
     "@id": stencila:ArticleCreativeWorkType
   - const: AudioObject
@@ -28,8 +26,6 @@ anyOf:
     "@id": stencila:BookCreativeWorkType
   - const: Chapter
     "@id": stencila:ChapterCreativeWorkType
-  - const: Chat
-    "@id": stencila:ChatCreativeWorkType
   - const: Claim
     "@id": stencila:ClaimCreativeWorkType
   - const: Collection
@@ -68,8 +64,6 @@ anyOf:
     "@id": stencila:PosterCreativeWorkType
   - const: Presentation
     "@id": stencila:PresentationCreativeWorkType
-  - const: Prompt
-    "@id": stencila:PromptCreativeWorkType
   - const: Protocol
     "@id": stencila:ProtocolCreativeWorkType
   - const: PublicationIssue
@@ -84,8 +78,6 @@ anyOf:
     "@id": stencila:RequestCreativeWorkType
   - const: Review
     "@id": stencila:ReviewCreativeWorkType
-  - const: Skill
-    "@id": stencila:SkillCreativeWorkType
   - const: SoftwareApplication
     "@id": stencila:SoftwareApplicationCreativeWorkType
   - const: SoftwareRepository
@@ -100,5 +92,3 @@ anyOf:
     "@id": stencila:VideoObjectCreativeWorkType
   - const: WebPage
     "@id": stencila:WebPageCreativeWorkType
-  - const: Workflow
-    "@id": stencila:WorkflowCreativeWorkType
