@@ -15,7 +15,6 @@ impl Node {
         variants!(
             Admonition,
             Action,
-            Agent,
             Annotation,
             AppendixBreak,
             Array,
@@ -32,9 +31,6 @@ impl Node {
             Button,
             CallArgument,
             CallBlock,
-            Chat,
-            ChatMessage,
-            ChatMessageGroup,
             Citation,
             CitationGroup,
             Claim,
@@ -93,9 +89,6 @@ impl Node {
             ImageObject,
             IncludeBlock,
             InlinesBlock,
-            InstructionBlock,
-            InstructionInline,
-            InstructionMessage,
             Integer,
             IntegerValidator,
             Island,
@@ -105,7 +98,6 @@ impl Node {
             MathBlock,
             MathInline,
             MediaObject,
-            ModelParameters,
             MonetaryGrant,
             Note,
             Null,
@@ -121,8 +113,6 @@ impl Node {
             Person,
             PostalAddress,
             Product,
-            Prompt,
-            PromptBlock,
             PropertyValue,
             Protocol,
             ProvenanceCount,
@@ -138,7 +128,6 @@ impl Node {
             Review,
             Section,
             Sentence,
-            Skill,
             SoftwareApplication,
             SoftwareSourceCode,
             Strikeout,
@@ -171,8 +160,7 @@ impl Node {
             Variable,
             VideoObject,
             Walkthrough,
-            WalkthroughStep,
-            Workflow
+            WalkthroughStep
         )
     }
 
@@ -198,7 +186,6 @@ impl Node {
         variants!(
             Admonition,
             Action,
-            Agent,
             Annotation,
             AppendixBreak,
             ArrayHint,
@@ -213,9 +200,6 @@ impl Node {
             Button,
             CallArgument,
             CallBlock,
-            Chat,
-            ChatMessage,
-            ChatMessageGroup,
             Citation,
             CitationGroup,
             Claim,
@@ -273,9 +257,6 @@ impl Node {
             ImageObject,
             IncludeBlock,
             InlinesBlock,
-            InstructionBlock,
-            InstructionInline,
-            InstructionMessage,
             IntegerValidator,
             Island,
             Link,
@@ -284,7 +265,6 @@ impl Node {
             MathBlock,
             MathInline,
             MediaObject,
-            ModelParameters,
             MonetaryGrant,
             Note,
             NumberValidator,
@@ -297,8 +277,6 @@ impl Node {
             Person,
             PostalAddress,
             Product,
-            Prompt,
-            PromptBlock,
             PropertyValue,
             Protocol,
             ProvenanceCount,
@@ -314,7 +292,6 @@ impl Node {
             Review,
             Section,
             Sentence,
-            Skill,
             SoftwareApplication,
             SoftwareSourceCode,
             Strikeout,
@@ -345,8 +322,7 @@ impl Node {
             Variable,
             VideoObject,
             Walkthrough,
-            WalkthroughStep,
-            Workflow
+            WalkthroughStep
         )
     }
 }
@@ -415,7 +391,6 @@ impl ReadNode for Node {
         load_map_variants!(
             Admonition,
             Action,
-            Agent,
             Annotation,
             AppendixBreak,
             ArrayHint,
@@ -430,9 +405,6 @@ impl ReadNode for Node {
             Button,
             CallArgument,
             CallBlock,
-            Chat,
-            ChatMessage,
-            ChatMessageGroup,
             Citation,
             CitationGroup,
             Claim,
@@ -491,9 +463,6 @@ impl ReadNode for Node {
             ImageObject,
             IncludeBlock,
             InlinesBlock,
-            InstructionBlock,
-            InstructionInline,
-            InstructionMessage,
             IntegerValidator,
             Island,
             Link,
@@ -502,7 +471,6 @@ impl ReadNode for Node {
             MathBlock,
             MathInline,
             MediaObject,
-            ModelParameters,
             MonetaryGrant,
             Note,
             NumberValidator,
@@ -515,8 +483,6 @@ impl ReadNode for Node {
             Person,
             PostalAddress,
             Product,
-            Prompt,
-            PromptBlock,
             PropertyValue,
             Protocol,
             ProvenanceCount,
@@ -532,7 +498,6 @@ impl ReadNode for Node {
             Review,
             Section,
             Sentence,
-            Skill,
             SoftwareApplication,
             SoftwareSourceCode,
             Strikeout,
@@ -563,8 +528,7 @@ impl ReadNode for Node {
             Variable,
             VideoObject,
             Walkthrough,
-            WalkthroughStep,
-            Workflow
+            WalkthroughStep
         )
     }
 }
@@ -612,7 +576,6 @@ impl From<Inline> for Node {
             Emphasis,
             Icon,
             ImageObject,
-            InstructionInline,
             Integer,
             Link,
             MathInline,
@@ -656,9 +619,6 @@ impl From<Block> for Node {
             AppendixBreak,
             AudioObject,
             CallBlock,
-            Chat,
-            ChatMessage,
-            ChatMessageGroup,
             Claim,
             CodeBlock,
             CodeChunk,
@@ -674,14 +634,12 @@ impl From<Block> for Node {
             ImageObject,
             IncludeBlock,
             InlinesBlock,
-            InstructionBlock,
             Island,
             List,
             MathBlock,
             Page,
             Paragraph,
             Protocol,
-            PromptBlock,
             Question,
             QuoteBlock,
             RawBlock,
@@ -711,10 +669,8 @@ impl From<CreativeWorkVariant> for Node {
         }
 
         variants!(
-            Agent,
             Article,
             AudioObject,
-            Chat,
             Claim,
             Collection,
             Comment,
@@ -726,19 +682,16 @@ impl From<CreativeWorkVariant> for Node {
             ImageObject,
             MediaObject,
             Periodical,
-            Prompt,
             Protocol,
             PublicationIssue,
             PublicationVolume,
             Question,
             Request,
             Review,
-            Skill,
             SoftwareApplication,
             SoftwareSourceCode,
             Table,
-            VideoObject,
-            Workflow
+            VideoObject
         )
     }
 }
