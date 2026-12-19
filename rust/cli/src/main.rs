@@ -2,7 +2,7 @@
 
 use std::{env::set_var, process::exit};
 
-use clap::{CommandFactory, Parser};
+use clap::Parser;
 use eyre::Result;
 
 use stencila_cli::{
@@ -47,46 +47,13 @@ async fn main() -> Result<()> {
 
     errors::setup(&error_details, cli.error_link)?;
 
-    // Initialize builtin agents, skills, and workflows cache directories.
-    // Runs concurrently in background so it doesn't block startup.
-    tokio::spawn(async {
-        let (agents, skills, workflows) = tokio::join!(
-            stencila_agents::initialize_builtin(),
-            stencila_skills::initialize_builtin(),
-            stencila_workflows::initialize_builtin(),
-        );
-        if let Err(e) = agents {
-            tracing::error!("Failed to initialize builtin agents: {e}");
-        }
-        if let Err(e) = skills {
-            tracing::error!("Failed to initialize builtin skills: {e}");
-        }
-        if let Err(e) = workflows {
-            tracing::error!("Failed to initialize builtin workflows: {e}");
-        }
-    });
-
-    if matches!(cli.command, Some(Command::Lsp)) {
+    if matches!(cli.command, Command::Lsp) {
         stencila_lsp::run(log_level.into(), &cli.log_filter).await?
-    } else if cli.command.is_none() {
-        // TUI installs its own tracing subscriber that captures log events
-        // as in-app system messages instead of writing to stderr.
-        stencila_ask::setup_cli(cli.assume_answer()).await?;
-        let upgrade_handle = upgrade::check(false);
-
-        cli.tui
-            .run(
-                log_level.into(),
-                &cli.log_filter,
-                Some(upgrade_handle),
-                Some(Cli::command()),
-            )
-            .await?;
     } else {
         logging::setup(log_level, &cli.log_filter, log_format)?;
         stencila_ask::setup_cli(cli.assume_answer()).await?;
 
-        let skip_upgrade = matches!(cli.command, Some(Command::Upgrade(..)));
+        let skip_upgrade = matches!(cli.command, Command::Upgrade(..));
         if !skip_upgrade {
             upgrade::check(false);
         }
@@ -94,7 +61,7 @@ async fn main() -> Result<()> {
         // Commands that report an outcome, rather than merely succeeding or
         // failing, use their own error exit status so that it is distinguishable
         // from the outcome
-        let error_code = if matches!(cli.command, Some(Command::Compare(..))) {
+        let error_code = if matches!(cli.command, Command::Compare(..)) {
             2
         } else {
             1

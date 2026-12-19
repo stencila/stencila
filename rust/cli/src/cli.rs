@@ -7,10 +7,10 @@ use stencila_server::ServeOptions;
 use stencila_version::STENCILA_VERSION;
 
 use crate::{
-    compare, compile, convert, db, demo, execute, graph, init, lint,
+    compare, compile, convert, demo, execute, graph, init, lint,
     logging::{LoggingFormat, LoggingLevel},
-    mcp_codemode, merge, new, open, outputs, pull, push, render, site, status, sync, uninstall,
-    unwatch, upgrade, watch,
+    merge, new, open, outputs, pull, push, render, site, status, sync, uninstall, unwatch, upgrade,
+    watch,
 };
 
 /// CLI subcommands and global options
@@ -27,11 +27,7 @@ use crate::{
 )]
 pub struct Cli {
     #[command(subcommand)]
-    pub command: Option<Command>,
-
-    /// TUI options (applied when no subcommand or `tui` subcommand is used)
-    #[command(flatten)]
-    pub tui: stencila_tui::Tui,
+    pub command: Command,
 
     /// Print help: `-h` for brief help, `--help` for more details.
     #[arg(
@@ -266,25 +262,14 @@ pub enum Command {
 
     Outputs(outputs::Cli),
 
-    Db(db::Cli),
-
-    Workflows(stencila_workflows::cli::Cli),
-    Agents(stencila_agents::cli::Cli),
-    Skills(stencila_skills::cli::Cli),
-    Models(stencila_models3::cli::Cli),
     Kernels(stencila_kernels::cli::Cli),
     Linters(stencila_linters::cli::Cli),
     Formats(stencila_codecs::cli::Cli),
     Themes(stencila_themes::cli::Cli),
 
-    // TODO: deprecate
-    Prompts(stencila_prompts::cli::Cli),
-
-    Mcp(stencila_mcp::cli::Cli),
     Tools(stencila_tools::cli::Cli),
 
     Secrets(stencila_secrets::cli::Cli),
-    Auth(stencila_auth::cli::Cli),
 
     Credentials(stencila_content_credentials::cli::Cli),
 
@@ -313,20 +298,16 @@ impl Cli {
     pub async fn run(self) -> Result<CommandOutcome> {
         tracing::trace!("Running CLI command");
 
-        let Some(command) = self.command else {
-            bail!("No subcommand provided (TUI should have been launched)")
-        };
-
         // Handled before the following match because, unlike every other command,
         // it has an outcome that the process exit status depends upon
-        if let Command::Compare(compare) = command {
+        if let Command::Compare(compare) = self.command {
             return Ok(match compare.run().await? {
                 compare::CompareOutcome::Equal => CommandOutcome::Success,
                 compare::CompareOutcome::Different => CommandOutcome::Different,
             });
         }
 
-        match command {
+        match self.command {
             Command::New(new) => new.run().await,
 
             Command::Init(init) => init.run().await,
@@ -358,32 +339,14 @@ impl Cli {
 
             Command::Outputs(outputs) => outputs.run().await,
 
-            Command::Db(db) => db.run().await,
-
-            Command::Prompts(prompts) => prompts.run().await,
-            Command::Workflows(workflows) => workflows.run().await,
-            Command::Agents(agents) => agents.run().await,
-            Command::Skills(skills) => skills.run().await,
-            Command::Models(models) => {
-                // models3 depends on oauth (types only, no login feature),
-                // so it can't load persisted credentials. The CLI wires in the
-                // login-capable oauth crate as the composition root.
-                let auth = stencila_auth::load_auth_overrides();
-                models.run_with_auth(&auth).await
-            }
             Command::Kernels(kernels) => kernels.run().await,
             Command::Linters(linters) => linters.run().await,
             Command::Formats(codecs) => codecs.run().await,
             Command::Themes(themes) => themes.run().await,
 
-            Command::Mcp(mcp) => match mcp.into_codemode() {
-                Ok(codemode) => mcp_codemode::run(codemode).await,
-                Err(mcp) => mcp.run().await,
-            },
             Command::Tools(tools) => tools.run().await,
 
             Command::Secrets(secrets) => secrets.run().await,
-            Command::Auth(oauth) => oauth.run().await,
 
             Command::Credentials(creds) => creds.run().await,
 

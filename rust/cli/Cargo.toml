@@ -32,31 +32,23 @@ semver = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 serde_yaml = { workspace = true }
-stencila-agents = { path = "../agents", features = ["cli"] }
 stencila-ask = { path = "../ask" }
-stencila-attractor = { path = "../attractor" }
-stencila-auth = { path = "../auth", features = ["cli"] }
 stencila-cli-utils = { path = "../cli-utils" }
 stencila-cloud = { path = "../cloud" }
 stencila-codec-utils = { path = "../codec-utils" }
 stencila-codec-gdoc = { path = "../codec-gdoc" }
 stencila-codec-docx = { path = "../codec-docx" }
 stencila-codec-m365 = { path = "../codec-m365" }
-stencila-codemode = { path = "../codemode" }
 stencila-codecs = { path = "../codecs" }
 stencila-config = { path = "../config" }
 stencila-content-credentials = { path = "../content-credentials", features = ["cli"] }
-stencila-db = { path = "../db" }
 stencila-dirs = { path = "../dirs" }
 stencila-document = { path = "../document" }
 stencila-format = { path = "../format" }
 stencila-graph = { path = "../graph" }
-stencila-interviews = { path = "../interviews" }
 stencila-kernels = { path = "../kernels" }
 stencila-linters = { path = "../linters" }
 stencila-lsp = { path = "../lsp" }
-stencila-mcp = { path = "../mcp", features = ["cli"] }
-stencila-models3 = { path = "../models3", features = ["cli"] }
 stencila-node-compare = { path = "../node-compare" }
 stencila-node-compare-report = { path = "../node-compare-report" }
 stencila-node-merge = { path = "../node-merge" }
@@ -67,8 +59,6 @@ stencila-node-strip = { path = "../node-strip" }
 stencila-node-suggestions = { path = "../node-suggestions" }
 stencila-node-supplements = { path = "../node-supplements" }
 stencila-node-type = { path = "../node-type" }
-stencila-prompts = { path = "../prompts" }
-stencila-skills = { path = "../skills", features = ["cli"] }
 stencila-publish = { path = "../publish" }
 stencila-remotes = { path = "../remotes" }
 stencila-schema = { path = "../schema" }
@@ -79,10 +69,8 @@ stencila-snap = { path = "../snap" }
 stencila-spread = { path = "../spread" }
 stencila-themes = { path = "../themes" }
 stencila-tools = { path = "../tools" }
-stencila-tui = { path = "../tui" }
 stencila-version = { path = "../version" }
 stencila-web-dist = { path = "../web-dist" }
-stencila-workflows = { path = "../workflows" }
 strum = { workspace = true }
 tar = { workspace = true }
 tempfile = { workspace = true }

@@ -28,12 +28,6 @@ pub static CLI_AFTER_LONG_HELP: &str = cstr!(
   <dim># Create a new article (default)</dim>
   <b>stencila new</> <g>my-article.md</>
 
-  <dim># Create a new chat document</dim>
-  <b>stencila new</> <g>conversation.md</> <c>--type</> <g>chat</>
-
-  <dim># Create a new AI prompt</dim>
-  <b>stencila new</> <g>template.md</> <c>--type</> <g>prompt</>
-
   <dim># Create a document in a subdirectory</dim>
   <b>stencila new</> <g>docs/report.md</>
 
@@ -46,18 +40,12 @@ pub static CLI_AFTER_LONG_HELP: &str = cstr!(
 pub enum RootType {
     #[clap(alias = "article")]
     Article,
-    #[clap(alias = "chat")]
-    Chat,
-    #[clap(alias = "prompt")]
-    Prompt,
 }
 
 impl Cli {
     pub async fn run(self) -> Result<()> {
         let node_type = match self.r#type {
             RootType::Article => NodeType::Article,
-            RootType::Chat => NodeType::Chat,
-            RootType::Prompt => NodeType::Prompt,
         };
         Document::create(&self.path, self.force, node_type).await?;
 
