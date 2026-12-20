@@ -137,4 +137,3 @@ stencila init --yes
 | [`[outputs]`](outputs) | Outputs configuration. |
 | [`[site]`](site) | Configuration for a site |
 | [`[content-credentials]`](content-credentials) | Content Credentials configuration. |
-| [`[agents]`](agents) | Agent configuration. |

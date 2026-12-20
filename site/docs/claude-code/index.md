@@ -11,9 +11,7 @@ it teaches Claude Stencila Markdown syntax, how execution and conversion
 work, and adds explicit commands, agents, and workspace-aware hooks.
 
 The plugin is for **Stencila users** working on their own documents and
-projects in Claude Code. It complements — and is separate from —
-[Stencila's own agents](../agents/), which run through
-`stencila agents` and Stencila's TUI.
+projects in Claude Code.
 
 ## Installation
 
@@ -97,13 +95,3 @@ Via `/plugin` → manage → **stencila** → configure:
 | `stencila_path` | `stencila` | Path to the CLI binary — set this if you use a local build or a non-standard install location |
 | `auto_lint` | `true` | Lint Stencila documents after Claude edits them |
 | `auto_fix` | `false` | Auto-fix lint issues (modifies files on disk) |
-
-## Relationship to Stencila's agent stack
-
-Stencila has its own [agents](../agents/), [skills](../skills/) and
-[workflows](../workflows/) that run via `stencila agents run` with any
-model provider. The Claude Code plugin does not replace them: it brings
-Stencila competence to sessions you run in Claude Code, while Stencila's
-own stack remains the way to run agents from Stencila itself. The two
-share the same underlying Agent Skills format, so knowledge is portable
-between them.
