@@ -34,7 +34,6 @@ path = [
     "mise.toml",
     "package-lock.json",
     "package.json",
-    "prompts/**",
     "README.md",
     "REUSE.toml",
     "renovate.json",
