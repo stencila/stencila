@@ -1,68 +1,32 @@
 FROM ubuntu:24.04
 
 ARG DEBIAN_FRONTEND=noninteractive
-ARG OVS_RELEASE=openvscode-server-v1.97.2
 ARG USERNAME=stencila
 ARG USER_UID=1000
 ARG USER_GID=${USER_UID}
 
 ENV DEBIAN_FRONTEND=${DEBIAN_FRONTEND}
-ENV OVS_HOME="/home/.openvscode-server"
-ENV OVS="${OVS_HOME}/bin/openvscode-server"
 
 # Metadata labels
 LABEL org.opencontainers.image.title="Stencila Workspace" \
-      org.opencontainers.image.description="Stencila's cloud development environment" \
+      org.opencontainers.image.description="Stencila's CI workspace" \
       org.opencontainers.image.vendor="Stencila" \
       org.opencontainers.image.url="https://github.com/stencila/stencila/tree/main/workspace#readme" \
       org.opencontainers.image.source="https://github.com/stencila/stencila/tree/main/workspace"
 
-# Install core packages required for OpenVSCode Server and subsequent tooling
+# Install core packages for workspace tooling
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
-        wget \
         git \
         sudo \
         gnupg \
         dirmngr \
-        libatomic1 \
         unzip && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /home
-
-# Download and install OpenVSCode Server release
-RUN set -eux; \
-    if [ -z "${OVS_RELEASE}" ]; then \
-        echo "The OVS_RELEASE build arg must be set." >&2; \
-        exit 1; \
-    fi; \
-    arch="$(uname -m)"; \
-    case "${arch}" in \
-        x86_64) arch="x64" ;; \
-        aarch64) arch="arm64" ;; \
-        armv7l) arch="armhf" ;; \
-        *) echo "Unsupported architecture: ${arch}" >&2; exit 1 ;; \
-    esac; \
-    wget "https://github.com/gitpod-io/openvscode-server/releases/download/${OVS_RELEASE}/${OVS_RELEASE}-linux-${arch}.tar.gz"; \
-    tar -xzf "${OVS_RELEASE}-linux-${arch}.tar.gz"; \
-    mv "${OVS_RELEASE}-linux-${arch}" "${OVS_HOME}"; \
-    cp "${OVS_HOME}/bin/remote-cli/openvscode-server" "${OVS_HOME}/bin/remote-cli/code"; \
-    rm "${OVS_RELEASE}-linux-${arch}.tar.gz"
-
-# Customize OpenVSCode Server icons with Stencila branding
-COPY icons/ /tmp/stencila-icons/
-RUN mv /tmp/stencila-icons/stencila-192.png ${OVS_HOME}/resources/server/code-192.png && \
-    mv /tmp/stencila-icons/stencila-512.png ${OVS_HOME}/resources/server/code-512.png && \
-    mv /tmp/stencila-icons/stencila-favicon.ico ${OVS_HOME}/resources/server/favicon.ico && \
-    mv /tmp/stencila-icons/stencila-icon.svg ${OVS_HOME}/out/media/code-icon.svg && \
-    mv /tmp/stencila-icons/stencila-light.svg ${OVS_HOME}/out/media/letterpress-light.svg && \
-    cp ${OVS_HOME}/out/media/letterpress-light.svg ${OVS_HOME}/out/media/letterpress-hcLight.svg && \
-    mv /tmp/stencila-icons/stencila-dark.svg ${OVS_HOME}/out/media/letterpress-dark.svg && \
-    cp ${OVS_HOME}/out/media/letterpress-dark.svg ${OVS_HOME}/out/media/letterpress-hcDark.svg && \
-    rm -rf /tmp/stencila-icons
 
 # Configure the stencila user
 RUN set -eux; \
@@ -95,16 +59,11 @@ RUN set -eux; \
     chmod g+rw /home && \
     mkdir -p /home/workspace && \
     chown -R ${USERNAME}:${USERNAME} /home/workspace && \
-    chown -R ${USERNAME}:${USERNAME} ${OVS_HOME} && \
     chown -R ${USERNAME}:${USERNAME} "/home/${USERNAME}"
 
 ENV LANG=C.UTF-8 \
     LC_ALL=C.UTF-8 \
     HOME=/home/workspace \
-    EDITOR=code \
-    VISUAL=code \
-    GIT_EDITOR="code --wait" \
-    OPENVSCODE_SERVER_ROOT=${OVS_HOME} \
     FORCE_COLOR=1
 
 WORKDIR /home/workspace
@@ -183,18 +142,11 @@ RUN uv python install && \
 RUN Rscript -e "install.packages(c('pak', 'renv'))"
 ENV RENV_CONFIG_PAK_ENABLED=TRUE
 
-# Preinstall VSCode extensions
-RUN exts=(\
-    stencila.stencila \
-    streetsidesoftware.code-spell-checker \
-    ) && for ext in "${exts[@]}"; do \
-        ${OVS} --install-extension "${ext}" || \
-        (echo "Failed to install extension ${ext}" && exit 1); \
-    done
-
-# Make the Stencila CLI installed with the extension more readily available to the user
-RUN STENCILA_DIR=$(find /home/workspace/.openvscode-server/extensions -maxdepth 1 -type d -name 'stencila.stencila-*' | head -n 1) && \
-    ln -s "$STENCILA_DIR/cli/stencila" /home/workspace/.local/bin/stencila
+# Install the standalone Stencila CLI
+ARG STENCILA_VERSION=latest
+RUN set -o pipefail; \
+    curl -fsSL https://stencila.io/install.sh | bash -s -- "${STENCILA_VERSION}" /home/workspace/.local/bin && \
+    stencila --version
 
 # Copy over dependency specification files first to maximize cache reuse
 # Only copy files needed for package installation - changes to other files (like *.sh scripts)
@@ -218,16 +170,9 @@ RUN if [ "$INSTALL_PACKAGES" = "true" ]; then \
 # This prevents changes to these files from invalidating the package installation layer
 COPY --chown=${USERNAME}:${USERNAME} defaults/*.sh /home/workspace/stencila/defaults/
 
-# Add OpenVSCode Server settings
-# Placed near the end for optimal cache invalidation - these settings change frequently
-# during development but don't affect any subsequent layers, making iteration fast
-COPY --chown=${USERNAME}:${USERNAME} settings.jsonc .openvscode-server/data/Machine/settings.json
-
 # Copy entrypoint script last
 # This is the most frequently modified file during development, so keeping it last
 # ensures changes don't invalidate any cached layers above
 COPY entrypoint.sh .
-
-EXPOSE 8080
 
 ENTRYPOINT ["/bin/bash", "entrypoint.sh"]

@@ -39,7 +39,7 @@ cleanup() {
             if [[ $attempt -lt $max_attempts ]]; then
                 local delay=$((attempt * 2))
                 echo "🔄 Retry $attempt/$max_attempts failed, waiting ${delay}s..."
-                sleep $delay
+                sleep "$delay"
             fi
             ((attempt++))
         done
@@ -53,62 +53,46 @@ cleanup() {
 # Register cleanup function to run on script exit
 trap cleanup EXIT
 
-# Check if running in CI mode (script execution) or CDE mode (VSCode server)
-if [[ -n "${STENCILA_SCRIPT:-}" ]]; then
-    # CI mode: run the specified script
-    echo "🚀 Running in CI mode with script: ${STENCILA_SCRIPT}"
-
-    # Create the repository directory structure if GITHUB_REPO is set
-    if [[ -n "${GITHUB_REPO:-}" ]]; then
-        mkdir -p "$GITHUB_REPO"
-        cd "$GITHUB_REPO"
-    fi
-
-    # Run setup.sh to initialize the repository
-    SETUP_SCRIPT="/home/workspace/stencila/defaults/setup.sh"
-    if [[ -f "${SETUP_SCRIPT}" ]]; then
-        echo "🔧 Initializing workspace..."
-        bash "${SETUP_SCRIPT}"
-    else
-        echo "⚠️ Warning: setup.sh not found at ${SETUP_SCRIPT}"
-    fi
-
-    # Navigate to the repository directory for the script
-    if [[ -n "${GITHUB_REPO:-}" ]]; then
-        REPO_DIR="/home/workspace/${GITHUB_REPO}"
-        if [[ ! -d "${REPO_DIR}" ]]; then
-            echo "❌ Error: Repository directory not found: ${REPO_DIR}"
-            exit 1
+# Initialize the workspace before running the requested script.
+SETUP_SCRIPT="/home/workspace/stencila/defaults/setup.sh"
+if [[ -f "$SETUP_SCRIPT" ]]; then
+    echo "🔧 Initializing workspace..."
+    (
+        if [[ -n "${GITHUB_REPO:-}" ]]; then
+            workspace_dir="$GITHUB_REPO${REPO_SUBDIR:+/$REPO_SUBDIR}"
+            mkdir -p "$workspace_dir"
+            cd "$workspace_dir"
         fi
-        cd "${REPO_DIR}"
-        echo "📁 Working directory: $(pwd)"
-    fi
+        bash "$SETUP_SCRIPT"
+    )
+else
+    echo "⚠️ Warning: setup.sh not found at $SETUP_SCRIPT"
+fi
 
-    # Run the specified script (unless it's "none")
-    if [[ "${STENCILA_SCRIPT}" != "none" ]]; then
-        SCRIPT_PATH="/home/workspace/stencila/defaults/${STENCILA_SCRIPT}"
-        if [[ -f "${SCRIPT_PATH}" ]]; then
-            echo "▶️ Executing ${STENCILA_SCRIPT}..."
-            bash "${SCRIPT_PATH}"
-            exit $?
-        else
-            echo "❌ Error: Script not found at ${SCRIPT_PATH}"
-            exit 1
-        fi
+STENCILA_SCRIPT="${STENCILA_SCRIPT:-none}"
+echo "🚀 Running in CI mode with script: ${STENCILA_SCRIPT}"
+
+# Navigate to the repository directory for the script
+if [[ -n "${GITHUB_REPO:-}" ]]; then
+    REPO_DIR="/home/workspace/${GITHUB_REPO}"
+    if [[ ! -d "${REPO_DIR}" ]]; then
+        echo "❌ Error: Repository directory not found: ${REPO_DIR}"
+        exit 1
+    fi
+    cd "${REPO_DIR}"
+    echo "📁 Working directory: $(pwd)"
+fi
+
+# Run the specified script (unless it's "none")
+if [[ "${STENCILA_SCRIPT}" != "none" ]]; then
+    SCRIPT_PATH="/home/workspace/stencila/defaults/${STENCILA_SCRIPT}"
+    if [[ -f "${SCRIPT_PATH}" ]]; then
+        echo "▶️ Executing ${STENCILA_SCRIPT}..."
+        bash "${SCRIPT_PATH}"
     else
-        echo "✅ Setup complete. No script to execute (STENCILA_SCRIPT=none)."
-        exit 0
+        echo "❌ Error: Script not found at ${SCRIPT_PATH}"
+        exit 1
     fi
 else
-    # CDE mode: start VSCode server
-    echo "💻 Running in CDE mode (VSCode server)"
-
-    if [[ -n "${GITHUB_REPO:-}" ]]; then
-        # Create the folder that the openvscode will be opened in
-        mkdir -p "$GITHUB_REPO/${REPO_SUBDIR:-}"
-    fi
-
-    # Start OpenVSCode Server
-    # This should be accessed with the query parameter ?folder=$GITHUB_REPO/$GITHUB_SUBDIR
-    ${OVS_HOME}/bin/openvscode-server --host 0.0.0.0 --port 8080 --without-connection-token
+    echo "✅ Setup complete. No script to execute (STENCILA_SCRIPT=none)."
 fi

@@ -222,18 +222,6 @@ if [[ -n "${REPO_SUBDIR:-}" ]]; then
     cd "$REPO_SUBDIR" || exit
 fi
 
-# Check if there are any Python or R dependencies
-PYTHON_DEPS=false
-R_DEPS=false
-
-if [[ -f "pyproject.toml" || -f "requirements.txt" ]]; then
-    PYTHON_DEPS=true
-fi
-
-if [[ -f "renv.lock" || -f "DESCRIPTION" ]]; then
-    R_DEPS=true
-fi
-
 # Trust mise config files if they exist (workspace container only)
 if [[ -f "mise.toml" ]] || [[ -f ".mise.toml" ]] || [[ -f "mise.local.toml" ]] || [[ -f ".mise.local.toml" ]]; then
     echo "🔧 Trusting mise configuration"
@@ -244,5 +232,3 @@ if [[ -f "mise.toml" ]] || [[ -f ".mise.toml" ]] || [[ -f "mise.local.toml" ]] |
 fi
 
 echo "🎉 Setup complete!"
-echo
-echo "🗑️ You can close this terminal window if you wish."

@@ -27,19 +27,6 @@ build-dev: build-cli build-fast
 build-no-cache:
 	docker build --no-cache --platform linux/amd64 --tag stencila/workspace .
 
-# Run the image as a cloud development environment
-# Navigate to http://localhost:8080/?folder=/home/workspace/stencila/test to open test repo
-cde: build
-	docker run -it --rm --publish 8080:8080 \
-		-e GITHUB_REPO=stencila/test \
-		stencila/workspace
-
-# Run the dev image (with local CLI) as a cloud development environment
-cde-dev: build-dev
-	docker run -it --rm --publish 8080:8080 \
-		-e GITHUB_REPO=stencila/test \
-		stencila/workspace:dev
-
 # Run the image as a continuous integration job
 # (don't run any script, just test setup)
 # Usage: make ci [GITHUB_REPO=owner/repo] [REPO_REF=branch-name]
