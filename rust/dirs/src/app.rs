@@ -1,7 +1,6 @@
 //! Application level (e.g. Stencila CLI or Stencila Desktop) config and directories
 
 use std::{
-    env,
     fs::create_dir_all,
     path::{Path, PathBuf},
 };
@@ -21,8 +20,6 @@ pub enum DirType {
     /// which can be used across workspaces on the current machine
     Themes,
 
-    Prompts,
-
     /// Application cache
     Cache,
 
@@ -36,30 +33,15 @@ pub enum DirType {
     /// Cache subdirectory for microkernel scripts
     Kernels,
 
-    /// Cache subdirectory for builtin agent definitions
-    BuiltinAgents,
-
-    /// Cache subdirectory for builtin skill definitions
-    BuiltinSkills,
-
-    /// Cache subdirectory for builtin workflow definitions
-    BuiltinWorkflows,
-
-    /// Cache subdirectory for embedding, and other, models
-    Models,
-
     /// Cache subdirectory for template files (e.g. for Pandoc)
     Templates,
 
     /// Runtime subdirectory for server info files
     Servers,
-
-    /// Config subdirectory for user-level agent definitions
-    Agents,
 }
 
 /// Get an application directory
-pub fn get_app_dir(dir_type: DirType, mut ensure: bool) -> Result<PathBuf> {
+pub fn get_app_dir(dir_type: DirType, ensure: bool) -> Result<PathBuf> {
     let dirs = ProjectDirs::from("io", "stencila", "stencila")
         .ok_or_eyre("unable to build project dirs")?;
 
@@ -68,31 +50,16 @@ pub fn get_app_dir(dir_type: DirType, mut ensure: bool) -> Result<PathBuf> {
             DirType::Config => dirs.config_dir().to_path_buf(),
             DirType::Themes => dirs.config_dir().join("themes"),
 
-            DirType::Prompts => {
-                if let Ok(dir) = env::var("STENCILA_PROMPTS_DIR") {
-                    ensure = false;
-                    PathBuf::from(dir)
-                } else {
-                    dirs.config_dir().join("prompts")
-                }
-            }
-
             DirType::Cache => dirs.cache_dir().to_path_buf(),
             DirType::Csl => dirs.cache_dir().join("csl"),
             DirType::Fonts => dirs.cache_dir().join("fonts"),
             DirType::Kernels => dirs.cache_dir().join("kernels"),
-            DirType::BuiltinAgents => dirs.cache_dir().join("agents"),
-            DirType::BuiltinSkills => dirs.cache_dir().join("skills"),
-            DirType::BuiltinWorkflows => dirs.cache_dir().join("workflows"),
-            DirType::Models => dirs.cache_dir().join("models"),
             DirType::Templates => dirs.cache_dir().join("templates"),
 
             DirType::Servers => dirs
                 .runtime_dir()
                 .unwrap_or_else(|| dirs.cache_dir())
                 .join("servers"),
-
-            DirType::Agents => dirs.config_dir().join("agents"),
         }
     };
 

@@ -352,69 +352,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "async-openai"
-version = "0.30.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6bf39a15c8d613eb61892dc9a287c02277639ebead41ee611ad23aaa613f1a82"
-dependencies = [
- "async-openai-macros",
- "backoff",
- "base64 0.22.1",
- "bytes",
- "derive_builder",
- "eventsource-stream",
- "futures",
- "rand 0.9.2",
- "reqwest 0.12.28",
- "reqwest-eventsource",
- "secrecy",
- "serde",
- "serde_json",
- "thiserror 2.0.18",
- "tokio",
- "tokio-stream",
- "tokio-util",
- "tracing",
-]
-
-[[package]]
-name = "async-openai-macros"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "81872a8e595e8ceceab71c6ba1f9078e313b452a1e31934e6763ef5d308705e4"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
-
-[[package]]
 name = "async-recursion"
 version = "1.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3b43422f69d8ff38f95f1b2bb76517c91589a924d1559a0e935d7c8ce0274c11"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
-
-[[package]]
-name = "async-stream"
-version = "0.3.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b5a71a6f37880a80d1d7f19efd781e4b5de42c88f0722cc13bcb6cc2cfe8476"
-dependencies = [
- "async-stream-impl",
- "futures-core",
- "pin-project-lite",
-]
-
-[[package]]
-name = "async-stream-impl"
-version = "0.3.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c7c24de15d275a1ecfd47a380fb4d5ec9bfe0933f309ed5e705b775596a3574d"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -591,20 +532,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "backoff"
-version = "0.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b62ddb9cb1ec0a098ad4bbf9344d0713fa193ae1a80af55febcff2627b6a00c1"
-dependencies = [
- "futures-core",
- "getrandom 0.2.16",
- "instant",
- "pin-project-lite",
- "rand 0.8.5",
- "tokio",
-]
-
-[[package]]
 name = "backtrace"
 version = "0.3.76"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -719,24 +646,6 @@ dependencies = [
  "itertools 0.13.0",
  "log",
  "prettyplease",
- "proc-macro2",
- "quote",
- "regex",
- "rustc-hash 2.1.1",
- "shlex",
- "syn 2.0.117",
-]
-
-[[package]]
-name = "bindgen"
-version = "0.72.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "993776b509cfb49c750f11b8f07a46fa23e0a1386ffc01fb1e7d343efc387895"
-dependencies = [
- "bitflags 2.11.0",
- "cexpr",
- "clang-sys",
- "itertools 0.13.0",
  "proc-macro2",
  "quote",
  "regex",
@@ -2271,14 +2180,9 @@ checksum = "d8b9f2e4c67f833b660cdb0a3523065869fb35570177239812ed4c905aeff87b"
 dependencies = [
  "bitflags 2.11.0",
  "crossterm_winapi",
- "derive_more 2.1.1",
  "document-features",
- "futures-core",
- "mio",
  "parking_lot",
  "rustix",
- "signal-hook",
- "signal-hook-mio",
  "winapi",
 ]
 
@@ -3582,17 +3486,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "eventsource-stream"
-version = "0.2.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "74fef4569247a5f429d9156b9d0a2599914385dd189c539334c625d8099d90ab"
-dependencies = [
- "futures-core",
- "nom 7.1.3",
- "pin-project-lite",
-]
-
-[[package]]
 name = "extfmt"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3609,33 +3502,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "fallible-iterator"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2acce4a10f12dc2fb14a218589d4f1f62ef011b2d0cc4b3cb1bba8e94da14649"
-
-[[package]]
-name = "fallible-streaming-iterator"
-version = "0.1.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7360491ce676a36bf9bb3c56c1aa791658183a54d2744120f27285738d90465a"
-
-[[package]]
 name = "fancy-regex"
 version = "0.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72cf461f865c862bb7dc573f643dd6a2b6842f7c30b07882b56bd148cc2761b8"
-dependencies = [
- "bit-set 0.8.0",
- "regex-automata",
- "regex-syntax",
-]
-
-[[package]]
-name = "fancy-regex"
-version = "0.18.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e1e1dacd0d2082dfcf1351c4bdd566bbe89a2b263235a2b50058f1e130a47277"
 dependencies = [
  "bit-set 0.8.0",
  "regex-automata",
@@ -4641,15 +4511,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
 
 [[package]]
-name = "hashlink"
-version = "0.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ea0b22561a9c04a7cb1a302c013e0259cd3b4bb619f145b32f72b8b4bcbed230"
-dependencies = [
- "hashbrown 0.16.1",
-]
-
-[[package]]
 name = "hayagriva"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4856,33 +4717,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "http-cache-semantics"
-version = "3.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0603b99309a1e404c2c0945650c0f775b50bb72ac90ae570cb93f9ff05d9efe7"
-dependencies = [
- "http",
- "http-serde",
- "reqwest 0.13.3",
- "serde",
- "time",
-]
-
-[[package]]
 name = "http-range-header"
 version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9171a2ea8a68358193d15dd5d70c1c10a2afc3e7e4c5bc92bc9f025cebd7359c"
-
-[[package]]
-name = "http-serde"
-version = "2.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f056c8559e3757392c8d091e796416e4649d8e49e88b8d76df6c002f05027fd"
-dependencies = [
- "http",
- "serde",
-]
 
 [[package]]
 name = "httparse"
@@ -4963,7 +4801,6 @@ dependencies = [
  "hyper",
  "hyper-util",
  "rustls",
- "rustls-native-certs",
  "rustls-pki-types",
  "tokio",
  "tokio-rustls",
@@ -5314,28 +5151,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "instability"
-version = "0.3.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "357b7205c6cd18dd2c86ed312d1e70add149aea98e7ef72b9fdf0270e555c11d"
-dependencies = [
- "darling 0.23.0",
- "indoc",
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
-
-[[package]]
-name = "instant"
-version = "0.1.13"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e0242819d153cba4b4b05a5a8f2a7e9bbf97b6055b2a002b395c96b5ff3c0222"
-dependencies = [
- "cfg-if",
-]
-
-[[package]]
 name = "interim"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5624,7 +5439,7 @@ dependencies = [
  "bytecount",
  "data-encoding",
  "email_address",
- "fancy-regex 0.17.0",
+ "fancy-regex",
  "fraction",
  "getrandom 0.3.4",
  "idna",
@@ -5632,36 +5447,7 @@ dependencies = [
  "num-cmp",
  "num-traits",
  "percent-encoding",
- "referencing 0.44.1",
- "regex",
- "regex-syntax",
- "reqwest 0.13.3",
- "rustls",
- "serde",
- "serde_json",
- "unicode-general-category",
- "uuid-simd",
-]
-
-[[package]]
-name = "jsonschema"
-version = "0.46.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fc59d2432e047d6090ba1d83c782d0128bd6203857978218f5614dbd3287281f"
-dependencies = [
- "ahash 0.8.12",
- "bytecount",
- "data-encoding",
- "email_address",
- "fancy-regex 0.18.0",
- "fraction",
- "getrandom 0.3.4",
- "idna",
- "itoa",
- "num-cmp",
- "num-traits",
- "percent-encoding",
- "referencing 0.46.4",
+ "referencing",
  "regex",
  "regex-syntax",
  "reqwest 0.13.3",
@@ -5707,17 +5493,6 @@ dependencies = [
  "serde_json",
  "thiserror 2.0.18",
  "uuid",
-]
-
-[[package]]
-name = "kasuari"
-version = "0.4.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8fe90c1150662e858c7d5f945089b7517b0a80d8bf7ba4b1b5ffc984e7230a5b"
-dependencies = [
- "hashbrown 0.16.1",
- "portable-atomic",
- "thiserror 2.0.18",
 ]
 
 [[package]]
@@ -5888,18 +5663,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "libsqlite3-sys"
-version = "0.37.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b1f111c8c41e7c61a49cd34e44c7619462967221a6443b0ec299e0ac30cfb9b1"
-dependencies = [
- "bindgen 0.72.1",
- "cc",
- "pkg-config",
- "vcpkg",
-]
-
-[[package]]
 name = "lightningcss"
 version = "1.0.0-alpha.71"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5937,15 +5700,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 1.0.109",
-]
-
-[[package]]
-name = "line-clipping"
-version = "0.3.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5f4de44e98ddbf09375cbf4d17714d18f39195f4f4894e8524501726fd9a8a4a"
-dependencies = [
- "bitflags 2.11.0",
 ]
 
 [[package]]
@@ -6298,12 +6052,6 @@ dependencies = [
  "objc",
  "paste",
 ]
-
-[[package]]
-name = "micromap"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2a86d3146ed3995b5913c414f6664344b9617457320782e64f0bb44afd49d74"
 
 [[package]]
 name = "mime"
@@ -6952,15 +6700,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "num_threads"
-version = "0.1.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5c7398b9c8b70908f6371f47ed36737907c87c52af34c268fed0bf0ceb92ead9"
-dependencies = [
- "libc",
-]
-
-[[package]]
 name = "number_prefix"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7035,25 +6774,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "12f40cff3dde1b6087cc5d5f5d4d65712f34016a03ed60e9c08dcc392736b5b7"
 dependencies = [
  "asn1-rs",
-]
-
-[[package]]
-name = "ollama-rs"
-version = "0.3.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f647d8676b95a6b6205e11453c9fac338d73c9cdcc011c94d1ba9c9bfea582cd"
-dependencies = [
- "async-stream",
- "log",
- "reqwest 0.12.28",
- "schemars 1.2.1",
- "serde",
- "serde_json",
- "static_assertions",
- "thiserror 2.0.18",
- "tokio",
- "tokio-stream",
- "url",
 ]
 
 [[package]]
@@ -8252,69 +7972,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ratatui"
-version = "0.30.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1ce67fb8ba4446454d1c8dbaeda0557ff5e94d39d5e5ed7f10a65eb4c8266bc"
-dependencies = [
- "instability",
- "ratatui-core",
- "ratatui-crossterm",
- "ratatui-widgets",
-]
-
-[[package]]
-name = "ratatui-core"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ef8dea09a92caaf73bff7adb70b76162e5937524058a7e5bff37869cbbec293"
-dependencies = [
- "bitflags 2.11.0",
- "compact_str 0.9.0",
- "hashbrown 0.16.1",
- "indoc",
- "itertools 0.14.0",
- "kasuari",
- "lru",
- "strum 0.27.2",
- "thiserror 2.0.18",
- "unicode-segmentation",
- "unicode-truncate",
- "unicode-width",
-]
-
-[[package]]
-name = "ratatui-crossterm"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "577c9b9f652b4c121fb25c6a391dd06406d3b092ba68827e6d2f09550edc54b3"
-dependencies = [
- "cfg-if",
- "crossterm",
- "instability",
- "ratatui-core",
-]
-
-[[package]]
-name = "ratatui-widgets"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d7dbfa023cd4e604c2553483820c5fe8aa9d71a42eea5aa77c6e7f35756612db"
-dependencies = [
- "bitflags 2.11.0",
- "hashbrown 0.16.1",
- "indoc",
- "instability",
- "itertools 0.14.0",
- "line-clipping",
- "ratatui-core",
- "strum 0.27.2",
- "time",
- "unicode-segmentation",
- "unicode-width",
-]
-
-[[package]]
 name = "raw-cpuid"
 version = "10.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8451,23 +8108,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "referencing"
-version = "0.46.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb674900ca31acd75c4aaf63f48e43e719631c0539ea5a9e64163d1296bcb730"
-dependencies = [
- "ahash 0.8.12",
- "fluent-uri",
- "getrandom 0.3.4",
- "hashbrown 0.16.1",
- "itoa",
- "micromap",
- "parking_lot",
- "percent-encoding",
- "serde_json",
-]
-
-[[package]]
 name = "regex"
 version = "1.12.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8550,12 +8190,10 @@ dependencies = [
  "hyper-util",
  "js-sys",
  "log",
- "mime_guess",
  "percent-encoding",
  "pin-project-lite",
  "quinn",
  "rustls",
- "rustls-native-certs",
  "rustls-pki-types",
  "serde",
  "serde_json",
@@ -8617,22 +8255,6 @@ dependencies = [
  "wasm-bindgen-futures",
  "wasm-streams 0.5.0",
  "web-sys",
-]
-
-[[package]]
-name = "reqwest-eventsource"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "632c55746dbb44275691640e7b40c907c16a2dc1a5842aa98aaec90da6ec6bde"
-dependencies = [
- "eventsource-stream",
- "futures-core",
- "futures-timer",
- "mime",
- "nom 7.1.3",
- "pin-project-lite",
- "reqwest 0.12.28",
- "thiserror 1.0.69",
 ]
 
 [[package]]
@@ -8830,16 +8452,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "rsqlite-vfs"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a8a1f2315036ef6b1fbacd1972e8ee7688030b0a2121edfc2a6550febd41574d"
-dependencies = [
- "hashbrown 0.16.1",
- "thiserror 2.0.18",
-]
-
-[[package]]
 name = "rtoolbox"
 version = "0.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8847,21 +8459,6 @@ checksum = "a7cc970b249fbe527d6e02e0a227762c9108b2f49d81094fe357ffc6d14d7f6f"
 dependencies = [
  "libc",
  "windows-sys 0.52.0",
-]
-
-[[package]]
-name = "rusqlite"
-version = "0.39.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a0d2b0146dd9661bf67bb107c0bb2a55064d556eeb3fc314151b957f313bcd4e"
-dependencies = [
- "bitflags 2.11.0",
- "fallible-iterator",
- "fallible-streaming-iterator",
- "hashlink",
- "libsqlite3-sys",
- "smallvec",
- "sqlite-wasm-rs",
 ]
 
 [[package]]
@@ -9218,16 +8815,6 @@ dependencies = [
  "generic-array",
  "pkcs8",
  "subtle",
- "zeroize",
-]
-
-[[package]]
-name = "secrecy"
-version = "0.10.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e891af845473308773346dc847b2c23ee78fe442e0472ac50e22a18a93d3ae5a"
-dependencies = [
- "serde",
  "zeroize",
 ]
 
@@ -9630,27 +9217,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
 
 [[package]]
-name = "signal-hook"
-version = "0.3.18"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d881a16cf4426aa584979d30bd82cb33429027e42122b169753d6ef1085ed6e2"
-dependencies = [
- "libc",
- "signal-hook-registry",
-]
-
-[[package]]
-name = "signal-hook-mio"
-version = "0.2.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b75a19a7a740b25bc7944bdee6172368f988763b744e3d4dfe753f6b4ece40cc"
-dependencies = [
- "libc",
- "mio",
- "signal-hook",
-]
-
-[[package]]
 name = "signal-hook-registry"
 version = "1.4.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9883,18 +9449,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sqlite-wasm-rs"
-version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2f4206ed3a67690b9c29b77d728f6acc3ce78f16bf846d83c94f76400320181b"
-dependencies = [
- "cc",
- "js-sys",
- "rsqlite-vfs",
- "wasm-bindgen",
-]
-
-[[package]]
 name = "stable-vec"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9947,62 +9501,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 
 [[package]]
-name = "stencila-agents"
-version = "2.19.0"
-dependencies = [
- "Inflector",
- "async-trait",
- "chrono",
- "clap",
- "eyre",
- "futures",
- "glob",
- "http",
- "http-cache-semantics",
- "ignore",
- "image",
- "indexmap 2.14.0",
- "jsonschema 0.46.4",
- "libc",
- "regex",
- "reqwest 0.13.3",
- "rust-embed",
- "schemars 1.2.1",
- "semver",
- "serde",
- "serde_json",
- "serde_yaml",
- "sha2 0.11.0",
- "smart-default",
- "stencila-cli-utils",
- "stencila-codec-html",
- "stencila-codec-markdown",
- "stencila-codec-text",
- "stencila-codecs",
- "stencila-codemode",
- "stencila-config",
- "stencila-db",
- "stencila-dirs",
- "stencila-interviews",
- "stencila-mcp",
- "stencila-models3",
- "stencila-node-media",
- "stencila-schema",
- "stencila-skills",
- "stencila-snap",
- "stencila-svg-components",
- "stencila-version",
- "strum 0.28.0",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "url",
- "uuid",
- "which",
-]
-
-[[package]]
 name = "stencila-ask"
 version = "0.0.0"
 dependencies = [
@@ -10016,58 +9514,6 @@ dependencies = [
  "textwrap",
  "tokio",
  "tracing",
-]
-
-[[package]]
-name = "stencila-attractor"
-version = "2.19.0"
-dependencies = [
- "Inflector",
- "async-trait",
- "chrono",
- "futures",
- "indexmap 2.14.0",
- "rand 0.10.1",
- "serde",
- "serde_json",
- "sha2 0.11.0",
- "stencila-agents",
- "stencila-db",
- "stencila-interviews",
- "stencila-models3",
- "tar",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "uuid",
- "winnow 1.0.2",
- "zstd",
-]
-
-[[package]]
-name = "stencila-auth"
-version = "0.0.0"
-dependencies = [
- "base64 0.22.1",
- "clap",
- "directories",
- "eyre",
- "keyring",
- "rand 0.10.1",
- "reqwest 0.13.3",
- "serde",
- "serde_json",
- "sha2 0.11.0",
- "stencila-ask",
- "stencila-cli-utils",
- "stencila-secrets",
- "strum 0.28.0",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "url",
- "webbrowser",
 ]
 
 [[package]]
@@ -10092,10 +9538,7 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_yaml",
- "stencila-agents",
  "stencila-ask",
- "stencila-attractor",
- "stencila-auth",
  "stencila-cli-utils",
  "stencila-cloud",
  "stencila-codec-docx",
@@ -10103,20 +9546,15 @@ dependencies = [
  "stencila-codec-m365",
  "stencila-codec-utils",
  "stencila-codecs",
- "stencila-codemode",
  "stencila-config",
  "stencila-content-credentials",
- "stencila-db",
  "stencila-dirs",
  "stencila-document",
  "stencila-format",
  "stencila-graph",
- "stencila-interviews",
  "stencila-kernels",
  "stencila-linters",
  "stencila-lsp",
- "stencila-mcp",
- "stencila-models3",
  "stencila-node-compare",
  "stencila-node-compare-report",
  "stencila-node-diagnostics",
@@ -10127,22 +9565,18 @@ dependencies = [
  "stencila-node-suggestions",
  "stencila-node-supplements",
  "stencila-node-type",
- "stencila-prompts",
  "stencila-publish",
  "stencila-remotes",
  "stencila-schema",
  "stencila-secrets",
  "stencila-server",
  "stencila-site",
- "stencila-skills",
  "stencila-snap",
  "stencila-spread",
  "stencila-themes",
  "stencila-tools",
- "stencila-tui",
  "stencila-version",
  "stencila-web-dist",
- "stencila-workflows",
  "strum 0.28.0",
  "tar",
  "tempfile",
@@ -10289,7 +9723,6 @@ dependencies = [
  "stencila-codec",
  "stencila-codec-biblio",
  "stencila-codec-pandoc",
- "stencila-codec-pdf",
  "stencila-codec-utils",
  "stencila-dirs",
  "stencila-node-media",
@@ -10947,10 +10380,8 @@ dependencies = [
  "stencila-cloud",
  "stencila-codec",
  "stencila-codec-meca",
- "stencila-codec-pdf",
  "stencila-codec-utils",
  "stencila-dirs",
- "stencila-version",
  "tempfile",
  "tokio",
  "tracing",
@@ -10993,21 +10424,10 @@ dependencies = [
 name = "stencila-codec-pdf"
 version = "0.0.0"
 dependencies = [
- "lopdf",
- "seahash",
  "stencila-codec",
  "stencila-codec-dom",
  "stencila-codec-latex",
- "stencila-codec-markdown",
- "stencila-codec-utils",
  "stencila-convert",
- "stencila-dirs",
- "stencila-models",
- "stencila-node-media",
- "stencila-schema-json",
- "tempfile",
- "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -11285,23 +10705,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stencila-codemode"
-version = "2.19.0"
-dependencies = [
- "async-trait",
- "jsonschema 0.46.4",
- "pretty_assertions",
- "rquickjs",
- "serde",
- "serde_json",
- "stencila-mcp",
- "strsim",
- "thiserror 2.0.18",
- "tokio",
- "url",
-]
-
-[[package]]
 name = "stencila-config"
 version = "2.19.0"
 dependencies = [
@@ -11310,7 +10713,7 @@ dependencies = [
  "figment",
  "glob",
  "indexmap 2.14.0",
- "jsonschema 0.44.1",
+ "jsonschema",
  "notify",
  "regex",
  "schemars 1.2.1",
@@ -11423,21 +10826,6 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "zip 8.6.0",
-]
-
-[[package]]
-name = "stencila-db"
-version = "2.19.0"
-dependencies = [
- "chrono",
- "eyre",
- "rusqlite",
- "serde",
- "serde_json",
- "sha2 0.11.0",
- "tempfile",
- "tracing",
- "zstd",
 ]
 
 [[package]]
@@ -11580,27 +10968,6 @@ dependencies = [
  "mime_guess",
  "regex",
  "seahash",
-]
-
-[[package]]
-name = "stencila-interviews"
-version = "2.19.0"
-dependencies = [
- "async-trait",
- "chrono",
- "indexmap 2.14.0",
- "schemars 1.2.1",
- "serde",
- "serde_json",
- "serde_with",
- "serde_yaml",
- "smart-default",
- "stencila-db",
- "strum 0.28.0",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "uuid",
 ]
 
 [[package]]
@@ -11959,10 +11326,8 @@ dependencies = [
  "stencila-dirs",
  "stencila-document",
  "stencila-kernels",
- "stencila-models",
  "stencila-node-execute",
  "stencila-node-find",
- "stencila-prompts",
  "stencila-remotes",
  "stencila-schema",
  "tokio",
@@ -11970,177 +11335,6 @@ dependencies = [
  "tower",
  "tracing",
  "tracing-subscriber",
- "uuid",
-]
-
-[[package]]
-name = "stencila-mcp"
-version = "2.19.0"
-dependencies = [
- "async-trait",
- "bytes",
- "clap",
- "directories",
- "eyre",
- "reqwest 0.13.3",
- "serde",
- "serde_json",
- "stencila-ask",
- "stencila-cli-utils",
- "stencila-config",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "toml 1.1.2+spec-1.1.0",
- "tracing",
-]
-
-[[package]]
-name = "stencila-model"
-version = "0.0.0"
-dependencies = [
- "Inflector",
- "async-trait",
- "clap",
- "eyre",
- "serde",
- "serde_with",
- "smart-default",
- "stencila-format",
- "stencila-schema",
- "stencila-schema-json",
- "stencila-secrets",
- "strum 0.28.0",
-]
-
-[[package]]
-name = "stencila-models"
-version = "0.0.0"
-dependencies = [
- "clap",
- "futures",
- "itertools 0.14.0",
- "serde_yaml",
- "stencila-cli-utils",
- "stencila-model",
- "stencila-models-anthropic",
- "stencila-models-google",
- "stencila-models-mistral",
- "stencila-models-ollama",
- "stencila-models-openai",
- "stencila-models-stencila",
- "tracing",
-]
-
-[[package]]
-name = "stencila-models-anthropic"
-version = "0.0.0"
-dependencies = [
- "cached 0.59.0",
- "itertools 0.14.0",
- "reqwest 0.13.3",
- "serde",
- "serde_with",
- "stencila-model",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "stencila-models-google"
-version = "0.0.0"
-dependencies = [
- "cached 0.59.0",
- "itertools 0.14.0",
- "reqwest 0.13.3",
- "serde",
- "serde_with",
- "stencila-model",
- "stencila-node-media",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "stencila-models-mistral"
-version = "0.0.0"
-dependencies = [
- "Inflector",
- "cached 0.59.0",
- "itertools 0.14.0",
- "reqwest 0.13.3",
- "serde",
- "serde_json",
- "serde_with",
- "serde_yaml",
- "stencila-model",
- "stencila-node-media",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "stencila-models-ollama"
-version = "0.0.0"
-dependencies = [
- "Inflector",
- "cached 0.59.0",
- "ollama-rs",
- "stencila-model",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "stencila-models-openai"
-version = "0.0.0"
-dependencies = [
- "Inflector",
- "async-openai",
- "cached 0.59.0",
- "itertools 0.14.0",
- "stencila-model",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "stencila-models-stencila"
-version = "0.0.0"
-dependencies = [
- "Inflector",
- "cached 0.59.0",
- "itertools 0.14.0",
- "reqwest 0.13.3",
- "serde",
- "stencila-cloud",
- "stencila-model",
- "tokio",
-]
-
-[[package]]
-name = "stencila-models3"
-version = "2.19.0"
-dependencies = [
- "base64 0.22.1",
- "bytes",
- "clap",
- "eyre",
- "futures",
- "indexmap 2.14.0",
- "jsonschema 0.46.4",
- "rand 0.10.1",
- "reqwest 0.13.3",
- "serde",
- "serde_json",
- "serde_yaml",
- "stencila-auth",
- "stencila-cli-utils",
- "stencila-config",
- "stencila-secrets",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
  "uuid",
 ]
 
@@ -12252,14 +11446,11 @@ dependencies = [
  "stencila-codec-markdown",
  "stencila-codec-text-trait",
  "stencila-codecs",
- "stencila-images",
  "stencila-kernels",
  "stencila-linters",
- "stencila-models",
  "stencila-node-contains",
  "stencila-node-diagnostics",
  "stencila-parsers",
- "stencila-prompts",
  "stencila-schema",
  "stencila-svg-components",
  "stencila-themes",
@@ -12466,16 +11657,13 @@ dependencies = [
  "itertools 0.14.0",
  "pretty_assertions",
  "regex",
- "serde_json",
  "stencila-codec",
  "stencila-codec-biblio",
  "stencila-codec-json",
  "stencila-codec-links",
  "stencila-codec-markdown",
  "stencila-codec-text-trait",
- "stencila-models",
  "stencila-schema",
- "stencila-schema-json",
  "strsim",
  "tokio",
  "tracing",
@@ -12503,7 +11691,6 @@ dependencies = [
  "stencila-codec-docx",
  "stencila-codec-ipynb",
  "stencila-codec-latex",
- "stencila-codec-pdf",
  "stencila-codec-xlsx",
  "stencila-node-media",
  "stencila-schema",
@@ -12564,37 +11751,6 @@ name = "stencila-parsers"
 version = "0.1.0"
 dependencies = [
  "stencila-parser",
-]
-
-[[package]]
-name = "stencila-prompts"
-version = "0.0.0"
-dependencies = [
- "Inflector",
- "cached 0.59.0",
- "clap",
- "derive_more 2.1.1",
- "eyre",
- "flate2",
- "futures",
- "glob",
- "itertools 0.14.0",
- "regex",
- "reqwest 0.13.3",
- "rust-embed",
- "semver",
- "serde",
- "serde_json",
- "stencila-cli-utils",
- "stencila-codec-markdown",
- "stencila-codecs",
- "stencila-dirs",
- "stencila-model",
- "stencila-models",
- "stencila-version",
- "tar",
- "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -12844,17 +12000,14 @@ dependencies = [
  "serde",
  "serde_json",
  "smart-default",
- "stencila-attractor",
  "stencila-cloud",
  "stencila-codec-dom",
  "stencila-codec-text",
  "stencila-codecs",
  "stencila-config",
- "stencila-db",
  "stencila-dirs",
  "stencila-document",
  "stencila-format",
- "stencila-interviews",
  "stencila-site",
  "stencila-themes",
  "stencila-version",
@@ -12908,34 +12061,6 @@ dependencies = [
  "unicode-normalization",
  "url",
  "walkdir",
-]
-
-[[package]]
-name = "stencila-skills"
-version = "2.19.0"
-dependencies = [
- "Inflector",
- "clap",
- "derive_more 2.1.1",
- "eyre",
- "glob",
- "regex",
- "rust-embed",
- "serde",
- "serde_json",
- "serde_yaml",
- "stencila-cli-utils",
- "stencila-codec-markdown",
- "stencila-codec-text",
- "stencila-codecs",
- "stencila-dirs",
- "stencila-schema",
- "stencila-version",
- "strum 0.28.0",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
 ]
 
 [[package]]
@@ -13032,41 +12157,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stencila-tui"
-version = "2.19.0"
-dependencies = [
- "Inflector",
- "async-trait",
- "clap",
- "crossterm",
- "directories",
- "eyre",
- "futures",
- "ignore",
- "indexmap 2.14.0",
- "markdown",
- "ratatui",
- "serde_json",
- "stencila-agents",
- "stencila-attractor",
- "stencila-auth",
- "stencila-config",
- "stencila-dirs",
- "stencila-models3",
- "stencila-server",
- "stencila-version",
- "stencila-workflows",
- "strum 0.28.0",
- "syntect",
- "tempfile",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "unicode-width",
- "webbrowser",
-]
-
-[[package]]
 name = "stencila-version"
 version = "2.19.0"
 dependencies = [
@@ -13079,44 +12169,6 @@ version = "0.0.0"
 dependencies = [
  "rust-embed",
  "stencila-version",
-]
-
-[[package]]
-name = "stencila-workflows"
-version = "2.19.0"
-dependencies = [
- "Inflector",
- "async-trait",
- "chrono",
- "chrono-humanize",
- "clap",
- "dialoguer",
- "eyre",
- "glob",
- "indexmap 2.14.0",
- "regex",
- "rust-embed",
- "serde",
- "serde_json",
- "serde_yaml",
- "stencila-agents",
- "stencila-attractor",
- "stencila-cli-utils",
- "stencila-codec-text",
- "stencila-codecs",
- "stencila-db",
- "stencila-dirs",
- "stencila-interviews",
- "stencila-models3",
- "stencila-schema",
- "stencila-skills",
- "stencila-version",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "tracing",
- "uuid",
- "zstd",
 ]
 
 [[package]]
@@ -13512,9 +12564,7 @@ dependencies = [
  "deranged",
  "itoa",
  "js-sys",
- "libc",
  "num-conv",
- "num_threads",
  "powerfmt",
  "serde_core",
  "time-core",
@@ -13998,7 +13048,7 @@ version = "20.1.4-5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "89c805f361a6f927ba3c404866bd2e6568cb4ae638328305648917ff05ca2413"
 dependencies = [
- "bindgen 0.71.1",
+ "bindgen",
  "tracel-llvm-bundler",
 ]
 
@@ -14008,7 +13058,7 @@ version = "20.1.4-5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a8bbcec2bc5d8c8b5d0f02694e986296a997c49e9b4395a31a54327545556107"
 dependencies = [
- "bindgen 0.71.1",
+ "bindgen",
  "cc",
  "paste",
  "thiserror 2.0.18",
@@ -14497,17 +13547,6 @@ name = "unicode-segmentation"
 version = "1.12.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f6ccf251212114b54433ec949fd6a7841275f9ada20dddd2f29e9ceea4501493"
-
-[[package]]
-name = "unicode-truncate"
-version = "2.0.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "16b380a1238663e5f8a691f9039c73e1cdae598a30e9855f541d29b08b53e9a5"
-dependencies = [
- "itertools 0.14.0",
- "unicode-segmentation",
- "unicode-width",
-]
 
 [[package]]
 name = "unicode-width"

@@ -11,10 +11,6 @@ pub const STENCILA_DIR: &str = ".stencila";
 pub const DOCS_FILE: &str = "docs.json";
 pub const CACHE_DIR: &str = "cache";
 pub const ARTIFACTS_DIR: &str = "artifacts";
-pub const SKILLS_DIR: &str = "skills";
-pub const AGENTS_DIR: &str = "agents";
-pub const WORKFLOWS_DIR: &str = "workflows";
-pub const DB_SQLITE_FILE: &str = "db.sqlite3";
 
 #[derive(SmartDefault)]
 pub struct CreateStencilaDirOptions {
@@ -40,7 +36,7 @@ pub async fn stencila_dir_create(path: &Path, options: CreateStencilaDirOptions)
     }
 
     if options.gitignore_file {
-        write(path.join(".gitignore"), "*\n!.gitignore\n!db.json\n").await?;
+        write(path.join(".gitignore"), "*\n!.gitignore\n").await?;
     }
 
     if options.cache_dir {
@@ -81,39 +77,6 @@ pub async fn stencila_artifacts_dir(stencila_dir: &Path, ensure: bool) -> Result
     }
 
     Ok(artifacts_dir)
-}
-
-/// Get the path of the `.stencila/skills` directory and optionally ensure it exists
-pub async fn stencila_skills_dir(stencila_dir: &Path, ensure: bool) -> Result<PathBuf> {
-    let skills_dir = stencila_dir.join(SKILLS_DIR);
-
-    if ensure && !skills_dir.exists() {
-        create_dir_all(&skills_dir).await?;
-    }
-
-    Ok(skills_dir)
-}
-
-/// Get the path of the `.stencila/agents` directory and optionally ensure it exists
-pub async fn stencila_agents_dir(stencila_dir: &Path, ensure: bool) -> Result<PathBuf> {
-    let agents_dir = stencila_dir.join(AGENTS_DIR);
-
-    if ensure && !agents_dir.exists() {
-        create_dir_all(&agents_dir).await?;
-    }
-
-    Ok(agents_dir)
-}
-
-/// Get the path of the `.stencila/workflows` directory and optionally ensure it exists
-pub async fn stencila_workflows_dir(stencila_dir: &Path, ensure: bool) -> Result<PathBuf> {
-    let workflows_dir = stencila_dir.join(WORKFLOWS_DIR);
-
-    if ensure && !workflows_dir.exists() {
-        create_dir_all(&workflows_dir).await?;
-    }
-
-    Ok(workflows_dir)
 }
 
 /// Find the closest ancestor directory containing a subdirectory named `dir_name`.

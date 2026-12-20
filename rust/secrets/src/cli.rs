@@ -29,10 +29,10 @@ pub static CLI_AFTER_LONG_HELP: &str = cstr!(
   <b>stencila secrets set</> <g>STENCILA_API_KEY</>
 
   <dim># Set a secret from stdin (pipe the value)</dim>
-  <y>echo \"sk-abc123...\"</> <b>|</> <b>stencila secrets set</> <g>OPENAI_API_KEY</>
+  <y>echo \"ghp_abc123...\"</> <b>|</> <b>stencila secrets set</> <g>GITHUB_TOKEN</>
 
   <dim># Delete a secret</dim>
-  <b>stencila secrets delete</> <g>ANTHROPIC_API_KEY</>
+  <b>stencila secrets delete</> <g>GHOST_ADMIN_API_KEY</>
 
   <dim># Use the add/remove aliases instead</dim>
   <b>stencila secrets add</> <g>STENCILA_API_KEY</>
@@ -40,8 +40,8 @@ pub static CLI_AFTER_LONG_HELP: &str = cstr!(
 
 <bold><b>Security</b></bold>
   Secrets are stored securely using your system's keyring.
-  They are used to authenticate with external services like
-  AI model providers and cloud platforms.
+  They are used to authenticate with external services and
+  cloud platforms.
 "
 );
 
@@ -72,14 +72,13 @@ struct Set {
 pub static SET_AFTER_LONG_HELP: &str = cstr!(
     "<bold><b>Examples</b></bold>
   <dim># Set a secret interactively (you'll be prompted)</dim>
-  <b>stencila secrets set</> <g>OPENAI_API_KEY</>
+  <b>stencila secrets set</> <g>GITHUB_TOKEN</>
 
   <dim># Set a secret from stdin</dim>
-  <y>echo \"sk-abc123...\"</> <b>|</> <b>stencila secrets set</> <g>OPENAI_API_KEY</>
+  <y>echo \"ghp_abc123...\"</> <b>|</> <b>stencila secrets set</> <g>GITHUB_TOKEN</>
 
   <dim># Set API keys for different services</dim>
-  <b>stencila secrets set</> <g>ANTHROPIC_API_KEY</>
-  <b>stencila secrets set</> <g>GOOGLE_AI_API_KEY</>
+  <b>stencila secrets set</> <g>GHOST_ADMIN_API_KEY</>
   <b>stencila secrets set</> <g>STENCILA_API_KEY</>
 
   <dim># Use the add alias instead</dim>
@@ -104,14 +103,14 @@ struct Delete {
 pub static DELETE_AFTER_LONG_HELP: &str = cstr!(
     "<bold><b>Examples</b></bold>
   <dim># Delete a specific secret</dim>
-  <b>stencila secrets delete</> <g>OPENAI_API_KEY</>
+  <b>stencila secrets delete</> <g>GITHUB_TOKEN</>
 
   <dim># Delete API keys</dim>
-  <b>stencila secrets delete</> <g>ANTHROPIC_API_KEY</>
-  <b>stencila secrets delete</> <g>GOOGLE_AI_API_KEY</>
+  <b>stencila secrets delete</> <g>GHOST_ADMIN_API_KEY</>
+  <b>stencila secrets delete</> <g>STENCILA_API_KEY</>
 
   <dim># Use the remove alias instead</dim>
-  <b>stencila secrets remove</> <g>GOOGLE_AI_API_KEY</>
+  <b>stencila secrets remove</> <g>STENCILA_API_KEY</>
 
 <bold><b>Warning</b></bold>
   This permanently removes the secret from your system's
