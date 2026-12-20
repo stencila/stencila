@@ -21,13 +21,11 @@ The `CreativeWorkType` type has these members:
 
 | Member                | Description |
 | --------------------- | ----------- |
-| `Agent`               | -           |
 | `Article`             | -           |
 | `AudioObject`         | -           |
 | `Blog`                | -           |
 | `Book`                | -           |
 | `Chapter`             | -           |
-| `Chat`                | -           |
 | `Claim`               | -           |
 | `Collection`          | -           |
 | `Comment`             | -           |
@@ -47,7 +45,6 @@ The `CreativeWorkType` type has these members:
 | `Photograph`          | -           |
 | `Poster`              | -           |
 | `Presentation`        | -           |
-| `Prompt`              | -           |
 | `Protocol`            | -           |
 | `PublicationIssue`    | -           |
 | `PublicationVolume`   | -           |
@@ -55,7 +52,6 @@ The `CreativeWorkType` type has these members:
 | `Report`              | -           |
 | `Request`             | -           |
 | `Review`              | -           |
-| `Skill`               | -           |
 | `SoftwareApplication` | -           |
 | `SoftwareRepository`  | -           |
 | `SoftwareSourceCode`  | -           |
@@ -63,7 +59,6 @@ The `CreativeWorkType` type has these members:
 | `Thesis`              | -           |
 | `VideoObject`         | -           |
 | `WebPage`             | -           |
-| `Workflow`            | -           |
 
 # Bindings
 

@@ -21,10 +21,10 @@ stencila secrets
 stencila secrets set STENCILA_API_KEY
 
 # Set a secret from stdin (pipe the value)
-echo "sk-abc123..." | stencila secrets set OPENAI_API_KEY
+echo "ghp_abc123..." | stencila secrets set GITHUB_TOKEN
 
 # Delete a secret
-stencila secrets delete ANTHROPIC_API_KEY
+stencila secrets delete GHOST_ADMIN_API_KEY
 
 # Use the add/remove aliases instead
 stencila secrets add STENCILA_API_KEY
@@ -32,8 +32,8 @@ stencila secrets remove STENCILA_API_KEY
 
 Security
 Secrets are stored securely using your system's keyring.
-They are used to authenticate with external services like
-AI model providers and cloud platforms.
+They are used to authenticate with external services and
+cloud platforms.
 ```
 
 # Subcommands

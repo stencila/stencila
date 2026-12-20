@@ -17,14 +17,13 @@ stencila secrets set <NAME>
 
 ```bash
 # Set a secret interactively (you'll be prompted)
-stencila secrets set OPENAI_API_KEY
+stencila secrets set GITHUB_TOKEN
 
 # Set a secret from stdin
-echo "sk-abc123..." | stencila secrets set OPENAI_API_KEY
+echo "ghp_abc123..." | stencila secrets set GITHUB_TOKEN
 
 # Set API keys for different services
-stencila secrets set ANTHROPIC_API_KEY
-stencila secrets set GOOGLE_AI_API_KEY
+stencila secrets set GHOST_ADMIN_API_KEY
 stencila secrets set STENCILA_API_KEY
 
 # Use the add alias instead

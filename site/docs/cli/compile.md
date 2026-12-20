@@ -78,14 +78,12 @@ stencila compile temp.md --cache
 | `paragraphs-to-sentences`       | Split paragraphs into individual sentences                          |
 | `figures-with-captions`         | Combine an image with a figure caption before or after it           |
 | `tables-with-captions`          | Combine a table caption with the following table or datatable       |
-| `table-images-to-rows`          | Convert table images to table rows using OCR                        |
 | `tables-to-datatables`          | Transform tables into datatables if possible                        |
 | `unwrap-media-objects`          | Unwrap media objects from paragraphs to block level                 |
 | `unwrap-quote-blocks`           | Unwrap quote blocks containing more than two child blocks           |
 | `text-to-citations`             | Convert text to structured citations                                |
 | `text-to-links`                 | Convert URL text to structured links                                |
 | `math-to-citations`             | Convert math to structured citations                                |
-| `math-images-to-tex`            | Convert math images to TeX code using OCR                           |
 | `links-to-citations`            | Convert links to citations                                          |
 | `normalize-citations`           | Normalize citation formatting and grouping                          |
 | `normalize-suggestions`         | Normalize adjacent suggestions into combined suggestion chains      |

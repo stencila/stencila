@@ -8,11 +8,9 @@ description: Union type for all types that are descended from `Thing`
 The `ThingVariant` type has these members:
 
 - [`Action`](./action.md)
-- [`Agent`](./agent.md)
 - [`Article`](./article.md)
 - [`AudioObject`](./audio-object.md)
 - [`Brand`](./brand.md)
-- [`Chat`](./chat.md)
 - [`Claim`](./claim.md)
 - [`Collection`](./collection.md)
 - [`Comment`](./comment.md)
@@ -39,7 +37,6 @@ The `ThingVariant` type has these members:
 - [`Person`](./person.md)
 - [`PostalAddress`](./postal-address.md)
 - [`Product`](./product.md)
-- [`Prompt`](./prompt.md)
 - [`PropertyValue`](./property-value.md)
 - [`Protocol`](./protocol.md)
 - [`PublicationIssue`](./publication-issue.md)
@@ -47,12 +44,10 @@ The `ThingVariant` type has these members:
 - [`Question`](./question.md)
 - [`Request`](./request.md)
 - [`Review`](./review.md)
-- [`Skill`](./skill.md)
 - [`SoftwareApplication`](./software-application.md)
 - [`SoftwareSourceCode`](./software-source-code.md)
 - [`Table`](./table.md)
 - [`VideoObject`](./video-object.md)
-- [`Workflow`](./workflow.md)
 
 # Bindings
 

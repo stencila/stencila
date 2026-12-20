@@ -15,14 +15,14 @@ stencila secrets delete <NAME>
 
 ```bash
 # Delete a specific secret
-stencila secrets delete OPENAI_API_KEY
+stencila secrets delete GITHUB_TOKEN
 
 # Delete API keys
-stencila secrets delete ANTHROPIC_API_KEY
-stencila secrets delete GOOGLE_AI_API_KEY
+stencila secrets delete GHOST_ADMIN_API_KEY
+stencila secrets delete STENCILA_API_KEY
 
 # Use the remove alias instead
-stencila secrets remove GOOGLE_AI_API_KEY
+stencila secrets remove STENCILA_API_KEY
 ```
 
 # Arguments

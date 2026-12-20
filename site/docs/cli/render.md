@@ -64,11 +64,6 @@ stencila render report.md 'report-{i}.pdf' --spread=cases --case="region=north s
 | `--ignore-errors`               | Ignore any errors while executing document. Possible values: `true`, `false`.                                   |
 | `--force-all`                   | Re-execute all node types regardless of current state. Possible values: `true`, `false`.                        |
 | `--skip-code`                   | Skip executing code. Possible values: `true`, `false`.                                                          |
-| `--skip-instructions`           | Skip executing instructions. Possible values: `true`, `false`.                                                  |
-| `--retain-suggestions`          | Retain existing suggestions for instructions. Possible values: `true`, `false`.                                 |
-| `--force-unreviewed`            | Re-execute instructions with suggestions that have not yet been reviewed. Possible values: `true`, `false`.     |
-| `--force-accepted`              | Re-execute instructions with suggestions that have been accepted. Possible values: `true`, `false`.             |
-| `--skip-rejected`               | Skip re-executing instructions with suggestions that have been rejected. Possible values: `true`, `false`.      |
 | `--dry-run`                     | Prepare, but do not actually perform, execution tasks. Possible values: `true`, `false`.                        |
 | `-f, --from`                    | The format of the input/s.                                                                                      |
 | `--fine`                        | Use fine decoding if available for input format. Possible values: `true`, `false`.                              |
@@ -175,14 +170,12 @@ stencila render report.md 'report-{i}.pdf' --spread=cases --case="region=north s
 | `paragraphs-to-sentences`       | Split paragraphs into individual sentences                          |
 | `figures-with-captions`         | Combine an image with a figure caption before or after it           |
 | `tables-with-captions`          | Combine a table caption with the following table or datatable       |
-| `table-images-to-rows`          | Convert table images to table rows using OCR                        |
 | `tables-to-datatables`          | Transform tables into datatables if possible                        |
 | `unwrap-media-objects`          | Unwrap media objects from paragraphs to block level                 |
 | `unwrap-quote-blocks`           | Unwrap quote blocks containing more than two child blocks           |
 | `text-to-citations`             | Convert text to structured citations                                |
 | `text-to-links`                 | Convert URL text to structured links                                |
 | `math-to-citations`             | Convert math to structured citations                                |
-| `math-images-to-tex`            | Convert math images to TeX code using OCR                           |
 | `links-to-citations`            | Convert links to citations                                          |
 | `normalize-citations`           | Normalize citation formatting and grouping                          |
 | `normalize-suggestions`         | Normalize adjacent suggestions into combined suggestion chains      |

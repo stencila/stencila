@@ -1,6 +1,6 @@
 ---
 title: Execute Action
-description: An action that executes code, a prompt, a workflow, or another executable node.
+description: An action that executes code or another executable node.
 ---
 
 This is a Stencila extension of schema.org [`Action`](./action.md).

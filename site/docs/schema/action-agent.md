@@ -1,22 +1,18 @@
 ---
 title: Action Agent
-description: A human, organization, software application, or Stencila AI agent that performs, provides, or participates in an action.
+description: A human, organization, or software application that performs, provides, or participates in an action.
 ---
 
 This is a union type used by [`Action`](./action.md) properties that identify
 agents. It follows schema.org's `Person` and `Organization` range for
-`Action.agent`, while adding `SoftwareApplication` for software tools and
-Stencila `Agent` for reusable AI agent definitions. This distinction allows
-provenance to separate an application such as Stencila CLI or Python from a
-configured AI agent that may have instructions, model preferences, and tool
-permissions.
+`Action.agent`, while adding `SoftwareApplication` for software tools.
 
 
 # Analogues
 
 The following external types, elements, or nodes are similar to a `ActionAgent`:
 
-- schema.org [`agent`](https://schema.org/agent): Close analogue for the expected range of schema.org `Action.agent`, extended with Stencila software and AI agent types.
+- schema.org [`agent`](https://schema.org/agent): Close analogue for the expected range of schema.org `Action.agent`, extended with Stencila software application types.
 
 # Members
 
@@ -25,7 +21,6 @@ The `ActionAgent` type has these members:
 - [`Person`](./person.md)
 - [`Organization`](./organization.md)
 - [`SoftwareApplication`](./software-application.md)
-- [`Agent`](./agent.md)
 
 # Bindings
 

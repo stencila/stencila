@@ -17,12 +17,6 @@ stencila new [OPTIONS] <PATH>
 # Create a new article (default)
 stencila new my-article.md
 
-# Create a new chat document
-stencila new conversation.md --type chat
-
-# Create a new AI prompt
-stencila new template.md --type prompt
-
 # Create a document in a subdirectory
 stencila new docs/report.md
 
@@ -38,7 +32,7 @@ stencila new existing.md --force
 
 # Options
 
-| Name          | Description                                                                                             |
-| ------------- | ------------------------------------------------------------------------------------------------------- |
-| `-f, --force` | Overwrite the document, if it already exists. Possible values: `true`, `false`.                         |
-| `-t, --type`  | The type of document to create. Possible values: `article`, `chat`, `prompt`. Default value: `article`. |
+| Name          | Description                                                                           |
+| ------------- | ------------------------------------------------------------------------------------- |
+| `-f, --force` | Overwrite the document, if it already exists. Possible values: `true`, `false`.       |
+| `-t, --type`  | The type of document to create. Possible values: `article`. Default value: `article`. |

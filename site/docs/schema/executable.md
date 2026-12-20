@@ -47,7 +47,7 @@ The `Executable` type has these properties:
 The `Executable` type is related to these types:
 
 - Parents: [`Entity`](./entity.md)
-- Children: [`Article`](./article.md), [`Bibliography`](./bibliography.md), [`Chat`](./chat.md), [`ChatMessage`](./chat-message.md), [`CodeExecutable`](./code-executable.md), [`Form`](./form.md), [`IfBlock`](./if-block.md), [`IncludeBlock`](./include-block.md), [`Instruction`](./instruction.md), [`Parameter`](./parameter.md), [`Prompt`](./prompt.md), [`PromptBlock`](./prompt-block.md)
+- Children: [`Article`](./article.md), [`Bibliography`](./bibliography.md), [`CodeExecutable`](./code-executable.md), [`Form`](./form.md), [`IfBlock`](./if-block.md), [`IncludeBlock`](./include-block.md), [`Parameter`](./parameter.md)
 
 # Bindings
 

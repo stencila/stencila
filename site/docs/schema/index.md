@@ -60,7 +60,6 @@ includes the full set of properties and constraints.
 
 # Works
 
-- [`Agent`](./agent.md) - An AI agent definition.
 - [`Article`](./article.md) - An article, including news and scholarly articles.
 - [`AudioObject`](./audio-object.md) - An audio file.
 - [`Author`](./author.md) - A union type for authors of a `CreativeWork` or other type.
@@ -68,9 +67,6 @@ includes the full set of properties and constraints.
 - [`AuthorRoleAuthor`](./author-role-author.md) - A union type for authors in an `AuthorRole`.
 - [`AuthorRoleName`](./author-role-name.md) - A controlled author contribution role.
 - [`Bibliography`](./bibliography.md) - A bibliography loaded from an external source file.
-- [`Chat`](./chat.md) - A chat conversation, usually with a generative AI model.
-- [`ChatMessage`](./chat-message.md) - A message within a `Chat`.
-- [`ChatMessageGroup`](./chat-message-group.md) - A group of messages, usually alternative model messages, within a `Chat`.
 - [`Claim`](./claim.md) - A reviewable claim or statement.
 - [`ClaimType`](./claim-type.md) - A category of claim.
 - [`Collection`](./collection.md) - A collection of creative works or other artifacts.
@@ -85,11 +81,9 @@ includes the full set of properties and constraints.
 - [`File`](./file.md) - A file on the file system.
 - [`HorizontalAlignment`](./horizontal-alignment.md) - The horizontal alignment of content.
 - [`ImageObject`](./image-object.md) - An image file.
-- [`InstructionType`](./instruction-type.md) - An operation requested by an instruction.
 - [`LabelType`](./label-type.md) - An automatic labeling category.
 - [`MediaObject`](./media-object.md) - A media object.
 - [`Periodical`](./periodical.md) - A periodical publication.
-- [`Prompt`](./prompt.md) - A prompt for creating or editing document content.
 - [`Protocol`](./protocol.md) - A research protocol or method description.
 - [`PublicationIssue`](./publication-issue.md) - A publication issue.
 - [`PublicationVolume`](./publication-volume.md) - A publication volume.
@@ -100,7 +94,6 @@ includes the full set of properties and constraints.
 - [`ResearchObjectRelation`](./research-object-relation.md) - A relation from one research object to another.
 - [`ResearchObjectRelationKind`](./research-object-relation-kind.md) - The kind of relation from one research object to another.
 - [`Review`](./review.md) - A review of an item, e.g of an `Article` or `SoftwareApplication`.
-- [`Skill`](./skill.md) - An agent skill providing instructions for AI agents.
 - [`SoftwareApplication`](./software-application.md) - A software application.
 - [`SoftwareSourceCode`](./software-source-code.md) - Source code for software.
 - [`Supplement`](./supplement.md) - A supplementary creative work associated with a document.
@@ -112,7 +105,6 @@ includes the full set of properties and constraints.
 - [`TableRowType`](./table-row-type.md) - The structural role of a table row.
 - [`VerticalAlignment`](./vertical-alignment.md) - The vertical alignment of content.
 - [`VideoObject`](./video-object.md) - A video file.
-- [`Workflow`](./workflow.md) - An AI workflow definition.
 - [`WorktreeStatus`](./worktree-status.md) - The status of a source worktree relative to a commit.
 
 # Prose
@@ -216,7 +208,7 @@ includes the full set of properties and constraints.
 # Flow
 
 - [`Action`](./action.md) - An action performed by an agent.
-- [`ActionAgent`](./action-agent.md) - A human, organization, software application, or Stencila AI agent that performs, provides, or participates in an action.
+- [`ActionAgent`](./action-agent.md) - A human, organization, or software application that performs, provides, or participates in an action.
 - [`ActionStatusType`](./action-status-type.md) - The status of an action.
 - [`Button`](./button.md) - An interactive button.
 - [`CallArgument`](./call-argument.md) - An argument used when calling a document.
@@ -226,7 +218,7 @@ includes the full set of properties and constraints.
 - [`ConvertAction`](./convert-action.md) - An action that converts a resource from one representation or format to another.
 - [`CreateAction`](./create-action.md) - An action that creates a result.
 - [`Executable`](./executable.md) - An abstract base type for executable nodes.
-- [`ExecuteAction`](./execute-action.md) - An action that executes code, a prompt, a workflow, or another executable node.
+- [`ExecuteAction`](./execute-action.md) - An action that executes code or another executable node.
 - [`ExecutionBounds`](./execution-bounds.md) - A boundary for node execution.
 - [`ExecutionMode`](./execution-mode.md) - The circumstances under which a node should be executed.
 - [`ExecutionRequired`](./execution-required.md) - A reason why a node does or does not require execution.
@@ -266,12 +258,6 @@ includes the full set of properties and constraints.
 
 # Edits
 
-- [`Instruction`](./instruction.md) - An abstract base type for document editing instructions.
-- [`InstructionBlock`](./instruction-block.md) - An instruction to edit some block content.
-- [`InstructionInline`](./instruction-inline.md) - An instruction to edit some inline content.
-- [`InstructionMessage`](./instruction-message.md) - A message within an `Instruction`.
-- [`MessagePart`](./message-part.md) - A union type for message parts.
-- [`PromptBlock`](./prompt-block.md) - A preview of a rendered prompt at a location in a document.
 - [`Suggestion`](./suggestion.md) - Abstract base type for nodes that indicate a suggested change to content.
 - [`SuggestionBlock`](./suggestion-block.md) - Abstract base type for nodes that indicate a suggested change to block content.
 - [`SuggestionInline`](./suggestion-inline.md) - Abstract base type for nodes that indicate a suggested change to inline content.
@@ -289,8 +275,6 @@ includes the full set of properties and constraints.
 - [`Island`](./island.md) - An island of content in a document.
 - [`Labelled`](./labelled.md) - Abstract base for document nodes with labels.
 - [`MessageLevel`](./message-level.md) - A severity level for a message.
-- [`MessageRole`](./message-role.md) - A role in a message exchange.
-- [`ModelParameters`](./model-parameters.md) - Model selection and inference parameters for generative AI models.
 - [`MonetaryGrant`](./monetary-grant.md) - A monetary grant.
 - [`Node`](./node.md) - Union type for all types in this schema, including primitives and entities
 - [`Organization`](./organization.md) - An organization such as a school, NGO, corporation, club, etc.
@@ -301,7 +285,6 @@ includes the full set of properties and constraints.
 - [`ProvenanceCategory`](./provenance-category.md) - A category of content provenance.
 - [`ProvenanceCount`](./provenance-count.md) - The count of the number of characters in a `ProvenanceCategory` within an entity.
 - [`RawBlock`](./raw-block.md) - A block of raw content in a specific format.
-- [`RelativePosition`](./relative-position.md) - The position of one node relative to another.
 - [`Role`](./role.md) - Represents additional information about a relationship or property.
 - [`Thing`](./thing.md) - The most generic type of item.
 - [`ThingVariant`](./thing-variant.md) - Union type for all types that are descended from `Thing`

@@ -31,9 +31,6 @@ The `Block` type has these members:
 - [`AppendixBreak`](./appendix-break.md)
 - [`AudioObject`](./audio-object.md)
 - [`CallBlock`](./call-block.md)
-- [`Chat`](./chat.md)
-- [`ChatMessage`](./chat-message.md)
-- [`ChatMessageGroup`](./chat-message-group.md)
 - [`Claim`](./claim.md)
 - [`CodeBlock`](./code-block.md)
 - [`CodeChunk`](./code-chunk.md)
@@ -49,13 +46,11 @@ The `Block` type has these members:
 - [`ImageObject`](./image-object.md)
 - [`IncludeBlock`](./include-block.md)
 - [`InlinesBlock`](./inlines-block.md)
-- [`InstructionBlock`](./instruction-block.md)
 - [`Island`](./island.md)
 - [`List`](./list.md)
 - [`MathBlock`](./math-block.md)
 - [`Page`](./page.md)
 - [`Paragraph`](./paragraph.md)
-- [`PromptBlock`](./prompt-block.md)
 - [`Protocol`](./protocol.md)
 - [`Question`](./question.md)
 - [`QuoteBlock`](./quote-block.md)
@@ -86,53 +81,48 @@ During property-based (a.k.a generative) testing, the variants of the `Block` ty
 
 ::: table
 
-| Variant            | Complexity | Description                                                | Strategy          |
-| ------------------ | ---------- | ---------------------------------------------------------- | ----------------- |
-| `Admonition`       | Min+       | Do not generate `Admonition` nodes in block content.       | -                 |
-|                    | Low+       | Generate `Admonition` nodes in block content.              | Default for level |
-| `AppendixBreak`    | Min+       | Do not generate `AppendixBreak` nodes in block content.    | -                 |
-| `AudioObject`      | Min+       | Do not generate `AudioObject` nodes in block content.      | -                 |
-| `CallBlock`        | Min+       | Do not generate `CallBlock` nodes in block content.        | -                 |
-|                    | Low+       | Generate `CallBlock` nodes in block content.               | Default for level |
-| `Chat`             | Min+       | Do not generate `Chat` nodes in block content.             | -                 |
-| `ChatMessage`      | Min+       | Do not generate `ChatMessage` nodes in block content.      | -                 |
-| `ChatMessageGroup` | Min+       | Do not generate `ChatMessageGroup` nodes in block content. | -                 |
-| `Claim`            | Min+       | Do not generate `Claim` nodes in block content.            | -                 |
-|                    | Low+       | Generate `Claim` nodes in block content.                   | Default for level |
-| `CodeChunk`        | Min+       | Do not generate `CodeChunk` nodes in block content.        | -                 |
-|                    | Low+       | Generate `CodeChunk` nodes in block content.               | Default for level |
-| `Datatable`        | Min+       | Do not generate `Datatable` nodes in block content.        | -                 |
-| `Excerpt`          | Min+       | Do not generate `Excerpt` nodes in block content.          | -                 |
-| `Evidence`         | Min+       | Do not generate `Evidence` nodes in block content.         | -                 |
-|                    | Low+       | Generate `Evidence` nodes in block content.                | Default for level |
-| `Figure`           | Min+       | Do not generate `Figure` nodes in block content.           | -                 |
-|                    | Low+       | Generate `Figure` nodes in block content.                  | Default for level |
-| `File`             | Min+       | Do not generate `File` nodes in block content.             | -                 |
-| `ForBlock`         | Min+       | Do not generate `ForBlock` nodes in block content.         | -                 |
-|                    | Low+       | Generate `ForBlock` nodes in block content.                | Default for level |
-| `Form`             | Min+       | Do not generate `Form` nodes in block content.             | -                 |
-| `IfBlock`          | Min+       | Do not generate `IfBlock` nodes in block content.          | -                 |
-|                    | Low+       | Generate `IfBlock` nodes in block content.                 | Default for level |
-| `ImageObject`      | Min+       | Do not generate `ImageObject` nodes in block content.      | -                 |
-| `IncludeBlock`     | Min+       | Do not generate `IncludeBlock` nodes in block content.     | -                 |
-|                    | Low+       | Generate `IncludeBlock` nodes in block content.            | Default for level |
-| `InlinesBlock`     | Min+       | Do not generate `InlinesBlock` nodes in block content.     | -                 |
-| `InstructionBlock` | Min+       | Do not generate `InstructionBlock` nodes in block content. | -                 |
-| `Island`           | Min+       | Do not generate `Island` nodes in block content.           | -                 |
-| `Page`             | Min+       | Do not generate `Page` nodes in block content.             | -                 |
-| `PromptBlock`      | Min+       | Do not generate `PromptBlock` nodes in block content.      | -                 |
-| `Protocol`         | Min+       | Do not generate `Protocol` nodes in block content.         | -                 |
-|                    | Low+       | Generate `Protocol` nodes in block content.                | Default for level |
-| `Question`         | Min+       | Do not generate `Question` nodes in block content.         | -                 |
-|                    | Low+       | Generate `Question` nodes in block content.                | Default for level |
-| `Request`          | Min+       | Do not generate `Request` nodes in block content.          | -                 |
-|                    | Low+       | Generate `Request` nodes in block content.                 | Default for level |
-| `Section`          | Min+       | Do not generate `Section` nodes in block content.          | -                 |
-|                    | Low+       | Generate `Section` nodes in block content.                 | Default for level |
-| `SuggestionBlock`  | Min+       | Do not generate `SuggestionBlock` nodes in block content.  | -                 |
-| `Supplement`       | Min+       | Do not generate `Supplement` nodes in block content.       | -                 |
-| `VideoObject`      | Min+       | Do not generate `VideoObject` nodes in block content.      | -                 |
-| `Walkthrough`      | Min+       | Do not generate `Walkthrough` nodes in block content.      | -                 |
+| Variant           | Complexity | Description                                               | Strategy          |
+| ----------------- | ---------- | --------------------------------------------------------- | ----------------- |
+| `Admonition`      | Min+       | Do not generate `Admonition` nodes in block content.      | -                 |
+|                   | Low+       | Generate `Admonition` nodes in block content.             | Default for level |
+| `AppendixBreak`   | Min+       | Do not generate `AppendixBreak` nodes in block content.   | -                 |
+| `AudioObject`     | Min+       | Do not generate `AudioObject` nodes in block content.     | -                 |
+| `CallBlock`       | Min+       | Do not generate `CallBlock` nodes in block content.       | -                 |
+|                   | Low+       | Generate `CallBlock` nodes in block content.              | Default for level |
+| `Claim`           | Min+       | Do not generate `Claim` nodes in block content.           | -                 |
+|                   | Low+       | Generate `Claim` nodes in block content.                  | Default for level |
+| `CodeChunk`       | Min+       | Do not generate `CodeChunk` nodes in block content.       | -                 |
+|                   | Low+       | Generate `CodeChunk` nodes in block content.              | Default for level |
+| `Datatable`       | Min+       | Do not generate `Datatable` nodes in block content.       | -                 |
+| `Excerpt`         | Min+       | Do not generate `Excerpt` nodes in block content.         | -                 |
+| `Evidence`        | Min+       | Do not generate `Evidence` nodes in block content.        | -                 |
+|                   | Low+       | Generate `Evidence` nodes in block content.               | Default for level |
+| `Figure`          | Min+       | Do not generate `Figure` nodes in block content.          | -                 |
+|                   | Low+       | Generate `Figure` nodes in block content.                 | Default for level |
+| `File`            | Min+       | Do not generate `File` nodes in block content.            | -                 |
+| `ForBlock`        | Min+       | Do not generate `ForBlock` nodes in block content.        | -                 |
+|                   | Low+       | Generate `ForBlock` nodes in block content.               | Default for level |
+| `Form`            | Min+       | Do not generate `Form` nodes in block content.            | -                 |
+| `IfBlock`         | Min+       | Do not generate `IfBlock` nodes in block content.         | -                 |
+|                   | Low+       | Generate `IfBlock` nodes in block content.                | Default for level |
+| `ImageObject`     | Min+       | Do not generate `ImageObject` nodes in block content.     | -                 |
+| `IncludeBlock`    | Min+       | Do not generate `IncludeBlock` nodes in block content.    | -                 |
+|                   | Low+       | Generate `IncludeBlock` nodes in block content.           | Default for level |
+| `InlinesBlock`    | Min+       | Do not generate `InlinesBlock` nodes in block content.    | -                 |
+| `Island`          | Min+       | Do not generate `Island` nodes in block content.          | -                 |
+| `Page`            | Min+       | Do not generate `Page` nodes in block content.            | -                 |
+| `Protocol`        | Min+       | Do not generate `Protocol` nodes in block content.        | -                 |
+|                   | Low+       | Generate `Protocol` nodes in block content.               | Default for level |
+| `Question`        | Min+       | Do not generate `Question` nodes in block content.        | -                 |
+|                   | Low+       | Generate `Question` nodes in block content.               | Default for level |
+| `Request`         | Min+       | Do not generate `Request` nodes in block content.         | -                 |
+|                   | Low+       | Generate `Request` nodes in block content.                | Default for level |
+| `Section`         | Min+       | Do not generate `Section` nodes in block content.         | -                 |
+|                   | Low+       | Generate `Section` nodes in block content.                | Default for level |
+| `SuggestionBlock` | Min+       | Do not generate `SuggestionBlock` nodes in block content. | -                 |
+| `Supplement`      | Min+       | Do not generate `Supplement` nodes in block content.      | -                 |
+| `VideoObject`     | Min+       | Do not generate `VideoObject` nodes in block content.     | -                 |
+| `Walkthrough`     | Min+       | Do not generate `Walkthrough` nodes in block content.     | -                 |
 
 See the `proptest` [book](https://proptest-rs.github.io/proptest/) and Stencila Schema's [`proptest.rs`](https://github.com/stencila/stencila/blob/main/rust/schema/src/proptests.rs) module for details on the proptest generation strategies listed.
 

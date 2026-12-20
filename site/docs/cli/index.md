@@ -8,7 +8,7 @@ CLI subcommands and global options
 # Usage
 
 ```sh
-stencila [OPTIONS] [COMMAND]
+stencila [OPTIONS] <COMMAND>
 ```
 
 # Examples
@@ -65,20 +65,12 @@ stencila open document.md
 | [`publish`](publish/index.md)         | Publish one or more documents                                        |
 | [`demo`](demo.md)                     | Run a terminal demonstration from a document                         |
 | [`outputs`](outputs/index.md)         | Manage workspace outputs                                             |
-| [`db`](db/index.md)                   | Manage the workspace database                                        |
-| [`workflows`](workflows/index.md)     | Manage workflow definitions                                          |
-| [`agents`](agents/index.md)           | Manage agent definitions                                             |
-| [`skills`](skills/index.md)           | Manage agent skills                                                  |
-| [`models`](models/index.md)           | Manage and interact with generative AI models                        |
 | [`kernels`](kernels/index.md)         | Manage execution kernels                                             |
 | [`linters`](linters/index.md)         | Manage linters                                                       |
 | [`formats`](formats/index.md)         | List and inspect supported formats                                   |
 | [`themes`](themes/index.md)           | Manage themes                                                        |
-| [`prompts`](prompts/index.md)         | Manage prompts                                                       |
-| [`mcp`](mcp/index.md)                 | Manage MCP (Model Context Protocol) servers                          |
 | [`tools`](tools/index.md)             | Manage tools and environments used by Stencila                       |
 | [`secrets`](secrets/index.md)         | Manage secrets                                                       |
-| [`auth`](auth/index.md)               | Manage OAuth authentication for AI model providers                   |
 | [`credentials`](credentials/index.md) | Manage and inspect Stencila C2PA Content Credentials                 |
 | [`serve`](serve.md)                   | Run the HTTP/Websocket server                                        |
 | [`snap`](snap.md)                     | Capture screenshots and measurements of documents served by Stencila |

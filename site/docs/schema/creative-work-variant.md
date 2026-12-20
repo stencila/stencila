@@ -7,10 +7,8 @@ description: Union type for all types that are descended from `CreativeWork`
 
 The `CreativeWorkVariant` type has these members:
 
-- [`Agent`](./agent.md)
 - [`Article`](./article.md)
 - [`AudioObject`](./audio-object.md)
-- [`Chat`](./chat.md)
 - [`Claim`](./claim.md)
 - [`Collection`](./collection.md)
 - [`Comment`](./comment.md)
@@ -22,19 +20,16 @@ The `CreativeWorkVariant` type has these members:
 - [`ImageObject`](./image-object.md)
 - [`MediaObject`](./media-object.md)
 - [`Periodical`](./periodical.md)
-- [`Prompt`](./prompt.md)
 - [`Protocol`](./protocol.md)
 - [`PublicationIssue`](./publication-issue.md)
 - [`PublicationVolume`](./publication-volume.md)
 - [`Question`](./question.md)
 - [`Request`](./request.md)
 - [`Review`](./review.md)
-- [`Skill`](./skill.md)
 - [`SoftwareApplication`](./software-application.md)
 - [`SoftwareSourceCode`](./software-source-code.md)
 - [`Table`](./table.md)
 - [`VideoObject`](./video-object.md)
-- [`Workflow`](./workflow.md)
 
 # Bindings
 
