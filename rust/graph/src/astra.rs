@@ -2722,7 +2722,6 @@ fn project_input(
         let analysis_ref_id = LocalGraphId::astra_analysis_ref(root_key, &scope, &input.id);
         let mut work = CreativeWork::new();
         work.id = Some(analysis_ref_id.clone());
-        work.work_type = Some(CreativeWorkType::Workflow);
         work.options.name = input.label.clone().or_else(|| Some(input.id.clone()));
         work.options.description = input.description.clone();
         if has_non_local_uri_scheme(ref_value) {

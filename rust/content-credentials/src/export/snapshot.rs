@@ -112,10 +112,7 @@ fn is_executable_node(node: &Node) -> bool {
             | Node::IfBlock(_)
             | Node::IfBlockClause(_)
             | Node::IncludeBlock(_)
-            | Node::InstructionBlock(_)
-            | Node::InstructionInline(_)
             | Node::Parameter(_)
-            | Node::PromptBlock(_)
     )
 }
 

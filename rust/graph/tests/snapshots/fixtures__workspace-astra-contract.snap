@@ -10,7 +10,6 @@ nodes:
     node:
       type: CreativeWork
       id: "astra-analysis-ref:astra.yaml:root:prior_analysis"
-      workType: Workflow
       name: prior_analysis
       url: "https://example.org/analyses/prior"
       version: "1.2"

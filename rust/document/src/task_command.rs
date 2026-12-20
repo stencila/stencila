@@ -7,8 +7,7 @@ use tokio::task::JoinHandle;
 use stencila_codecs::DecodeOptions;
 use stencila_node_execute::{ExecuteOptions, compile, execute, interrupt};
 use stencila_schema::{
-    Block, Inline, Node, NodePath, NodeProperty, Patch, PatchNode, PatchOp,
-    transforms::blocks_to_inlines,
+    Article, Node, NodePath, Patch, PatchNode, PatchOp, transforms::blocks_to_inlines,
 };
 
 use crate::{

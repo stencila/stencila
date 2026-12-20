@@ -127,10 +127,8 @@ impl SourceMetadata {
         }
 
         options_variants!(
-            Agent,
             Article,
             AudioObject,
-            Chat,
             Claim,
             Collection,
             Comment,
@@ -141,15 +139,12 @@ impl SourceMetadata {
             ImageObject,
             MediaObject,
             Periodical,
-            Prompt,
             PublicationIssue,
             PublicationVolume,
             Review,
-            Skill,
             SoftwareApplication,
             Table,
             VideoObject,
-            Workflow,
         )
     }
 
