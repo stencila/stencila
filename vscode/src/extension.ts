@@ -11,12 +11,10 @@ import { registerDocumentCommands } from './commands'
 import { registerDocumentsView } from './documents'
 import { event, registerEventing } from './events'
 import { registerKernelsView } from './kernels'
-import { registerModelsView } from './models'
 import {
   registerNodeInfoNotifications,
   registerStatusNotifications,
 } from './notifications'
-import { registerPromptsView } from './prompts'
 import { getPythonEnvVars, registerPythonExtensionListener } from './python'
 import { collectSecrets, registerSecretsCommands } from './secrets'
 import { registerStencilaShell } from './shell'
@@ -84,8 +82,6 @@ export async function activate(context: vscode.ExtensionContext) {
 
   // Initialize lists to avoid waiting on first render of sidebars and webviews
   await vscode.commands.executeCommand('stencila.kernels.refresh')
-  await vscode.commands.executeCommand('stencila.prompts.refresh')
-  await vscode.commands.executeCommand('stencila.models.refresh')
 }
 
 /**
@@ -186,8 +182,6 @@ async function startServer(context: vscode.ExtensionContext) {
     views = [
       registerDocumentsView(context, client),
       registerKernelsView(context, client),
-      registerPromptsView(context, client),
-      registerModelsView(context, client),
     ]
   }
 }

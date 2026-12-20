@@ -227,135 +227,11 @@
         "icon": "$(new-file)"
       },
       {
-        "command": "stencila.new-chat",
-        "category": "Create",
-        "title": "New Stencila AI Chat",
-        "shortTitle": "Chat",
-        "icon": "$(comment-discussion)"
-      },
-      {
-        "command": "stencila.new-prompt",
-        "category": "Create",
-        "title": "New Stencila AI Prompt",
-        "shortTitle": "Prompt",
-        "icon": "$(comment)"
-      },
-      {
         "command": "stencila.view-doc",
         "category": "Stencila",
         "title": "Preview document",
         "shortTitle": "Preview doc",
         "icon": "$(preview)"
-      },
-      {
-        "command": "stencila.chat-doc",
-        "category": "Stencila",
-        "title": "Chat about document",
-        "shortTitle": "Document chat",
-        "icon": "$(comment-discussion)"
-      },
-      {
-        "command": "stencila.insert-chat.create",
-        "category": "Stencila",
-        "title": "Chat to create"
-      },
-      {
-        "command": "stencila.insert-chat.create.code-chunk",
-        "category": "Stencila",
-        "title": "Code Chunk"
-      },
-      {
-        "command": "stencila.insert-chat.create.figure-code",
-        "category": "Stencila",
-        "title": "Figure > Code based"
-      },
-      {
-        "command": "stencila.insert-chat.create.figure-flowchart",
-        "category": "Stencila",
-        "title": "Figure > Mermaid Flowchart"
-      },
-      {
-        "command": "stencila.insert-chat.create.figure-mermaid",
-        "category": "Stencila",
-        "title": "Figure > Mermaid"
-      },
-      {
-        "command": "stencila.insert-chat.create.figure-svg",
-        "category": "Stencila",
-        "title": "Figure > SVG"
-      },
-      {
-        "command": "stencila.insert-chat.create.figure-timeline",
-        "category": "Stencila",
-        "title": "Figure > Mermaid Timeline"
-      },
-      {
-        "command": "stencila.insert-chat.create.list-ordered",
-        "category": "Stencila",
-        "title": "List > Ordered"
-      },
-      {
-        "command": "stencila.insert-chat.create.list-unordered",
-        "category": "Stencila",
-        "title": "List > Unordered"
-      },
-      {
-        "command": "stencila.insert-chat.create.math-block",
-        "category": "Stencila",
-        "title": "Math"
-      },
-      {
-        "command": "stencila.insert-chat.create.paragraph",
-        "category": "Stencila",
-        "title": "Paragraph"
-      },
-      {
-        "command": "stencila.insert-chat.create.quote-block",
-        "category": "Stencila",
-        "title": "Quote"
-      },
-      {
-        "command": "stencila.insert-chat.create.table-code",
-        "category": "Stencila",
-        "title": "Table > Code based"
-      },
-      {
-        "command": "stencila.insert-chat.create.table-empty",
-        "category": "Stencila",
-        "title": "Table > Empty"
-      },
-      {
-        "command": "stencila.insert-chat.create.table-filled",
-        "category": "Stencila",
-        "title": "Table > Filled"
-      },
-      {
-        "command": "stencila.insert-chat.edit",
-        "category": "Stencila",
-        "title": "Chat to edit selection"
-      },
-      {
-        "command": "stencila.insert-chat.fix",
-        "category": "Stencila",
-        "title": "Chat to fix selection"
-      },
-      {
-        "command": "stencila.insert-command-create",
-        "category": "Stencila",
-        "title": "Command to create",
-        "icon": "$(sparkle)"
-      },
-      {
-        "command": "stencila.insert-command-edit",
-        "category": "Stencila",
-        "title": "Command to edit",
-        "icon": "$(pencil)"
-      },
-      {
-        "command": "stencila.insert-command-fix",
-        "category": "Stencila",
-        "title": "Command to fix",
-        "icon": "$(wrench)"
       },
       {
         "command": "stencila.invoke.run-curr",
@@ -391,13 +267,6 @@
         "title": "Run all code in document",
         "shortTitle": "Run code",
         "icon": "$(zap)"
-      },
-      {
-        "command": "stencila.invoke.run-instruct",
-        "category": "Stencila",
-        "title": "Run all commands in document",
-        "shortTitle": "Run instructions",
-        "icon": "$(sparkle)"
       },
       {
         "command": "stencila.invoke.cancel-curr",
@@ -439,27 +308,6 @@
         "title": "Go to next suggestion",
         "shortTitle": "Next suggestion",
         "icon": "$(arrow-right)"
-      },
-      {
-        "command": "stencila.invoke.retry-node",
-        "category": "Stencila",
-        "title": "Retry the command by creating a new suggestion",
-        "shortTitle": "Retry command",
-        "icon": "$(refresh)"
-      },
-      {
-        "command": "stencila.invoke.revise-node",
-        "category": "Stencila",
-        "title": "Revise the current suggestion based on feedback",
-        "shortTitle": "Revise suggestion",
-        "icon": "$(refresh)"
-      },
-      {
-        "command": "stencila.invoke.archive-node",
-        "category": "Stencila",
-        "title": "Accept current suggestion and archive command",
-        "shortTitle": "Accept suggestion",
-        "icon": "$(archive)"
       },
       {
         "command": "stencila.invoke.export-doc",
@@ -642,48 +490,6 @@
         "icon": "$(arrow-circle-right)"
       },
       {
-        "command": "stencila.prompts.picker",
-        "category": "Stencila",
-        "title": "Prompt pricker",
-        "shortTitle": "Find and use a prompt",
-        "icon": "$(filter)"
-      },
-      {
-        "command": "stencila.prompts.refresh",
-        "category": "Stencila",
-        "title": "Refresh prompts list",
-        "shortTitle": "Refresh prompts",
-        "icon": "$(refresh)"
-      },
-      {
-        "command": "stencila.prompts.open",
-        "category": "Stencila",
-        "title": "Open prompt in editor",
-        "shortTitle": "Open prompt",
-        "icon": "$(go-to-file)"
-      },
-      {
-        "command": "stencila.prompts.use",
-        "category": "Stencila",
-        "title": "Use prompt in document",
-        "shortTitle": "Use prompt",
-        "icon": "$(arrow-circle-right)"
-      },
-      {
-        "command": "stencila.models.refresh",
-        "category": "Stencila",
-        "title": "Refresh models list",
-        "shortTitle": "Refresh models",
-        "icon": "$(refresh)"
-      },
-      {
-        "command": "stencila.models.use",
-        "category": "Stencila",
-        "title": "Use model for current command",
-        "shortTitle": "Use model",
-        "icon": "$(arrow-circle-right)"
-      },
-      {
         "command": "stencila.secrets.set",
         "category": "Stencila",
         "title": "Set secret",
@@ -758,12 +564,6 @@
         "when": "editorTextFocus && editorLangId =~ /^(md|smd|qmd|myst|latex)$/"
       },
       {
-        "command": "stencila.chat-doc",
-        "key": "ctrl+shift+c",
-        "mac": "cmd+shift+c",
-        "when": "editorTextFocus && editorLangId =~ /^(md|smd|qmd|myst|latex)$/"
-      },
-      {
         "command": "stencila.invoke.export-doc",
         "key": "ctrl+shift+e",
         "mac": "cmd+shift+e",
@@ -804,48 +604,6 @@
         "key": "ctrl+alt+]",
         "mac": "cmd+alt+]",
         "when": "editorTextFocus && editorLangId =~ /^(md|smd|qmd|myst|latex)$/"
-      },
-      {
-        "command": "stencila.invoke.archive-node",
-        "key": "ctrl+alt+\\",
-        "mac": "cmd+alt+\\",
-        "when": "editorTextFocus && editorLangId =~ /^(md|smd|qmd|myst|latex)$/"
-      },
-      {
-        "command": "stencila.invoke.retry-node",
-        "key": "ctrl+r",
-        "mac": "cmd+r",
-        "when": "editorTextFocus && editorLangId =~ /^(md|smd|qmd|myst|latex)$/"
-      },
-      {
-        "command": "stencila.invoke.revise-node",
-        "key": "ctrl+shift+r",
-        "mac": "cmd+shift+r",
-        "when": "editorTextFocus && editorLangId =~ /^(md|smd|qmd|myst|latex)$/"
-      },
-      {
-        "command": "stencila.prompts.picker",
-        "key": "ctrl+alt+p",
-        "mac": "cmd+alt+p",
-        "when": "editorTextFocus && editorLangId =~ /^(md|smd|qmd|myst|latex)$/"
-      }
-    ],
-    "submenus": [
-      {
-        "id": "stencila.insert-chat.create-submenu",
-        "label": "Chat to create..."
-      },
-      {
-        "id": "stencila.insert-chat.create.figure-submenu",
-        "label": "Figure..."
-      },
-      {
-        "id": "stencila.insert-chat.create.list-submenu",
-        "label": "List..."
-      },
-      {
-        "id": "stencila.insert-chat.create.table-submenu",
-        "label": "Table..."
       }
     ],
     "menus": {
@@ -865,14 +623,6 @@
         {
           "command": "stencila.new-latex",
           "group": "Document"
-        },
-        {
-          "command": "stencila.new-chat",
-          "group": "AI"
-        },
-        {
-          "command": "stencila.new-prompt",
-          "group": "AI"
         }
       ],
       "commandPalette": [
@@ -892,17 +642,7 @@
           "command": "stencila.new-latex"
         },
         {
-          "command": "stencila.new-chat"
-        },
-        {
-          "command": "stencila.new-prompt"
-        },
-        {
           "command": "stencila.view-doc",
-          "when": "editorLangId =~ /^(md|smd|qmd|myst|latex)$/"
-        },
-        {
-          "command": "stencila.chat-doc",
           "when": "editorLangId =~ /^(md|smd|qmd|myst|latex)$/"
         },
         {
@@ -923,10 +663,6 @@
         },
         {
           "command": "stencila.invoke.run-code",
-          "when": "editorLangId =~ /^(md|smd|qmd|myst|latex)$/"
-        },
-        {
-          "command": "stencila.invoke.run-instruct",
           "when": "editorLangId =~ /^(md|smd|qmd|myst|latex)$/"
         },
         {
@@ -993,11 +729,6 @@
           "group": "000-Stencila@2"
         },
         {
-          "command": "stencila.chat-doc",
-          "when": "editorLangId =~ /^(md|smd|qmd|myst|latex)$/",
-          "group": "000-Stencila@3"
-        },
-        {
           "command": "stencila.invoke.export-doc",
           "when": "editorLangId =~ /^(md|smd|qmd|myst|latex)$/",
           "group": "000-Stencila@4"
@@ -1030,16 +761,6 @@
       ],
       "editor/context": [
         {
-          "submenu": "stencila.insert-chat.create-submenu",
-          "when": "editorLangId =~ /^(md|smd|qmd|myst|latex)$/",
-          "group": "000-Stencila@1"
-        },
-        {
-          "command": "stencila.insert-chat.edit",
-          "when": "editorLangId =~ /^(md|smd|qmd|myst|latex)$/",
-          "group": "000-Stencila@2"
-        },
-        {
           "command": "stencila.invoke.run-curr",
           "when": "editorLangId =~ /^(md|smd|qmd|myst|latex)$/",
           "group": "001-Stencila@1"
@@ -1053,65 +774,6 @@
           "command": "stencila.invoke.unlock-curr",
           "when": "editorLangId =~ /^(md|smd|qmd|myst|latex)$/",
           "group": "001-Stencila@3"
-        }
-      ],
-      "stencila.insert-chat.create-submenu": [
-        {
-          "command": "stencila.insert-chat.create.paragraph"
-        },
-        {
-          "submenu": "stencila.insert-chat.create.figure-submenu"
-        },
-        {
-          "submenu": "stencila.insert-chat.create.table-submenu"
-        },
-        {
-          "command": "stencila.insert-chat.create.code-chunk"
-        },
-        {
-          "command": "stencila.insert-chat.create.math-block"
-        },
-        {
-          "submenu": "stencila.insert-chat.create.list-submenu"
-        },
-        {
-          "command": "stencila.insert-chat.create.quote-block"
-        }
-      ],
-      "stencila.insert-chat.create.figure-submenu": [
-        {
-          "command": "stencila.insert-chat.create.figure-code"
-        },
-        {
-          "command": "stencila.insert-chat.create.figure-flowchart"
-        },
-        {
-          "command": "stencila.insert-chat.create.figure-timeline"
-        },
-        {
-          "command": "stencila.insert-chat.create.figure-mermaid"
-        },
-        {
-          "command": "stencila.insert-chat.create.figure-svg"
-        }
-      ],
-      "stencila.insert-chat.create.list-submenu": [
-        {
-          "command": "stencila.insert-chat.create.list-ordered"
-        },
-        {
-          "command": "stencila.insert-chat.create.list-unordered"
-        }
-      ],
-      "stencila.insert-chat.create.table-submenu": [
-        {
-          "command": "stencila.insert-chat.create.table-code"
-        },
-        {
-          "command": "stencila.insert-chat.create.table-empty"
-        },
-        {
-          "command": "stencila.insert-chat.create.table-filled"
         }
       ],
       "view/title": [
@@ -1128,21 +790,6 @@
         {
           "command": "stencila.documents.syncAllWatches",
           "when": "view == stencila-documents",
-          "group": "navigation"
-        },
-        {
-          "command": "stencila.prompts.picker",
-          "when": "view == stencila-prompts",
-          "group": "navigation"
-        },
-        {
-          "command": "stencila.prompts.refresh",
-          "when": "view == stencila-prompts",
-          "group": "navigation"
-        },
-        {
-          "command": "stencila.models.refresh",
-          "when": "view == stencila-models",
           "group": "navigation"
         },
         {
@@ -1245,26 +892,6 @@
         {
           "command": "stencila.kernels.use",
           "when": "view == stencila-kernels && viewItem == kernel",
-          "group": "inline"
-        },
-        {
-          "command": "stencila.prompts.open",
-          "when": "view == stencila-prompts && viewItem == prompt",
-          "group": "inline"
-        },
-        {
-          "command": "stencila.prompts.use",
-          "when": "view == stencila-prompts && viewItem == prompt",
-          "group": "inline"
-        },
-        {
-          "command": "stencila.cloud.signin",
-          "when": "view == stencila-models && viewItem == signin",
-          "group": "inline"
-        },
-        {
-          "command": "stencila.models.use",
-          "when": "view == stencila-models && viewItem == model",
           "group": "inline"
         }
       ]
@@ -1481,16 +1108,6 @@
         {
           "id": "stencila-documents",
           "name": "Documents"
-        },
-        {
-          "id": "stencila-prompts",
-          "name": "Prompts",
-          "visibility": "collapsed"
-        },
-        {
-          "id": "stencila-models",
-          "name": "Models",
-          "visibility": "collapsed"
         },
         {
           "id": "stencila-kernels",

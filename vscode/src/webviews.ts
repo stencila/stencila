@@ -216,17 +216,6 @@ export async function createNodeViewPanel(
     })
   }
 
-  if (nodeType.toLowerCase().includes('chat') || nodeId.startsWith('cht')) {
-    panel.onDidDispose(async () => {
-      await vscode.commands.executeCommand(
-        'stencila.delete-node',
-        documentUri.toString(),
-        'Chat',
-        nodeId
-      )
-    })
-  }
-
   return panel
 }
 
@@ -261,7 +250,6 @@ export async function initializeWebViewPanel(
   const uriString = uri.toString()
 
   // Set the icon of the panel
-  // TODO: use a different icon for articles, prompts and chats
   panel.iconPath = vscode.Uri.joinPath(
     context.extensionUri,
     'icons',
@@ -462,14 +450,10 @@ export async function initializeWebViewPanel(
   // This is necessary because the webview may not be ready to receive the message initially
   // and so the first messages may be ignored.
   const kernels = await vscode.commands.executeCommand('stencila.kernels.list')
-  const prompts = await vscode.commands.executeCommand('stencila.prompts.list')
-  const models = await vscode.commands.executeCommand('stencila.models.list')
   const sendSystemData = async () => {
     await panel.webview.postMessage({
       type: 'system-data',
       kernels,
-      prompts,
-      models,
     })
   }
   await sendSystemData()
