@@ -1,26 +1,8 @@
 //! Resolve, track, and describe Stencila document remotes.
 //!
-//! A remote is an external endpoint linked to a local document path that Stencila
-//! can push to, pull from, or both. In many cases that endpoint is a remote
-//! document hosted by another service and in another format, such as Google Docs
-//! or Microsoft 365. In other cases it is a document exchange or review surface,
-//! such as a GitHub pull request, where pushing a document can also produce or
-//! update review artifacts like comments and suggestions.
-//!
-//! In that sense, remotes play a similar role for documents that Git plays for
-//! source code and DVC plays for data: they connect a local document in the
-//! workspace to a corresponding remote representation or exchange endpoint in
-//! another system.
-//!
-//! This crate is the coordination layer for that model. It does not implement the
-//! service-specific push and pull logic itself; instead it:
-//!
-//! - identifies which remote service a URL belongs to using [`RemoteService`]
-//! - resolves which remotes apply to a local path
-//! - merges shared configuration with local tracking state into [`RemoteInfo`]
-//! - records pull and push timestamps for future status checks
-//! - calculates synchronization status for display in the CLI and LSP
-//! - manages optional watch metadata for cloud-automated synchronization
+//! A remote links an external endpoint to a local document path. The crate
+//! combines workspace configuration and local tracking history so existing
+//! remote entries remain readable after their hosted integrations are retired.
 //!
 //! # Shared configuration vs local state
 //!
@@ -48,28 +30,17 @@
 //! This crate is about document remotes. Stencila Sites are managed separately
 //! and are not part of this crate's main conceptual model.
 //!
-//! Not all remotes support the same capabilities:
-//!
-//! - some are bidirectional
-//! - some are pull-only
-//! - some are push-only
-//! - some support watch-based automation
-//!
-//! The important invariant is not symmetry, but that a remote is a stable
-//! external target associated with a local document path.
-//!
 //! # Key types and entry points
 //!
-//! - [`RemoteService`]: classification and capability dispatch for supported services
+//! - [`RemoteService`]: classification of retired remote endpoints
 //! - [`RemoteInfo`]: merged view of configured and tracked data for one remote
 //! - [`RemoteEntries`]: all tracked/configured remotes indexed by local path and URL
 //! - [`get_remotes_for_path`]: resolve remotes for one local path
 //! - [`get_all_remote_entries`]: enumerate all known remotes in a workspace
 //! - [`update_remote_timestamp`]: record successful pull/push activity
-//! - [`calculate_remote_statuses`]: compare local and remote state to derive status
 
 use std::{
-    collections::{BTreeMap, HashSet},
+    collections::BTreeMap,
     path::{Path, PathBuf},
 };
 
@@ -105,8 +76,7 @@ pub type RemoteEntries = BTreeMap<PathBuf, IndexMap<Url, RemoteInfo>>;
 /// - local tracking state from `.stencila/remotes.json`
 /// - optional watch metadata associated with the remote mapping
 ///
-/// It is the primary type used by the CLI and LSP when listing remotes,
-/// choosing targets, or calculating status.
+/// The CLI uses this type to list remote history.
 #[skip_serializing_none]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -204,92 +174,6 @@ pub enum WatchDirection {
     ToRemote,
 }
 
-/// Pull request mode used by watch automation.
-#[derive(
-    Debug,
-    Default,
-    Clone,
-    Copy,
-    PartialEq,
-    Eq,
-    Serialize,
-    Deserialize,
-    Display,
-    EnumString,
-    ValueEnum,
-)]
-#[serde(rename_all = "kebab-case")]
-#[strum(serialize_all = "kebab-case")]
-pub enum WatchPrMode {
-    /// Create pull requests as drafts.
-    #[default]
-    Draft,
-
-    /// Create pull requests ready for review.
-    Ready,
-}
-
-/// Create cloud watch automation for a remote and persist its watch ID.
-///
-/// This helper is shared by the push, pull, and watch commands. It creates the
-/// watch through Stencila Cloud and stores the returned watch ID in
-/// `stencila.toml` so the watch becomes part of the shared remote mapping.
-///
-/// Preconditions, such as validating that a file is eligible to participate in
-/// watch automation, are the responsibility of the caller.
-///
-/// # Arguments
-///
-/// * `path` - Path to the local file
-/// * `url` - The remote URL to watch
-/// * `direction` - Sync direction (bi, from-remote, to-remote)
-/// * `pr_mode` - PR mode (draft, ready)
-/// * `debounce_seconds` - Debounce time in seconds
-///
-/// # Returns
-///
-/// The watch ID on success
-pub async fn create_and_save_watch(
-    path: &Path,
-    url: &Url,
-    direction: Option<WatchDirection>,
-    pr_mode: Option<WatchPrMode>,
-    debounce_seconds: Option<u64>,
-) -> Result<String> {
-    if let Some(service) = RemoteService::from_url(url) {
-        service.ensure_supported()?;
-    }
-
-    // Get git file info (path relative to repo root)
-    let git_info = stencila_codec_utils::git_file_info(path)?;
-
-    // Ensure workspace exists
-    let (workspace_id, _) = stencila_cloud::ensure_workspace(path).await?;
-
-    // Get file path relative to repo
-    let file_path = git_info.path.unwrap_or_else(|| {
-        path.file_name()
-            .and_then(|n| n.to_str())
-            .unwrap_or("unknown")
-            .to_string()
-    });
-
-    // Create watch via Cloud API
-    let request = stencila_cloud::WatchRequest {
-        remote_url: url.to_string(),
-        file_path,
-        direction: direction.map(|d| d.to_string()),
-        pr_mode: pr_mode.map(|m| m.to_string()),
-        debounce_seconds,
-    };
-    let response = stencila_cloud::create_watch(&workspace_id, request).await?;
-
-    // Save watch ID to stencila.toml
-    stencila_config::config_update_remote_watch(path, url.as_ref(), Some(response.id.clone()))?;
-
-    Ok(response.id)
-}
-
 /// Synchronization status for a local-path/remote pair.
 ///
 /// The meaning of each status depends on the remote's capabilities. For example,
@@ -315,172 +199,6 @@ pub enum RemoteStatus {
 
     /// Local and remote appear synchronized within the configured tolerances.
     Synced,
-}
-
-/// Additional remote-side activity information for a local-path/remote pair.
-///
-/// This complements [`RemoteStatus`] for remotes where remote activity is useful
-/// to surface separately from push/pull synchronization semantics. It is
-/// especially useful for write-only review-oriented remotes such as GitHub pull
-/// requests, where the remote may have new review activity even though there is
-/// no pull workflow.
-#[derive(Debug, Default, Display, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum RemoteActivity {
-    /// Remote activity could not be determined.
-    #[default]
-    Unknown,
-
-    /// No remote activity is known since the last relevant sync point.
-    Unchanged,
-
-    /// The remote has changed since the last relevant sync point.
-    Changed,
-}
-
-/// Derived status information for one remote.
-#[derive(Debug, Default, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct RemoteStatusInfo {
-    /// The remote's last known modification or activity time, if available.
-    pub remote_modified_at: Option<u64>,
-
-    /// The derived synchronization status for this local-path/remote pair.
-    pub status: RemoteStatus,
-
-    /// Additional remote-side activity information, if available.
-    pub activity: Option<RemoteActivity>,
-}
-
-/// Tolerance in seconds for local file modification time comparisons
-pub const LOCAL_TOLERANCE_SECS: u64 = 5;
-
-/// Tolerance in seconds for remote modification time comparisons
-/// (accounts for cloud service processing delays)
-pub const REMOTE_TOLERANCE_SECS: u64 = 30;
-
-/// Calculate synchronization status for a set of remotes for one local path.
-///
-/// For each remote this function:
-///
-/// - fetches remote modification metadata in parallel where supported
-/// - compares remote and local modification times
-/// - uses recorded `pushed_at` and `pulled_at` timestamps as the last known sync point
-/// - applies tolerance windows to account for filesystem and service timing skew
-/// - adapts status interpretation for capability-limited remotes such as write-only ones
-///
-/// Returns a map from remote URL to [`RemoteStatusInfo`].
-pub async fn calculate_remote_statuses(
-    remotes: &IndexMap<Url, RemoteInfo>,
-    local_status: RemoteStatus,
-    local_modified_at: Option<u64>,
-) -> IndexMap<Url, RemoteStatusInfo> {
-    use futures::future::join_all;
-
-    if remotes.is_empty() {
-        return IndexMap::new();
-    }
-
-    // Create futures to fetch metadata for each remote
-    let futures = remotes.iter().map(|(url, remote)| async move {
-        let service = RemoteService::from_url(url);
-        let remote_modified_at = match service {
-            Some(service) if service.is_supported() => service.modified_at(url).await.ok(),
-            _ => None,
-        };
-
-        tracing::debug!("Remote {url} modified at {remote_modified_at:?}");
-
-        // Calculate status by comparing local/remote modified times with pushed_at/pulled_at
-        let status = if service.is_some_and(|service| !service.is_supported()) {
-            RemoteStatus::Unknown
-        } else if local_status == RemoteStatus::Deleted {
-            if remote_modified_at.is_some() {
-                RemoteStatus::Ahead
-            } else {
-                RemoteStatus::Unknown
-            }
-        } else {
-            match (
-                local_modified_at,
-                remote_modified_at,
-                remote.pushed_at,
-                remote.pulled_at,
-            ) {
-                (Some(local), Some(remote_mod), Some(pushed), Some(pulled)) => {
-                    // Use the most recent sync time (push or pull) as our reference point
-                    let last_synced = pushed.max(pulled);
-
-                    // Check if local or remote have changed since last sync
-                    let local_changed = local > last_synced.saturating_add(LOCAL_TOLERANCE_SECS);
-                    let remote_changed =
-                        remote_mod > last_synced.saturating_add(REMOTE_TOLERANCE_SECS);
-
-                    if local_changed && remote_changed {
-                        RemoteStatus::Diverged
-                    } else if local_changed {
-                        RemoteStatus::Behind
-                    } else if remote_changed {
-                        RemoteStatus::Ahead
-                    } else {
-                        RemoteStatus::Synced
-                    }
-                }
-                (Some(local), Some(remote_mod), Some(pushed), None) => {
-                    // Only pushed_at exists, use it as reference
-                    let local_changed = local > pushed.saturating_add(LOCAL_TOLERANCE_SECS);
-                    let remote_changed = remote_mod > pushed.saturating_add(REMOTE_TOLERANCE_SECS);
-
-                    if local_changed && remote_changed {
-                        RemoteStatus::Diverged
-                    } else if local_changed {
-                        RemoteStatus::Behind
-                    } else if remote_changed {
-                        RemoteStatus::Ahead
-                    } else {
-                        RemoteStatus::Synced
-                    }
-                }
-                (Some(local), Some(remote_mod), None, Some(pulled)) => {
-                    // Only pulled_at exists, use it as reference
-                    let local_changed = local > pulled.saturating_add(LOCAL_TOLERANCE_SECS);
-                    let remote_changed = remote_mod > pulled.saturating_add(REMOTE_TOLERANCE_SECS);
-
-                    if local_changed && remote_changed {
-                        RemoteStatus::Diverged
-                    } else if local_changed {
-                        RemoteStatus::Behind
-                    } else if remote_changed {
-                        RemoteStatus::Ahead
-                    } else {
-                        RemoteStatus::Synced
-                    }
-                }
-                (Some(local), Some(remote_mod), _, _) => {
-                    // Fallback: if we don't have pushed_at/pulled_at, just compare modified times
-                    if local > remote_mod.saturating_add(REMOTE_TOLERANCE_SECS) {
-                        RemoteStatus::Behind
-                    } else if remote_mod > local.saturating_add(REMOTE_TOLERANCE_SECS) {
-                        RemoteStatus::Ahead
-                    } else {
-                        RemoteStatus::Synced
-                    }
-                }
-                _ => RemoteStatus::Unknown,
-            }
-        };
-
-        (
-            url.clone(),
-            RemoteStatusInfo {
-                remote_modified_at,
-                status,
-                activity: None,
-            },
-        )
-    });
-
-    // Execute all futures in parallel and collect results into a IndexMap
-    join_all(futures).await.into_iter().collect()
 }
 
 /// Read remote tracking state from `.stencila/remotes.json`.
@@ -1087,70 +805,6 @@ pub async fn get_all_remote_entries(workspace_dir: &Path) -> Result<Option<Remot
     } else {
         Ok(Some(result))
     }
-}
-
-/// Update the persisted watch ID for a configured remote.
-///
-/// This modifies `stencila.toml`, not `.stencila/remotes.json`, because watch IDs
-/// are part of the shared remote mapping rather than local operational state.
-///
-/// # Arguments
-///
-/// * `path` - Path to a file in the workspace (used to locate stencila.toml)
-/// * `url` - The remote URL to update
-/// * `watch_id` - The watch ID to set, or None to remove watching
-pub async fn update_watch_id(path: &Path, url: &str, watch_id: Option<String>) -> Result<()> {
-    stencila_config::config_update_remote_watch(path, url, watch_id)?;
-    Ok(())
-}
-
-/// Remove persisted watch IDs that no longer exist in Stencila Cloud.
-///
-/// This reconciles locally configured watch IDs against a set of valid watch IDs
-/// returned by the cloud API. Any missing IDs are removed from `stencila.toml`.
-///
-/// Returns details of removed watches for display to the user.
-pub async fn remove_deleted_watches(
-    path: &Path,
-    valid_watch_ids: &HashSet<String>,
-) -> Result<Vec<(PathBuf, Url, String)>> {
-    let mut deleted_watches = Vec::new();
-
-    // Load the config to find remotes with watch IDs
-    let config = stencila_config::get()?;
-    let Some(remotes) = &config.remotes else {
-        return Ok(deleted_watches);
-    };
-
-    let workspace_dir = closest_workspace_dir(path, false).await?;
-
-    // Check each remote for watch IDs that need to be removed
-    for (path_key, value) in remotes {
-        for target in value.to_vec() {
-            if let Some(watch_id) = target.watch()
-                && !valid_watch_ids.contains(watch_id)
-                && let Some(url_str) = target.url()
-                && let Ok(url) = Url::parse(url_str)
-                && !RemoteService::from_url(&url).is_some_and(|service| !service.is_supported())
-            {
-                // Watch no longer exists, remove it from config
-                let remote_path = resolve_workspace_path(path_key, &workspace_dir);
-
-                // Remove the watch ID from the config
-                if stencila_config::config_update_remote_watch(
-                    &remote_path,
-                    url_str,
-                    None, // Remove watch ID
-                )
-                .is_ok()
-                {
-                    deleted_watches.push((remote_path, url, watch_id.to_string()));
-                }
-            }
-        }
-    }
-
-    Ok(deleted_watches)
 }
 
 #[cfg(test)]

@@ -110,11 +110,6 @@ The CLI provides helpers for editing configuration:
 - Edits preserve existing formatting and comments.
 - `stencila init` can generate a starting `stencila.toml` based on repository analysis.
 
-Some keys are managed by dedicated commands and should not be set directly. For example:
-
-- `workspace.id` is assigned when creating a workspace.
-- `site.domain` is set via `stencila site domain set` and requires domain validation.
-
 See [`stencila config`](../cli/config/index.md) and [`stencila init`](../cli/init.md) for full CLI usage.
 
 ```bash

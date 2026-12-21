@@ -1,9 +1,7 @@
-use std::{path::Path, str::FromStr};
+use std::str::FromStr;
 
-use eyre::{Report, bail, eyre};
+use eyre::{Report, eyre};
 use url::Url;
-
-use stencila_codec::{eyre::Result, stencila_format::Format};
 
 /// Remote services recognized in current and legacy configurations.
 ///
@@ -109,7 +107,32 @@ impl RemoteService {
                 matches!(url.host_str(), Some("github.com" | "www.github.com"))
                     && url.path().contains("/pull/")
             }
-            Self::StencilaEmail => stencila_cloud::email::matches_url(url),
+            Self::StencilaEmail => {
+                let legacy_host = std::env::var("STENCILA_API_URL")
+                    .ok()
+                    .and_then(|value| Url::parse(&value).ok());
+                let matches_host = url.host_str() == Some("api.stencila.cloud")
+                    || legacy_host
+                        .as_ref()
+                        .is_some_and(|host| host.host_str() == url.host_str());
+                matches_host
+                    && url.path_segments().is_some_and(|segments| {
+                        let segments: Vec<_> = segments.collect();
+                        matches!(
+                            segments.as_slice(),
+                            [
+                                "v1",
+                                "workspaces",
+                                _,
+                                "watches",
+                                _,
+                                "email",
+                                "attachments",
+                                ..
+                            ] | ["v1", "watches", _, "email", "attachments", ..]
+                        )
+                    })
+            }
         }
     }
 
@@ -127,42 +150,8 @@ impl RemoteService {
         .copied()
     }
 
-    /// Whether this service can still be accessed by this CLI.
-    pub fn is_supported(&self) -> bool {
-        matches!(self, Self::StencilaEmail)
-    }
-
-    /// Reject retired services before any network or filesystem operations.
-    pub fn ensure_supported(&self) -> Result<()> {
-        if !self.is_supported() {
-            bail!("Unsupported remote service: {}", self.display_name_plural());
-        }
-        Ok(())
-    }
-
-    /// The interchange format used to pull from the supported service.
-    pub fn pull_format(&self) -> Format {
-        Format::Docx
-    }
-
-    /// Pull a document from a remote service.
-    pub async fn pull(&self, url: &Url, dest: &Path, target_path: Option<&Path>) -> Result<()> {
-        self.ensure_supported()?;
-        stencila_cloud::email::pull(url, dest, target_path, None).await
-    }
-
-    /// Get the remote modification time as a Unix timestamp.
-    pub async fn modified_at(&self, url: &Url) -> Result<u64> {
-        self.ensure_supported()?;
-        stencila_cloud::email::modified_at(url).await
-    }
-
-    /// Pull all documents using the remote's embedded local paths.
-    pub async fn pull_all(
-        &self,
-        url: &Url,
-    ) -> Result<Option<Vec<(std::path::PathBuf, tempfile::NamedTempFile)>>> {
-        self.ensure_supported()?;
-        stencila_cloud::email::pull_all(url, None).await.map(Some)
+    /// Reject retired document services before performing an operation.
+    pub fn unsupported(&self) -> Report {
+        eyre!("Unsupported remote service: {}", self.display_name_plural())
     }
 }

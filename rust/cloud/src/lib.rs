@@ -11,16 +11,13 @@ use serde::{Deserialize, de::DeserializeOwned};
 use stencila_version::STENCILA_USER_AGENT;
 
 pub mod assets;
-pub mod email;
 mod github;
 mod google;
 pub mod links;
 mod microsoft;
 pub mod mirror;
-pub mod outputs;
 pub mod sites;
 mod tokens;
-mod watch;
 pub mod workspace;
 
 pub use github::get_repo_token;
@@ -37,7 +34,6 @@ pub use microsoft::{
     get_token_once_with_client as microsoft_get_token_once_with_client,
     picker_url as microsoft_picker_url,
 };
-pub use watch::*;
 pub use workspace::{
     WorkspaceResponse, create_or_get_workspace, create_or_get_workspace_with_client,
     ensure_workspace, ensure_workspace_with_client, get_workspace, get_workspace_with_client,

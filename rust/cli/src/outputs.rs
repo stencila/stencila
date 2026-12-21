@@ -1,7 +1,6 @@
 //! CLI commands for managing workspace outputs
 //!
-//! This module provides commands to list configured outputs and push them
-//! to Stencila Cloud workspace outputs.
+//! List, configure, and build workspace outputs locally.
 
 use std::{
     collections::{HashMap, HashSet},
@@ -21,7 +20,6 @@ use stencila_cli_utils::{
     message,
     tabulated::{Cell, CellAlignment, Color, Tabulated},
 };
-use stencila_cloud::{ensure_workspace, outputs::UploadResult};
 use stencila_codec_utils::{GitRef, get_current_ref};
 use stencila_codecs::{DecodeOptions, EncodeOptions};
 use stencila_config::{
@@ -54,17 +52,17 @@ pub static CLI_AFTER_LONG_HELP: &str = cstr!(
   <dim># Remove an output</dim>
   <b>stencila outputs remove report.pdf</>
 
-  <dim># Push all outputs to cloud</dim>
-  <b>stencila outputs push</>
+  <dim># Build all outputs locally</dim>
+  <b>stencila outputs build</>
 
-  <dim># Push specific outputs</dim>
-  <b>stencila outputs push \"report.pdf\" \"data/*.csv\"</>
+  <dim># Build specific outputs</dim>
+  <b>stencila outputs build \"report.pdf\" \"data/*.csv\"</>
 
-  <dim># Dry run (process but don't upload)</dim>
-  <b>stencila outputs push --dry-run</>
+  <dim># Dry run (process in a temporary directory)</dim>
+  <b>stencila outputs build --dry-run</>
 
-  <dim># Force push (ignore refs filter)</dim>
-  <b>stencila outputs push --force</>
+  <dim># Ignore the refs filter</dim>
+  <b>stencila outputs build --force</>
 "
 );
 
@@ -73,7 +71,7 @@ enum Command {
     List(List),
     Add(Add),
     Remove(Remove),
-    Push(Push),
+    Build(Build),
 }
 
 impl Cli {
@@ -84,7 +82,7 @@ impl Cli {
             Command::List(list) => list.run().await,
             Command::Add(add) => add.run().await,
             Command::Remove(remove) => remove.run().await,
-            Command::Push(push) => push.run().await,
+            Command::Build(build) => build.run().await,
         }
     }
 }
@@ -392,40 +390,44 @@ impl Remove {
     }
 }
 
-/// Push outputs to Stencila Cloud
+/// Build configured outputs locally
 #[derive(Debug, Args)]
-#[command(after_long_help = PUSH_AFTER_LONG_HELP)]
-pub struct Push {
-    /// Specific outputs to push (all if empty)
+#[command(after_long_help = BUILD_AFTER_LONG_HELP)]
+pub struct Build {
+    /// Specific outputs to build (all if empty)
     ///
     /// Supports glob patterns for matching multiple outputs.
-    pub outputs: Vec<String>,
+    outputs: Vec<String>,
 
-    /// Force push (ignore refs filter and re-upload unchanged files)
+    /// Ignore the refs filter
     #[arg(long, short)]
-    pub force: bool,
+    force: bool,
 
-    /// Dry run - process but don't upload
+    /// Process in a temporary directory instead of writing to the destination
     #[arg(long)]
-    pub dry_run: bool,
+    dry_run: bool,
+
+    /// Directory in which to write the built outputs
+    #[arg(long, default_value = "dist")]
+    dir: PathBuf,
 }
 
-pub static PUSH_AFTER_LONG_HELP: &str = cstr!(
+pub static BUILD_AFTER_LONG_HELP: &str = cstr!(
     "<bold><b>Examples</b></bold>
-  <dim># Push all outputs</dim>
-  <b>stencila outputs push</>
+  <dim># Build all outputs</dim>
+  <b>stencila outputs build</>
 
-  <dim># Push specific outputs</dim>
-  <b>stencila outputs push \"report.pdf\"</>
+  <dim># Build specific outputs</dim>
+  <b>stencila outputs build \"report.pdf\"</>
 
-  <dim># Push outputs matching a pattern</dim>
-  <b>stencila outputs push \"*.pdf\"</>
+  <dim># Build outputs matching a pattern</dim>
+  <b>stencila outputs build \"*.pdf\"</>
 
-  <dim># Dry run to preview what would be uploaded</dim>
-  <b>stencila outputs push --dry-run</>
+  <dim># Dry run to verify that outputs build</dim>
+  <b>stencila outputs build --dry-run</>
 
-  <dim># Force push, ignoring refs filter</dim>
-  <b>stencila outputs push --force</>
+  <dim># Ignore the refs filter</dim>
+  <b>stencila outputs build --force</>
 "
 );
 
@@ -433,11 +435,11 @@ pub static PUSH_AFTER_LONG_HELP: &str = cstr!(
 struct ResolvedSource {
     /// Absolute path to source file
     source_path: PathBuf,
-    /// Mapped output key (for upload)
+    /// Mapped path relative to the output directory
     output_path: String,
 }
 
-impl Push {
+impl Build {
     pub async fn run(self) -> Result<()> {
         let workspace_dir = current_dir()?;
 
@@ -484,22 +486,10 @@ impl Push {
             return Ok(());
         }
 
-        // Get workspace ID (ensures authenticated) - only needed for actual uploads
-        let workspace_id = if self.dry_run {
-            String::new() // Not used in dry-run mode
-        } else {
-            let (id, _) = ensure_workspace(&workspace_dir).await?;
-            id
-        };
-
-        // Create temp directory for processed files
-        let temp_dir = TempDir::new()?;
-
-        // Process each output
-        let mut uploaded = 0;
-        let mut pending = 0;
-        let mut skipped = 0;
+        let temp_dir = self.dry_run.then(TempDir::new).transpose()?;
+        let output_dir = temp_dir.as_ref().map_or(self.dir.as_path(), TempDir::path);
         let mut processed = 0;
+        let mut skipped = 0;
 
         for (key, target) in &outputs {
             // Extract config from target
@@ -526,7 +516,7 @@ impl Push {
             // Expand spreads (handles {arg} placeholders and grid/zip modes)
             let runs = expand_spreads(key, output_config, &git_ref)?;
 
-            // Process and upload each combination of source × run
+            // Process each combination of source × run
             for run in &runs {
                 for resolved in &sources {
                     // Compose final output path
@@ -538,72 +528,25 @@ impl Push {
                         apply_template(key, run)?
                     };
 
-                    // Process the output
-                    let temp_file = process_output(
+                    let built_path = process_output(
                         &resolved.source_path,
                         &final_output_key,
                         command,
                         &run.values,
-                        &temp_dir,
+                        output_dir,
                     )
                     .await?;
                     processed += 1;
-
                     if self.dry_run {
-                        message!("📝 Would upload `{}`", final_output_key);
+                        message!("📝 Built `{}` in a temporary directory", final_output_key);
                     } else {
-                        // Determine content type from the output path
-                        let content_type =
-                            Format::from_path(Path::new(&final_output_key)).media_type();
-
-                        // Upload to cloud
-                        let result = stencila_cloud::outputs::upload_output(
-                            &workspace_id,
-                            git_ref.ref_type(),
-                            git_ref.ref_name(),
-                            &final_output_key,
-                            &temp_file,
-                            &content_type,
-                        )
-                        .await?;
-
-                        match result {
-                            UploadResult::Uploaded => {
-                                message!("✅ Uploaded `{}`", final_output_key);
-                                uploaded += 1;
-                            }
-                            UploadResult::ApprovalRequired => {
-                                message!("⏳ Pending approval `{}`", final_output_key);
-                                pending += 1;
-                            }
-                            UploadResult::Skipped => {
-                                message!("⏭️  Unchanged `{}`", final_output_key);
-                                skipped += 1;
-                            }
-                        }
+                        message!("✅ Built `{}`", built_path.display());
                     }
                 }
             }
         }
 
-        if self.dry_run {
-            message!(
-                "📋 Dry run complete. {} outputs would be processed.",
-                processed
-            );
-        } else {
-            message!(
-                "✅ Done. {} uploaded, {} uploaded and pending approval, {} unchanged.",
-                uploaded,
-                pending,
-                skipped
-            );
-            message!(
-                "🔗 Outputs available at: https://{}.stencila.build",
-                workspace_id
-            );
-        }
-
+        message!("Built {processed} output(s), skipped {skipped}.");
         Ok(())
     }
 }
@@ -684,7 +627,7 @@ fn map_source_to_output(
     // Replace * in key template with stem
     let output_path = key_template.replacen('*', &stem, 1);
 
-    Ok(output_path)
+    Ok(())
 }
 
 /// Resolve sources for an output target
@@ -892,13 +835,13 @@ fn auto_detect_command(source: &Path, output_path: &str) -> OutputCommand {
     }
 }
 
-/// Process a single output and return path to the processed file
+/// Process a single output into the output directory
 async fn process_output(
     source: &Path,
     output_key: &str,
     command: Option<OutputCommand>,
     arguments: &IndexMap<String, String>,
-    temp_dir: &TempDir,
+    output_dir: &Path,
 ) -> Result<PathBuf> {
     // Auto-detect command if not specified
     let command = command.unwrap_or_else(|| auto_detect_command(source, output_key));
@@ -906,15 +849,25 @@ async fn process_output(
     // Determine output format from key extension
     let output_format = format_from_path(output_key)?;
 
-    // Create temp output path preserving full directory structure
-    let normalized_key = output_key
-        .replace('\\', "/")
-        .trim_start_matches('/')
-        .to_string();
-    let temp_output = temp_dir.path().join(&normalized_key);
+    let normalized_key = output_key.replace('\\', "/");
+    let relative_path = Path::new(normalized_key.trim_start_matches('/'));
+    if relative_path.as_os_str().is_empty()
+        || !relative_path
+            .components()
+            .all(|component| matches!(component, std::path::Component::Normal(_)))
+    {
+        bail!("Invalid output path: {output_key}");
+    }
+    let output_path = output_dir.join(relative_path);
+    if output_path.exists() && output_path.canonicalize()? == source.canonicalize()? {
+        bail!(
+            "Output path would overwrite its source: {}",
+            output_path.display()
+        );
+    }
 
     // Ensure parent directories exist
-    if let Some(parent) = temp_output.parent() {
+    if let Some(parent) = output_path.parent() {
         tokio::fs::create_dir_all(parent).await?;
     }
 
@@ -935,7 +888,7 @@ async fn process_output(
                 format: Some(output_format),
                 ..Default::default()
             };
-            doc.export(&temp_output, Some(encode_options)).await?;
+            doc.export(&output_path, Some(encode_options)).await?;
         }
         OutputCommand::Convert => {
             // Pure format transformation (no execution)
@@ -945,7 +898,7 @@ async fn process_output(
             };
             stencila_codecs::convert(
                 Some(source),
-                Some(temp_output.as_path()),
+                Some(output_path.as_path()),
                 Some(DecodeOptions::default()),
                 Some(encode_options),
             )
@@ -953,16 +906,49 @@ async fn process_output(
         }
         OutputCommand::None => {
             // Copy file as-is
-            tokio::fs::copy(source, &temp_output).await?;
+            tokio::fs::copy(source, &output_path).await?;
         }
     }
 
-    Ok(temp_output)
+    Ok(output_path)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn builds_a_local_copy_and_rejects_parent_traversal() -> Result<()> {
+        let workspace = TempDir::new()?;
+        let source = workspace.path().join("source.md");
+        let destination = workspace.path().join("dist");
+        tokio::fs::write(&source, "Local output").await?;
+        let arguments = IndexMap::new();
+
+        let output = process_output(
+            &source,
+            "reports/example.md",
+            Some(OutputCommand::None),
+            &arguments,
+            &destination,
+        )
+        .await?;
+        assert_eq!(output, destination.join("reports/example.md"));
+        assert_eq!(tokio::fs::read_to_string(output).await?, "Local output");
+        assert!(
+            process_output(
+                &source,
+                "../escaped.md",
+                Some(OutputCommand::None),
+                &arguments,
+                &destination,
+            )
+            .await
+            .is_err()
+        );
+        assert!(!workspace.path().join("escaped.md").exists());
+        Ok(())
+    }
 
     #[test]
     fn test_matches_refs() {

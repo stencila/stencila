@@ -9,8 +9,7 @@ use stencila_version::STENCILA_VERSION;
 use crate::{
     compare, compile, convert, demo, execute, graph, init, lint,
     logging::{LoggingFormat, LoggingLevel},
-    merge, new, open, outputs, pull, push, render, site, status, sync, uninstall, unwatch, upgrade,
-    watch,
+    merge, new, open, outputs, render, site, status, sync, uninstall, upgrade,
 };
 
 /// CLI subcommands and global options
@@ -245,10 +244,6 @@ pub enum Command {
     Compare(compare::Cli),
     Merge(merge::Cli),
     Sync(sync::Cli),
-    Push(push::Cli),
-    Pull(pull::Cli),
-    Watch(watch::Cli),
-    Unwatch(unwatch::Cli),
 
     Compile(compile::Cli),
     Lint(lint::Cli),
@@ -316,10 +311,6 @@ impl Cli {
             Command::Convert(convert) => convert.run().await,
             Command::Merge(merge) => merge.run().await,
             Command::Sync(sync) => sync.run().await,
-            Command::Push(push) => push.run().await,
-            Command::Pull(pull) => pull.run().await,
-            Command::Watch(watch) => watch.run().await,
-            Command::Unwatch(unwatch) => unwatch.run().await,
 
             Command::Compile(compile) => compile.run().await,
             Command::Lint(lint) => lint.run().await,

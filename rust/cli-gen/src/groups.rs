@@ -24,9 +24,7 @@ pub const COMMAND_GROUPS: &[CommandGroup] = &[
     },
     CommandGroup {
         label: "Format & Sync",
-        commands: &[
-            "convert", "compare", "merge", "sync", "push", "pull", "watch", "unwatch",
-        ],
+        commands: &["convert", "compare", "merge", "sync"],
     },
     CommandGroup {
         label: "Processing",
@@ -34,7 +32,7 @@ pub const COMMAND_GROUPS: &[CommandGroup] = &[
     },
     CommandGroup {
         label: "View & Publish",
-        commands: &["open", "publish", "demo"],
+        commands: &["open", "publish", "demo", "site"],
     },
     CommandGroup {
         label: "Resources",
@@ -45,10 +43,6 @@ pub const COMMAND_GROUPS: &[CommandGroup] = &[
     CommandGroup {
         label: "Server",
         commands: &["serve", "snap"],
-    },
-    CommandGroup {
-        label: "Cloud",
-        commands: &["site"],
     },
     CommandGroup {
         label: "Maintenance",

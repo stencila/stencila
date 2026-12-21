@@ -39,11 +39,9 @@ NO_COLOR=1 stencila site show --yes      # details of the configured site
 NO_COLOR=1 stencila site list --yes      # all routes, configured and file-implied
 NO_COLOR=1 stencila site render dist --yes   # render the site to a directory
 NO_COLOR=1 stencila site preview --yes   # local preview with live reload
-NO_COLOR=1 stencila site push --yes      # push to Stencila Cloud
 ```
 
-`site add` / `site remove` manage explicit routes; `site domain`, `site
-access`, and `site branch` manage the deployed site on Stencila Cloud.
+`site add` and `site remove` manage explicit routes.
 
 ## Publishing to services
 

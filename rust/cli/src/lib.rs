@@ -18,16 +18,12 @@ mod new;
 mod open;
 mod options;
 mod outputs;
-mod pull;
-mod push;
 mod render;
 mod site;
 mod status;
 mod sync;
 mod uninstall;
-mod unwatch;
 pub mod upgrade;
-mod watch;
 
 #[allow(clippy::print_stderr)]
 #[cfg(test)]
@@ -85,9 +81,6 @@ mod tests {
             ("compare", crate::compare::CLI_AFTER_LONG_HELP),
             ("merge", crate::merge::CLI_AFTER_LONG_HELP),
             ("sync", crate::sync::CLI_AFTER_LONG_HELP),
-            ("push", crate::push::CLI_AFTER_LONG_HELP),
-            ("watch", crate::watch::CLI_AFTER_LONG_HELP),
-            ("unwatch", crate::unwatch::CLI_AFTER_LONG_HELP),
             ("compile", crate::compile::CLI_AFTER_LONG_HELP),
             ("lint", crate::lint::CLI_AFTER_LONG_HELP),
             ("execute", crate::execute::CLI_AFTER_LONG_HELP),
@@ -133,15 +126,12 @@ mod tests {
             // Site module help strings
             ("site::cli", crate::site::AFTER_LONG_HELP),
             ("site::show", crate::site::SHOW_AFTER_LONG_HELP),
-            ("site::access", crate::site::ACCESS_AFTER_LONG_HELP),
-            ("site::access::password", crate::site::ACCESS_PASSWORD_AFTER_LONG_HELP),
-            ("site::access::team", crate::site::ACCESS_TEAM_AFTER_LONG_HELP),
             // Outputs module help strings
             ("outputs::cli", crate::outputs::CLI_AFTER_LONG_HELP),
             ("outputs::list", crate::outputs::LIST_AFTER_LONG_HELP),
             ("outputs::add", crate::outputs::ADD_AFTER_LONG_HELP),
             ("outputs::remove", crate::outputs::REMOVE_AFTER_LONG_HELP),
-            ("outputs::push", crate::outputs::PUSH_AFTER_LONG_HELP),
+            ("outputs::build", crate::outputs::BUILD_AFTER_LONG_HELP),
         ]
     }
 

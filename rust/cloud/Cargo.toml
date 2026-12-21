@@ -15,13 +15,11 @@ futures = { workspace = true }
 indexmap = { workspace = true }
 reqwest = { workspace = true }
 sha2 = { workspace = true }
-tempfile = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 serde_yaml = { workspace = true }
 serde_with = { workspace = true }
 stencila-ask = { path = "../ask" }
-stencila-codec-docx = { path = "../codec-docx" }
 stencila-codec-utils = { path = "../codec-utils" }
 stencila-config = { path = "../config" }
 stencila-dirs = { path = "../dirs" }

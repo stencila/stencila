@@ -375,7 +375,7 @@ fn is_openrxiv_doi(identifier: &str) -> bool {
 
 fn check_conversion_url(url: &Url) -> Result<()> {
     if let Some(service) = RemoteService::from_url(url) {
-        service.ensure_supported()?;
+        return Err(service.unsupported());
     }
 
     match url.host_str() {
@@ -1350,61 +1350,6 @@ async fn check_git_for_merge(path: &Path, commit: &str, other: &Path, force: boo
         branch_name
     );
     Ok(true)
-}
-
-/// Pull a document from a remote service and update a local file
-///
-/// If `merge` is true, merges the pulled version with the local file.
-/// If false, replaces the local file with the pulled version.
-///
-/// Returns `Some(paths)` with modified file paths, or `None` if merge was cancelled.
-#[tracing::instrument]
-pub async fn pull(
-    service: &RemoteService,
-    url: &Url,
-    dest: &Path,
-    merge: bool,
-    decode_options: DecodeOptions,
-    encode_options: EncodeOptions,
-) -> Result<Option<Vec<PathBuf>>> {
-    service.ensure_supported()?;
-
-    // Create temp directory for the pulled version
-    let temp_dir = tempdir()?;
-    let format = service.pull_format();
-    let pulled_path = temp_dir
-        .path()
-        .join("pulled")
-        .with_extension(format.extension());
-
-    // Download from remote service
-    // Pass dest as target_path so email remotes can select the matching attachment
-    service.pull(url, &pulled_path, Some(dest)).await?;
-
-    if merge {
-        // Merge the pulled version with the local file
-        self::merge(
-            &pulled_path,
-            Some(dest),
-            None,
-            None,
-            false,
-            decode_options,
-            encode_options,
-            None,
-        )
-        .await
-    } else {
-        // Replace local file with pulled version
-        self::convert(
-            Some(&pulled_path),
-            Some(dest),
-            Some(decode_options),
-            Some(encode_options),
-        )
-        .await?;
-        Ok(Some(vec![dest.to_path_buf()]))
-    }
 }
 
 /// A visitor that implements the `--recurse` encoding option by walking over
