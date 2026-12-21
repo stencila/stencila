@@ -9496,9 +9496,6 @@ dependencies = [
  "stencila-ask",
  "stencila-cli-utils",
  "stencila-cloud",
- "stencila-codec-docx",
- "stencila-codec-gdoc",
- "stencila-codec-m365",
  "stencila-codec-utils",
  "stencila-codecs",
  "stencila-config",
@@ -9915,65 +9912,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stencila-codec-gdoc"
-version = "0.0.0"
-dependencies = [
- "chrono",
- "eyre",
- "reqwest 0.13.3",
- "serde",
- "serde_json",
- "stencila-cloud",
- "stencila-codec",
- "stencila-codec-docx",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "url",
-]
-
-[[package]]
-name = "stencila-codec-github"
-version = "0.0.0"
-dependencies = [
- "base64 0.22.1",
- "chrono",
- "directories",
- "futures",
- "glob",
- "governor",
- "indexmap 2.14.0",
- "insta",
- "itertools 0.14.0",
- "regex",
- "reqwest 0.13.3",
- "serde",
- "serde_json",
- "serde_with",
- "sha2 0.11.0",
- "stencila-ask",
- "stencila-cli-utils",
- "stencila-cloud",
- "stencila-codec",
- "stencila-codec-csv",
- "stencila-codec-docx",
- "stencila-codec-ipynb",
- "stencila-codec-latex",
- "stencila-codec-markdown",
- "stencila-codec-markdown-trait",
- "stencila-codec-xlsx",
- "stencila-node-strip",
- "stencila-node-suggestions",
- "stencila-secrets",
- "stencila-version",
- "tempfile",
- "tokio",
- "tracing",
- "url",
- "webbrowser",
-]
-
-[[package]]
 name = "stencila-codec-html"
 version = "0.0.0"
 dependencies = [
@@ -10200,25 +10138,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stencila-codec-m365"
-version = "0.0.0"
-dependencies = [
- "chrono",
- "eyre",
- "percent-encoding",
- "reqwest 0.13.3",
- "serde",
- "serde_json",
- "stencila-cloud",
- "stencila-codec",
- "stencila-codec-docx",
- "tempfile",
- "thiserror 2.0.18",
- "tokio",
- "url",
-]
-
-[[package]]
 name = "stencila-codec-markdown"
 version = "0.0.0"
 dependencies = [
@@ -10320,25 +10239,6 @@ dependencies = [
  "stencila-version",
  "tokio",
  "tracing",
-]
-
-[[package]]
-name = "stencila-codec-openrxiv"
-version = "0.0.0"
-dependencies = [
- "eyre",
- "futures",
- "regex",
- "reqwest 0.13.3",
- "stencila-cloud",
- "stencila-codec",
- "stencila-codec-meca",
- "stencila-codec-utils",
- "stencila-dirs",
- "tempfile",
- "tokio",
- "tracing",
- "url",
 ]
 
 [[package]]
@@ -10611,8 +10511,6 @@ dependencies = [
  "stencila-codec-doi",
  "stencila-codec-dom",
  "stencila-codec-email",
- "stencila-codec-gdoc",
- "stencila-codec-github",
  "stencila-codec-html",
  "stencila-codec-ipynb",
  "stencila-codec-jats",
@@ -10621,13 +10519,11 @@ dependencies = [
  "stencila-codec-jsonld",
  "stencila-codec-latex",
  "stencila-codec-lexical",
- "stencila-codec-m365",
  "stencila-codec-markdown",
  "stencila-codec-meca",
  "stencila-codec-mira",
  "stencila-codec-odt",
  "stencila-codec-openalex",
- "stencila-codec-openrxiv",
  "stencila-codec-oxa",
  "stencila-codec-pandoc",
  "stencila-codec-pdf",
@@ -10767,7 +10663,6 @@ dependencies = [
  "serde_json",
  "sha2 0.11.0",
  "stencila-codec-arxiv",
- "stencila-codec-openrxiv",
  "stencila-codec-pmc",
  "stencila-codecs",
  "stencila-version",
@@ -10821,10 +10716,7 @@ dependencies = [
  "smart-default",
  "stencila-ask",
  "stencila-cli-utils",
- "stencila-cloud",
- "stencila-codec-gdoc",
  "stencila-codec-json",
- "stencila-codec-m365",
  "stencila-codec-text",
  "stencila-codec-utils",
  "stencila-codecs",
@@ -11754,9 +11646,6 @@ dependencies = [
  "serde_with",
  "stencila-cloud",
  "stencila-codec",
- "stencila-codec-gdoc",
- "stencila-codec-github",
- "stencila-codec-m365",
  "stencila-codec-utils",
  "stencila-config",
  "stencila-dirs",

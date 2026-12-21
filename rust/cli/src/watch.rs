@@ -18,7 +18,7 @@ use url::Url;
 /// `update.sh` on each git push (for automatic site/outputs publishing).
 ///
 /// When run with a path, creates a watch in Stencila Cloud that automatically
-/// syncs changes between a remote (Google Docs or M365) and a GitHub repository.
+/// syncs changes between a supported remote and a GitHub repository.
 #[derive(Debug, Parser)]
 #[command(after_long_help = CLI_AFTER_LONG_HELP)]
 pub struct Cli {
@@ -30,9 +30,7 @@ pub struct Cli {
 
     /// The target remote to watch (only used with a file path)
     ///
-    /// If the document has multiple remotes (e.g., both Google Docs and M365),
-    /// you must specify which one to watch. Can be the full URL or a service
-    /// shorthand: "gdoc" or "m365".
+    /// Specify a full URL when the document has multiple remotes.
     target: Option<String>,
 
     /// The sync direction (only used with a file path)
@@ -53,24 +51,10 @@ pub struct Cli {
 
 pub static CLI_AFTER_LONG_HELP: &str = cstr!(
     "<bold><b>Examples</b></bold>
-  <dim># Enable workspace watch (runs update.sh on each push)</dim>
+  <dim># Change workspace watching</dim>
   <b>stencila watch</>
 
-  <dim># Enable watch on the tracked remote for a file</dim>
-  <b>stencila watch</> <g>report.md</>
-
-  <dim># Watch a specific remote (if document has multiple)</dim>
-  <b>stencila watch</> <g>report.md</> <g>gdoc</>
-  <b>stencila watch</> <g>report.md</> <g>https://docs.google.com/document/d/abc123</>
-
-  <dim># Enable watch with one-way sync from remote to repo</dim>
-  <b>stencila watch</> <g>report.md</> <g>gdoc</> <c>--direction from-remote</>
-
-  <dim># Enable watch with ready-for-review PRs</dim>
-  <b>stencila watch</> <g>report.md</> <g>gdoc</> <c>--pr-mode ready</>
-
-  <dim># Note: The document must already be pushed to a remote</dim>
-  <b>stencila push</> <g>report.md</> <c>--to</> <g>gdoc</>
+  <dim># Change watching for a tracked email remote</dim>
   <b>stencila watch</> <g>report.md</>
 "
 );
@@ -100,11 +84,7 @@ impl Cli {
         validate_file_on_default_branch(path)?;
 
         let no_remotes = || {
-            message!(
-                "⚠️ File `{}` has no remotes to watch yet. Please push the document to a remote first e.g. *stencila push {} --to gdoc --watch*",
-                path_display,
-                path_display
-            );
+            message!("⚠️ File `{}` has no remotes to watch.", path_display);
             Ok(())
         };
 
@@ -116,37 +96,11 @@ impl Cli {
 
         // Determine which remote to watch based on target argument or configured remotes
         let remote_info = if let Some(target_str) = self.target {
-            // Parse target or service shorthand
-            let target_url = match RemoteService::from_str(&target_str) {
-                Ok(RemoteService::GoogleDocs) => {
-                    // Find the Google Docs remote
-                    remote_infos
-                        .iter()
-                        .find(|info| RemoteService::GoogleDocs.matches_url(&info.url))
-                        .ok_or_else(|| eyre!("No Google Doc found for `{path_display}`"))?
-                        .url
-                        .clone()
-                }
-                Ok(RemoteService::Microsoft365) => {
-                    // Find the M365 remote
-                    remote_infos
-                        .iter()
-                        .find(|info| RemoteService::Microsoft365.matches_url(&info.url))
-                        .ok_or_else(|| {
-                            eyre!("No Microsoft 365 document found for `{path_display}`")
-                        })?
-                        .url
-                        .clone()
-                }
-                _ => {
-                    // Try to parse as URL
-                    Url::parse(&target_str).map_err(|_| {
-                        eyre!(
-                            "Invalid target or service: `{target_str}`. Use `gdoc`, `m365`, or a full URL."
-                        )
-                    })?
-                }
-            };
+            if let Ok(service) = RemoteService::from_str(&target_str) {
+                service.ensure_supported()?;
+            }
+            let target_url =
+                Url::parse(&target_str).map_err(|_| eyre!("Invalid remote URL: `{target_str}`"))?;
 
             // Find the remote in the configured remotes
             remote_infos
@@ -169,7 +123,7 @@ impl Cli {
                     .collect::<Vec<_>>()
                     .join("\n");
                 bail!(
-                    "Multiple remotes found for `{path_display}`:\n{remotes_list}\n\nSpecify which one to watch using a service (gdoc/m365) or full URL."
+                    "Multiple remotes found for `{path_display}`:\n{remotes_list}\n\nSpecify which one to watch using its full URL."
                 );
             }
 
@@ -179,6 +133,10 @@ impl Cli {
                 .next()
                 .ok_or_else(|| eyre!("No remote found (this should not happen)"))?
         };
+
+        if let Some(service) = RemoteService::from_url(&remote_info.url) {
+            service.ensure_supported()?;
+        }
 
         // Check if already being watched
         if remote_info.watch_id.is_some() {

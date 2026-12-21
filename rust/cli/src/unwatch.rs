@@ -27,25 +27,17 @@ pub struct Cli {
     /// The target remote to unwatch (only used with a file path)
     ///
     /// If the document has multiple watched remotes, you must specify which one
-    /// to unwatch. Can be the full URL or a service shorthand: "gdoc" or
-    /// "m365".
+    /// to unwatch by full URL.
     target: Option<String>,
 }
 
 pub static CLI_AFTER_LONG_HELP: &str = cstr!(
     "<bold><b>Examples</b></bold>
-  <dim># Disable workspace watch</dim>
+  <dim># Change workspace watching</dim>
   <b>stencila unwatch</>
 
-  <dim># Disable watch for a document</dim>
+  <dim># Change watching for a tracked email remote</dim>
   <b>stencila unwatch</> <g>report.md</>
-
-  <dim># Unwatch a specific remote (if document has multiple)</dim>
-  <b>stencila unwatch</> <g>report.md</> <g>gdoc</>
-
-  <dim># Note: Remote linkage is preserved, you can re-enable watch later</dim>
-  <b>stencila unwatch</> <g>report.md</>
-  <b>stencila watch</> <g>report.md</>
 "
 );
 
@@ -76,37 +68,11 @@ impl Cli {
 
         // Determine which remote to unwatch based on target argument
         let remote_info = if let Some(target_str) = self.target {
-            // Parse target or service shorthand
-            let target_url = match RemoteService::from_str(&target_str) {
-                Ok(RemoteService::GoogleDocs) => {
-                    // Find the Google Docs remote
-                    remote_infos
-                        .iter()
-                        .find(|info| RemoteService::GoogleDocs.matches_url(&info.url))
-                        .ok_or_else(|| eyre!("No Google Doc found for `{path_display}`"))?
-                        .url
-                        .clone()
-                }
-                Ok(RemoteService::Microsoft365) => {
-                    // Find the M365 remote
-                    remote_infos
-                        .iter()
-                        .find(|info| RemoteService::Microsoft365.matches_url(&info.url))
-                        .ok_or_else(|| {
-                            eyre!("No Microsoft 365 document found for `{path_display}`")
-                        })?
-                        .url
-                        .clone()
-                }
-                _ => {
-                    // Try to parse as URL
-                    Url::parse(&target_str).map_err(|_| {
-                        eyre!(
-                            "Invalid target or service: `{target_str}`. Use `gdoc`, `m365`, or a full URL.",
-                        )
-                    })?
-                }
-            };
+            if let Ok(service) = RemoteService::from_str(&target_str) {
+                service.ensure_supported()?;
+            }
+            let target_url =
+                Url::parse(&target_str).map_err(|_| eyre!("Invalid remote URL: `{target_str}`"))?;
 
             // Find the remote in the configured remotes
             remote_infos
@@ -138,13 +104,17 @@ impl Cli {
                     .collect::<Vec<_>>()
                     .join("\n");
                 bail!(
-                    "Multiple watched remotes found for `{path_display}`:\n{urls_list}\n\nSpecify which one to unwatch using a service (gdoc/m365) or full URL."
+                    "Multiple watched remotes found for `{path_display}`:\n{urls_list}\n\nSpecify which one to unwatch using its full URL."
                 );
             }
 
             // Get the single watched remote
             watched_remotes[0].clone()
         };
+
+        if let Some(service) = RemoteService::from_url(&remote_info.url) {
+            service.ensure_supported()?;
+        }
 
         // Check if remote is actually being watched
         if remote_info.watch_id.is_none() {

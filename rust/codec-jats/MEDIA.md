@@ -91,8 +91,6 @@ CLI's `--embed-supplements` pass.
 
 The direct callers and relevant indirect consumers are:
 
-- `codec-openrxiv/src/decode.rs`, `from_url`: forwards decode options to MECA;
-  embedding is the default, and explicit false flags take effect.
 - `codecs/src/lib.rs`: registers `MecaCodec` for generic path/identifier decoding.
 - `codec-meca/tests/examples.rs`: decodes with only `reproducible: false`, so its
   snapshots exercise default embedding.

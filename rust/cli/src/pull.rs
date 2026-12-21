@@ -4,12 +4,9 @@ use chrono::Utc;
 use clap::Parser;
 use eyre::{Result, bail, eyre};
 use pathdiff::diff_paths;
-use tempfile::tempdir;
 use url::Url;
 
 use stencila_cli_utils::{color_print::cstr, message};
-use stencila_codec_gdoc::GDocError;
-use stencila_codec_m365::M365Error;
 use stencila_codec_utils::closest_git_repo;
 use stencila_codecs::{DecodeOptions, EncodeOptions};
 use stencila_remotes::{
@@ -23,21 +20,18 @@ use stencila_remotes::{
 pub struct Cli {
     /// The path to the local document
     ///
-    /// Use `-` to pull all documents from a multi-file remote (like email
-    /// attachments or GitHub Issues) using their embedded path metadata.
+    /// Use `-` to pull all documents from a multi-file email remote using their embedded path metadata.
     path: PathBuf,
 
     /// The URL to pull from
     ///
-    /// Can be a full URL (e.g., https://docs.google.com/document/d/...).
+    /// Use an email attachment URL.
     /// If omitted, pulls from the tracked remote for this file.
     url: Option<String>,
 
     /// Select which remote service to pull from
     ///
-    /// Use a service shorthand (e.g., "gdoc", "m365", or "ghi") to select
-    /// from tracked remotes when multiple exist, or to trigger the picker
-    /// workflow when no remotes are configured.
+    /// Use "email" to select a tracked email remote.
     #[arg(long, short, conflicts_with = "url")]
     from: Option<String>,
 
@@ -81,32 +75,11 @@ pub struct Cli {
 
 pub static CLI_AFTER_LONG_HELP: &str = cstr!(
     "<bold><b>Examples</b></bold>
-  <dim># Pull from a specific Google Doc URL</dim>
-  <b>stencila pull</> <g>document.smd</> <g>https://docs.google.com/document/d/abc123</>
-
-  <dim># Pull from the tracked remote (if only one exists)</dim>
+  <dim># Pull from the tracked email remote</dim>
   <b>stencila pull</> <g>document.smd</>
 
-  <dim># Pull from tracked Google Doc (when multiple remotes exist)</dim>
-  <b>stencila pull</> <g>document.smd</> <c>--from</> <g>gdoc</>
-
-  <dim># Pull from tracked Microsoft 365 document</dim>
-  <b>stencila pull</> <g>document.smd</> <c>--from</> <g>m365</>
-
-  <dim># Pull from a GitHub Issue URL</dim>
-  <b>stencila pull</> <g>document.smd</> <g>https://github.com/org/repo/issues/123</>
-
-  <dim># Pull without merging (replace local file)</dim>
-  <b>stencila pull</> <g>document.smd</> <c>--no-merge</>
-
-  <dim># Pull without saving to stencila.toml</dim>
-  <b>stencila pull</> <g>document.smd</> <c>--from</> <g>gdoc</> <c>--no-config</>
-
-  <dim># Pull and enable bi-directional watch</dim>
-  <b>stencila pull</> <g>document.smd</> <c>--from</> <g>gdoc</> <c>--watch</>
-
-  <dim># Pull all documents from email attachments using embedded path metadata</dim>
-  <b>stencila pull</> <g>-</> <c>--from</> <g>https://api.stencila.cloud/v1/watches/wAbC12345/email/attachments</>
+  <dim># Pull all documents from an email attachment URL</dim>
+  <b>stencila pull</> <g>-</> <g>https://api.stencila.cloud/v1/watches/wa1234567890/email/attachments</>
 "
 );
 
@@ -144,63 +117,25 @@ impl Cli {
                 .ok_or_else(|| eyre!("URL {url} is not from a supported remote service"))?;
             (service, url)
         } else if let Some(service_str) = &self.from {
-            // Service shorthand specified - select from tracked remotes or trigger picker
-            match service_str.as_str() {
-                "gdoc" | "gdocs" => {
-                    // Find configured Google Docs remote, or trigger picker if none
-                    match remote_infos
-                        .iter()
-                        .find(|info| RemoteService::GoogleDocs.matches_url(&info.url))
-                    {
-                        Some(info) => (RemoteService::GoogleDocs, info.url.clone()),
-                        None => {
-                            // No configured remote - use browse workflow with picker
-                            return self.run_gdoc_picker_pull().await;
-                        }
-                    }
-                }
-                "m365" => {
-                    // Find configured Microsoft 365 remote, or trigger picker if none
-                    match remote_infos
-                        .iter()
-                        .find(|info| RemoteService::Microsoft365.matches_url(&info.url))
-                    {
-                        Some(info) => (RemoteService::Microsoft365, info.url.clone()),
-                        None => {
-                            // No configured remote - use browse workflow with picker
-                            return self.run_m365_picker_pull().await;
-                        }
-                    }
-                }
-                "ghi" => {
-                    // Find configured GitHub Issue remote
-                    let url = remote_infos
-                        .iter()
-                        .find(|info| RemoteService::GitHubIssues.matches_url(&info.url))
-                        .ok_or_else(|| eyre!("No GitHub Issue configured for `{path_display}`"))?
-                        .url
-                        .clone();
-                    (RemoteService::GitHubIssues, url)
-                }
-                _ => {
-                    // Try parsing as URL for backwards compatibility
-                    if let Ok(url) = Url::parse(service_str) {
-                        if let Some(service) = RemoteService::from_url(&url) {
-                            message!(
-                                "⚠️ Passing URLs via --from is deprecated. Use positional argument instead:\n   \
-                                 stencila pull {} {}",
-                                path_display,
-                                url
-                            );
-                            (service, url)
-                        } else {
-                            bail!("URL {url} is not from a supported remote service");
-                        }
-                    } else {
-                        bail!("Unknown service: `{service_str}`. Use 'gdoc', 'm365', or 'ghi'.");
-                    }
-                }
-            }
+            let service = service_str.parse::<RemoteService>()?;
+            service.ensure_supported()?;
+            let url = if let Ok(url) = Url::parse(service_str) {
+                message!("⚠️ Passing URLs via --from is deprecated. Use a positional URL.");
+                url
+            } else {
+                remote_infos
+                    .iter()
+                    .find(|info| service.matches_url(&info.url))
+                    .ok_or_else(|| {
+                        eyre!(
+                            "No {} configured for `{path_display}`",
+                            service.display_name()
+                        )
+                    })?
+                    .url
+                    .clone()
+            };
+            (service, url)
         } else {
             // No target or service specified, find any configured remote
             if remote_infos.is_empty() {
@@ -226,7 +161,7 @@ impl Cli {
                     .collect::<Vec<_>>()
                     .join("\n");
                 bail!(
-                    "Multiple remotes configured for `{path_display}`:\n{remotes_list}\n\nSpecify which one to pull using a service (gdoc/m365/ghi/site) or full URL."
+                    "Multiple remotes configured for `{path_display}`:\n{remotes_list}\n\nSpecify which one to pull using its full URL."
                 );
             }
 
@@ -242,6 +177,8 @@ impl Cli {
             (service, remote_info.url.clone())
         };
 
+        service.ensure_supported()?;
+
         // Check if this is a new remote (not already configured)
         let existing_remote = remote_infos.iter().find(|r| r.url == url);
         let is_new_remote = existing_remote.is_none();
@@ -249,47 +186,6 @@ impl Cli {
 
         message!("⬇️ Pulling from {} at {}", service.display_name(), url);
 
-        // For Google Docs, use the picker-based pull with access denied retry
-        if matches!(service, RemoteService::GoogleDocs) {
-            self.pull_gdoc_with_retry(&url).await?;
-
-            // Track the remote pull
-            update_remote_timestamp(
-                &self.path,
-                url.as_ref(),
-                Some(Utc::now().timestamp() as u64),
-                None,
-            )
-            .await?;
-
-            // Handle config saving and watch creation
-            self.post_pull_config_and_watch(&url, is_new_remote, has_existing_watch)
-                .await?;
-
-            return Ok(());
-        }
-
-        // For Microsoft 365, use the picker-based pull with access denied retry
-        if matches!(service, RemoteService::Microsoft365) {
-            self.pull_m365_with_retry(&url).await?;
-
-            // Track the remote pull
-            update_remote_timestamp(
-                &self.path,
-                url.as_ref(),
-                Some(Utc::now().timestamp() as u64),
-                None,
-            )
-            .await?;
-
-            // Handle config saving and watch creation
-            self.post_pull_config_and_watch(&url, is_new_remote, has_existing_watch)
-                .await?;
-
-            return Ok(());
-        }
-
-        // Pull and update the local file (for other services)
         let modified_files = stencila_codecs::pull(
             &service,
             &url,
@@ -331,370 +227,6 @@ impl Cli {
         // Handle config saving and watch creation
         self.post_pull_config_and_watch(&url, is_new_remote, has_existing_watch)
             .await?;
-
-        Ok(())
-    }
-
-    /// Run Google Docs picker pull mode (browse workflow)
-    ///
-    /// Opens the Google Picker to let the user browse and select a document,
-    /// then pulls and merges it with the local file.
-    async fn run_gdoc_picker_pull(&self) -> Result<()> {
-        // Open the Google Picker in browser
-        let picker_url = stencila_cloud::google_picker_url(None);
-
-        message!("📂 Opening Google Picker to select a document...");
-
-        if let Err(err) = webbrowser::open(&picker_url) {
-            message!("⚠️ Failed to open browser: {}", err);
-            message!("Please visit manually: {}", picker_url);
-        }
-
-        // Wait for user to paste the selected URL
-        let url_str =
-            stencila_ask::input("After selecting a file, paste the Google Docs URL here").await?;
-
-        let selected_url = Url::parse(url_str.trim()).map_err(|e| eyre!("Invalid URL: {e}"))?;
-
-        // Validate it's a Google Docs URL before proceeding
-        if !RemoteService::GoogleDocs.matches_url(&selected_url) {
-            bail!(
-                "URL is not a Google Docs document: {}\n\
-                 Expected format: https://docs.google.com/document/d/...",
-                selected_url
-            );
-        }
-
-        // Pull from the selected URL (with access denied retry)
-        self.pull_gdoc_with_retry(&selected_url).await?;
-
-        // Track the remote for future pulls
-        update_remote_timestamp(
-            &self.path,
-            selected_url.as_ref(),
-            Some(Utc::now().timestamp() as u64),
-            None,
-        )
-        .await?;
-
-        message!("✅ Linked `{}` to {}", self.path.display(), selected_url);
-
-        // Handle config saving and watch creation (picker flows always have new remotes, no existing watch)
-        self.post_pull_config_and_watch(&selected_url, true, false)
-            .await?;
-
-        Ok(())
-    }
-
-    /// Pull from a Google Doc URL with interactive retry on access denied
-    async fn pull_gdoc_with_retry(&self, url: &Url) -> Result<()> {
-        // Create temp directory for the pulled DOCX
-        let temp_dir = tempdir()?;
-        let pulled_path = temp_dir.path().join("pulled.docx");
-
-        // First attempt
-        let result = stencila_codec_gdoc::pull(url, &pulled_path).await;
-
-        match result {
-            Ok(()) => {}
-            Err(GDocError::NotLinked { connect_url }) => {
-                // Google account not linked - open picker to connect and grant access
-                let doc_id = stencila_codec_gdoc::extract_doc_id(url)?;
-                let picker_url =
-                    connect_url.unwrap_or_else(|| stencila_cloud::google_picker_url(Some(&doc_id)));
-
-                message!("🔗 Google account not linked to Stencila");
-                message!("🌐 Opening browser to connect your account and grant access...");
-
-                if let Err(err) = webbrowser::open(&picker_url) {
-                    message!("⚠️ Failed to open browser: {}", err);
-                    message!("Please visit manually: {}", picker_url);
-                }
-
-                stencila_ask::wait_for_enter(
-                    "After connecting and granting access in the picker, press Enter to retry",
-                )
-                .await?;
-
-                message!("🔄 Retrying download...");
-
-                // Retry after user connects and grants access
-                stencila_codec_gdoc::pull(url, &pulled_path)
-                    .await
-                    .map_err(|e| {
-                        eyre::Report::from(e).wrap_err("Pull failed after connecting account")
-                    })?;
-            }
-            Err(GDocError::AccessDenied { doc_id }) => {
-                // Access denied - open picker with specific doc_id so user can grant access
-                let picker_url = stencila_cloud::google_picker_url(Some(&doc_id));
-
-                message!("🔒 Access denied to this Google Doc");
-                message!("🌐 Opening browser so you can grant Stencila access to this document...");
-
-                if let Err(err) = webbrowser::open(&picker_url) {
-                    message!("⚠️ Failed to open browser: {}", err);
-                    message!("Please visit manually: {}", picker_url);
-                }
-
-                stencila_ask::wait_for_enter(
-                    "After granting access in the picker, press Enter to retry",
-                )
-                .await?;
-
-                message!("🔄 Retrying download...");
-
-                // Retry after user grants access via picker
-                stencila_codec_gdoc::pull(url, &pulled_path)
-                    .await
-                    .map_err(|e| {
-                        eyre::Report::from(e).wrap_err("Pull failed after granting access")
-                    })?;
-            }
-            Err(GDocError::NotFound { doc_id }) => {
-                // Document not found - don't trigger picker, just show error
-                bail!(
-                    "Google Doc '{}' not found. The document may have been deleted or the URL is incorrect.",
-                    doc_id
-                );
-            }
-            Err(e) => return Err(eyre::Report::from(e)),
-        }
-
-        // Merge or replace the local file
-        if !self.no_merge && self.path.exists() {
-            let modified_files = stencila_codecs::merge(
-                &pulled_path,
-                Some(&self.path),
-                None,
-                None,
-                false,
-                DecodeOptions::default(),
-                EncodeOptions::default(),
-                None,
-            )
-            .await?;
-
-            if let Some(modified_files) = modified_files {
-                message!(
-                    "✅ Merge completed, {}",
-                    match modified_files.len() {
-                        0 => "no changes detected".to_string(),
-                        1 => "1 file modified".to_string(),
-                        count => format!("{count} files modified"),
-                    },
-                );
-            } else {
-                message("🚫 Merge cancelled");
-            }
-        } else {
-            // Convert to target format (or file doesn't exist yet)
-            stencila_codecs::convert(
-                Some(&pulled_path),
-                Some(&self.path),
-                Some(DecodeOptions::default()),
-                Some(EncodeOptions::default()),
-            )
-            .await?;
-            message!("✅ Created `{}` from Google Doc", self.path.display());
-        }
-
-        Ok(())
-    }
-
-    /// Run Microsoft 365 picker pull mode (browse workflow)
-    ///
-    /// Opens the Microsoft Picker to let the user browse and select a document,
-    /// then pulls and merges it with the local file.
-    async fn run_m365_picker_pull(&self) -> Result<()> {
-        // Open the Microsoft Picker in browser
-        let picker_url = stencila_cloud::microsoft_picker_url(None);
-
-        message!("📂 Opening Microsoft Picker to select a document...");
-
-        if let Err(err) = webbrowser::open(&picker_url) {
-            message!("⚠️ Failed to open browser: {}", err);
-            message!("Please visit manually: {}", picker_url);
-        }
-
-        // Wait for user to paste the selected URL
-        let url_str =
-            stencila_ask::input("After selecting a file, paste the OneDrive URL here").await?;
-
-        let selected_url = Url::parse(url_str.trim()).map_err(|e| eyre!("Invalid URL: {e}"))?;
-
-        // Validate it's a Microsoft 365 URL before proceeding
-        if !RemoteService::Microsoft365.matches_url(&selected_url) {
-            bail!(
-                "URL is not a Microsoft 365 document: {}\n\
-                 Expected format: OneDrive or SharePoint URL",
-                selected_url
-            );
-        }
-
-        // Pull from the selected URL (with access denied retry)
-        self.pull_m365_with_retry(&selected_url).await?;
-
-        // Track the remote for future pulls
-        update_remote_timestamp(
-            &self.path,
-            selected_url.as_ref(),
-            Some(Utc::now().timestamp() as u64),
-            None,
-        )
-        .await?;
-
-        message!("✅ Linked `{}` to {}", self.path.display(), selected_url);
-
-        // Handle config saving and watch creation (picker flows always have new remotes, no existing watch)
-        self.post_pull_config_and_watch(&selected_url, true, false)
-            .await?;
-
-        Ok(())
-    }
-
-    /// Pull from a Microsoft 365 URL with interactive retry on access denied
-    async fn pull_m365_with_retry(&self, url: &Url) -> Result<()> {
-        // Create temp directory for the pulled DOCX
-        let temp_dir = tempdir()?;
-        let pulled_path = temp_dir.path().join("pulled.docx");
-
-        // First attempt
-        let result = stencila_codec_m365::pull(url, &pulled_path).await;
-
-        match result {
-            Ok(()) => {}
-            Err(M365Error::NotLinked { connect_url }) => {
-                // Microsoft account not linked - open picker to connect and grant access
-                let doc_id = stencila_codec_m365::extract_item_id(url).ok();
-                let picker_url = connect_url
-                    .unwrap_or_else(|| stencila_cloud::microsoft_picker_url(doc_id.as_deref()));
-
-                message!("🔗 Microsoft account not linked to Stencila");
-                message!("🌐 Opening browser to connect your account and grant access...");
-
-                if let Err(err) = webbrowser::open(&picker_url) {
-                    message!("⚠️ Failed to open browser: {}", err);
-                    message!("Please visit manually: {}", picker_url);
-                }
-
-                stencila_ask::wait_for_enter(
-                    "After connecting and granting access in the picker, press Enter to retry",
-                )
-                .await?;
-
-                message!("🔄 Retrying download...");
-
-                // Retry after user connects and grants access
-                stencila_codec_m365::pull(url, &pulled_path)
-                    .await
-                    .map_err(|e| {
-                        eyre::Report::from(e).wrap_err("Pull failed after connecting account")
-                    })?;
-            }
-            Err(M365Error::RefreshFailed { connect_url }) => {
-                // Token refresh failed - open picker to reconnect account
-                let picker_url =
-                    connect_url.unwrap_or_else(|| stencila_cloud::microsoft_picker_url(None));
-
-                message!("🔄 Microsoft token refresh failed");
-                message!("🌐 Opening browser to reconnect your account...");
-
-                if let Err(err) = webbrowser::open(&picker_url) {
-                    message!("⚠️ Failed to open browser: {}", err);
-                    message!("Please visit manually: {}", picker_url);
-                }
-
-                stencila_ask::wait_for_enter(
-                    "After reconnecting your account in the picker, press Enter to retry",
-                )
-                .await?;
-
-                message!("🔄 Retrying download...");
-
-                // Retry after user reconnects
-                stencila_codec_m365::pull(url, &pulled_path)
-                    .await
-                    .map_err(|e| {
-                        eyre::Report::from(e).wrap_err("Pull failed after reconnecting account")
-                    })?;
-            }
-            Err(M365Error::AccessDenied { doc_id }) => {
-                // Access denied - open picker with specific doc_id so user can grant access
-                let picker_url = stencila_cloud::microsoft_picker_url(Some(&doc_id));
-
-                message!("🔒 Access denied to this Microsoft 365 document");
-                message!("🌐 Opening browser so you can grant Stencila access to this document...");
-
-                if let Err(err) = webbrowser::open(&picker_url) {
-                    message!("⚠️ Failed to open browser: {}", err);
-                    message!("Please visit manually: {}", picker_url);
-                }
-
-                stencila_ask::wait_for_enter(
-                    "After granting access in the picker, press Enter to retry",
-                )
-                .await?;
-
-                message!("🔄 Retrying download...");
-
-                // Retry after user grants access via picker
-                stencila_codec_m365::pull(url, &pulled_path)
-                    .await
-                    .map_err(|e| {
-                        eyre::Report::from(e).wrap_err("Pull failed after granting access")
-                    })?;
-            }
-            Err(M365Error::NotFound { doc_id }) => {
-                // Document not found - don't trigger picker, just show error
-                bail!(
-                    "Microsoft 365 document '{}' not found. The document may have been deleted or the URL is incorrect.",
-                    doc_id
-                );
-            }
-            Err(e) => return Err(eyre::Report::from(e)),
-        }
-
-        // Merge or replace the local file
-        if !self.no_merge && self.path.exists() {
-            let modified_files = stencila_codecs::merge(
-                &pulled_path,
-                Some(&self.path),
-                None,
-                None,
-                false,
-                DecodeOptions::default(),
-                EncodeOptions::default(),
-                None,
-            )
-            .await?;
-
-            if let Some(modified_files) = modified_files {
-                message!(
-                    "✅ Merge completed, {}",
-                    match modified_files.len() {
-                        0 => "no changes detected".to_string(),
-                        1 => "1 file modified".to_string(),
-                        count => format!("{count} files modified"),
-                    },
-                );
-            } else {
-                message("🚫 Merge cancelled");
-            }
-        } else {
-            // Convert to target format (or file doesn't exist yet)
-            stencila_codecs::convert(
-                Some(&pulled_path),
-                Some(&self.path),
-                Some(DecodeOptions::default()),
-                Some(EncodeOptions::default()),
-            )
-            .await?;
-            message!(
-                "✅ Created `{}` from Microsoft 365 doc",
-                self.path.display()
-            );
-        }
 
         Ok(())
     }

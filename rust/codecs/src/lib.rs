@@ -26,8 +26,8 @@ pub use stencila_codec::{
     CitationStyle, Codec, CodecDirection, CredentialProfile, CredentialSigningMode,
     CredentialsOptions, DecodeInfo, DecodeOptions, EncodeInfo, EncodeOptions, EncodedAsset, Losses,
     LossesResponse, Mapping, MappingEntry, Message, MessageLevel, Messages, NodeType, PageBox,
-    PageMap, PageMapEntry, PageSelector, PoshMap, Position8, Position16, Positions, PushDryRunFile,
-    PushDryRunOptions, PushResult, Range8, Range16, StructuringOperation, StructuringOptions,
+    PageMap, PageMapEntry, PageSelector, PoshMap, Position8, Position16, Positions, Range8,
+    Range16, StructuringOperation, StructuringOptions,
     eyre::{Context, OptionExt, Result, bail, eyre},
     stencila_format::Format,
     stencila_schema,
@@ -50,7 +50,6 @@ use stencila_codec_docx::DocxCodec;
 use stencila_codec_doi::DoiCodec;
 use stencila_codec_dom::DomCodec;
 use stencila_codec_email::EmailCodec;
-use stencila_codec_github::GithubCodec;
 use stencila_codec_html::HtmlCodec;
 use stencila_codec_ipynb::IpynbCodec;
 use stencila_codec_jats::JatsCodec;
@@ -64,7 +63,6 @@ use stencila_codec_meca::MecaCodec;
 use stencila_codec_mira::MiraCodec;
 use stencila_codec_odt::OdtCodec;
 use stencila_codec_openalex::OpenAlexCodec;
-use stencila_codec_openrxiv::OpenRxivCodec;
 use stencila_codec_oxa::OxaCodec;
 use stencila_codec_pandoc::PandocCodec;
 use stencila_codec_pdf::PdfCodec;
@@ -102,7 +100,6 @@ pub fn list() -> Vec<Box<dyn Codec>> {
         Box::new(DomCodec),
         Box::new(DirectoryCodec),
         Box::new(EmailCodec),
-        Box::new(GithubCodec),
         Box::new(HtmlCodec),
         Box::new(IpynbCodec),
         Box::new(JatsCodec),
@@ -258,12 +255,8 @@ pub fn codec_for_identifier(identifier: &str) -> Option<Box<dyn Codec>> {
 fn codec_for_non_path_identifier(identifier: &str) -> Option<Box<dyn Codec>> {
     if ArxivCodec::supports_identifier(identifier) {
         Some(Box::new(ArxivCodec))
-    } else if OpenRxivCodec::supports_identifier(identifier) {
-        Some(Box::new(OpenRxivCodec))
     } else if PmcCodec::supports_identifier(identifier) {
         Some(Box::new(PmcCodec))
-    } else if GithubCodec::supports_identifier(identifier) {
-        Some(Box::new(GithubCodec))
     } else if ZenodoCodec::supports_identifier(identifier) {
         Some(Box::new(ZenodoCodec))
     } else {
@@ -300,17 +293,19 @@ pub async fn from_identifier(identifier: &str, options: Option<DecodeOptions>) -
     }
 
     let identifier = normalize_doi_identifier(identifier);
+    if is_openrxiv_doi(identifier) {
+        bail!("Unsupported conversion input: openRxiv DOI {identifier}");
+    }
+    if let Ok(url) = Url::parse(identifier) {
+        check_conversion_url(&url)?;
+    }
 
     // Try codecs that supports identifiers (including specific URLs)
     if let Some((mut node, .., codec_structuring_options)) =
         if ArxivCodec::supports_identifier(identifier) {
             Some(ArxivCodec::from_identifier(identifier, options.clone()).await?)
-        } else if OpenRxivCodec::supports_identifier(identifier) {
-            Some(OpenRxivCodec::from_identifier(identifier, options.clone()).await?)
         } else if PmcCodec::supports_identifier(identifier) {
             Some(PmcCodec::from_identifier(identifier, options.clone()).await?)
-        } else if GithubCodec::supports_identifier(identifier) {
-            Some(GithubCodec::from_identifier(identifier, options.clone()).await?)
         } else if ZenodoCodec::supports_identifier(identifier) {
             Some(ZenodoCodec::from_identifier(identifier, options.clone()).await?)
         } else {
@@ -370,6 +365,45 @@ pub async fn from_path(path: &Path, options: Option<DecodeOptions>) -> Result<No
     Ok(node)
 }
 
+fn is_openrxiv_doi(identifier: &str) -> bool {
+    ["10.1101/", "10.64898/"].iter().any(|&prefix| {
+        identifier
+            .strip_prefix(prefix)
+            .is_some_and(|suffix| !suffix.is_empty())
+    })
+}
+
+fn check_conversion_url(url: &Url) -> Result<()> {
+    if let Some(service) = RemoteService::from_url(url) {
+        service.ensure_supported()?;
+    }
+
+    match url.host_str() {
+        Some("biorxiv.org" | "www.biorxiv.org" | "medrxiv.org" | "www.medrxiv.org")
+            if url
+                .path()
+                .strip_prefix("/content/")
+                .is_some_and(is_openrxiv_doi) =>
+        {
+            bail!("Unsupported conversion input: openRxiv URL {url}");
+        }
+        Some("doi.org" | "dx.doi.org") if is_openrxiv_doi(url.path().trim_start_matches('/')) => {
+            bail!("Unsupported conversion input: openRxiv DOI {url}");
+        }
+        Some("github.com" | "www.github.com")
+            if url
+                .path_segments()
+                .and_then(|mut segments| segments.nth(2))
+                .is_some_and(|kind| matches!(kind, "blob" | "tree")) =>
+        {
+            bail!(
+                "Unsupported conversion input: GitHub file page. Use a local file or a direct download URL."
+            );
+        }
+        _ => Ok(()),
+    }
+}
+
 /// Decode a Stencila Schema node from a URL (http://, https://, or file://)
 #[tracing::instrument]
 pub async fn from_url(input: &str, options: Option<DecodeOptions>) -> Result<Node> {
@@ -382,6 +416,7 @@ pub async fn from_url(input: &str, options: Option<DecodeOptions>) -> Result<Nod
     let codec = options.as_ref().and_then(|options| options.codec.as_ref());
 
     let url = Url::parse(input)?;
+    check_conversion_url(&url)?;
     match url.scheme() {
         "http" | "https" => {
             // TODO: Enable HTTP caching to avoid unnecessary requests
@@ -1317,22 +1352,6 @@ async fn check_git_for_merge(path: &Path, commit: &str, other: &Path, force: boo
     Ok(true)
 }
 
-/// Push a document to a remote service
-///
-/// Uploads the document to the remote service and returns the result.
-#[tracing::instrument(skip(node))]
-pub async fn push(
-    service: &RemoteService,
-    node: &Node,
-    path: Option<&Path>,
-    title: Option<&str>,
-    url: Option<&Url>,
-    doc_path: Option<&Path>,
-    dry_run: Option<PushDryRunOptions>,
-) -> Result<PushResult> {
-    service.push(node, path, title, url, dry_run).await
-}
-
 /// Pull a document from a remote service and update a local file
 ///
 /// If `merge` is true, merges the pulled version with the local file.
@@ -1348,6 +1367,8 @@ pub async fn pull(
     decode_options: DecodeOptions,
     encode_options: EncodeOptions,
 ) -> Result<Option<Vec<PathBuf>>> {
+    service.ensure_supported()?;
+
     // Create temp directory for the pulled version
     let temp_dir = tempdir()?;
     let format = service.pull_format();
@@ -1357,7 +1378,7 @@ pub async fn pull(
         .with_extension(format.extension());
 
     // Download from remote service
-    // Pass dest as target_path so GitHub Issues can select the correct DOCX
+    // Pass dest as target_path so email remotes can select the matching attachment
     service.pull(url, &pulled_path, Some(dest)).await?;
 
     if merge {
@@ -1437,11 +1458,31 @@ mod identifier_tests {
     use super::*;
 
     #[test]
+    fn rejects_retired_service_urls_before_generic_fetch() -> Result<()> {
+        for input in [
+            "https://docs.google.com/document/d/test",
+            "https://example.sharepoint.com/document",
+            "https://github.com/example/repo/issues/1",
+            "https://github.com/example/repo/pull/1",
+            "https://github.com/example/repo/blob/main/example.md",
+            "https://www.biorxiv.org/content/10.1101/2025.07.15.664907v1",
+            "https://doi.org/10.64898/2026.05.08.723863",
+        ] {
+            assert!(
+                check_conversion_url(&Url::parse(input)?).is_err(),
+                "{input}"
+            );
+        }
+
+        check_conversion_url(&Url::parse(
+            "https://raw.githubusercontent.com/example/repo/main/example.md",
+        )?)?;
+        Ok(())
+    }
+
+    #[test]
     fn maps_repository_dois_to_codecs() -> Result<()> {
         let cases = [
-            ("10.64898/2026.05.08.723863", "openrxiv"),
-            ("doi:10.64898/2026.05.08.723863", "openrxiv"),
-            ("DOI: 10.1101/2025.07.15.664907", "openrxiv"),
             ("10.48550/arXiv.2507.11254", "arxiv"),
             ("doi:10.48550/arXiv.2507.11254", "arxiv"),
             ("10.5281/zenodo.12345678", "zenodo"),

@@ -28,9 +28,6 @@ pub use stencila_codec_info::*;
 pub use stencila_format;
 pub use stencila_schema;
 
-mod push;
-pub use push::*;
-
 pub mod references;
 
 /// The direction of conversion

@@ -13,8 +13,8 @@ use stencila_version::STENCILA_USER_AGENT;
 /// A codec for decoding DOIs into Stencila [`Node`]
 ///
 /// This codec is used for fetching metadata for an [`Node`] having
-/// a DOI. It is used to supplement other codecs, such as `codec-arxiv`,
-/// `codec-openrxiv`, and `codec-pmcoa` by providing standardized metadata
+/// a DOI. It is used to supplement other codecs, such as `codec-arxiv`
+/// and `codec-pmc`, by providing standardized metadata
 /// for properties such as authors and references, which may not be well
 /// supported by those codecs.
 ///

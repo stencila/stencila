@@ -118,11 +118,20 @@ impl Cli {
             .ok()
             .and_then(|cfg| cfg.workspace.and_then(|w| w.id));
 
-        // Fetch watch details from API if not skipping remotes or watches
+        let has_supported_watch = file_entries.values().any(|remotes| {
+            remotes.iter().any(|(url, remote)| {
+                remote.watch_id.is_some()
+                    && !RemoteService::from_url(url).is_some_and(|service| !service.is_supported())
+            })
+        });
+
+        // Fetch watch details only when the listing contains an active watch.
         let (watch_details_map, removed_watches): (
             HashMap<String, stencila_cloud::WatchDetailsResponse>,
             Vec<_>,
-        ) = if let (false, Some(ws_id)) = (self.no_watches, &workspace_id) {
+        ) = if let (false, true, Some(ws_id)) =
+            (self.no_watches, has_supported_watch, &workspace_id)
+        {
             match stencila_cloud::get_watches(ws_id).await {
                 Ok(watches) => {
                     let watch_map: HashMap<String, stencila_cloud::WatchDetailsResponse> =
@@ -278,9 +287,14 @@ impl Cli {
                     seen_statuses.insert(remote_status);
                 }
 
+                let retired =
+                    RemoteService::from_url(&url).is_some_and(|service| !service.is_supported());
+
                 // Format watch status with directional arrows and colors
                 // Check if this watch was removed
-                let watch_cell = if removed_watch_set.contains(&(path.clone(), url.clone())) {
+                let watch_cell = if retired {
+                    Cell::new("-").fg(Color::DarkGrey)
+                } else if removed_watch_set.contains(&(path.clone(), url.clone())) {
                     Cell::new("Removed")
                         .fg(Color::DarkGrey)
                         .add_attribute(Attribute::Dim)
@@ -364,7 +378,9 @@ impl Cli {
                     remote_display += &format!(" ({args})")
                 };
 
-                let status_text = if matches!(remote_status, RemoteStatus::Unknown) {
+                let status_text = if retired {
+                    "Unsupported".to_string()
+                } else if matches!(remote_status, RemoteStatus::Unknown) {
                     String::new()
                 } else {
                     let mut text = remote_status.to_string();

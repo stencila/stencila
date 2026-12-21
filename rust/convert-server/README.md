@@ -37,9 +37,7 @@ backend.
   example `/api/formats?from=markdown,docx&to=json,html`.
 - `POST /api/convert` accepts one uploaded file or a supported repository
   identifier/URL and returns the converted document inline or as an attachment.
-  Supported repositories are arXiv, bioRxiv, medRxiv, and PubMed Central (PMC).
-  Both the legacy `10.1101` and current `10.64898` OpenRxiv DOI prefixes are
-  accepted.
+  Supported repositories are arXiv and PubMed Central (PMC).
 
 When an attachment conversion produces sidecar files, such as extracted images
 alongside Markdown, the response is a ZIP archive containing the primary output
@@ -85,7 +83,7 @@ the conversion time limit returns `504` with the code `conversion_timeout`.
 - Uploads are capped at 25 MiB by default.
 - Conversions time out after 60 seconds by default.
 - Each request must provide exactly one input: `file` or `url`.
-- Remote input is limited to arXiv, bioRxiv, medRxiv, and PMC identifiers and
+- Remote input is limited to arXiv and PMC identifiers and
   URLs. Generic URL fetching is intentionally not supported.
 - The Cloudflare Worker rate-limits public conversions per client IP.
 

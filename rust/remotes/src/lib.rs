@@ -256,6 +256,10 @@ pub async fn create_and_save_watch(
     pr_mode: Option<WatchPrMode>,
     debounce_seconds: Option<u64>,
 ) -> Result<String> {
+    if let Some(service) = RemoteService::from_url(url) {
+        service.ensure_supported()?;
+    }
+
     // Get git file info (path relative to repo root)
     let git_info = stencila_codec_utils::git_file_info(path)?;
 
@@ -378,56 +382,22 @@ pub async fn calculate_remote_statuses(
 
     // Create futures to fetch metadata for each remote
     let futures = remotes.iter().map(|(url, remote)| async move {
-        // Check if this is a write-only remote (like Stencila Sites)
         let service = RemoteService::from_url(url);
-        let is_write_only = service.map(|s| s.is_write_only()).unwrap_or(false);
-
-        // Fetch metadata from remote service
-        let remote_modified_at = async {
-            match service {
-                Some(RemoteService::GoogleDocs) => stencila_codec_gdoc::modified_at(url).await,
-                Some(RemoteService::Microsoft365) => stencila_codec_m365::modified_at(url).await,
-                Some(RemoteService::GitHubIssues) => {
-                    stencila_codec_github::issues::modified_at(url).await
-                }
-                Some(RemoteService::GitHubPullRequests) => {
-                    bail!("GitHub pull request remotes do not support remote status checks")
-                }
-                Some(RemoteService::StencilaEmail) => stencila_cloud::email::modified_at(url).await,
-                None => bail!("Unsupported remote service: {url}"),
-            }
-        }
-        .await
-        .ok();
+        let remote_modified_at = match service {
+            Some(service) if service.is_supported() => service.modified_at(url).await.ok(),
+            _ => None,
+        };
 
         tracing::debug!("Remote {url} modified at {remote_modified_at:?}");
 
         // Calculate status by comparing local/remote modified times with pushed_at/pulled_at
-        let status = if local_status == RemoteStatus::Deleted {
-            // For write-only remotes, deleted local files just need to be untracked
-            // For other remotes, mark as Ahead if remote exists (suggesting pull)
-            if is_write_only {
-                RemoteStatus::Unknown
-            } else if remote_modified_at.is_some() {
+        let status = if service.is_some_and(|service| !service.is_supported()) {
+            RemoteStatus::Unknown
+        } else if local_status == RemoteStatus::Deleted {
+            if remote_modified_at.is_some() {
                 RemoteStatus::Ahead
             } else {
-                // Remote metadata unavailable - could be deleted, network issue, etc.
                 RemoteStatus::Unknown
-            }
-        } else if is_write_only {
-            // For write-only remotes (e.g., Stencila Sites), only show Behind or Synced
-            // - Never "Diverged" (can't pull to reconcile)
-            // - Never "Ahead" (remote changes don't matter, can't pull them)
-            match (local_modified_at, remote.pushed_at) {
-                (Some(local), Some(pushed)) => {
-                    if local > pushed.saturating_add(LOCAL_TOLERANCE_SECS) {
-                        RemoteStatus::Behind // Local changed, need to push
-                    } else {
-                        RemoteStatus::Synced
-                    }
-                }
-                (Some(_), None) => RemoteStatus::Behind, // Never pushed, need to push
-                _ => RemoteStatus::Unknown,
             }
         } else {
             match (
@@ -499,27 +469,12 @@ pub async fn calculate_remote_statuses(
             }
         };
 
-        let activity = if is_write_only {
-            match (remote_modified_at, remote.pushed_at) {
-                (Some(remote_mod), Some(pushed)) => {
-                    if remote_mod > pushed.saturating_add(REMOTE_TOLERANCE_SECS) {
-                        Some(RemoteActivity::Changed)
-                    } else {
-                        Some(RemoteActivity::Unchanged)
-                    }
-                }
-                _ => Some(RemoteActivity::Unknown),
-            }
-        } else {
-            None
-        };
-
         (
             url.clone(),
             RemoteStatusInfo {
                 remote_modified_at,
                 status,
-                activity,
+                activity: None,
             },
         )
     });
@@ -1175,6 +1130,8 @@ pub async fn remove_deleted_watches(
             if let Some(watch_id) = target.watch()
                 && !valid_watch_ids.contains(watch_id)
                 && let Some(url_str) = target.url()
+                && let Ok(url) = Url::parse(url_str)
+                && !RemoteService::from_url(&url).is_some_and(|service| !service.is_supported())
             {
                 // Watch no longer exists, remove it from config
                 let remote_path = resolve_workspace_path(path_key, &workspace_dir);
@@ -1187,7 +1144,7 @@ pub async fn remove_deleted_watches(
                 )
                 .is_ok()
                 {
-                    deleted_watches.push((remote_path, Url::parse(url_str)?, watch_id.to_string()));
+                    deleted_watches.push((remote_path, url, watch_id.to_string()));
                 }
             }
         }
