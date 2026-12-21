@@ -32,8 +32,6 @@
     "e2e": "playwright test",
     "start": "vite build --watch",
     "build": "vite build",
-    "build:vscode": "vite build --config vite.config.vscode.ts",
-    "export:vscode": "tsx scripts/export-to-vscode.ts",
     "unused": "depcheck --quiet --ignores 'vite,vite-*,postcss-*,@tailwindcss/postcss,@types/node' --ignore-patterns 'vitest.config.ts,**/*.test.ts'"
   },
   "dependencies": {

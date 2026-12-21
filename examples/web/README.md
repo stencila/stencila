@@ -22,7 +22,7 @@ See existing examples for conventions used for both content and file naming. For
 
 - other `.smd` files, with sidecar JSON files, for examples with other properties that can not be represented using Markdown e.g `authors`, `provenance`, execution details.
 
-The recommended way to add examples with a JSON sidecar file is to use the `new` command and then open, edit, run, and save the document from within VSCode with the Stencila extension enabled:
+The recommended way to add examples with a JSON sidecar file is to use the `new` command to create the document and its sidecar:
 
 ```sh
 # Using a development version of the CLI
@@ -34,7 +34,7 @@ stencila new paragraph/simple.smd --sidecar json
 
 ## Previewing examples
 
-Preview each example in VSCode, or using the built-in server using,
+Preview an example with the built-in server.
 
 ```sh
 cargo run --bin stencila preview multi/flat.smd

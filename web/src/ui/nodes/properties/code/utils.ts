@@ -120,7 +120,7 @@ export const provenanceTooltip = (
   })
 
 /**
- * A custom set of keybindings to enure clipboard events work in the vscode extension
+ * Clipboard keybindings for embedded code editors
  */
 export const clipBoardKeyBindings = [
   {

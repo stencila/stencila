@@ -17,7 +17,6 @@ body:
       description: Which component of Stencila is this idea for.
       options:
         - Stencila CLI
-        - Stencila VSCode extension
         - Built-in prompts
         - Prompt libraries
         - Other

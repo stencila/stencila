@@ -20,7 +20,6 @@ export abstract class MediaObject extends Entity {
    * The URL of the source of the media object
    *
    * For HTTP and file URLs, equivalent to the `src` attribute in HTML.
-   * This will be rewritten if necessary, depending upon the context (e.g. VSCode).
    */
   @property({ attribute: 'content-url' })
   contentUrl?: string
@@ -65,22 +64,9 @@ export abstract class MediaObject extends Entity {
       // no need for any transformation or prefetch check)
       this.mediaSrc = undefined
       return
-    } else if (
-      this.contentUrl.startsWith('https://') ||
-      this.contentUrl.startsWith('http://')
-    ) {
-      // Use HTTP URLs directly
-      this.mediaSrc = this.contentUrl
-    } else {
-      // If file path, and in VSCode webview, then prefix with workspace URI
-      const workspace = this.closestGlobally(
-        'stencila-vscode-view'
-      )?.getAttribute('workspace')
-
-      this.mediaSrc = workspace
-        ? `${workspace}/${this.contentUrl}`
-        : this.contentUrl
     }
+
+    this.mediaSrc = this.contentUrl
 
     // Prefetch to check that URL is valid
     let message: string | undefined

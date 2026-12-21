@@ -9,7 +9,6 @@
 		"katjanakosic.vscode-json5",
 		"ms-python.black-formatter",
 		"ms-python.python",
-		"ms-vscode.extension-test-runner",
 		"ms-vscode.makefile-tools",
 		"redhat.vscode-yaml",
 		"rhaiscript.vscode-rhai",

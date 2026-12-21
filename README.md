@@ -179,7 +179,6 @@ Tools are what we call the self-contained Stencila products you can download and
 | ---------------- | --------------------------------------------------------------------------------- | --------------------------------------------------- |
 | CLI              | Manage documents from the command line and read and edit them using a web browser | ⚠️ Alpha                                            |
 | Desktop          | Manage, read and edit documents from a desktop app                                | ⚠️ Alpha [repo](https://github.com/stencila/writer) |
-| VSCode extension | Manage, read and edit documents from within VSCode                                | ⚠️ Alpha                                            |
 
 ### SDKs
 
