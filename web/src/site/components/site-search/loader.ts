@@ -5,7 +5,7 @@
  * Shards are organized by access level at `_search/{level}/shards/{prefix}.json`.
  */
 
-import type { AccessLevel } from '../site-action/types'
+import type { AccessLevel } from '../../utils/access'
 
 import type {
   SearchEntry,

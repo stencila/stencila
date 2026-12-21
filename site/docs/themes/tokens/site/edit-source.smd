@@ -44,6 +44,6 @@ Edit source links are small inline utilities. Start with:
 
 # Tips
 
-**Match utility links**: Keep edit-source tokens aligned with edit-on and copy-markdown for cohesion.
+**Match utility links**: Keep edit-source tokens aligned with copy-markdown for cohesion.
 
 **Icon scaling**: Use `--edit-source-icon-size` to align with your icon set.

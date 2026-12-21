@@ -3,17 +3,13 @@ import { customElement, property, state } from 'lit/decorators'
 
 import { GlideEvents } from '../glide/events'
 import {
+  type AccessLevel,
+  type RouteAccessConfig,
   addAccessBadgeToItem,
   canAccess,
   getAccessConfig,
+  getSiteAccessLevel,
 } from '../utils/access'
-
-import type {
-  AccessLevel,
-  RouteAccessConfig,
-  SiteAuthStatusResponse,
-} from './site-action/types'
-import { getCachedAuthStatus, isLocalhost } from './site-action/utils'
 
 /**
  * Navigation groups component
@@ -80,48 +76,11 @@ export class StencilaNavGroups extends LitElement {
    */
   private async loadAccessAndFilter() {
     try {
-      // On localhost preview, grant team access (user has repo access)
-      if (isLocalhost()) {
-        this.userAccessLevel = 'team'
-        // Still fetch access config to show badges
-        this.accessConfig = await getAccessConfig()
-        if (this.accessConfig) {
-          this.applyAccessFiltering()
-        }
-        return
-      }
-
-      // Fetch access config and auth status in parallel
-      const [config, authStatus] = await Promise.all([
-        getAccessConfig(),
-        this.fetchAuthStatus(),
-      ])
-
-      this.accessConfig = config
-      this.userAccessLevel = authStatus?.userAccessLevel ?? 'public'
-
-      // Apply access filtering if we have restrictions
-      if (config) {
-        this.applyAccessFiltering()
-      }
+      this.accessConfig = await getAccessConfig()
+      this.userAccessLevel = getSiteAccessLevel()
+      this.applyAccessFiltering()
     } catch (error) {
       console.warn('[StencilaNavGroups] Failed to load access config:', error)
-    }
-  }
-
-  /**
-   * Fetch auth status to get user's access level
-   */
-  private async fetchAuthStatus(): Promise<SiteAuthStatusResponse | null> {
-    try {
-      // Use the cached auth status fetcher
-      return await getCachedAuthStatus(
-        '',
-        '/__stencila/auth/status',
-        async () => ({})
-      )
-    } catch {
-      return null
     }
   }
 

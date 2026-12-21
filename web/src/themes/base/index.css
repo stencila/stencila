@@ -47,7 +47,6 @@
 @import url("./color-mode.css");
 @import url("./copy-markdown.css");
 @import url("./copyright.css");
-@import url("./edit-on.css");
 @import url("./edit-source.css");
 @import url("./logo.css");
 @import url("./nav-access.css");
@@ -55,12 +54,7 @@
 @import url("./nav-menu.css");
 @import url("./nav-tree.css");
 @import url("./prev-next.css");
-@import url("./site-action.css");
-@import url("./site-actions.css");
-@import url("./site-remote.css");
-@import url("./site-review.css");
 @import url("./site-search.css");
-@import url("./site-upload.css");
 @import url("./social-links.css");
 @import url("./title.css");
 @import url("./toc-tree.css");

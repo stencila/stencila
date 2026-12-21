@@ -71,7 +71,6 @@ Site layout and navigation components use a separate set of tokens:
 - [Breadcrumbs](tokens/site/breadcrumbs.smd)
 - [Table of Contents Tree](tokens/site/toc-tree.smd)
 - [Prev/Next Navigation](tokens/site/prev-next.smd)
-- [Edit On](tokens/site/edit-on.smd)
 - [Edit Source](tokens/site/edit-source.smd)
 - [Copy Markdown](tokens/site/copy-markdown.smd)
 - [Social Links](tokens/site/social-links.smd)
@@ -79,7 +78,6 @@ Site layout and navigation components use a separate set of tokens:
 - [Site Title](tokens/site/title.smd)
 - [Copyright](tokens/site/copyright.smd)
 - [Site Search](tokens/site/site-search.smd)
-- [Site Review](tokens/site/site-review.smd)
 
 For general font and prints layout tokens see:
 

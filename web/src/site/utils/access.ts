@@ -7,10 +7,18 @@
  * - Checking if a user can access a route
  */
 
-import type {
-  AccessLevel,
-  RouteAccessConfig,
-} from '../components/site-action/types'
+export type AccessLevel = 'public' | 'subscriber' | 'password' | 'team'
+
+export interface RouteAccessConfig {
+  default: AccessLevel
+  routes: Record<string, AccessLevel>
+}
+
+/** Local previews show all routes. Published sites use public visibility. */
+export function getSiteAccessLevel(): AccessLevel {
+  const hostname = window.location.hostname
+  return hostname === 'localhost' || hostname === '127.0.0.1' ? 'team' : 'public'
+}
 
 // =============================================================================
 // Access Level Hierarchy

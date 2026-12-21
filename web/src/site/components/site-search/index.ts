@@ -3,12 +3,12 @@ import { customElement, property, state } from 'lit/decorators'
 
 import { navigate } from '../../glide'
 import {
+  type AccessLevel,
   getAccessBadgeIcon,
   getAccessBadgeTitle,
   getAccessibleLevels,
+  getSiteAccessLevel,
 } from '../../utils/access'
-import type { AccessLevel } from '../site-action/types'
-import { getCachedAuthStatus, isLocalhost } from '../site-action/utils'
 
 import { SearchEngine } from './engine'
 import type { RecentSearch, SearchEntry, SearchResult } from './types'
@@ -135,49 +135,13 @@ export class StencilaSiteSearch extends LitElement {
     try {
       await this.engine.initialize()
 
-      // Configure accessible levels based on auth status
-      await this.configureAccessLevels()
+      this.engine.setAccessibleLevels(getAccessibleLevels(getSiteAccessLevel()))
     } catch (e) {
       console.warn('Search index not available:', e)
     }
 
     // Listen for keyboard shortcuts
     document.addEventListener('keydown', this.handleGlobalKeydown)
-  }
-
-  /**
-   * Configure search engine accessible levels based on auth status
-   *
-   * For authenticated users, this allows searching content at their access level.
-   * On localhost, grants team-level access for development/preview.
-   */
-  private async configureAccessLevels(): Promise<void> {
-    if (!this.engine) return
-
-    try {
-      // On localhost preview, grant team access (user has repo access)
-      if (isLocalhost()) {
-        this.engine.setAccessibleLevels(['public', 'subscriber', 'password', 'team'])
-        return
-      }
-
-      // Fetch auth status to get user's access level
-      const authStatus = await getCachedAuthStatus(
-        '',
-        '/__stencila/auth/status',
-        async () => ({})
-      )
-
-      // Get user's access level, defaulting to public
-      const userLevel = authStatus?.userAccessLevel ?? 'public'
-
-      // Convert to list of accessible levels (cumulative hierarchy)
-      const accessibleLevels = getAccessibleLevels(userLevel)
-      this.engine.setAccessibleLevels(accessibleLevels)
-    } catch (e) {
-      // On error, fall back to public-only access
-      console.warn('Failed to configure search access levels:', e)
-    }
   }
 
   override disconnectedCallback() {

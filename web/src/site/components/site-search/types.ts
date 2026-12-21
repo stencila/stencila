@@ -4,7 +4,7 @@
  * These types mirror the Rust structures in `rust/site/src/search/`
  */
 
-import type { AccessLevel } from '../site-action/types'
+import type { AccessLevel } from '../../utils/access'
 
 /**
  * A single indexed entry in the search index

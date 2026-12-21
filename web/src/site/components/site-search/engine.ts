@@ -186,7 +186,7 @@ export class SearchEngine {
    * Example: For a team member, pass ['public', 'subscriber', 'password', 'team']
    */
   setAccessibleLevels(
-    levels: import('../site-action/types').AccessLevel[],
+    levels: import('../../utils/access').AccessLevel[],
   ): void {
     this.loader.setAccessibleLevels(levels)
   }
@@ -194,7 +194,7 @@ export class SearchEngine {
   /**
    * Get the currently configured accessible levels
    */
-  getAccessibleLevels(): import('../site-action/types').AccessLevel[] {
+  getAccessibleLevels(): import('../../utils/access').AccessLevel[] {
     return this.loader.getAccessibleLevels()
   }
 
