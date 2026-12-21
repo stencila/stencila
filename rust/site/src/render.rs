@@ -1,8 +1,7 @@
 //! Site rendering module
 //!
 //! Renders a site to a directory with HTML documents, media files, static assets,
-//! and redirect metadata. The output can be inspected locally or uploaded to
-//! Stencila Cloud using the upload module.
+//! and redirect metadata for local preview or static deployment.
 
 use std::{
     collections::{HashMap, HashSet},
@@ -26,10 +25,8 @@ use stencila_codec::{
     CredentialProfile, CredentialSigningMode, CredentialsOptions, EncodeOptions,
     stencila_schema::Node,
 };
-use stencila_codec_info::Shifter;
 use stencila_codec_markdown::to_markdown;
 use stencila_codec_utils::git_repo_info;
-use stencila_codecs::to_string_with_info;
 use stencila_config::{
     AccessLevel, Config, ContentCredentialsProfile, ContentCredentialsSigner, NavItem,
     RedirectStatus, SiteConfig, SiteFormat,
@@ -294,19 +291,12 @@ where
     let glide_config = config.site.as_ref().and_then(|site| site.glide.as_ref());
     let glide_attrs = render_glide(glide_config);
 
-    // Get workspace ID (for edit-on component)
-    let workspace_id = config
-        .workspace
-        .as_ref()
-        .and_then(|w| w.id.as_deref())
-        .map(String::from);
-
     let credentials = site_credentials(&config);
 
     // Get site configuration (used for all document routes)
     let site_config = config.site.unwrap_or_default();
 
-    // Compute git repo info once (used for edit-source/edit-on components)
+    // Compute git repo info once (used for edit-source components)
     let git_info = git_repo_info(&site_root)?;
     let git_repo_root = git_info.root.as_deref();
     let git_origin = git_info.origin.as_deref();
@@ -378,7 +368,6 @@ where
     let nav_items = Arc::new(nav_items);
     let breadcrumbs_map = Arc::new(breadcrumbs_map);
     let resolved_logo = Arc::new(resolved_logo);
-    let workspace_id = Arc::new(workspace_id);
     let git_repo_root = Arc::new(git_repo_root.map(|p| p.to_path_buf()));
     let git_origin = Arc::new(git_origin.map(|s| s.to_string()));
     let git_branch = Arc::new(git_branch.map(|s| s.to_string()));
@@ -412,7 +401,6 @@ where
         let nav_items = Arc::clone(&nav_items);
         let breadcrumbs_map = Arc::clone(&breadcrumbs_map);
         let resolved_logo = Arc::clone(&resolved_logo);
-        let workspace_id = Arc::clone(&workspace_id);
         let git_repo_root = Arc::clone(&git_repo_root);
         let git_origin = Arc::clone(&git_origin);
         let git_branch = Arc::clone(&git_branch);
@@ -460,7 +448,6 @@ where
                     &nav_items,
                     breadcrumbs_map.as_ref(),
                     resolved_logo.as_ref().as_ref(),
-                    workspace_id.as_deref(),
                     git_repo_root.as_deref(),
                     git_origin.as_deref(),
                     git_branch.as_deref(),
@@ -545,7 +532,6 @@ where
             &nav_items,
             &breadcrumbs_map,
             resolved_logo.as_ref().as_ref(),
-            workspace_id.as_deref(),
             git_repo_root.as_deref(),
             git_origin.as_deref(),
             git_branch.as_deref(),
@@ -584,7 +570,6 @@ where
         &routes_set,
         &nav_items,
         resolved_logo.as_ref().as_ref(),
-        workspace_id.as_deref(),
         decode_fn.as_ref(),
     )
     .await
@@ -723,7 +708,6 @@ async fn render_document_route(
     nav_items: &Vec<NavItem>,
     breadcrumbs_map: &HashMap<String, Vec<Breadcrumb>>,
     resolved_logo: Option<&stencila_config::LogoConfig>,
-    workspace_id: Option<&str>,
     git_repo_root: Option<&Path>,
     git_origin: Option<&str>,
     git_branch: Option<&str>,
@@ -746,8 +730,7 @@ async fn render_document_route(
     rewrite_links(&mut node, &route, routes_set, is_index);
 
     // Stabilize node UIDs for deterministic rendering
-    // This ensures the same source produces identical HTML/nodemap.json output,
-    // enabling effective ETag-based caching and incremental uploads.
+    // Keep generated HTML and search anchors stable across renders.
     stabilize(&mut node);
 
     // Extract search entries from the stabilized node (node IDs are now assigned)
@@ -762,7 +745,6 @@ async fn render_document_route(
         nav_items,
         breadcrumbs_map,
         resolved_logo,
-        workspace_id,
         git_repo_root,
         git_origin,
         git_branch,
@@ -771,7 +753,7 @@ async fn render_document_route(
     // Generate site body
     let site = format!("<body{glide_attrs}>\n{layout_html}\n</body>");
 
-    // Generate standalone html with "site" view (includes node IDs for site review)
+    // Generate standalone html with "site" view
     let encode_options = EncodeOptions {
         base_url: Some(base_url.to_string()),
         web_base: web_base.map(|s| s.to_string()),
@@ -840,50 +822,6 @@ async fn render_document_route(
         write(&md_file, markdown).await?;
     }
 
-    // Generate nodemap.json for page review feature (only if reviews enabled for this route)
-    // Re-encode to source format to get mapping, then use Shifter to translate
-    // positions from generated content back to original source file positions
-    let is_spread = !spread_arguments.is_empty();
-    let should_generate_nodemap = site_config
-        .reviews
-        .as_ref()
-        .map(|reviews| {
-            reviews.is_enabled()
-                && crate::layout::should_show_reviews_for_route(
-                    &route,
-                    &reviews.to_config(),
-                    is_spread,
-                )
-        })
-        .unwrap_or(false);
-
-    if should_generate_nodemap {
-        let source_format = Format::from_path(source_file);
-        if !source_format.is_binary() && !source_format.is_lossless() {
-            let (generated_source, encode_info) = to_string_with_info(
-                &node,
-                Some(EncodeOptions {
-                    format: Some(source_format),
-                    ..Default::default()
-                }),
-            )
-            .await?;
-
-            if !encode_info.mapping.entries().is_empty() {
-                // Read original source content
-                let original_source = read_to_string(source_file).await?;
-
-                // Create shifter to translate indices from generated to original source
-                let shifter = Shifter::new(&original_source, &generated_source);
-
-                let nodemap_file = html_file.with_file_name("nodemap.json");
-                let nodemap = encode_info.mapping.to_nodemap(Some(&shifter));
-                let nodemap_json = serde_json::to_string(&nodemap)?;
-                write(&nodemap_file, nodemap_json).await?;
-            }
-        }
-    }
-
     Ok(RenderedDocument {
         source_path: source_file.to_path_buf(),
         route,
@@ -908,7 +846,6 @@ async fn render_auto_index_route(
     nav_items: &Vec<NavItem>,
     breadcrumbs_map: &HashMap<String, Vec<Breadcrumb>>,
     resolved_logo: Option<&stencila_config::LogoConfig>,
-    workspace_id: Option<&str>,
     git_repo_root: Option<&Path>,
     git_origin: Option<&str>,
     git_branch: Option<&str>,
@@ -941,7 +878,6 @@ async fn render_auto_index_route(
         nav_items,
         breadcrumbs_map,
         resolved_logo,
-        workspace_id,
         git_repo_root,
         git_origin,
         git_branch,
@@ -1527,7 +1463,6 @@ mod tests {
             &routes_set,
             &nav_items,
             None,
-            None,
             &decode_fn,
         )
         .await?;
@@ -1589,7 +1524,6 @@ mod tests {
             &routes,
             &routes_set,
             &nav_items,
-            None,
             None,
             &decode_fn,
         )

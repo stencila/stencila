@@ -10,14 +10,12 @@ use std::{
 
 use stencila_config::{
     ColorModeStyle, ComponentConfig, ComponentSpec, ContentPadding, ContentWidth,
-    CopyMarkdownStyle, CustomSocialLink, EditOnService, EditSourceStyle, LayoutConfig, LogoConfig,
-    MainConfig, NavItem, PrevNextStyle, RegionSpec, RowConfig, SiteActionsDirection,
-    SiteActionsMode, SiteActionsPosition, SiteConfig, SiteFormat, SiteRemoteFormat,
-    SiteRemotesConfig, SiteReviewsConfig, SiteUploadsConfig, SocialLinksStyle,
+    CopyMarkdownStyle, CustomSocialLink, EditSourceStyle, LayoutConfig, LogoConfig, MainConfig,
+    NavItem, PrevNextStyle, RegionSpec, RowConfig, SiteConfig, SiteFormat, SocialLinksStyle,
 };
 
 use crate::{
-    RouteEntry, RouteType, logo,
+    RouteEntry, logo,
     nav_common::normalize_icon_name,
     nav_groups::{self, NavGroupsContext},
     nav_menu::{self, NavMenuContext},
@@ -33,7 +31,6 @@ pub(crate) struct RenderContext<'a> {
     pub nav_items: &'a Vec<NavItem>,
     pub breadcrumbs_map: &'a HashMap<String, Vec<Breadcrumb>>,
     pub resolved_logo: Option<&'a LogoConfig>,
-    pub workspace_id: Option<&'a str>,
     pub git_repo_root: Option<&'a Path>,
     pub git_origin: Option<&'a str>,
     pub git_branch: Option<&'a str>,
@@ -49,8 +46,7 @@ pub(crate) struct RenderContext<'a> {
 /// * `nav_items` - Nav items (either from site.nav config or auto-generated once)
 /// * `breadcrumbs_map` - Route-to-breadcrumbs lookup map for nav-aware labels
 /// * `resolved_logo` - Pre-resolved logo config (computed once per render)
-/// * `workspace_id` - Optional workspace ID from config
-/// * `git_repo_root` - Optional git repository root (for edit-source/edit-on)
+/// * `git_repo_root` - Optional git repository root (for edit-source)
 /// * `git_origin` - Optional git remote origin URL (for edit-source)
 /// * `git_branch` - Optional current git branch name (for edit-source)
 #[allow(clippy::too_many_arguments)]
@@ -62,7 +58,6 @@ pub(crate) fn render_layout(
     nav_items: &Vec<NavItem>,
     breadcrumbs_map: &HashMap<String, Vec<Breadcrumb>>,
     resolved_logo: Option<&LogoConfig>,
-    workspace_id: Option<&str>,
     git_repo_root: Option<&Path>,
     git_origin: Option<&str>,
     git_branch: Option<&str>,
@@ -75,7 +70,6 @@ pub(crate) fn render_layout(
         nav_items,
         breadcrumbs_map,
         resolved_logo,
-        workspace_id,
         git_repo_root,
         git_origin,
         git_branch,
@@ -113,18 +107,6 @@ pub(crate) fn render_layout(
     // Build content formatting attributes
     let content_attrs = build_content_attributes(&resolved);
 
-    // Render unified site actions zone (reviews, uploads, etc.)
-    // Returns tuple of (site_actions_html, enabled_actions_attr)
-    let (site_actions, actions_enabled) = render_site_actions(&context);
-
-    // Hidden element with actions visibility for client-side navigation updates
-    // This lives inside .layout-main so it gets swapped by glide
-    let actions_visibility = if actions_enabled.is_empty() {
-        String::new()
-    } else {
-        format!(r#"<div data-stencila-actions-enabled="{actions_enabled}" hidden></div>"#)
-    };
-
     format!(
         r##"<stencila-layout{regions_enabled}{responsive_attrs}{content_attrs}>
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -135,102 +117,12 @@ pub(crate) fn render_layout(
       {top}
       <main id="main-content" tabindex="-1"><!--MAIN CONTENT--></main>
       {bottom}
-      {actions_visibility}
     </div>
     {right_sidebar}
   </div>
   {footer}
-</stencila-layout>
-{site_actions}"##
+</stencila-layout>"##
     )
-}
-
-/// Check if an action should be shown for a given route based on include/exclude patterns
-///
-/// This is the shared implementation used by both reviews and uploads visibility checks.
-fn should_show_action_for_route(
-    route: &str,
-    include: Option<&[String]>,
-    exclude: Option<&[String]>,
-) -> bool {
-    // Normalize route for matching (remove leading/trailing slashes)
-    let normalized_route = route.trim_matches('/');
-
-    // Check exclude patterns first (they take precedence)
-    if let Some(exclude) = exclude {
-        for pattern in exclude {
-            if matches_glob_pattern(normalized_route, pattern) {
-                return false;
-            }
-        }
-    }
-
-    // If include patterns are specified, route must match at least one
-    if let Some(include) = include {
-        if include.is_empty() {
-            return true; // Empty include list means include all
-        }
-        for pattern in include {
-            if matches_glob_pattern(normalized_route, pattern) {
-                return true;
-            }
-        }
-        return false; // No include pattern matched
-    }
-
-    // No include patterns specified, show on all routes (except excluded)
-    true
-}
-
-/// Check if reviews should be shown for a given route based on include/exclude patterns
-/// and spread route settings
-pub fn should_show_reviews_for_route(
-    route: &str,
-    config: &SiteReviewsConfig,
-    is_spread: bool,
-) -> bool {
-    // Check spread route setting first
-    if is_spread && !config.spread_routes_enabled() {
-        return false;
-    }
-
-    should_show_action_for_route(route, config.include.as_deref(), config.exclude.as_deref())
-}
-
-/// Simple glob pattern matching supporting * and ** wildcards
-fn matches_glob_pattern(path: &str, pattern: &str) -> bool {
-    let pattern = pattern.trim_matches('/');
-
-    // Simple exact match
-    if pattern == path {
-        return true;
-    }
-
-    // Handle ** (match any path segments)
-    if pattern.contains("**") {
-        let parts: Vec<&str> = pattern.split("**").collect();
-        if parts.len() == 2 {
-            let prefix = parts[0].trim_end_matches('/');
-            let suffix = parts[1].trim_start_matches('/');
-
-            let prefix_matches = prefix.is_empty() || path.starts_with(prefix);
-            let suffix_matches = suffix.is_empty() || path.ends_with(suffix);
-
-            return prefix_matches && suffix_matches;
-        }
-    }
-
-    // Handle glob patterns with metacharacters (*, ?, [])
-    if (pattern.contains('*') || pattern.contains('?') || pattern.contains('['))
-        && !pattern.contains("**")
-    {
-        // Use glob crate for pattern matching
-        if let Ok(glob_pattern) = glob::Pattern::new(pattern) {
-            return glob_pattern.matches(path);
-        }
-    }
-
-    false
 }
 
 /// Build responsive configuration attributes for the layout element
@@ -454,8 +346,7 @@ fn render_component_spec(component: &ComponentSpec, context: &RenderContext) -> 
             "edit-source" => render_edit_source(&None, &None, &None, &None, &None, context),
             "copy-markdown" => render_copy_markdown(&None, &None, context),
             "site-search" => render_search(&None, context),
-            "edit-on:gdocs" => render_edit_on(&EditOnService::GDocs, &None, &None, context),
-            "edit-on:m365" => render_edit_on(&EditOnService::M365, &None, &None, context),
+            "edit-on:gdocs" | "edit-on:m365" => String::new(),
             _ => format!("<stencila-{name}></stencila-{name}>"),
         },
         ComponentSpec::Config(config) => render_component_config(config, context),
@@ -566,11 +457,7 @@ fn render_component_config(component: &ComponentConfig, context: &RenderContext)
             };
             nav_groups::render_nav_groups(include, exclude, depth, icons, &groups_context)
         }
-        ComponentConfig::EditOn {
-            service,
-            text,
-            style,
-        } => render_edit_on(service, text, style, context),
+        ComponentConfig::EditOn { .. } => String::new(),
         ComponentConfig::SiteSearch { placeholder } => render_search(placeholder, context),
     }
 }
@@ -1088,84 +975,6 @@ fn render_copy_markdown(
     )
 }
 
-/// Render an edit-on cloud service component
-///
-/// Displays a link to edit the current page on Google Docs or Microsoft 365
-/// via Stencila Cloud. Only renders if `workspace.id` is configured.
-fn render_edit_on(
-    service: &EditOnService,
-    text: &Option<String>,
-    style: &Option<EditSourceStyle>,
-    context: &RenderContext,
-) -> String {
-    // Only render if workspace_id is configured
-    let Some(workspace_id) = context.workspace_id else {
-        return String::new();
-    };
-
-    // Get source file path for current route
-    let source_path = context
-        .routes
-        .iter()
-        .find(|r| r.route == context.route)
-        .and_then(|r| r.source_path.as_ref());
-
-    let Some(source_path) = source_path else {
-        return String::new();
-    };
-
-    // Get repo-relative path using cached git repo root
-    let Some(repo_root) = context.git_repo_root else {
-        return String::new();
-    };
-    let relative_path = source_path
-        .strip_prefix(repo_root)
-        .ok()
-        .and_then(|p| p.to_str())
-        .map(|s| s.to_string());
-    let Some(relative_path) = relative_path else {
-        return String::new();
-    };
-
-    // Build URL
-    let service_param = match service {
-        EditOnService::GDocs => "gdocs",
-        EditOnService::M365 => "m365",
-    };
-    let file_path = percent_encode_path(&relative_path);
-    let url = format!(
-        "https://stencila.cloud/workspaces/{workspace_id}/edit?file={file_path}&service={service_param}"
-    );
-
-    // Determine link text
-    let link_text = text.clone().unwrap_or_else(|| match service {
-        EditOnService::GDocs => "Edit on Google Docs".to_string(),
-        EditOnService::M365 => "Edit on Microsoft 365".to_string(),
-    });
-
-    // Get icon class
-    let icon_class = match service {
-        EditOnService::GDocs => "i-bi:google",
-        EditOnService::M365 => "i-bi:microsoft",
-    };
-
-    // Build HTML based on style (similar to edit-source)
-    let style = style.unwrap_or_default();
-    let inner_html = match style {
-        EditSourceStyle::Icon => format!(r#"<span class="icon {icon_class}"></span>"#),
-        EditSourceStyle::Text => format!(r#"<span class="text">{link_text}</span>"#),
-        EditSourceStyle::Both => {
-            format!(
-                r#"<span class="icon {icon_class}"></span><span class="text">{link_text}</span>"#
-            )
-        }
-    };
-
-    format!(
-        r#"<stencila-edit-on service="{service_param}"><a href="{url}" target="_blank" rel="noopener noreferrer">{inner_html}</a></stencila-edit-on>"#
-    )
-}
-
 /// Render a search component
 ///
 /// Renders the site search button/input. Only renders if search is enabled
@@ -1191,285 +1000,6 @@ fn render_search(placeholder: &Option<String>, context: &RenderContext) -> Strin
     }
 
     format!("<stencila-site-search{attrs}></stencila-site-search>")
-}
-
-/// Check if the current route is a spread route by looking it up in the routes list
-fn is_spread_route(route: &str, routes: &[RouteEntry]) -> bool {
-    routes
-        .iter()
-        .find(|r| r.route == route)
-        .is_some_and(|r| matches!(r.route_type, RouteType::Spread))
-}
-
-/// Check if uploads should be shown for a given route based on include/exclude patterns
-/// and spread route settings
-pub fn should_show_uploads_for_route(
-    route: &str,
-    config: &SiteUploadsConfig,
-    is_spread: bool,
-) -> bool {
-    // Check spread route setting first
-    if is_spread && !config.spread_routes_enabled() {
-        return false;
-    }
-
-    should_show_action_for_route(route, config.include.as_deref(), config.exclude.as_deref())
-}
-
-/// Check if remotes should be shown for a given route based on include/exclude patterns
-/// and spread route settings
-pub fn should_show_remotes_for_route(
-    route: &str,
-    config: &SiteRemotesConfig,
-    is_spread: bool,
-) -> bool {
-    // Check spread route setting first
-    if is_spread && !config.spread_routes_enabled() {
-        return false;
-    }
-
-    should_show_action_for_route(route, config.include.as_deref(), config.exclude.as_deref())
-}
-
-/// Render the unified site actions zone
-///
-/// Wraps enabled action components (reviews, uploads, remotes) in a single container
-/// with configurable position, direction, and mode (speed-dial vs expanded).
-/// Child components receive the `hide-fab` attribute so they don't render
-/// their own floating action buttons.
-///
-/// Returns a tuple of (html, enabled_actions) where enabled_actions is a
-/// comma-separated list of action IDs that should be visible for this route.
-fn render_site_actions(context: &RenderContext) -> (String, String) {
-    // Get actions config with defaults
-    let actions_config = context.site_config.actions.clone().unwrap_or_default();
-
-    // Build position attribute
-    let position = match actions_config.position.unwrap_or_default() {
-        SiteActionsPosition::BottomRight => "bottom-right",
-        SiteActionsPosition::BottomLeft => "bottom-left",
-        SiteActionsPosition::TopRight => "top-right",
-        SiteActionsPosition::TopLeft => "top-left",
-    };
-
-    // Build direction attribute
-    let direction = match actions_config.direction.unwrap_or_default() {
-        SiteActionsDirection::Vertical => "vertical",
-        SiteActionsDirection::Horizontal => "horizontal",
-    };
-
-    // Collect child components and track which are enabled for this route
-    let mut children: Vec<String> = Vec::new();
-    let mut enabled_actions: Vec<&str> = Vec::new();
-
-    // Determine if current route is a spread route (do this once)
-    let is_spread = is_spread_route(context.route, context.routes);
-
-    // Reviews - always render if globally enabled, track if enabled for this route
-    if let Some(reviews_spec) = &context.site_config.reviews
-        && reviews_spec.is_enabled()
-    {
-        let config = reviews_spec.to_config();
-        if let Some(review_html) = render_site_review_with_hide_fab(&config, context.workspace_id) {
-            children.push(review_html);
-            if should_show_reviews_for_route(context.route, &config, is_spread) {
-                enabled_actions.push("review");
-            }
-        }
-    }
-
-    // Uploads - always render if globally enabled, track if enabled for this route
-    if let Some(uploads_spec) = &context.site_config.uploads
-        && uploads_spec.is_enabled()
-    {
-        let config = uploads_spec.to_config();
-        if let Some(upload_html) = render_site_upload_with_hide_fab(&config, context.workspace_id) {
-            children.push(upload_html);
-            if should_show_uploads_for_route(context.route, &config, is_spread) {
-                enabled_actions.push("upload");
-            }
-        }
-    }
-
-    // Remotes - always render if globally enabled, track if enabled for this route
-    if let Some(remotes_spec) = &context.site_config.remotes
-        && remotes_spec.is_enabled()
-    {
-        let config = remotes_spec.to_config();
-        if let Some(remote_html) = render_site_remote_with_hide_fab(&config, context.workspace_id) {
-            children.push(remote_html);
-            if should_show_remotes_for_route(context.route, &config, is_spread) {
-                enabled_actions.push("remote");
-            }
-        }
-    }
-
-    // If no children at all, return empty (don't render the container)
-    if children.is_empty() {
-        return (String::new(), String::new());
-    }
-
-    // Build mode attribute
-    // If explicitly configured, use that; otherwise default to "expanded" for single visible action,
-    // "collapsed" for multiple visible actions
-    let visible_count = enabled_actions.len();
-    let mode = match actions_config.mode {
-        Some(SiteActionsMode::Collapsed) => "collapsed",
-        Some(SiteActionsMode::Expanded) => "expanded",
-        None => {
-            if visible_count <= 1 {
-                "expanded"
-            } else {
-                "collapsed"
-            }
-        }
-    };
-
-    // Build enabled attribute for client-side visibility control
-    let enabled_attr = enabled_actions.join(",");
-
-    let children_html = children.join("");
-    let html = format!(
-        r#"<stencila-site-actions position="{position}" direction="{direction}" mode="{mode}" enabled="{enabled_attr}">{children_html}</stencila-site-actions>"#
-    );
-
-    (html, enabled_attr)
-}
-
-/// Render site review component with hide-fab attribute for use inside site-actions
-fn render_site_review_with_hide_fab(
-    config: &SiteReviewsConfig,
-    workspace_id: Option<&str>,
-) -> Option<String> {
-    // Require workspace.id for reviews to function
-    let Some(id) = workspace_id else {
-        tracing::warn!(
-            "Reviews are enabled but no workspace.id is configured - review widget will not render. \
-            Run `stencila site push` to configure a workspace."
-        );
-        return None;
-    };
-
-    let mut attrs = format!(r#"workspace-id="{id}" hide-fab"#);
-
-    // Types attribute (comma-separated)
-    if config.allows_comments() && config.allows_suggestions() {
-        attrs.push_str(r#" types="comment,suggestion""#);
-    } else if config.allows_comments() {
-        attrs.push_str(r#" types="comment""#);
-    } else if config.allows_suggestions() {
-        attrs.push_str(r#" types="suggestion""#);
-    }
-
-    // Selection limits
-    attrs.push_str(&format!(r#" min-selection="{}""#, config.min_selection()));
-    attrs.push_str(&format!(r#" max-selection="{}""#, config.max_selection()));
-
-    // Shortcuts
-    if config.shortcuts_enabled() {
-        attrs.push_str(r#" shortcuts="true""#);
-    }
-
-    // Public/anon settings (inform UI, enforced server-side)
-    if config.is_public() {
-        attrs.push_str(r#" public="true""#);
-    }
-    if config.is_anon() {
-        attrs.push_str(r#" anon="true""#);
-    }
-
-    Some(format!(
-        "<stencila-site-review {attrs}></stencila-site-review>"
-    ))
-}
-
-/// Render site upload component with hide-fab attribute for use inside site-actions
-fn render_site_upload_with_hide_fab(
-    config: &SiteUploadsConfig,
-    workspace_id: Option<&str>,
-) -> Option<String> {
-    // Require workspace.id for uploads to function
-    let Some(id) = workspace_id else {
-        tracing::warn!(
-            "Uploads are enabled but no workspace.id is configured - upload widget will not render. \
-            Run `stencila site push` to configure a workspace."
-        );
-        return None;
-    };
-
-    let mut attrs = format!(r#"workspace-id="{id}" hide-fab"#);
-
-    // Target path
-    let target_path = config.target_path();
-    if !target_path.is_empty() {
-        attrs.push_str(&format!(r#" target-path="{target_path}""#));
-    }
-
-    // Public/anon settings (inform UI, enforced server-side)
-    if config.is_public() {
-        attrs.push_str(r#" public="true""#);
-    }
-    if config.is_anon() {
-        attrs.push_str(r#" anon="true""#);
-    }
-
-    Some(format!(
-        "<stencila-site-upload {attrs}></stencila-site-upload>"
-    ))
-}
-
-/// Render site remote component with hide-fab attribute for use inside site-actions
-fn render_site_remote_with_hide_fab(
-    config: &SiteRemotesConfig,
-    workspace_id: Option<&str>,
-) -> Option<String> {
-    // Require workspace.id for remotes to function
-    let Some(id) = workspace_id else {
-        tracing::warn!(
-            "Remotes are enabled but no workspace.id is configured - remote widget will not render. \
-            Run `stencila site push` to configure a workspace."
-        );
-        return None;
-    };
-
-    let mut attrs = format!(r#"workspace-id="{id}" hide-fab"#);
-
-    // Target path
-    let target_path = config.target_path();
-    if !target_path.is_empty() {
-        attrs.push_str(&format!(r#" target-path="{target_path}""#));
-    }
-
-    // Helper to convert format enum to lowercase string
-    fn format_to_str(f: &SiteRemoteFormat) -> &'static str {
-        match f {
-            SiteRemoteFormat::Smd => "smd",
-            SiteRemoteFormat::Md => "md",
-            SiteRemoteFormat::Html => "html",
-        }
-    }
-
-    // Default format
-    let default_format = format_to_str(&config.default_format());
-    attrs.push_str(&format!(r#" default-format="{default_format}""#));
-
-    // Allowed formats (comma-separated)
-    if let Some(formats) = &config.allowed_formats {
-        let formats_str: Vec<&str> = formats.iter().map(format_to_str).collect();
-        attrs.push_str(&format!(r#" allowed-formats="{}""#, formats_str.join(",")));
-    }
-
-    // Public/anon settings (inform UI, enforced server-side)
-    if config.is_public() {
-        attrs.push_str(r#" public="true""#);
-    }
-    if config.is_anon() {
-        attrs.push_str(r#" anon="true""#);
-    }
-
-    Some(format!(
-        "<stencila-site-remote {attrs}></stencila-site-remote>"
-    ))
 }
 
 /// Construct the file path for edit URL

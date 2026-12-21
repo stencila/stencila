@@ -9,20 +9,15 @@ repository.workspace = true
 chrono = { workspace = true }
 eyre = { workspace = true }
 html-escape = "0.2.13"
-brotli = { workspace = true }
 futures = { workspace = true }
-glob = { workspace = true }
 ignore = { workspace = true }
 indexmap = { workspace = true }
-md-5 = "0.10"
 notify = { workspace = true }
 pathdiff = { workspace = true }
-reqwest = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 serde_yaml = { workspace = true }
 toml = { workspace = true }
-stencila-cloud = { path = "../cloud" }
 stencila-codec = { path = "../codec" }
 stencila-codec-dom = { path = "../codec-dom" }
 stencila-codec-info = { path = "../codec-info" }
