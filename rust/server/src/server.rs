@@ -23,7 +23,7 @@ use serde::{Deserialize, Serialize};
 use smart_default::SmartDefault;
 use tokio::{
     net::TcpListener,
-    sync::{broadcast, mpsc, oneshot},
+    sync::{broadcast, oneshot},
 };
 use tower_cookies::{Cookie, CookieManagerLayer, Cookies};
 use tower_http::{
@@ -39,7 +39,6 @@ use stencila_version::STENCILA_SERVER;
 pub(crate) use stencila_version::STENCILA_VERSION;
 
 use crate::{
-    auth,
     documents::{self, Documents},
     login,
     site::{self, SiteMessage},
@@ -173,9 +172,6 @@ pub(crate) struct ServerState {
 
     /// The cache of documents
     pub docs: Arc<Documents>,
-
-    /// Shutdown signal sender for graceful server termination
-    pub shutdown_sender: Option<mpsc::Sender<()>>,
 }
 
 /// CORS policy levels
@@ -367,9 +363,6 @@ pub async fn serve(
         url.push_str(sst);
     }
 
-    // Always enable graceful shutdown to support SIGINT handling
-    let (internal_shutdown_sender, mut internal_shutdown_receiver) = mpsc::channel(10);
-
     // Create ServerInfo with the actual port that was bound
     let mode = if static_dir.is_some() {
         ServerMode::SitePreview
@@ -385,7 +378,6 @@ pub async fn serve(
         raw,
         source,
         sync,
-        shutdown_sender: Some(internal_shutdown_sender),
         ..Default::default()
     };
 
@@ -411,7 +403,6 @@ pub async fn serve(
         Router::new()
             .nest("/~static", statics::router())
             .route("/~login", get(login::login))
-            .nest("/~auth", auth::router())
             .nest(
                 "/~documents",
                 documents::router().route_layer(middleware_fn(state.clone(), auth_middleware)),
@@ -466,14 +457,6 @@ pub async fn serve(
                 tracing::info!("Received SIGINT before server startup completed");
                 return Ok(());
             }
-            result = internal_shutdown_receiver.recv() => {
-                log_internal_shutdown(
-                    result,
-                    "Internal shutdown signal received before server startup completed",
-                    "Internal shutdown channel closed before server startup completed",
-                );
-                return Ok(());
-            }
             _ = external_shutdown(&mut external_shutdown_receiver) => {
                 tracing::debug!("External shutdown signal received before server startup completed");
                 return Ok(());
@@ -494,13 +477,6 @@ pub async fn serve(
             tokio::select! {
                 _ = tokio::signal::ctrl_c() => {
                     tracing::info!("Received SIGINT, stopping server gracefully");
-                }
-                result = internal_shutdown_receiver.recv() => {
-                    log_internal_shutdown(
-                        result,
-                        "Internal shutdown signal received, stopping server gracefully",
-                        "Internal shutdown channel closed without signal",
-                    );
                 }
                 _ = external_shutdown(&mut external_shutdown_receiver) => {
                     tracing::debug!("External shutdown signal received, stopping server gracefully");
@@ -525,18 +501,6 @@ async fn external_shutdown(receiver: &mut Option<oneshot::Receiver<()>>) {
             let _ = receiver.await;
         }
         None => std::future::pending().await,
-    }
-}
-
-fn log_internal_shutdown(
-    result: Option<()>,
-    signal_message: &'static str,
-    closed_message: &'static str,
-) {
-    if result.is_some() {
-        tracing::debug!("{signal_message}");
-    } else {
-        tracing::warn!("{closed_message}");
     }
 }
 

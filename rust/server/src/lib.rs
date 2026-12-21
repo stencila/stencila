@@ -1,6 +1,5 @@
 #![recursion_limit = "256"]
 
-mod auth;
 mod documents;
 mod errors;
 mod login;

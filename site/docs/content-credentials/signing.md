@@ -60,15 +60,8 @@ POST https://c2pa.stencila.cloud/v1/sign
 This `/v1/sign` route is a Stencila extension hosted beside the C2PA Soft
 Binding Resolution API. It is not part of the official C2PA API.
 
-Cloud signing requires a Stencila Cloud API key, normally provided by signing
-in to Stencila Cloud:
-
-```sh
-stencila cloud signin
-```
-
-You can also provide `STENCILA_API_KEY` through the environment or Stencila
-secrets. `STENCILA_C2PA_URL` can override the C2PA service base URL for testing
+Cloud signing requires a Stencila Cloud API key. Provide `STENCILA_API_KEY`
+through the environment or Stencila secrets. `STENCILA_C2PA_URL` can override the C2PA service base URL for testing
 or deployment-specific routing.
 
 Cloud signing through `--credentials-signer cloud` signs the provenance that the

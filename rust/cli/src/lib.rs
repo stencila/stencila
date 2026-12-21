@@ -3,7 +3,6 @@
 mod cli;
 pub use crate::cli::{Cli, Command, CommandOutcome};
 
-mod cloud;
 mod compare;
 mod compile;
 mod convert;
@@ -131,11 +130,6 @@ mod tests {
             ("tools::env", stencila_tools::cli::ENV_AFTER_LONG_HELP),
             ("tools::run", stencila_tools::cli::RUN_AFTER_LONG_HELP),
             // Cloud module help strings
-            ("cloud::cli", crate::cloud::CLI_AFTER_LONG_HELP),
-            ("cloud::signin", crate::cloud::SIGNIN_AFTER_LONG_HELP),
-            ("cloud::signout", crate::cloud::SIGNOUT_AFTER_LONG_HELP),
-            ("cloud::status", crate::cloud::STATUS_AFTER_LONG_HELP),
-            ("cloud::logs", crate::cloud::LOGS_AFTER_LONG_HELP),
             // Site module help strings
             ("site::cli", crate::site::AFTER_LONG_HELP),
             ("site::show", crate::site::SHOW_AFTER_LONG_HELP),

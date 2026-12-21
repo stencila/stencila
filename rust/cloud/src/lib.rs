@@ -6,8 +6,7 @@ use reqwest::{
     Client,
     header::{AUTHORIZATION, HeaderMap, HeaderValue},
 };
-use serde::{Deserialize, Serialize, de::DeserializeOwned};
-use strum::Display;
+use serde::{Deserialize, de::DeserializeOwned};
 
 use stencila_version::STENCILA_USER_AGENT;
 
@@ -109,114 +108,6 @@ fn get_api_key_value() -> Result<String> {
         })
 }
 
-/// Sign in to Stencila Cloud
-///
-/// Sets the API key on the keyring.
-pub fn signin(key: &str) -> Result<Status> {
-    stencila_secrets::set(API_KEY_NAME, key)?;
-    API_KEY.set(key.into()).ok();
-
-    Ok(status())
-}
-
-/// Sign out from Stencila Cloud
-///
-/// Removes the API key from the keyring. Returns the status BEFORE removal so
-/// the user can be provided with appropriate messaging.
-pub fn signout() -> Result<Status> {
-    let status = status();
-    if matches!(status.key_source, Some(KeySource::Keyring))
-        && let Some(key_name) = status.key_name
-    {
-        stencila_secrets::delete(key_name)?
-    }
-    Ok(status)
-}
-
-/// Get the Stencila Cloud authentication status
-pub fn status() -> Status {
-    let key = env::var(API_KEY_NAME).ok().map(stencila_secrets::redact);
-    if key.is_some() {
-        return Status {
-            key,
-            key_source: Some(KeySource::EnvVar),
-            key_name: Some(API_KEY_NAME),
-        };
-    }
-
-    let key = env::var(LEGACY_API_TOKEN_NAME)
-        .ok()
-        .map(stencila_secrets::redact);
-    if key.is_some() {
-        return Status {
-            key,
-            key_source: Some(KeySource::EnvVar),
-            key_name: Some(LEGACY_API_TOKEN_NAME),
-        };
-    }
-
-    let key = stencila_secrets::get(API_KEY_NAME)
-        .ok()
-        .map(stencila_secrets::redact);
-    if key.is_some() {
-        return Status {
-            key,
-            key_source: Some(KeySource::Keyring),
-            key_name: Some(API_KEY_NAME),
-        };
-    }
-
-    let key = stencila_secrets::get(LEGACY_API_TOKEN_NAME)
-        .ok()
-        .map(stencila_secrets::redact);
-    if key.is_some() {
-        return Status {
-            key,
-            key_source: Some(KeySource::Keyring),
-            key_name: Some(LEGACY_API_TOKEN_NAME),
-        };
-    }
-
-    Status::default()
-}
-
-#[derive(Default)]
-pub struct Status {
-    /// The current Stencila Cloud API key (partially redacted)
-    pub key: Option<String>,
-
-    /// The source of the API key
-    pub key_source: Option<KeySource>,
-
-    /// The name of the env var or secret containing the API key
-    pub key_name: Option<&'static str>,
-}
-
-/// The source of the current API key
-#[derive(Display)]
-pub enum KeySource {
-    #[strum(serialize = "keyring")]
-    Keyring,
-    #[strum(serialize = "environment variable")]
-    EnvVar,
-}
-
-/// A request to swap a one-time code for an API key
-#[derive(Serialize)]
-pub struct OtcRequest {
-    pub otc: String,
-}
-
-/// A response to an [`OtcRequest`]
-#[derive(Deserialize)]
-pub struct OtcResponse {
-    #[serde(alias = "token")]
-    pub key: String,
-
-    #[serde(rename = "userId")]
-    pub user_id: Option<String>,
-}
-
 /// An error response from Stencila Cloud
 #[derive(Default, Deserialize)]
 #[serde(default)]
@@ -316,7 +207,7 @@ pub fn client_with_api_key(key: &str) -> Result<Client> {
 /// Build an authenticated client for the Stencila Cloud API
 pub async fn client() -> Result<Client> {
     let Some(key) = api_key() else {
-        bail!("Please *stencila signin* first and try again.")
+        bail!("Stencila Cloud requires an API key. Set STENCILA_API_KEY and try again.")
     };
 
     client_with_api_key(&key)
@@ -343,46 +234,4 @@ pub async fn get_token(service: &str) -> Result<String> {
         "microsoft" => microsoft::get_token_with_retry().await,
         _ => bail!("Unsupported service: {service}"),
     }
-}
-
-/// A log entry from a session
-#[derive(Debug, Deserialize)]
-pub struct LogEntry {
-    pub timestamp: String,
-    pub level: String,
-    pub message: String,
-}
-
-/// Response from fetching logs, including completion status
-#[derive(Debug)]
-pub struct LogsResponse {
-    pub logs: Vec<LogEntry>,
-    pub is_complete: bool,
-}
-
-/// Get logs for a session from Stencila Cloud
-///
-/// # Arguments
-///
-/// * `session_id` - The ID of the session to retrieve logs for
-///
-/// # Returns
-///
-/// A `LogsResponse` containing log entries and whether logs are complete
-pub async fn get_logs(session_id: &str) -> Result<LogsResponse> {
-    let client = client().await?;
-    let url = format!("{}/sessions/{}/logs", base_url(), session_id);
-    let response = client.get(&url).send().await?;
-
-    // Check for X-Logs-Complete header before consuming response
-    let is_complete = response
-        .headers()
-        .get("X-Logs-Complete")
-        .and_then(|v| v.to_str().ok())
-        .map(|v| v.eq_ignore_ascii_case("true"))
-        .unwrap_or(false);
-
-    let logs = process_response(response).await?;
-
-    Ok(LogsResponse { logs, is_complete })
 }

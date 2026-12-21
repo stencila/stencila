@@ -120,7 +120,7 @@ pub async fn upload_output(
     content_type: &str,
 ) -> Result<UploadResult> {
     let token =
-        api_key().ok_or_else(|| eyre!("Not authenticated. Run `stencila cloud signin` first."))?;
+        api_key().ok_or_else(|| eyre!("Not authenticated. Set STENCILA_API_KEY and try again."))?;
 
     let content = tokio::fs::read(file).await?;
 
@@ -181,7 +181,7 @@ pub async fn list_output_files(
     ref_name: Option<&str>,
 ) -> Result<Vec<OutputFile>> {
     let token =
-        api_key().ok_or_else(|| eyre!("Not authenticated. Run `stencila cloud signin` first."))?;
+        api_key().ok_or_else(|| eyre!("Not authenticated. Set STENCILA_API_KEY and try again."))?;
 
     let mut url = format!("{}/workspaces/{}/outputs/files", base_url(), workspace_id);
 
@@ -217,7 +217,7 @@ pub async fn list_output_files(
 #[tracing::instrument]
 pub async fn list_output_refs(workspace_id: &str) -> Result<Vec<OutputRef>> {
     let token =
-        api_key().ok_or_else(|| eyre!("Not authenticated. Run `stencila cloud signin` first."))?;
+        api_key().ok_or_else(|| eyre!("Not authenticated. Set STENCILA_API_KEY and try again."))?;
 
     let url = format!("{}/workspaces/{}/outputs/refs", base_url(), workspace_id);
 
@@ -240,7 +240,7 @@ pub async fn list_output_refs(workspace_id: &str) -> Result<Vec<OutputRef>> {
 #[tracing::instrument]
 pub async fn get_outputs_settings(workspace_id: &str) -> Result<OutputsSettings> {
     let token =
-        api_key().ok_or_else(|| eyre!("Not authenticated. Run `stencila cloud signin` first."))?;
+        api_key().ok_or_else(|| eyre!("Not authenticated. Set STENCILA_API_KEY and try again."))?;
 
     let url = format!("{}/workspaces/{}/outputs", base_url(), workspace_id);
 

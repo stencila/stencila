@@ -192,7 +192,8 @@ pub async fn upload(
     send_progress!(UploadProgress::Starting { total });
 
     // Get API key once for all uploads
-    let token = api_key().ok_or_else(|| eyre!("No API key. Run `stencila signin` first."))?;
+    let token =
+        api_key().ok_or_else(|| eyre!("No API key. Set STENCILA_API_KEY and try again."))?;
 
     // Create a single HTTP client for connection reuse
     let client = Client::new();

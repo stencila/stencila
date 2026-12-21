@@ -276,11 +276,7 @@ pub enum Command {
     Serve(ServeOptions),
     Snap(stencila_snap::cli::Cli),
 
-    Cloud(crate::cloud::Cli),
     Site(site::Site),
-    Signin(crate::cloud::Signin),
-    Signout(crate::cloud::Signout),
-    Logs(crate::cloud::Logs),
 
     Upgrade(upgrade::Cli),
     Uninstall(uninstall::Cli),
@@ -351,11 +347,7 @@ impl Cli {
             Command::Serve(options) => stencila_server::serve(options).await,
             Command::Snap(snap) => snap.run().await,
 
-            Command::Cloud(cloud) => cloud.run().await,
             Command::Site(site) => site.run().await,
-            Command::Signin(signin) => signin.run().await,
-            Command::Signout(signout) => signout.run().await,
-            Command::Logs(logs) => logs.run().await,
 
             Command::Upgrade(upgrade) => upgrade.run().await,
             Command::Uninstall(uninstall) => uninstall.run().await,

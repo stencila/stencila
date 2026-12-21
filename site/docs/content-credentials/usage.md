@@ -74,7 +74,7 @@ stencila credentials verify figure.png --require stencila-assertion
 For a render that should use Stencila Cloud signing when available:
 
 ```sh
-stencila cloud signin
+stencila secrets set STENCILA_API_KEY
 stencila render article.smd article.pdf --credentials
 ```
 
