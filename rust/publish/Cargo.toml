@@ -9,7 +9,6 @@ repository.workspace = true
 clap = { workspace = true }
 eyre = { workspace = true }
 stencila-publish-ghost = { "path" = "../publish-ghost" }
-stencila-publish-stencila = { "path" = "../publish-stencila" }
 stencila-publish-zenodo = { path = "../publish-zenodo" }
 
 [lints]

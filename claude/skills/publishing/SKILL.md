@@ -50,7 +50,6 @@ access`, and `site branch` manage the deployed site on Stencila Cloud.
 ```sh
 NO_COLOR=1 stencila publish ghost article.smd --yes    # Ghost blog post/page
 NO_COLOR=1 stencila publish zenodo article.smd --yes   # Zenodo deposit
-NO_COLOR=1 stencila publish stencila article.smd --yes # Stencila Cloud
 ```
 
 - Ghost: `--post` (default) or `--page`, `--draft` or `--publish`,

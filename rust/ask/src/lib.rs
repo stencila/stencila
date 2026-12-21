@@ -6,7 +6,7 @@
 //! The primary goal is to enable library authors to write interface-agnostic
 //! code. For example, a file manipulation library can ask for user confirm
 //! before destructive operations without needing to know whether it's being
-//! used in a CLI tool or within a code editor via LSP.
+//! used interactively or in a non-interactive context.
 
 use std::sync::LazyLock;
 
@@ -15,12 +15,10 @@ use eyre::Result;
 use strum::Display;
 use tokio::sync::Mutex;
 
-pub use crate::lsp::LspClient;
-use crate::{cli::CliProvider, default::DefaultProvider, lsp::LspProvider};
+use crate::{cli::CliProvider, default::DefaultProvider};
 
 mod cli;
 mod default;
-mod lsp;
 
 /// Setup with CLI provider
 pub async fn setup_cli(assume: Option<Answer>) -> Result<()> {
@@ -30,11 +28,6 @@ pub async fn setup_cli(assume: Option<Answer>) -> Result<()> {
 /// Setup with defaults provider (non-interactive, uses defaults for all prompts)
 pub async fn setup_defaults() -> Result<()> {
     global_context(AskContext::default()).await
-}
-
-/// Setup with LSP provider
-pub async fn setup_lsp<C: LspClient + 'static>(client: C) -> Result<()> {
-    global_context(AskContext::with_lsp_provider(client)).await
 }
 
 /// Ask a question
@@ -370,13 +363,6 @@ impl AskContext {
         Self {
             assume,
             provider: Box::new(CliProvider),
-        }
-    }
-
-    pub fn with_lsp_provider<C: LspClient + 'static>(client: C) -> Self {
-        Self {
-            assume: None,
-            provider: Box::new(LspProvider::new(client)),
         }
     }
 

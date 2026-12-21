@@ -9,7 +9,6 @@ repository.workspace = true
 async-trait = { workspace = true }
 dialoguer = { workspace = true }
 eyre = { workspace = true }
-lsp-types = { version = "0.95.1" }
 owo-colors = "4.3.0"
 rpassword = "7.4.0"
 strum = { workspace = true }

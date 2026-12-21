@@ -48,7 +48,6 @@ stencila-format = { path = "../format" }
 stencila-graph = { path = "../graph" }
 stencila-kernels = { path = "../kernels" }
 stencila-linters = { path = "../linters" }
-stencila-lsp = { path = "../lsp" }
 stencila-node-compare = { path = "../node-compare" }
 stencila-node-compare-report = { path = "../node-compare-report" }
 stencila-node-merge = { path = "../node-merge" }

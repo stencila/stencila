@@ -47,50 +47,46 @@ async fn main() -> Result<()> {
 
     errors::setup(&error_details, cli.error_link)?;
 
-    if matches!(cli.command, Command::Lsp) {
-        stencila_lsp::run(log_level.into(), &cli.log_filter).await?
+    logging::setup(log_level, &cli.log_filter, log_format)?;
+    stencila_ask::setup_cli(cli.assume_answer()).await?;
+
+    let skip_upgrade = matches!(cli.command, Command::Upgrade(..));
+    if !skip_upgrade {
+        upgrade::check(false);
+    }
+
+    // Commands that report an outcome, rather than merely succeeding or
+    // failing, use their own error exit status so that it is distinguishable
+    // from the outcome
+    let error_code = if matches!(cli.command, Command::Compare(..)) {
+        2
     } else {
-        logging::setup(log_level, &cli.log_filter, log_format)?;
-        stencila_ask::setup_cli(cli.assume_answer()).await?;
+        1
+    };
 
-        let skip_upgrade = matches!(cli.command, Command::Upgrade(..));
-        if !skip_upgrade {
-            upgrade::check(false);
-        }
-
-        // Commands that report an outcome, rather than merely succeeding or
-        // failing, use their own error exit status so that it is distinguishable
-        // from the outcome
-        let error_code = if matches!(cli.command, Command::Compare(..)) {
-            2
-        } else {
-            1
-        };
-
-        let outcome = match cli.run().await {
-            Ok(outcome) => outcome,
-            Err(error) => {
-                if error_details == "none" || (error_details == "auto" && !cfg!(debug_assertions)) {
-                    message!("💥 <red>{}</>", error);
-                } else {
-                    // Same report that returning the error from `main` would render
-                    #[allow(clippy::print_stderr)]
-                    {
-                        eprintln!("Error: {error:?}");
-                    }
+    let outcome = match cli.run().await {
+        Ok(outcome) => outcome,
+        Err(error) => {
+            if error_details == "none" || (error_details == "auto" && !cfg!(debug_assertions)) {
+                message!("💥 <red>{}</>", error);
+            } else {
+                // Same report that returning the error from `main` would render
+                #[allow(clippy::print_stderr)]
+                {
+                    eprintln!("Error: {error:?}");
                 }
-                exit(error_code);
             }
-        };
-
-        if !skip_upgrade {
-            upgrade::notify();
+            exit(error_code);
         }
+    };
 
-        let exit_code = outcome.exit_code();
-        if exit_code != 0 {
-            exit(exit_code);
-        }
+    if !skip_upgrade {
+        upgrade::notify();
+    }
+
+    let exit_code = outcome.exit_code();
+    if exit_code != 0 {
+        exit(exit_code);
     }
 
     Ok(())

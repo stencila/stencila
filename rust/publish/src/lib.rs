@@ -14,7 +14,6 @@ pub enum Publisher {
     #[command(after_long_help(stencila_publish_zenodo::AFTER_LONG_HELP))]
     Zenodo(Box<stencila_publish_zenodo::Cli>),
     Ghost(Box<stencila_publish_ghost::Cli>),
-    Stencila(Box<stencila_publish_stencila::Cli>),
 }
 
 impl Cli {
@@ -22,7 +21,6 @@ impl Cli {
         use Publisher::*;
         match self.publisher {
             Ghost(cli) => cli.run().await,
-            Stencila(cli) => cli.run().await,
             Zenodo(cli) => cli.run().await,
         }
     }

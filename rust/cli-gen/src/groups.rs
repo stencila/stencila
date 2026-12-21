@@ -44,7 +44,7 @@ pub const COMMAND_GROUPS: &[CommandGroup] = &[
     },
     CommandGroup {
         label: "Server",
-        commands: &["serve", "snap", "lsp"],
+        commands: &["serve", "snap"],
     },
     CommandGroup {
         label: "Cloud",

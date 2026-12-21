@@ -275,8 +275,6 @@ pub enum Command {
 
     Serve(ServeOptions),
     Snap(stencila_snap::cli::Cli),
-    /// Run the Language Server Protocol server
-    Lsp,
 
     Cloud(crate::cloud::Cli),
     Site(site::Site),
@@ -361,11 +359,6 @@ impl Cli {
 
             Command::Upgrade(upgrade) => upgrade.run().await,
             Command::Uninstall(uninstall) => uninstall.run().await,
-
-            // Handled before this function
-            Command::Lsp => {
-                bail!("The LSP command should already have been run")
-            }
 
             // Handled above, before this match
             Command::Compare(..) => {
