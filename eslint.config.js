@@ -134,7 +134,6 @@ export default [
       '**/coverage/**',
       '**/dist/**',
       '**/node_modules/**',
-      '**/.vscode-test/**',
       '**/out/**',
       '**/public/**',
     ],
@@ -169,22 +168,6 @@ export default [
       wc: {
         elementBaseClasses: ['LitElement'], // Recognize `LitElement` as a Custom Element base class
       },
-    },
-  },
-  // Rules for vscode workspace
-  {
-    files: ['vscode/**/*.ts', 'vscode/**/*.js'],
-    rules: {
-      '@typescript-eslint/naming-convention': [
-        'warn',
-        {
-          selector: 'import',
-          format: ['camelCase', 'PascalCase'],
-        },
-      ],
-      curly: 'warn',
-      eqeqeq: 'warn',
-      'no-throw-literal': 'warn',
     },
   },
 ]

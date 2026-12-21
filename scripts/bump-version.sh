@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Unified script to bump the version across all Stencila components
-# Updates CLI, VSCode extension, npm packages, and Python packages to a single unified version
+# Updates CLI, npm packages, and Python packages to a single unified version
 
 set -e
 
@@ -46,27 +46,21 @@ fi
 echo "Updating root Cargo.toml..."
 sed -i -e "s/^version = .*/version = \"$VERSION\"/" Cargo.toml
 
-# 2. Update VSCode extension
-echo "Updating VSCode extension..."
-sed -i -e "s/\"version\": .*/\"version\": \"$VERSION\",/" vscode/package.json
-sed -i -e "s/^VERSION=.*/VERSION=\"v$VERSION\"/" vscode/install-cli.sh
-npm install --package-lock-only --prefix vscode
-
-# 3. Update npm packages
+# 2. Update npm packages
 echo "Updating npm packages..."
 sed -i -e "s/\"version\": .*/\"version\": \"$VERSION\",/" ts/package.json
 sed -i -e "s/\"version\": .*/\"version\": \"$VERSION\",/" node/package.json
 sed -i -e "s/^version = .*/version = \"$VERSION\"/" node/Cargo.toml
 sed -i -e "s/\"version\": .*/\"version\": \"$VERSION\",/" web/package.json
 
-# 4. Update Python packages
+# 3. Update Python packages
 echo "Updating Python packages..."
 sed -i -e "s/^version = .*/version = \"$VERSION\"/" python/stencila_types/pyproject.toml
 sed -i -e "s/^version = .*/version = \"$VERSION\"/" python/stencila/pyproject.toml
 sed -i -e "s/\"stencila-types>=[^\"]*\"/\"stencila-types>=$VERSION\"/" python/stencila/pyproject.toml
 sed -i -e "s/^version = .*/version = \"$VERSION\"/" python/stencila/Cargo.toml
 
-# 5. Build and update lock files
+# 4. Build and update lock files
 echo "Building version crate and updating lock files..."
 # Building the version crate is sufficient to update Cargo.lock with the new version
 # Note: DO NOT use `cargo generate-lockfile` as it would update ALL dependencies to their
@@ -80,23 +74,15 @@ npm install
 (cd python/stencila_types && uv lock)
 (cd python/stencila && uv lock)
 
-# 6. Update VSCode CHANGELOG
-echo "Updating VSCode CHANGELOG..."
-cd vscode
-sed -i "3i## $VERSION $(date '+%Y-%m-%d')\n\n\n" CHANGELOG.md
-cd ..
-
-# 8. Update main CHANGELOG
+# 5. Update main CHANGELOG
 echo "Updating main CHANGELOG..."
 # Get the previous version tag for the compare link
 PREV_VERSION=$(git describe --tags --abbrev=0 2>/dev/null || echo "vX.X.X")
 sed -i "1i# [$VERSION](https://github.com/stencila/stencila/compare/$PREV_VERSION...v$VERSION) ($(date '+%Y-%m-%d'))\n\n\n### Bug Fixes\n\n\n### Features\n\n\n" CHANGELOG.md
 
-# 9. Prompt user to update changelogs before committing
+# 6. Prompt user to update changelogs before committing
 echo ""
-echo "✏️  Please update the following changelogs with release notes for v$VERSION:"
-echo "   - CHANGELOG.md (main changelog with categorized sections)"
-echo "   - vscode/CHANGELOG.md (VSCode extension changelog)"
+echo "✏️  Please update CHANGELOG.md with release notes for v$VERSION."
 echo ""
 echo "   Tips for writing release notes:"
 echo "   - Focus on user-facing changes and highlights, not every commit"
@@ -104,10 +90,10 @@ echo "   - Group related changes into paragraphs rather than listing individuall
 echo "   - Emphasize new features, important fixes, and breaking changes"
 echo "   - Use 'git log --oneline $PREV_VERSION..HEAD' to review commits"
 echo ""
-read -p "Press Enter when you have updated the changelogs and are ready to commit..." -r
+read -p "Press Enter when you have updated the changelog and are ready to commit..." -r
 echo ""
 
-# 10. Commit and tag
+# 7. Commit and tag
 echo "Creating git commit and tag..."
 git add .
 git commit -m "release: v$VERSION"
@@ -119,7 +105,6 @@ echo ""
 echo "Updated:"
 echo "  - CLI (Rust workspace)"
 echo "  - Main CHANGELOG.md"
-echo "  - VSCode extension (including vscode/CHANGELOG.md)"
 echo "  - npm packages (@stencila/types, @stencila/node, @stencila/web)"
 echo "  - Python packages (stencila_types, stencila), including uv.lock"
 echo ""

@@ -7,7 +7,6 @@ install:
 	make -C node -B install
 	make -C python -B install
 	make -C web -B install
-	make -C vscode -B install
 
 # Install tools needed for running tests
 # This uses Stencila itself to install the tools defined in mise.toml etc
@@ -22,7 +21,6 @@ fix:
 	make -C node fix
 	make -C python/stencila fix
 	make -C web fix
-	make -C vscode fix
 
 # Run linting checks
 lint:
@@ -32,7 +30,6 @@ lint:
 	make -C node lint
 	make -C python/stencila lint
 	make -C web lint
-	make -C vscode lint
 	make -C claude lint
 
 # Run license metadata checks
@@ -93,7 +90,6 @@ build:
 	make -C node build
 	make -C python/stencila build
 	make -C web build
-	make -C vscode build
 
 # Build Docker image
 docker:
@@ -116,4 +112,3 @@ clean:
 	make -C node clean
 	make -C python/stencila clean
 	make -C web clean
-	make -C vscode clean

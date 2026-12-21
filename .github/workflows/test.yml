@@ -51,7 +51,6 @@ jobs:
     outputs:
       main: ${{ steps.changes.outputs.main }}
       ts: ${{ steps.changes.outputs.ts }}
-      vscode: ${{ steps.changes.outputs.vscode }}
       web: ${{ steps.changes.outputs.web }}
       claude: ${{ steps.changes.outputs.claude }}
 
@@ -69,8 +68,6 @@ jobs:
             ts:
               - 'ts/**'
               - 'package.json'
-            vscode:
-              - 'vscode/**'
             web:
               - 'web/**'
               - 'package.json'
@@ -214,42 +211,6 @@ jobs:
 
       - name: Run tests
         run: make -C ts test
-
-  vscode:
-    strategy:
-      matrix:
-        os:
-          - macos-latest
-          - ubuntu-latest
-          - windows-latest
-    runs-on: ${{ matrix.os }}
-
-    needs: changes
-    if: needs.changes.outputs.vscode == 'true'
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-
-      - name: Install dependencies
-        run: make -C vscode install
-
-      - name: Lint
-        run: make -C vscode lint
-        if: runner.os == 'Linux'
-
-      - name: Test
-        run: make -C vscode test
-        if: runner.os != 'Linux'
-
-      - name: Test with xvfb
-        run: xvfb-run -a make -C vscode test
-        if: runner.os == 'Linux'
 
   claude:
     runs-on: ubuntu-latest

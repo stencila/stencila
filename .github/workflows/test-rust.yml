@@ -1,8 +1,7 @@
 # Workflow for testing Rust core on multiple platforms
 #
 # Extends the main `test.yml` workflow by running `make -C rust lint test`
-# on several platforms (whereas `test.yml` build all modules, including
-# `web` and `vscode` on Ubuntu only).
+# on several platforms.
 #
 # Intended to be run manually for specific branches, commits, or tags
 # rather than on every push.
