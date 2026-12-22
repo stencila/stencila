@@ -58,8 +58,7 @@ specific document node, produced by a particular execution, and associated with:
 - privacy decisions and redactions made before signing
 
 The amount of detail depends on the selected [profile](profiles).
-The signing identity depends on the selected [signing backend](signing), such
-as a local self-signed identity or Stencila Cloud signing.
+New manifests use a [local signing identity](signing).
 
 Stencila records its detailed provenance as a Stencila Schema `Graph` in the
 `org.stencila.provenance` assertion. The same graph is also projected into
@@ -75,8 +74,8 @@ Start with the everyday workflow:
 
 - [Usage](usage) explains how to sign, verify, and inspect assets.
 - [Profiles](profiles) explains how to choose how much provenance to disclose.
-- [Signing](signing) explains local signing, Cloud signing, and how manifests
-  identify where provenance was generated.
+- [Signing](signing) explains local signing and how manifests identify where
+  provenance was generated.
 - [Sidecars](sidecars) explains why some assets need a separate `.c2pa` file.
 - [Trust](trust) explains the difference between an intact signature and a
   signer your verifier recognizes.

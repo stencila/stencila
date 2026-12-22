@@ -10,7 +10,6 @@
 
 #![warn(clippy::pedantic)]
 
-pub mod cloud;
 pub mod error;
 pub mod graph;
 pub mod policy;
@@ -45,8 +44,8 @@ pub use report::{
     VerificationReport, VerificationSummary,
 };
 pub use signer::{
-    CredentialCloudSigningConfig, CredentialSignerConfig, CredentialSignerMaterial,
-    CredentialSigningConfig, CredentialSigningMode, init_local_signing_identity,
+    CredentialSignerConfig, CredentialSignerMaterial, CredentialSigningConfig,
+    CredentialSigningMode, init_local_signing_identity,
 };
 pub use snapshot::{
     ActivitySnapshot, AgentSnapshot, AiDisclosureSnapshot, AssetSnapshot, AttributionSnapshot,

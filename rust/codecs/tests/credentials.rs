@@ -364,9 +364,11 @@ async fn local_signing_warns_when_soft_binding_requested() -> Result<()> {
         .find(|asset| asset.role.as_deref() == Some("document"))
         .ok_or_else(|| stencila_codecs::eyre!("document asset should be recorded"))?;
 
-    assert!(document_asset.signing_warnings.iter().any(|warning| {
-        warning.contains("Soft binding registration requires Stencila Cloud signing")
-    }));
+    assert!(
+        document_asset.signing_warnings.iter().any(|warning| {
+            warning.contains("Soft binding registration is no longer supported")
+        })
+    );
 
     Ok(())
 }

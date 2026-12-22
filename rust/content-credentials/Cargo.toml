@@ -41,7 +41,6 @@ stencila-dirs = { path = "../dirs" }
 stencila-node-find = { path = "../node-find", optional = true }
 stencila-node-media = { path = "../node-media", optional = true }
 stencila-schema = { path = "../schema" }
-stencila-secrets = { path = "../secrets" }
 stencila-version = { path = "../version" }
 tempfile = { workspace = true }
 thiserror = { workspace = true }

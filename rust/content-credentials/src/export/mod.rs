@@ -16,9 +16,9 @@ use stencila_schema::{Node, NodeId, NodeType, Visitor, WalkControl};
 use tempfile::{TempDir, tempdir};
 
 use crate::{
-    CredentialCloudSigningConfig, CredentialProducer, CredentialProfile, CredentialSigningConfig,
-    CredentialSigningMode, Error, IngredientSnapshot, ManifestKind, ProvenanceSnapshot, Result,
-    SignAssetRequest, SignedAsset, SourceRangeSnapshot, media, producer,
+    CredentialProducer, CredentialProfile, CredentialSigningConfig, Error, IngredientSnapshot,
+    ManifestKind, ProvenanceSnapshot, Result, SignAssetRequest, SignedAsset, SourceRangeSnapshot,
+    media, producer,
 };
 
 use self::{
@@ -157,7 +157,7 @@ pub async fn sign_encoded_assets(request: AssetSigningRequest<'_>) -> Result<()>
         info,
     } = request;
 
-    let producer = producer_for_config(signing_config, soft_binding)?;
+    let producer = producer_for_config(signing_config)?;
     let source_ingredient = source_ingredient_snapshot(source_path);
     let source_manifest = source_manifest(
         &producer,
@@ -225,7 +225,7 @@ pub async fn sign_encoded_export(request: ExportSigningRequest<'_>) -> Result<()
         info,
     } = request;
 
-    let producer = producer_for_config(signing_config, soft_binding)?;
+    let producer = producer_for_config(signing_config)?;
     let profile_label = credential_profile.label();
 
     if !output_path.is_file() {
@@ -402,34 +402,13 @@ pub async fn sign_encoded_export(request: ExportSigningRequest<'_>) -> Result<()
 
 fn producer_for_config(
     signing_config: Option<CredentialSigningConfig>,
-    soft_binding: bool,
 ) -> Result<CredentialProducer> {
     let signing_config = match signing_config {
         Some(config) => config,
-        None => CredentialSigningConfig::resolve_auto_with_cloud_config(
-            CredentialCloudSigningConfig::resolve(),
-        )?,
+        None => CredentialSigningConfig::resolve_local()?,
     };
 
-    let signing_config = with_soft_binding(signing_config, soft_binding);
-
     Ok(CredentialProducer::new(signing_config))
-}
-
-fn with_soft_binding(
-    signing_config: CredentialSigningConfig,
-    soft_binding: bool,
-) -> CredentialSigningConfig {
-    match signing_config {
-        CredentialSigningConfig::Local(local) => CredentialSigningConfig::Local(local),
-        CredentialSigningConfig::Cloud(cloud) => {
-            CredentialSigningConfig::Cloud(cloud.with_register_soft_binding(soft_binding))
-        }
-        CredentialSigningConfig::Auto { cloud, local } => CredentialSigningConfig::Auto {
-            cloud: cloud.with_register_soft_binding(soft_binding),
-            local,
-        },
-    }
 }
 
 #[allow(clippy::too_many_arguments, clippy::too_many_lines)]
@@ -853,8 +832,9 @@ fn manifest_kind_label(kind: ManifestKind) -> &'static str {
 }
 
 fn add_soft_binding_warning(mut signed: SignedAsset, soft_binding: bool) -> SignedAsset {
-    if soft_binding && signed.signing_mode == CredentialSigningMode::Local {
-        let warning = "Soft binding registration requires Stencila Cloud signing; skipped because the asset was signed locally.";
+    if soft_binding {
+        let warning =
+            "Soft binding registration is no longer supported. The asset was signed locally.";
         tracing::warn!("{warning}");
         signed.warnings.push(warning.to_string());
     }
@@ -935,15 +915,9 @@ fn push_sidecar_asset_once(
 
 #[cfg(test)]
 mod tests {
-    use crate::{
-        CredentialCloudSigningConfig, CredentialSigningConfig, DocumentSnapshot, Error,
-        ProvenanceSnapshot, Result,
-    };
+    use crate::{DocumentSnapshot, ProvenanceSnapshot};
 
-    use super::{
-        scrub_embedded_component_content_urls, supports_embedded_component_extraction,
-        with_soft_binding,
-    };
+    use super::{scrub_embedded_component_content_urls, supports_embedded_component_extraction};
 
     #[test]
     fn embedded_component_extraction_is_pdf_only() {
@@ -973,63 +947,5 @@ mod tests {
                 .is_some_and(|node| node.content_url.is_none()),
             "temporary output contentUrl should be removed"
         );
-    }
-
-    #[test]
-    fn request_soft_binding_updates_cloud_signing_config() -> Result<()> {
-        let config = CredentialSigningConfig::Cloud(
-            CredentialCloudSigningConfig::resolve().with_register_soft_binding(false),
-        );
-
-        let CredentialSigningConfig::Cloud(cloud) = with_soft_binding(config, true) else {
-            return Err(Error::other("Cloud signing config should remain Cloud"));
-        };
-
-        if !cloud.register_soft_binding {
-            return Err(Error::other(
-                "soft binding request should enable Cloud registration",
-            ));
-        }
-
-        Ok(())
-    }
-
-    #[test]
-    fn request_soft_binding_updates_auto_cloud_signing_config() -> Result<()> {
-        let config = CredentialSigningConfig::Auto {
-            cloud: CredentialCloudSigningConfig::resolve().with_register_soft_binding(false),
-            local: None,
-        };
-
-        let CredentialSigningConfig::Auto { cloud, .. } = with_soft_binding(config, true) else {
-            return Err(Error::other("Auto signing config should remain Auto"));
-        };
-
-        if !cloud.register_soft_binding {
-            return Err(Error::other(
-                "soft binding request should enable Auto Cloud registration",
-            ));
-        }
-
-        Ok(())
-    }
-
-    #[test]
-    fn disabling_soft_binding_updates_cloud_signing_config() -> Result<()> {
-        let config = CredentialSigningConfig::Cloud(
-            CredentialCloudSigningConfig::resolve().with_register_soft_binding(true),
-        );
-
-        let CredentialSigningConfig::Cloud(cloud) = with_soft_binding(config, false) else {
-            return Err(Error::other("Cloud signing config should remain Cloud"));
-        };
-
-        if cloud.register_soft_binding {
-            return Err(Error::other(
-                "soft binding request should disable Cloud registration",
-            ));
-        }
-
-        Ok(())
     }
 }

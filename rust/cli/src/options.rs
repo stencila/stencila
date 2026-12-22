@@ -275,31 +275,21 @@ pub struct EncodeOptions {
 
     /// Signing backend to use for C2PA Content Credentials
     ///
-    /// Defaults to workspace Content Credentials config, or `auto` when not
-    /// configured. `auto` will use Cloud signing when available and local
-    /// signing when a local identity exists. `local` uses the local self-signed
-    /// identity created by `stencila credentials init`. `cloud` is the trusted
-    /// distributed signing path and requires Stencila Cloud support.
+    /// Defaults to workspace configuration or `auto`, which uses local signing.
     #[arg(long = "credentials-signer", help_heading = "Encoding Options")]
     credentials_signer: Option<CredentialSigningMode>,
 
-    /// Register Stencila Cloud soft bindings for signed assets
-    ///
-    /// This is enabled by default. This explicit opt-in is useful when config
-    /// disables soft bindings, or to enable Content Credentials using the
-    /// configured or default profile.
     #[arg(
         long = "credentials-soft-binding",
         conflicts_with = "credentials_no_soft_binding",
-        help_heading = "Encoding Options"
+        hide = true
     )]
     credentials_soft_binding: bool,
 
-    /// Do not register Stencila Cloud soft bindings for signed assets
     #[arg(
         long = "credentials-no-soft-binding",
         conflicts_with = "credentials_soft_binding",
-        help_heading = "Encoding Options"
+        hide = true
     )]
     credentials_no_soft_binding: bool,
 
@@ -594,7 +584,7 @@ fn credentials_options(
     let soft_binding = soft_binding.unwrap_or_else(|| {
         config
             .as_ref()
-            .is_none_or(ContentCredentialsConfig::soft_binding)
+            .is_some_and(ContentCredentialsConfig::soft_binding)
     });
 
     Some(stencila_codecs::CredentialsOptions {

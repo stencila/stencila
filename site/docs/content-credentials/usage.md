@@ -29,14 +29,10 @@ Rendered outputs can also be signed directly:
 ```sh
 stencila render article.smd article.pdf --credentials
 stencila render article.smd article.pdf --credentials=private
-stencila render article.smd article.pdf --credentials --credentials-signer cloud
-stencila render article.smd article.pdf --credentials --credentials-soft-binding
-stencila render article.smd article.pdf --credentials --credentials-no-soft-binding
 ```
 
-`--credentials` selects the provenance [profile](profiles). `--credentials-signer`
-selects the [signing backend](signing). Soft binding registration is enabled by
-default; use `--credentials-no-soft-binding` to skip it.
+`--credentials` selects the provenance [profile](profiles). New credentials are
+[signed locally](signing).
 
 You can also set workspace defaults in `stencila.toml`:
 
@@ -45,7 +41,6 @@ You can also set workspace defaults in `stencila.toml`:
 enabled = true
 profile = "public"
 signer = "auto"
-soft-binding = true
 ```
 
 ## Common Workflows
@@ -69,21 +64,6 @@ For a publication or repository workflow that requires Stencila provenance:
 
 ```sh
 stencila credentials verify figure.png --require stencila-assertion
-```
-
-For a render that should use Stencila Cloud signing when available:
-
-```sh
-stencila secrets set STENCILA_API_KEY
-stencila render article.smd article.pdf --credentials
-```
-
-Or require Cloud signing for a workspace:
-
-```toml
-[content-credentials]
-enabled = true
-signer = "cloud"
 ```
 
 ## Initialize a Local Signer
@@ -121,9 +101,7 @@ Sign an existing asset in place:
 stencila credentials sign figure.png
 ```
 
-This standalone signing command uses the local signing backend. Rendered
-outputs use automatic signing by default; use `stencila render
---credentials-signer cloud` when local fallback should be an error.
+Standalone assets and rendered outputs use a local signing identity.
 
 Write the signed result to another path:
 

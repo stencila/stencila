@@ -40,11 +40,8 @@ pub enum Error {
     )]
     NoSignerConfigured,
 
-    #[error("Stencila Cloud signing requires authentication; set STENCILA_API_KEY")]
-    CloudSigningUnauthenticated,
-
-    #[error("{0}")]
-    CloudSigningFailed(String),
+    #[error("Stencila Cloud signing is no longer supported; use a local signing identity")]
+    CloudSigningUnsupported,
 
     #[error("base64 decode error: {0}")]
     Base64(#[from] base64::DecodeError),

@@ -37,8 +37,3 @@ new_sqlite_classes = ["ConvertBackend", "ConvertRateLimiter"]
 tag = "v2"
 new_sqlite_classes = ["ConvertRateLimitShard"]
 deleted_classes = ["ConvertRateLimiter"]
-
-[[secrets_store_secrets]]
-binding = "STENCILA_API_KEY_SECRET"
-store_id = "16ab751279f34243945e79ab15842bc2"
-secret_name = "CONVERT_STENCILA_API_KEY"

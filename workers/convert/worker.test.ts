@@ -50,32 +50,21 @@ function fakeEnv(options: {
           fetch: options.rateLimiterFetch ?? (async () => rateLimitResponse),
         }) as unknown as DurableObjectStub,
     } as unknown as DurableObjectNamespace,
-    STENCILA_API_KEY_SECRET: {
-      get: async () => "test-stencila-api-key",
-    },
   };
 }
 
 describe("startBackend", () => {
-  it("passes the Secrets Store API key to the container", async () => {
+  it("starts the container without injecting credentials", async () => {
     const startAndWaitForPorts = vi.fn(async () => undefined);
     const backend = {
       fetch: async () => new Response("backend"),
       startAndWaitForPorts,
     };
 
-    const selected = await startBackend(backend, {
-      get: async () => "secret-stencila-api-key",
-    });
+    const selected = await startBackend(backend);
 
     expect(selected).toBe(backend);
-    expect(startAndWaitForPorts).toHaveBeenCalledWith({
-      startOptions: {
-        envVars: {
-          STENCILA_API_KEY: "secret-stencila-api-key",
-        },
-      },
-    });
+    expect(startAndWaitForPorts).toHaveBeenCalledWith();
   });
 });
 

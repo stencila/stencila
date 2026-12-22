@@ -22,7 +22,6 @@ if [[ -n "$(git status --porcelain)" ]]; then
     echo "🚀 Pushing changes to remote repository..."
     git push origin HEAD
 else
-    echo "no_changes" > /tmp/stencila-status
     echo "ℹ️  No changes to commit"
 fi
 

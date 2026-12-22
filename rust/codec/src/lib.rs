@@ -461,11 +461,12 @@ pub enum CredentialProfile {
 #[serde(rename_all = "kebab-case")]
 #[strum(serialize_all = "kebab-case")]
 pub enum CredentialSigningMode {
-    /// Use Cloud signing when available, otherwise fall back to local signing.
+    /// Use local signing.
     #[default]
     Auto,
 
-    /// Use Stencila Cloud's signing service.
+    /// Retired hosted signer, retained for legacy options.
+    #[value(hide = true)]
     Cloud,
 
     /// Use a local self-signed signing identity.
@@ -482,8 +483,7 @@ pub struct CredentialsOptions {
     /// The signing backend to use.
     pub signing_mode: CredentialSigningMode,
 
-    /// Register Stencila Cloud soft bindings for signed assets.
-    #[default = true]
+    /// Legacy request for hosted soft-binding registration.
     pub soft_binding: bool,
 }
 

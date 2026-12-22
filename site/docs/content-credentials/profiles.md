@@ -12,12 +12,10 @@ profiles still produce normal C2PA manifests and signatures.
 > full credentials can all be signed and verified; they differ in how much local
 > context they disclose.
 
-Profiles are independent of the [signing backend](signing). For example, a
-public-profile credential can be signed locally or by Stencila Cloud:
+Choose a profile independently of the [local signing identity](signing).
 
 ```sh
 stencila render article.smd --to pdf --credentials=public --credentials-signer local
-stencila render article.smd --to pdf --credentials=public --credentials-signer cloud
 ```
 
 ## Choosing a Profile
@@ -45,9 +43,7 @@ stencila render article.smd --to pdf --credentials
 stencila render article.smd --to pdf --credentials=public
 ```
 
-When signing rendered output, the default signer is `auto`: Stencila uses Cloud
-signing when a Cloud token is available and falls back to local signing when
-possible. Use `--credentials-signer local` when you need to avoid Cloud signing.
+The default signer, `auto`, uses the local signing identity for rendered output.
 
 Use `public` for journal submission figures, preprints, repository deposits,
 conference slides, and anything that may be checked by people outside your

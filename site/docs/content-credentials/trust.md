@@ -92,22 +92,10 @@ verifier's current trust-list configuration.
 > lists at different times. When results differ, compare the trust configuration
 > as well as the asset.
 
-## Stencila Cloud Signers
+## Historical Cloud Signers
 
-For rendered outputs, Stencila can ask Stencila Cloud to sign the manifest:
-
-```sh
-stencila render article.smd article.pdf --credentials --credentials-signer cloud
-```
-
-Cloud signing uses the Stencila Cloud signing service at
-`https://c2pa.stencila.cloud/v1/sign`. The route is a Stencila extension hosted
-beside the C2PA Soft Binding Resolution API; it is not part of the official
-C2PA API.
-
-Use Cloud signing when the intended verifier should recognize an organizational
-Stencila Cloud signing identity rather than a local self-signed identity. As
-with any signer, recognition still depends on the verifier's trust policy.
+You can still verify and inspect assets signed by Stencila Cloud. Signer
+recognition depends on the verifier’s trust policy and available trust anchors.
 
 ## Custom Trust Anchors
 

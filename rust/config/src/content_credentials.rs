@@ -26,11 +26,11 @@ pub enum ContentCredentialsProfile {
 #[serde(rename_all = "kebab-case")]
 #[strum(serialize_all = "kebab-case")]
 pub enum ContentCredentialsSigner {
-    /// Use Cloud signing when available, otherwise fall back to local signing.
+    /// Use local signing.
     #[default]
     Auto,
 
-    /// Use Stencila Cloud's signing service.
+    /// Retired hosted signing mode. Requests fail when signing is attempted.
     Cloud,
 
     /// Use the local self-signed signing identity.
@@ -43,7 +43,6 @@ pub enum ContentCredentialsSigner {
 /// enabled = true
 /// profile = "public"
 /// signer = "auto"
-/// soft-binding = true
 /// ```
 #[skip_serializing_none]
 #[derive(Debug, Clone, Default, Deserialize, Serialize, PartialEq, Eq, JsonSchema)]
@@ -64,10 +63,7 @@ pub struct ContentCredentialsConfig {
     /// Defaults to `auto`.
     pub signer: Option<ContentCredentialsSigner>,
 
-    /// Whether Stencila Cloud should store the manifest and register a soft
-    /// binding for each signed asset.
-    ///
-    /// Defaults to `true`. Local signing ignores this and emits a warning.
+    /// Legacy soft-binding registration setting. Explicit requests emit a warning.
     pub soft_binding: Option<bool>,
 }
 
@@ -87,9 +83,9 @@ impl ContentCredentialsConfig {
         self.signer.unwrap_or_default()
     }
 
-    /// Whether to register soft bindings through Stencila Cloud.
+    /// Whether a legacy configuration requested soft-binding registration.
     pub fn soft_binding(&self) -> bool {
-        self.soft_binding.unwrap_or(true)
+        self.soft_binding.unwrap_or(false)
     }
 
     /// Merge an override config into this config.
@@ -177,7 +173,7 @@ mod tests {
             ContentCredentialsProfile::Public
         );
         assert_eq!(spec.to_config().signer(), ContentCredentialsSigner::Auto);
-        assert!(spec.to_config().soft_binding());
+        assert!(!spec.to_config().soft_binding());
         Ok(())
     }
 
@@ -197,7 +193,7 @@ mod tests {
             ContentCredentialsProfile::Private
         );
         assert_eq!(spec.to_config().signer(), ContentCredentialsSigner::Auto);
-        assert!(spec.to_config().soft_binding());
+        assert!(!spec.to_config().soft_binding());
         Ok(())
     }
 
@@ -208,7 +204,7 @@ mod tests {
         assert!(spec.is_enabled());
         assert_eq!(spec.to_config().profile(), ContentCredentialsProfile::Full);
         assert_eq!(spec.to_config().signer(), ContentCredentialsSigner::Auto);
-        assert!(spec.to_config().soft_binding());
+        assert!(!spec.to_config().soft_binding());
         Ok(())
     }
 

@@ -14,7 +14,6 @@ use stencila_schema::Graph;
 use tempfile::NamedTempFile;
 
 use crate::{
-    cloud::{CloudSignRequest, CloudSignedAsset, CloudSigningClient},
     error::{Error, Result},
     graph::{
         PROVENANCE_LABEL, PROVENANCE_SCHEMA, asset_kind_for_media_type, graph_assertion_payload,
@@ -240,9 +239,7 @@ impl CredentialProducer {
 
     /// Build a producer from in-memory PEM certificate and key material.
     ///
-    /// This is intended for the Cloud signing service, where key material is
-    /// injected by the runtime secret manager rather than loaded from user
-    /// configuration files.
+    /// The key material stays in the current process.
     #[must_use]
     pub fn from_pem(
         cert_pem: impl Into<Vec<u8>>,
@@ -250,7 +247,6 @@ impl CredentialProducer {
         tsa_url: Option<String>,
     ) -> Self {
         Self::new(CredentialSignerConfig::from_pem(cert_pem, key_pem, tsa_url))
-            .with_claim_generator(CredentialClaimGeneratorInfo::stencila_cloud_signing_service())
     }
 
     /// Sign an asset and emit either an embedded manifest or a sidecar.
@@ -284,12 +280,8 @@ impl CredentialProducer {
             validate_output_media_type(&input_path, &media_type, output_path)?;
         }
 
-        if let CredentialSigningConfig::Cloud(config) = &self.signing {
-            config.require_authenticated()?;
-        }
-
         let source_digest = media::sha256_file(&input_path)?;
-        let signing = self.signing.clone();
+        let CredentialSigningConfig::Local(signer) = self.signing.clone();
         let fallback_title = input_path
             .file_name()
             .and_then(|n| n.to_str().map(std::string::ToString::to_string));
@@ -307,126 +299,49 @@ impl CredentialProducer {
             opening_ingredients(&assertion, &ingredients, Some(&input_path), &media_type)?;
         policy.validate_assertion_size(&graph_assertion_payload(&assertion)?)?;
 
-        let media_for_task = media_type.clone();
-        let source_digest_for_result = source_digest.clone();
-        let media_type_for_result = media_type.clone();
-        let claim_generator = self.claim_generator.clone();
+        let (asset_path, sidecar_path) = sign_local(
+            signer,
+            self.claim_generator.clone(),
+            input_path,
+            output_path,
+            media_type.clone(),
+            title,
+            assertion,
+            ingredients,
+            embed,
+            Vec::new(),
+        )
+        .await?;
 
-        let (result, signing_mode) = match signing {
-            CredentialSigningConfig::Local(signer) => (
-                SignOutput::from_paths(
-                    sign_local(
-                        signer,
-                        claim_generator.clone(),
-                        input_path.clone(),
-                        output_path.clone(),
-                        media_for_task.clone(),
-                        title.clone(),
-                        assertion.clone(),
-                        ingredients.clone(),
-                        embed,
-                        Vec::new(),
-                    )
-                    .await?,
-                ),
-                CredentialSigningMode::Local,
-            ),
-            CredentialSigningConfig::Cloud(config) => (
-                sign_cloud(
-                    config,
-                    &input_path,
-                    output_path.as_deref(),
-                    &media_for_task,
-                    &title,
-                    &assertion,
-                    &ingredients,
-                    embed,
-                    &[],
-                )
-                .await?,
-                CredentialSigningMode::Cloud,
-            ),
-            CredentialSigningConfig::Auto { cloud, local } => {
-                match sign_cloud(
-                    cloud,
-                    &input_path,
-                    output_path.as_deref(),
-                    &media_for_task,
-                    &title,
-                    &assertion,
-                    &ingredients,
-                    embed,
-                    &[],
-                )
-                .await
-                {
-                    Ok(result) => (result, CredentialSigningMode::Cloud),
-                    Err(error) => {
-                        let Some(signer) = local else {
-                            return Err(error);
-                        };
-                        tracing::warn!(
-                            "Cloud Content Credentials signing failed; falling back to local signing: {error}"
-                        );
-                        (
-                            SignOutput::from_paths(
-                                sign_local(
-                                    signer,
-                                    claim_generator.clone(),
-                                    input_path.clone(),
-                                    output_path.clone(),
-                                    media_for_task.clone(),
-                                    title.clone(),
-                                    assertion.clone(),
-                                    ingredients.clone(),
-                                    embed,
-                                    Vec::new(),
-                                )
-                                .await?,
-                            ),
-                            CredentialSigningMode::Local,
-                        )
-                    }
-                }
-            }
-        };
-
-        let signed_asset_digest = media::sha256_file(&result.asset_path)?;
-        let (manifest_id, c2pa, manifest_warnings) = read_signed_manifest_info(
-            &result.asset_path,
-            result.sidecar_path.as_deref(),
-            &media_type_for_result,
-        );
-        let mut warnings = result.warnings;
-        warnings.extend(manifest_warnings);
+        let signed_asset_digest = media::sha256_file(&asset_path)?;
+        let (manifest_id, c2pa, warnings) =
+            read_signed_manifest_info(&asset_path, sidecar_path.as_deref(), &media_type);
 
         Ok(SignedAsset {
-            asset_path: result.asset_path,
+            asset_path,
             manifest_kind: if embed {
                 ManifestKind::Embedded
             } else {
                 ManifestKind::Sidecar
             },
-            signing_mode,
+            signing_mode: CredentialSigningMode::Local,
             manifest_id,
-            sidecar_path: result.sidecar_path,
+            sidecar_path,
             c2pa,
             assertion_label: PROVENANCE_LABEL,
             assertion_schema: PROVENANCE_SCHEMA,
-            source_digest: source_digest_for_result,
+            source_digest,
             signed_asset_digest,
-            media_type: media_type_for_result,
+            media_type,
             credential_profile,
-            soft_binding_registrations: result.soft_binding_registrations,
+            soft_binding_registrations: Vec::new(),
             warnings,
         })
     }
 
     /// Sign an asset using a prepared Stencila provenance assertion.
     ///
-    /// This is intended for Stencila Cloud's signing service. The client has
-    /// already projected the provenance payload, so the service should sign the
-    /// supplied assertion verbatim instead of rebuilding it from local context.
+    /// The caller supplies the projected provenance assertion to sign.
     ///
     /// # Errors
     ///
@@ -464,119 +379,32 @@ impl CredentialProducer {
             validate_output_media_type(&input_path, &media_type, output_path)?;
         }
 
-        if let CredentialSigningConfig::Cloud(config) = &self.signing {
-            config.require_authenticated()?;
-        }
+        let CredentialSigningConfig::Local(signer) = self.signing.clone();
+        let (asset_path, sidecar_path) = sign_local(
+            signer,
+            self.claim_generator.clone(),
+            input_path,
+            output_path,
+            media_type.clone(),
+            title,
+            assertion,
+            ingredients,
+            embed,
+            soft_bindings,
+        )
+        .await?;
 
-        let signing = self.signing.clone();
-        let claim_generator = self.claim_generator.clone();
-
-        let result = match signing {
-            CredentialSigningConfig::Local(signer) => SignOutput::from_paths(
-                sign_local(
-                    signer,
-                    claim_generator,
-                    input_path.clone(),
-                    output_path,
-                    media_type.clone(),
-                    title,
-                    assertion,
-                    ingredients,
-                    embed,
-                    soft_bindings,
-                )
-                .await?,
-            ),
-            CredentialSigningConfig::Cloud(config) => {
-                sign_cloud(
-                    config,
-                    &input_path,
-                    output_path.as_deref(),
-                    &media_type,
-                    &title,
-                    &assertion,
-                    &ingredients,
-                    embed,
-                    &soft_bindings,
-                )
-                .await?
-            }
-            CredentialSigningConfig::Auto { cloud, local } => {
-                match sign_cloud(
-                    cloud,
-                    &input_path,
-                    output_path.as_deref(),
-                    &media_type,
-                    &title,
-                    &assertion,
-                    &ingredients,
-                    embed,
-                    &soft_bindings,
-                )
-                .await
-                {
-                    Ok(result) => result,
-                    Err(error) => {
-                        let Some(signer) = local else {
-                            return Err(error);
-                        };
-                        tracing::warn!(
-                            "Cloud Content Credentials signing failed; falling back to local signing: {error}"
-                        );
-                        SignOutput::from_paths(
-                            sign_local(
-                                signer,
-                                claim_generator,
-                                input_path.clone(),
-                                output_path,
-                                media_type.clone(),
-                                title,
-                                assertion,
-                                ingredients,
-                                embed,
-                                soft_bindings,
-                            )
-                            .await?,
-                        )
-                    }
-                }
-            }
-        };
-
-        let (manifest_id, c2pa, manifest_warnings) = read_signed_manifest_info(
-            &result.asset_path,
-            result.sidecar_path.as_deref(),
-            &media_type,
-        );
-        let mut warnings = result.warnings;
-        warnings.extend(manifest_warnings);
+        let (manifest_id, c2pa, warnings) =
+            read_signed_manifest_info(&asset_path, sidecar_path.as_deref(), &media_type);
 
         Ok(PreparedSignedAsset {
-            asset_path: result.asset_path,
-            sidecar_path: result.sidecar_path,
+            asset_path,
+            sidecar_path,
             manifest_id,
             c2pa,
-            soft_binding_registrations: result.soft_binding_registrations,
+            soft_binding_registrations: Vec::new(),
             warnings,
         })
-    }
-}
-
-struct SignOutput {
-    asset_path: PathBuf,
-    sidecar_path: Option<PathBuf>,
-    soft_binding_registrations: Vec<SoftBindingRegistration>,
-    warnings: Vec<String>,
-}
-
-impl SignOutput {
-    fn from_paths(paths: (PathBuf, Option<PathBuf>)) -> Self {
-        Self {
-            asset_path: paths.0,
-            sidecar_path: paths.1,
-            soft_binding_registrations: Vec::new(),
-            warnings: Vec::new(),
-        }
     }
 }
 
@@ -622,88 +450,6 @@ async fn sign_local(
         }
     })
     .await?
-}
-
-#[allow(clippy::too_many_arguments)]
-async fn sign_cloud(
-    config: crate::signer::CredentialCloudSigningConfig,
-    input_path: &Path,
-    output_path: Option<&Path>,
-    media_type: &str,
-    title: &str,
-    assertion: &Graph,
-    ingredients: &[IngredientSnapshot],
-    embed: bool,
-    soft_bindings: &[SoftBindingAssertion],
-) -> Result<SignOutput> {
-    let client = CloudSigningClient::new(config)?;
-    let CloudSignedAsset {
-        asset,
-        sidecar,
-        soft_binding_registrations,
-        warnings,
-    } = client
-        .sign(CloudSignRequest {
-            input_path,
-            media_type,
-            title,
-            assertion,
-            ingredients,
-            soft_bindings,
-            embed,
-        })
-        .await?;
-
-    let asset_dest = output_path.map_or_else(|| input_path.to_path_buf(), Path::to_path_buf);
-    let parent = asset_dest
-        .parent()
-        .filter(|p| !p.as_os_str().is_empty())
-        .map_or_else(|| PathBuf::from("."), Path::to_path_buf);
-    fs::create_dir_all(&parent)?;
-
-    let permissions = fs::metadata(input_path)?.permissions();
-    if embed {
-        let mut tmp_asset = NamedTempFile::new_in(&parent)?;
-        tmp_asset.write_all(&asset)?;
-        tmp_asset.flush()?;
-        persist_with_permissions(tmp_asset, &asset_dest, &permissions)?;
-
-        return Ok(SignOutput {
-            asset_path: asset_dest,
-            sidecar_path: None,
-            soft_binding_registrations,
-            warnings,
-        });
-    }
-
-    let sidecar_dest = media::sidecar_path(&asset_dest);
-    if sidecar_dest == asset_dest {
-        return Err(Error::OutputSidecarConflict(asset_dest));
-    }
-
-    let sidecar = sidecar.ok_or_else(|| {
-        Error::CloudSigningFailed(
-            "Cloud signing response did not include sidecar bytes".to_string(),
-        )
-    })?;
-
-    let mut tmp_asset = NamedTempFile::new_in(&parent)?;
-    tmp_asset.write_all(&asset)?;
-    tmp_asset.flush()?;
-
-    let mut tmp_sidecar = NamedTempFile::new_in(&parent)?;
-    tmp_sidecar.write_all(&sidecar)?;
-    tmp_sidecar.flush()?;
-
-    persist_with_permissions(tmp_asset, &asset_dest, &permissions)?;
-    persist_with_permissions(tmp_sidecar, &sidecar_dest, &permissions)?;
-
-    Ok(SignOutput {
-        asset_path: asset_dest,
-        sidecar_path: Some(sidecar_dest),
-        soft_binding_registrations,
-        warnings,
-    })
 }
 
 fn prepare_signing_claim(
@@ -2319,12 +2065,12 @@ mod tests {
     }
 
     #[test]
-    fn pem_producer_defaults_to_cloud_signing_service_claim_generator() {
+    fn pem_producer_defaults_to_local_claim_generator() {
         let producer = CredentialProducer::from_pem(b"cert".to_vec(), b"key".to_vec(), None);
 
         assert_eq!(
             producer.claim_generator,
-            CredentialClaimGeneratorInfo::stencila_cloud_signing_service()
+            CredentialClaimGeneratorInfo::local()
         );
     }
 

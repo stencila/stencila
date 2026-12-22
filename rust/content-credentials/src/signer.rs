@@ -35,17 +35,12 @@ const LOCAL_SIGNING_KEY_FILENAME: &str = "local-signing-key.pem";
 const ENV_CERT: &str = "STENCILA_CREDENTIALS_CERT";
 const ENV_KEY: &str = "STENCILA_CREDENTIALS_KEY";
 const ENV_TSA_URL: &str = "STENCILA_CREDENTIALS_TSA_URL";
-const ENV_CLOUD_URL: &str = "STENCILA_C2PA_URL";
-const DEFAULT_CLOUD_URL: &str = "https://c2pa.stencila.cloud/v1";
 
 /// The signing backend selected for a Content Credentials operation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CredentialSigningMode {
     /// Sign in the current process with locally available key material.
     Local,
-
-    /// Sign through the Stencila Cloud signing service.
-    Cloud,
 }
 
 impl CredentialSigningMode {
@@ -53,7 +48,6 @@ impl CredentialSigningMode {
     pub const fn label(self) -> &'static str {
         match self {
             Self::Local => "local",
-            Self::Cloud => "cloud",
         }
     }
 }
@@ -69,7 +63,7 @@ pub enum CredentialSignerMaterial {
 
     /// Certificate chain and private key supplied in memory.
     ///
-    /// This is intended for the Cloud signing service, where secret material is
+    /// This supports local callers whose secret material is
     /// injected at runtime and should not be written into the container image.
     Pem { cert_pem: Vec<u8>, key_pem: Vec<u8> },
 }
@@ -222,115 +216,10 @@ impl CredentialSignerConfig {
     }
 }
 
-/// Configuration for Stencila Cloud signing.
-#[derive(Clone, PartialEq, Eq)]
-pub struct CredentialCloudSigningConfig {
-    /// Base URL for the Stencila C2PA service.
-    ///
-    /// The signing endpoint is resolved by appending `/sign`. The default is
-    /// `https://c2pa.stencila.cloud/v1`, which hosts both Stencila's Cloud
-    /// signing extension and the C2PA Soft Binding Resolution API routes.
-    pub base_url: String,
-
-    /// Optional bearer API key for authenticated Cloud signing.
-    pub token: Option<String>,
-
-    /// Whether the Cloud service should also store the manifest and register a
-    /// soft binding for the signed asset.
-    pub register_soft_binding: bool,
-}
-
-impl CredentialCloudSigningConfig {
-    /// Resolve Cloud signing configuration from the environment and keyring.
-    #[must_use]
-    pub fn resolve() -> Self {
-        let base_url = env::var(ENV_CLOUD_URL).unwrap_or_else(|_| DEFAULT_CLOUD_URL.to_string());
-        let token = stencila_secrets::env_or_get(stencila_secrets::STENCILA_API_KEY)
-            .or_else(|_| stencila_secrets::env_or_get(stencila_secrets::STENCILA_API_TOKEN))
-            .ok()
-            .filter(|token| !token.trim().is_empty());
-
-        Self {
-            base_url,
-            token,
-            register_soft_binding: false,
-        }
-    }
-
-    /// Use a custom C2PA service base URL.
-    #[must_use]
-    pub fn with_base_url(mut self, base_url: impl Into<String>) -> Self {
-        self.base_url = base_url.into();
-        self
-    }
-
-    /// Use a bearer API key for Cloud signing.
-    #[must_use]
-    pub fn with_token(mut self, token: impl Into<String>) -> Self {
-        self.token = Some(token.into());
-        self
-    }
-
-    /// Request combined signing, manifest storage, and soft binding
-    /// registration.
-    #[must_use]
-    pub fn with_register_soft_binding(mut self, register: bool) -> Self {
-        self.register_soft_binding = register;
-        self
-    }
-
-    /// Whether the config has enough authentication material to try Cloud signing.
-    #[must_use]
-    pub fn is_authenticated(&self) -> bool {
-        self.token
-            .as_deref()
-            .is_some_and(|token| !token.trim().is_empty())
-    }
-
-    /// Require Cloud signing authentication.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if no bearer token is configured.
-    pub(crate) fn require_authenticated(&self) -> Result<()> {
-        if self.is_authenticated() {
-            Ok(())
-        } else {
-            Err(Error::CloudSigningUnauthenticated)
-        }
-    }
-}
-
-impl Default for CredentialCloudSigningConfig {
-    fn default() -> Self {
-        Self::resolve()
-    }
-}
-
-impl fmt::Debug for CredentialCloudSigningConfig {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("CredentialCloudSigningConfig")
-            .field("base_url", &self.base_url)
-            .field("token", &self.token.as_ref().map(|_| "<redacted>"))
-            .field("register_soft_binding", &self.register_soft_binding)
-            .finish()
-    }
-}
-
-/// Signing configuration for a Content Credentials producer.
 #[derive(Debug, Clone)]
 pub enum CredentialSigningConfig {
     /// Sign in-process with local key material.
     Local(CredentialSignerConfig),
-
-    /// Sign with Stencila Cloud.
-    Cloud(CredentialCloudSigningConfig),
-
-    /// Prefer Cloud signing and fall back to local signing when Cloud is not available.
-    Auto {
-        cloud: CredentialCloudSigningConfig,
-        local: Option<CredentialSignerConfig>,
-    },
 }
 
 impl CredentialSigningConfig {
@@ -347,68 +236,15 @@ impl CredentialSigningConfig {
         Ok(Self::Local(CredentialSignerConfig::resolve(None, None)?))
     }
 
-    /// Resolve automatic signing configuration.
-    ///
-    /// Cloud signing is selected when a Stencila Cloud token is available.
-    /// Otherwise this falls back to the default local signing identity.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if no authenticated Cloud config is available and no
-    /// local signing identity can be resolved.
-    pub fn resolve_auto() -> Result<Self> {
-        Self::resolve_auto_with_cloud_config(CredentialCloudSigningConfig::resolve())
-    }
-
-    /// Resolve automatic signing configuration with an explicit Cloud config.
-    ///
-    /// This is useful for callers and tests that construct Cloud configuration
-    /// directly instead of reading environment variables and the keyring.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if the Cloud config is not authenticated and no local
-    /// signing identity can be resolved.
-    pub fn resolve_auto_with_cloud_config(cloud: CredentialCloudSigningConfig) -> Result<Self> {
-        if cloud.is_authenticated() {
-            Ok(Self::Auto {
-                cloud,
-                local: CredentialSignerConfig::resolve(None, None).ok(),
-            })
-        } else {
-            Self::resolve_local()
-        }
-    }
-
-    /// Resolve the default Cloud signing configuration.
-    ///
-    /// # Errors
-    ///
-    /// Returns an error if no Stencila Cloud API key is available.
+    /// Reject explicit legacy requests for hosted signing.
     pub fn resolve_cloud() -> Result<Self> {
-        let cloud = CredentialCloudSigningConfig::resolve();
-        cloud.require_authenticated()?;
-        Ok(Self::Cloud(cloud))
-    }
-
-    #[must_use]
-    pub const fn mode(&self) -> CredentialSigningMode {
-        match self {
-            Self::Local(_) => CredentialSigningMode::Local,
-            Self::Cloud(_) | Self::Auto { .. } => CredentialSigningMode::Cloud,
-        }
+        Err(Error::CloudSigningUnsupported)
     }
 }
 
 impl From<CredentialSignerConfig> for CredentialSigningConfig {
     fn from(config: CredentialSignerConfig) -> Self {
         Self::Local(config)
-    }
-}
-
-impl From<CredentialCloudSigningConfig> for CredentialSigningConfig {
-    fn from(config: CredentialCloudSigningConfig) -> Self {
-        Self::Cloud(config)
     }
 }
 
@@ -623,54 +459,6 @@ mod tests {
         assert!(!config_debug.contains(cert));
         assert!(!config_debug.contains(key));
         assert!(config_debug.contains("<redacted:"));
-    }
-
-    /// Ensures Cloud signing config does not expose bearer tokens in debug output.
-    #[test]
-    fn cloud_config_redacts_debug_output() {
-        let token = "secret-cloud-token";
-        let config = CredentialCloudSigningConfig {
-            base_url: "https://c2pa.example.test/v1".to_string(),
-            token: Some(token.to_string()),
-            register_soft_binding: false,
-        };
-
-        let debug = format!("{config:?}");
-
-        assert!(!debug.contains(token));
-        assert!(debug.contains("<redacted>"));
-    }
-
-    /// Ensures explicit Cloud signing fails before attempting an anonymous request.
-    #[test]
-    fn cloud_config_requires_authentication() {
-        let config = CredentialCloudSigningConfig {
-            base_url: "https://c2pa.example.test/v1".to_string(),
-            token: None,
-            register_soft_binding: false,
-        };
-
-        let error = config
-            .require_authenticated()
-            .expect_err("unauthenticated Cloud config should fail");
-
-        assert!(matches!(error, Error::CloudSigningUnauthenticated));
-    }
-
-    /// Ensures auto signing selects Cloud when Cloud auth is available.
-    #[test]
-    fn resolve_auto_selects_authenticated_cloud() -> Result<()> {
-        let token = "secret-cloud-token";
-        let config = CredentialCloudSigningConfig {
-            base_url: "https://c2pa.example.test/v1".to_string(),
-            token: Some(token.to_string()),
-            register_soft_binding: false,
-        };
-
-        let signing = CredentialSigningConfig::resolve_auto_with_cloud_config(config)?;
-
-        assert!(matches!(signing, CredentialSigningConfig::Auto { .. }));
-        Ok(())
     }
 
     /// Ensures secret material is written with private permissions and repairs loose ones.

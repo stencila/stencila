@@ -46,26 +46,14 @@ The workspace directory is located at `/home/workspace` with the `stencila` user
 - `REPO_REF`: Git reference to checkout - branch, tag, or commit (optional)
 - `GITHUB_TOKEN`: GitHub authentication token for private repositories (optional)
 
-- `STENCILA_SCRIPT`: Name of the script to run from `/home/workspace/stencila/defaults/` (e.g., `sync-to-remote.sh`, `sync-from-remote.sh`, `test-runner.sh`)
-
-**Sync Script Variables** (when using sync scripts):
-- `STENCILA_SYNC_FILE_PATH`: Path to the local file to sync (relative to repository directory)
-- `STENCILA_SYNC_REMOTE_URL`: URL of the remote cloud document (e.g., Google Docs URL, OneDrive URL)
-
-Note: Authentication for cloud services is handled by the Stencila CLI using credentials configured in your Stencila account.
+- `STENCILA_SCRIPT`: A script from `/home/workspace/stencila/defaults/`, such as `on-init.sh`. The container reports success or failure through its exit status.
 
 ### Default Dependencies and Scripts
 
-The `defaults/` directory contains fallback package specifications and sync scripts:
-
-**Package Specifications:**
 - **`pyproject.toml`**: Python dependencies (requires Python ≥3.12)
 - **`DESCRIPTION`**: R package metadata
-
-**Initialization and Sync Scripts:**
-- **`setup.sh`**: Workspace initialization script (clones repo, installs dependencies)
-- **`sync-to-remote.sh`**: Pushes local file to remote cloud document using `stencila push`
-- **`sync-from-remote.sh`**: Pulls remote cloud document to local file using `stencila pull`, then commits and pushes to Git
+- **`setup.sh`**: Initializes the workspace and clones the repository when configured
+- **`on-init.sh`**: Initializes Stencila configuration and pushes any resulting changes to the Git repository
 
 The package specifications serve two purposes:
 
@@ -100,32 +88,14 @@ make debug
 make publish
 ```
 
-## Usage Examples
+## Usage Example
 
-#### Example: Sync to Remote (Push)
-
-Push a local file to a cloud document (e.g., Google Docs, OneDrive):
+Initialize Stencila configuration in a repository using the CI image.
 
 ```bash
-docker run \
-  -e STENCILA_SCRIPT="sync-to-remote.sh" \
-  -e GITHUB_REPO="owner/repo" \
-  -e GITHUB_TOKEN="ghp_xxxx" \
-  -e STENCILA_SYNC_FILE_PATH="docs/report.md" \
-  -e STENCILA_SYNC_REMOTE_URL="https://docs.google.com/document/d/abc123..." \
-  stencila/workspace
-```
-
-#### Example: Sync from Remote (Pull)
-
-Pull changes from a cloud document and push them to the Git repository:
-
-```bash
-docker run \
-  -e STENCILA_SCRIPT="sync-from-remote.sh" \
-  -e GITHUB_REPO="owner/repo" \
-  -e GITHUB_TOKEN="ghp_xxxx" \
-  -e STENCILA_SYNC_FILE_PATH="docs/report.md" \
-  -e STENCILA_SYNC_REMOTE_URL="https://onedrive.live.com/edit.aspx?..." \
+docker run --rm \
+  -e GITHUB_REPO=owner/repo \
+  -e GITHUB_TOKEN \
+  -e STENCILA_SCRIPT=on-init.sh \
   stencila/workspace
 ```

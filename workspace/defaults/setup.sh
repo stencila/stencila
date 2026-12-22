@@ -80,7 +80,7 @@ if [[ -n "${GITHUB_REPO:-}" ]]; then
         echo
 
         # If REPO_RESET_FROM_DEFAULT is set, create/reset REPO_REF from the default branch
-        # This is used by on-init.sh and on-schedule.sh to ensure a clean branch from default
+        # This lets CI jobs start from a clean default branch
         if [[ "${REPO_RESET_FROM_DEFAULT:-}" == "true" ]]; then
             echo "🌿 Creating/resetting branch $REPO_REF from $default_branch"
             if ! git checkout -B "$REPO_REF"; then

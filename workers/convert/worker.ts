@@ -20,7 +20,6 @@ export interface Env {
   ASSETS: Fetcher;
   CONVERT_BACKEND: DurableObjectNamespace<ConvertBackend>;
   RATE_LIMITER: DurableObjectNamespace;
-  STENCILA_API_KEY_SECRET: SecretsStoreSecret;
 }
 
 export interface BackendFetcher {
@@ -28,9 +27,7 @@ export interface BackendFetcher {
 }
 
 export interface StartableBackend extends BackendFetcher {
-  startAndWaitForPorts(options: {
-    startOptions: { envVars: Record<string, string> };
-  }): Promise<void>;
+  startAndWaitForPorts(): Promise<void>;
 }
 
 export type SelectBackend = (env: Env) => Promise<BackendFetcher>;
@@ -53,7 +50,6 @@ export class ConvertBackend extends Container {
     "export.arxiv.org",
     "arxiv.org",
     "doi.org",
-    "api.stencila.cloud",
     "www.ncbi.nlm.nih.gov",
     "pmc.ncbi.nlm.nih.gov",
     "ftp.ncbi.nlm.nih.gov",
@@ -218,22 +214,13 @@ export async function handleRequest(
 
 async function defaultSelectBackend(env: Env): Promise<BackendFetcher> {
   const backend = await getRandom(env.CONVERT_BACKEND, INSTANCE_COUNT);
-  return startBackend(backend, env.STENCILA_API_KEY_SECRET);
+  return startBackend(backend);
 }
 
 export async function startBackend(
   backend: StartableBackend,
-  apiKeySecret: SecretsStoreSecret,
 ): Promise<BackendFetcher> {
-  const apiKey = await apiKeySecret.get();
-  await backend.startAndWaitForPorts({
-    startOptions: {
-      envVars: {
-        STENCILA_API_KEY: apiKey,
-      },
-    },
-  });
-
+  await backend.startAndWaitForPorts();
   return backend;
 }
 
