@@ -81,7 +81,6 @@ fn categorize_file(path: &Path) -> FileCategory {
             | Format::Directory
             | Format::Swb
             | Format::Meca
-            | Format::PmcOa
     ) {
         return FileCategory::Document;
     }

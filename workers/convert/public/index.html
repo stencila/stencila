@@ -84,12 +84,6 @@
         <form id="convert-form" class="panel input-panel">
           <div class="panel-head input-head">
             <p class="eyebrow">Input</p>
-            <div class="source-tabs" role="tablist" aria-label="Input source">
-              <button type="button" class="tab active" data-source="file">
-                File
-              </button>
-              <button type="button" class="tab" data-source="url">URL</button>
-            </div>
           </div>
 
           <div class="input-body">
@@ -97,16 +91,6 @@
               <input id="file-input" name="file" type="file" />
               <span class="drop-title" id="drop-title">Select file</span>
               <span class="drop-meta" id="drop-meta">25 MiB maximum</span>
-            </label>
-
-            <label class="field hidden" id="url-field">
-              <span>Repository URL</span>
-              <input
-                id="url-input"
-                type="text"
-                inputmode="url"
-                placeholder="PMC ID or URL"
-              />
             </label>
 
             <div class="field-grid">
@@ -267,17 +251,7 @@
             <summary>What is this thing?</summary>
             <p>
               This tool demonstrates Stencila's format conversion capabilities.
-              Upload a document or provide a PMC
-              identifier, choose an output format, and see how Stencila converts
-              it.
-            </p>
-          </details>
-          <details>
-            <summary>Which identifiers and URLs are supported?</summary>
-            <p>
-              Remote input supports PubMed Central IDs and article URLs (only those in the Open Access
-              Subset). Generic URL fetching is intentionally disabled for
-              security reasons.
+              Upload a document and choose an output format to convert it.
             </p>
           </details>
           <details>

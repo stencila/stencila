@@ -25,7 +25,6 @@ use axum::{
 use bytes::Bytes;
 use eyre::Report;
 use serde::{Deserialize, Serialize};
-use stencila_codec_pmc::PmcCodec;
 use stencila_codecs::{self, CodecDirection, DecodeOptions, EncodeOptions, Format};
 use stencila_version::STENCILA_VERSION;
 use strum::IntoEnumIterator;
@@ -320,7 +319,7 @@ fn format_is_available(format: &Format, direction: CodecDirection) -> bool {
 
 #[derive(Debug)]
 struct RawConvertRequest {
-    source: Option<RawInput>,
+    source: Option<UploadedFile>,
     to: Option<String>,
     from: Option<String>,
     mode: Option<String>,
@@ -342,23 +341,17 @@ impl RawConvertRequest {
         }
     }
 
-    fn set_source(&mut self, source: RawInput) -> Result<(), AppError> {
+    fn set_source(&mut self, source: UploadedFile) -> Result<(), AppError> {
         if self.source.is_some() {
             return Err(AppError::new(
                 StatusCode::BAD_REQUEST,
                 "multiple_inputs",
-                "Provide exactly one input: either file or url",
+                "Provide exactly one file upload",
             ));
         }
         self.source = Some(source);
         Ok(())
     }
-}
-
-#[derive(Debug)]
-enum RawInput {
-    Upload(UploadedFile),
-    Url(String),
 }
 
 /// An uploaded file read from a multipart field
@@ -382,7 +375,7 @@ impl UploadedFile {
             .await
             .map_err(AppError::internal)?;
 
-        Ok(InputSource::Upload {
+        Ok(InputSource {
             path,
             filename,
             _temp_dir: temp_dir,
@@ -420,32 +413,6 @@ impl From<Option<&str>> for ConvertFormField {
     }
 }
 
-#[derive(Debug, Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct JsonConvertRequest {
-    url: String,
-    to: String,
-    from: Option<String>,
-    mode: Option<String>,
-    compact: Option<bool>,
-    standalone: Option<bool>,
-    embed_media: Option<bool>,
-}
-
-impl From<JsonConvertRequest> for RawConvertRequest {
-    fn from(request: JsonConvertRequest) -> Self {
-        Self {
-            source: Some(RawInput::Url(request.url)),
-            to: Some(request.to),
-            from: request.from,
-            mode: request.mode,
-            compact: request.compact,
-            standalone: request.standalone,
-            embed_media: request.embed_media,
-        }
-    }
-}
-
 fn content_type_of(request: &Request<Body>) -> &str {
     request
         .headers()
@@ -466,15 +433,12 @@ async fn raw_request_from_http(
             .map_err(|error| extractor_error(error.status(), error.body_text(), config))?;
         raw_request_from_multipart(multipart, config).await
     } else if content_type.starts_with("application/json") {
-        let Json(request) = Json::<JsonConvertRequest>::from_request(request, &())
-            .await
-            .map_err(|error| extractor_error(error.status(), error.body_text(), config))?;
-        Ok(request.into())
+        Err(unsupported_url())
     } else {
         Err(AppError::new(
             StatusCode::UNSUPPORTED_MEDIA_TYPE,
             "unsupported_media_type",
-            "Use multipart/form-data or application/json",
+            "Upload a file using multipart/form-data",
         ))
     }
 }
@@ -489,12 +453,12 @@ async fn raw_request_from_multipart(
         match ConvertFormField::from(field.name()) {
             ConvertFormField::File => {
                 let upload = read_uploaded_file(field, config).await?;
-                request.set_source(RawInput::Upload(upload))?;
+                request.set_source(upload)?;
             }
             ConvertFormField::Url => {
                 let url = text_field(field, config).await?;
                 if !url.trim().is_empty() {
-                    request.set_source(RawInput::Url(url))?;
+                    return Err(unsupported_url());
                 }
             }
             ConvertFormField::To => {
@@ -616,31 +580,18 @@ struct ConvertRequest {
     embed_media: Option<bool>,
 }
 
-enum InputSource {
-    Upload {
-        path: PathBuf,
-        filename: String,
-        _temp_dir: TempDir,
-    },
-    Identifier {
-        identifier: String,
-        filename: String,
-    },
+struct InputSource {
+    path: PathBuf,
+    filename: String,
+    _temp_dir: TempDir,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum IdentifierKind {
-    Pmc,
-}
-
-impl IdentifierKind {
-    fn from_identifier(identifier: &str) -> Option<Self> {
-        if PmcCodec::supports_identifier(identifier) {
-            Some(Self::Pmc)
-        } else {
-            None
-        }
-    }
+fn unsupported_url() -> AppError {
+    AppError::new(
+        StatusCode::BAD_REQUEST,
+        "unsupported_url",
+        "Remote inputs are unsupported. Upload a file using multipart/form-data.",
+    )
 }
 
 async fn prepare_request(raw: RawConvertRequest) -> Result<ConvertRequest, AppError> {
@@ -664,30 +615,17 @@ async fn prepare_request(raw: RawConvertRequest) -> Result<ConvertRequest, AppEr
 
     let mode = raw.mode.as_deref().map(Mode::parse).transpose()?;
 
-    let source = match raw.source {
-        Some(RawInput::Upload(upload)) => upload.into_source(from.as_ref(), "upload").await?,
-        Some(RawInput::Url(identifier)) => {
-            let identifier = identifier.trim().to_string();
-            let kind = IdentifierKind::from_identifier(&identifier).ok_or_else(|| {
-                AppError::new(
-                    StatusCode::BAD_REQUEST,
-                    "unsupported_url",
-                    "Only PMC identifiers or URLs are supported",
-                )
-            })?;
-            InputSource::Identifier {
-                filename: identifier_filename(kind, &identifier),
-                identifier,
-            }
-        }
-        None => {
-            return Err(AppError::new(
+    let source = raw
+        .source
+        .ok_or_else(|| {
+            AppError::new(
                 StatusCode::BAD_REQUEST,
                 "missing_input",
-                "Provide exactly one input: either file or url",
-            ));
-        }
-    };
+                "Provide one file upload",
+            )
+        })?
+        .into_source(from.as_ref(), "upload")
+        .await?;
 
     Ok(ConvertRequest {
         source,
@@ -785,29 +723,15 @@ async fn convert_request(
         ..Default::default()
     });
 
-    let (node, input_filename) = match request.source {
-        InputSource::Upload { path, filename, .. } => (
-            stencila_codecs::from_path(&path, decode_options)
-                .await
-                .map_err(AppError::conversion)?,
-            filename,
-        ),
-        InputSource::Identifier {
-            identifier,
-            filename,
-        } => (
-            stencila_codecs::from_identifier(&identifier, decode_options)
-                .await
-                .map_err(AppError::conversion)?,
-            filename,
-        ),
-    };
+    let node = stencila_codecs::from_path(&request.source.path, decode_options)
+        .await
+        .map_err(AppError::conversion)?;
 
     let codec = stencila_codecs::get(None, Some(&request.to), Some(CodecDirection::Encode))
         .map_err(AppError::conversion)?;
     let can_inline = !request.to.is_binary() && codec.supports_to_string();
     let disposition = response_disposition(request.mode, &request.to, can_inline);
-    let output_filename = output_filename(&input_filename, &request.to);
+    let output_filename = output_filename(&request.source.filename, &request.to);
     let encode_options = Some(EncodeOptions {
         format: Some(request.to.clone()),
         compact: request.compact,
@@ -1052,12 +976,6 @@ pub fn output_filename(input_filename: &str, format: &Format) -> String {
     format!("{stem}.{extension}", extension = format.extension())
 }
 
-fn identifier_filename(kind: IdentifierKind, identifier: &str) -> String {
-    match kind {
-        IdentifierKind::Pmc => format!("pmc-{}", sanitize_filename(identifier)),
-    }
-}
-
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct ErrorBody {
@@ -1204,63 +1122,6 @@ mod tests {
             .err()
             .unwrap_or_else(|| unreachable!("directory should be denied"));
         assert_eq!(error.code(), "unsupported_format");
-    }
-
-    #[test]
-    fn allows_supported_remote_identifiers() {
-        assert_eq!(IdentifierKind::from_identifier("2507.11254"), None);
-        assert_eq!(
-            IdentifierKind::from_identifier(
-                "https://www.biorxiv.org/content/10.1101/2025.07.15.664907v1"
-            ),
-            None
-        );
-        assert_eq!(
-            IdentifierKind::from_identifier(
-                "https://www.biorxiv.org/content/10.64898/2026.07.07.736512v1"
-            ),
-            None
-        );
-        assert_eq!(
-            IdentifierKind::from_identifier(
-                "https://www.medrxiv.org/content/10.1101/2024.12.01.24318123v2"
-            ),
-            None
-        );
-        assert_eq!(
-            IdentifierKind::from_identifier("10.1101/2025.07.15.664907"),
-            None
-        );
-        assert_eq!(
-            IdentifierKind::from_identifier("PMC1234567"),
-            Some(IdentifierKind::Pmc)
-        );
-        assert_eq!(
-            IdentifierKind::from_identifier("https://pmc.ncbi.nlm.nih.gov/articles/PMC1234567/"),
-            Some(IdentifierKind::Pmc)
-        );
-        assert_eq!(
-            IdentifierKind::from_identifier("https://example.com/paper.md"),
-            None
-        );
-    }
-
-    #[tokio::test]
-    async fn rejects_openrxiv_inputs_as_unsupported_urls() -> Result<(), AppError> {
-        let mut raw = RawConvertRequest::empty();
-        raw.to = Some("json".into());
-        raw.set_source(RawInput::Url("10.64898/2026.07.07.736512".into()))?;
-
-        let error = prepare_request(raw).await.err().ok_or_else(|| {
-            AppError::new(
-                StatusCode::INTERNAL_SERVER_ERROR,
-                "test",
-                "Expected unsupported URL",
-            )
-        })?;
-        assert_eq!(error.status(), StatusCode::BAD_REQUEST);
-        assert_eq!(error.code(), "unsupported_url");
-        Ok(())
     }
 
     #[test]

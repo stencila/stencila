@@ -497,6 +497,28 @@ async fn converts_with_a_configured_concurrency_limit() -> Result<(), Box<dyn st
 }
 
 #[tokio::test]
+async fn rejects_multipart_pmc_identifier() -> Result<(), Box<dyn std::error::Error>> {
+    let boundary = "stencila-convert-pmc-boundary";
+    let body = grobid_body(boundary, &[], &[("url", "PMC1234567"), ("to", "json")]);
+    let request = Request::builder()
+        .method("POST")
+        .uri("/api/convert")
+        .header(
+            CONTENT_TYPE,
+            format!("multipart/form-data; boundary={boundary}"),
+        )
+        .body(Body::from(body))?;
+    let response = app().oneshot(request).await?;
+
+    assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+    let bytes = to_bytes(response.into_body(), MIB).await?;
+    let json: Value = serde_json::from_slice(&bytes)?;
+    assert_eq!(json["error"]["code"], "unsupported_url");
+
+    Ok(())
+}
+
+#[tokio::test]
 async fn rejects_json_unsupported_url() -> Result<(), Box<dyn std::error::Error>> {
     let request = Request::builder()
         .method("POST")

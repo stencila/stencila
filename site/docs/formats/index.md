@@ -54,7 +54,6 @@ Stencila uses property testing to exercise codec round-trips and detect regressi
 | PNG | `png` | [PNG](png) |
 | Pandoc AST | `pandoc` | [Pandoc AST](pandoc) |
 | Plain text | `text` | [Plain text](text) |
-| PubMed Central OA Package | `pmcoa` | [PubMed Central OA Package](pmcoa) |
 | Quarto Markdown | `qmd` | [Quarto Markdown](qmd) |
 | R+LaTeX | `rnw` | [R+LaTeX](rnw) |
 | Stencila Markdown | `smd` | [Stencila Markdown](smd) |

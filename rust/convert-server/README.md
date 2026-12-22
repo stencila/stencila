@@ -35,9 +35,8 @@ backend.
   support. The optional `from` and `to` query parameters accept comma-separated
   format names and restrict the formats advertised for each direction, for
   example `/api/formats?from=markdown,docx&to=json,html`.
-- `POST /api/convert` accepts one uploaded file or a supported repository
-  identifier/URL and returns the converted document inline or as an attachment.
-  The supported repository is PubMed Central (PMC).
+- `POST /api/convert` accepts one multipart file upload and returns the
+  converted document inline or as an attachment.
 
 When an attachment conversion produces sidecar files, such as extracted images
 alongside Markdown, the response is a ZIP archive containing the primary output
@@ -82,9 +81,7 @@ the conversion time limit returns `504` with the code `conversion_timeout`.
 
 - Uploads are capped at 25 MiB by default.
 - Conversions time out after 60 seconds by default.
-- Each request must provide exactly one input: `file` or `url`.
-- Remote input is limited to PMC identifiers and
-  URLs. Generic URL fetching is intentionally not supported.
+- Each request must provide exactly one `file` field.
 - The Cloudflare Worker rate-limits public conversions per client IP.
 
 ## Configuration
@@ -136,7 +133,7 @@ intentionally retain uploaded files or converted outputs.
 
 - Filenames are sanitized before they are used on disk or in response headers.
 
-- Remote decoding is called with `ignore_artifacts: true` and `no_artifacts:
+- File decoding is called with `ignore_artifacts: true` and `no_artifacts:
   true`, so persistent Stencila artifact caches are not created for public
   conversions.
 

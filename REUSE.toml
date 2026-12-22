@@ -162,8 +162,6 @@ path = [
     "rust/codec-jats/tests/snapshots/**",
     "rust/codec-lexical/tests/examples/**",
     "rust/codec-lexical/tests/snapshots/**",
-    "rust/codec-pmc/tests/examples/**",
-    "rust/codec-pmc/tests/snapshots/**",
     "rust/codec-tei/tests/examples/*.xml",
     "rust/codec-tei/tests/snapshots/**",
     "rust/codec-csl/tests/examples/10.1016-j.cell.2024.01.009.json",
@@ -174,12 +172,6 @@ path = [
     "rust/codec-jats/tests/examples/pmc-6849754.jats.xml",
     "rust/codec-jats/tests/snapshots/examples__pmc-12431436.jats.snap",
     "rust/codec-jats/tests/snapshots/examples__pmc-12431436.json.snap",
-    "rust/codec-pmc/tests/examples/PMC11518443.html",
-    "rust/codec-pmc/tests/examples/PMC12354728.html",
-    "rust/codec-pmc/tests/examples/PMC12419688.html",
-    "rust/codec-pmc/tests/examples/PMC12431436.html",
-    "rust/codec-pmc/tests/snapshots/examples__PMC12431436.html.json.snap",
-    "rust/codec-pmc/tests/snapshots/examples__PMC12431436.tar.json.snap",
 ]
 precedence = "override"
 SPDX-FileCopyrightText = "Upstream rightsholders"

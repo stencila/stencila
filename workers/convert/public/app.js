@@ -24,8 +24,6 @@ const dropZone = document.querySelector("#drop-zone");
 const dropTitle = document.querySelector("#drop-title");
 const dropMeta = document.querySelector("#drop-meta");
 const fileInput = document.querySelector("#file-input");
-const urlField = document.querySelector("#url-field");
-const urlInput = document.querySelector("#url-input");
 const fromSelect = document.querySelector("#from-select");
 const toSelect = document.querySelector("#to-select");
 const copyButton = document.querySelector("#copy-button");
@@ -35,26 +33,14 @@ const previewCode = document.querySelector("#preview-code");
 const treeView = document.querySelector("#tree-view");
 const treeTab = document.querySelector("#tree-tab");
 const outputName = document.querySelector("#output-name");
-const sourceTabs = document.querySelectorAll("[data-source]");
 const outputTabs = document.querySelectorAll("[data-output-tab]");
 const outputPanes = document.querySelectorAll("[data-output-pane]");
 
-let sourceMode = "file";
 let currentBlob;
 let currentText = "";
 let currentFilename = "converted.txt";
 
 loadFormats();
-
-sourceTabs.forEach((tab) => {
-  tab.addEventListener("click", () => {
-    sourceMode = tab.dataset.source;
-    sourceTabs.forEach((item) => item.classList.toggle("active", item === tab));
-    dropZone.classList.toggle("hidden", sourceMode !== "file");
-    urlField.classList.toggle("hidden", sourceMode !== "url");
-    setStatus("Ready");
-  });
-});
 
 outputTabs.forEach((tab) => {
   tab.addEventListener("click", () => {
@@ -174,23 +160,15 @@ async function convert() {
   try {
     const body = new FormData();
     const file = fileInput.files?.[0];
-    const url = urlInput.value.trim();
     const outputFormat = toSelect.value;
 
-    if (sourceMode === "file") {
-      if (!file) {
-        throw new Error("Select a file");
-      }
-      if (file.size > MAX_SIZE) {
-        throw new Error("File exceeds 25 MiB");
-      }
-      body.append("file", file);
-    } else {
-      if (!url) {
-        throw new Error("Enter a supported identifier or URL");
-      }
-      body.append("url", url);
+    if (!file) {
+      throw new Error("Select a file");
     }
+    if (file.size > MAX_SIZE) {
+      throw new Error("File exceeds 25 MiB");
+    }
+    body.append("file", file);
 
     body.append("to", outputFormat);
     if (fromSelect.value) {

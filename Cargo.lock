@@ -10151,38 +10151,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stencila-codec-pmc"
-version = "0.0.0"
-dependencies = [
- "flate2",
- "futures",
- "glob",
- "insta",
- "md-5",
- "percent-encoding",
- "reqwest 0.13.3",
- "roxmltree 0.21.1",
- "serde",
- "serde_json",
- "stencila-codec",
- "stencila-codec-biblio",
- "stencila-codec-jats",
- "stencila-codec-utils",
- "stencila-dirs",
- "stencila-node-media",
- "stencila-node-structuring",
- "stencila-node-supplements",
- "stencila-version",
- "tar",
- "tempfile",
- "tl",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "url",
-]
-
-[[package]]
 name = "stencila-codec-png"
 version = "0.0.0"
 dependencies = [
@@ -10389,7 +10357,6 @@ dependencies = [
  "stencila-codec-oxa",
  "stencila-codec-pandoc",
  "stencila-codec-pdf",
- "stencila-codec-pmc",
  "stencila-codec-png",
  "stencila-codec-rnw",
  "stencila-codec-swb",
@@ -10523,7 +10490,6 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.11.0",
- "stencila-codec-pmc",
  "stencila-codecs",
  "stencila-version",
  "strum 0.28.0",

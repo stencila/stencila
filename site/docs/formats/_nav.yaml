@@ -59,7 +59,6 @@ items:
   - label: "Archives & Bundles"
     items:
       - { name: "meca", label: "MECA" }
-      - { name: "pmcoa", label: "PMC OA" }
 
   - label: "Serialization"
     items:

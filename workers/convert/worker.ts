@@ -46,12 +46,7 @@ export class ConvertBackend extends Container {
       "exec stencila-convert-server",
     ].join(" && "),
   ];
-  allowedHosts = [
-    "doi.org",
-    "www.ncbi.nlm.nih.gov",
-    "pmc.ncbi.nlm.nih.gov",
-    "ftp.ncbi.nlm.nih.gov",
-  ];
+  allowedHosts: string[] = [];
 }
 
 export class ConvertRateLimitShard {

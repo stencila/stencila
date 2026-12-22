@@ -243,7 +243,6 @@ h2 {
   padding: 18px;
 }
 
-.source-tabs,
 .output-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -253,7 +252,6 @@ h2 {
   background: #eef3f0;
 }
 
-.panel-head .source-tabs,
 .panel-head .output-tabs {
   min-width: 160px;
 }

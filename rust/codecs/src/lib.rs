@@ -61,7 +61,6 @@ use stencila_codec_odt::OdtCodec;
 use stencila_codec_oxa::OxaCodec;
 use stencila_codec_pandoc::PandocCodec;
 use stencila_codec_pdf::PdfCodec;
-use stencila_codec_pmc::PmcCodec;
 use stencila_codec_png::PngCodec;
 use stencila_codec_rnw::RnwCodec;
 use stencila_codec_swb::SwbCodec;
@@ -112,7 +111,6 @@ pub fn list() -> Vec<Box<dyn Codec>> {
         Box::new(OdtCodec),
         Box::new(OxaCodec),
         Box::new(PandocCodec),
-        Box::new(PmcCodec),
         Box::new(PdfCodec),
         Box::new(PngCodec),
         Box::<SwbCodec>::default(),
@@ -245,9 +243,7 @@ pub fn codec_for_identifier(identifier: &str) -> Option<Box<dyn Codec>> {
 
 /// Get the codec that supports a non-path identifier.
 fn codec_for_non_path_identifier(identifier: &str) -> Option<Box<dyn Codec>> {
-    if PmcCodec::supports_identifier(identifier) {
-        Some(Box::new(PmcCodec))
-    } else if ZenodoCodec::supports_identifier(identifier) {
+    if ZenodoCodec::supports_identifier(identifier) {
         Some(Box::new(ZenodoCodec))
     } else {
         None
@@ -292,9 +288,7 @@ pub async fn from_identifier(identifier: &str, options: Option<DecodeOptions>) -
 
     // Try codecs that supports identifiers (including specific URLs)
     if let Some((mut node, .., codec_structuring_options)) =
-        if PmcCodec::supports_identifier(identifier) {
-            Some(PmcCodec::from_identifier(identifier, options.clone()).await?)
-        } else if ZenodoCodec::supports_identifier(identifier) {
+        if ZenodoCodec::supports_identifier(identifier) {
             Some(ZenodoCodec::from_identifier(identifier, options.clone()).await?)
         } else {
             None
@@ -355,6 +349,9 @@ fn check_conversion_url(url: &Url) -> Result<()> {
     }
 
     match url.host_str() {
+        Some("pmc.ncbi.nlm.nih.gov") if url.path().starts_with("/articles/PMC") => {
+            bail!("Unsupported conversion input: PubMed Central URL {url}");
+        }
         Some("arxiv.org" | "www.arxiv.org" | "export.arxiv.org") => {
             bail!("Unsupported conversion input: arXiv URL {url}");
         }
@@ -1395,6 +1392,7 @@ mod identifier_tests {
             "https://github.com/example/repo/issues/1",
             "https://github.com/example/repo/pull/1",
             "https://github.com/example/repo/blob/main/example.md",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC1234567/",
             "https://arxiv.org/abs/2507.11254",
             "https://www.biorxiv.org/content/10.1101/2025.07.15.664907v1",
             "https://doi.org/10.64898/2026.05.08.723863",
