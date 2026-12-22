@@ -1,54 +1,11 @@
 use eyre::{Result, bail};
 use serde_json::json;
 
-use pretty_assertions::assert_eq;
 use stencila_node_canonicalize::canonicalize;
-use stencila_schema::{Author, Date, Node, Person, Reference, shortcuts::t};
-
-/// Reference with a DOI on OpenAlex should get that DOI
-#[tokio::test]
-async fn open_alex_doi() -> Result<()> {
-    let mut reference = Node::Reference(Reference {
-        title: Some(vec![t(
-            "Effect of modified zirconium oxide nano-fillers addition on some properties of heat cure acrylic denture base material",
-        )]),
-        date: Some(Date::new("2012-01-01".into())),
-        ..Default::default()
-    });
-    canonicalize(&mut reference).await?;
-
-    if let Node::Reference(Reference { doi: Some(doi), .. }) = reference {
-        assert!(doi.starts_with("10."))
-    } else {
-        bail!("No DOI")
-    };
-
-    Ok(())
-}
-
-/// Reference with no DOI on OpenAlex should get DOI generated
-/// from OpenAlex id
-#[tokio::test]
-async fn open_alex_id() -> Result<()> {
-    let mut reference = Node::Reference(Reference {
-        title: Some(vec![t(
-            "R: A language and environment for statistical computing",
-        )]),
-        ..Default::default()
-    });
-    canonicalize(&mut reference).await?;
-
-    if let Node::Reference(Reference { doi: Some(doi), .. }) = reference {
-        assert_eq!(doi, "10.32614/r.manuals")
-    } else {
-        bail!("No DOI")
-    };
-
-    Ok(())
-}
+use stencila_schema::{Author, Node, Person, Reference};
 
 /// Reference with no title will always fallback to having
-/// its ROR derived from CBOR hash
+/// its DOI derived from CBOR hash
 #[tokio::test]
 async fn cbor_hash() -> Result<()> {
     let mut reference = Node::Reference(Reference {
@@ -68,7 +25,7 @@ async fn cbor_hash() -> Result<()> {
 /// Reference with authors having affiliations should have RORs canonicalized
 /// even if they have an ORCID
 #[tokio::test]
-async fn open_alex_affiliations() -> Result<()> {
+async fn canonicalizes_affiliations_locally() -> Result<()> {
     let mut reference = serde_json::from_value(json!({
         "type": "Reference",
         "doi": "10.1101/2023.12.31.573522",
@@ -97,13 +54,13 @@ async fn open_alex_affiliations() -> Result<()> {
         })) = authors.first()
         {
             assert_eq!(orcid.as_deref(), Some("0000-0002-6935-0047"));
-            assert_eq!(
+            assert!(
                 affiliations
                     .iter()
                     .flatten()
                     .next()
-                    .and_then(|org| org.ror.as_deref()),
-                Some("03qxff017")
+                    .and_then(|org| org.ror.as_deref())
+                    .is_some_and(|ror| ror.starts_with('S'))
             );
         } else {
             bail!("Not a person")

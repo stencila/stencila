@@ -9,14 +9,10 @@ repository.workspace = true
 base64 = { workspace = true }
 eyre = { workspace = true }
 futures = { workspace = true }
-human_name = "2.0.3"
 regex = { workspace = true }
 seahash = { workspace = true }
 stencila-codec-cbor = { path = "../codec-cbor" }
-stencila-codec-openalex = { path = "../codec-openalex" }
-stencila-codec-text = { path = "../codec-text" }
 stencila-schema = { path = "../schema" }
-tracing = { workspace = true }
 
 [dev-dependencies]
 eyre = { workspace = true }

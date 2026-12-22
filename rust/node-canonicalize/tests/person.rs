@@ -4,51 +4,6 @@ use pretty_assertions::assert_eq;
 use stencila_node_canonicalize::canonicalize;
 use stencila_schema::{Node, Person};
 
-/// Person with ORCID on OpenAlex should get ORCID
-#[tokio::test]
-async fn open_alex_orcid() -> Result<()> {
-    let mut person = Node::Person(Person {
-        family_names: Some(vec!["Carberry".into()]),
-        given_names: Some(vec!["Josiah".into()]),
-        ..Default::default()
-    });
-    canonicalize(&mut person).await?;
-
-    if let Node::Person(Person {
-        orcid: Some(orcid), ..
-    }) = person
-    {
-        assert_eq!(orcid, "0000-0002-1825-0097")
-    } else {
-        bail!("No ORCID")
-    };
-
-    Ok(())
-}
-
-/// Person with no ORCID on OpenAlex should get ORCID
-/// derived from OpenAlex ID.
-#[tokio::test]
-async fn open_alex_id() -> Result<()> {
-    let mut person = Node::Person(Person {
-        family_names: Some(vec!["Einstein".into()]),
-        given_names: Some(vec!["Albert".into()]),
-        ..Default::default()
-    });
-    canonicalize(&mut person).await?;
-
-    if let Node::Person(Person {
-        orcid: Some(orcid), ..
-    }) = person
-    {
-        orcid.starts_with("O")
-    } else {
-        bail!("No ORCID")
-    };
-
-    Ok(())
-}
-
 /// Person with no name will always fallback to having their
 /// ORCID derived from CBOR hash
 #[tokio::test]
@@ -67,5 +22,18 @@ async fn cbor_hash() -> Result<()> {
         bail!("No ORCID")
     };
 
+    Ok(())
+}
+
+#[tokio::test]
+async fn preserves_existing_orcids() -> Result<()> {
+    for id in ["0000-0002-1825-0097", "O000-0050-8313-8872"] {
+        let mut person = Node::Person(Person {
+            orcid: Some(id.into()),
+            ..Default::default()
+        });
+        canonicalize(&mut person).await?;
+        assert!(matches!(person, Node::Person(Person { orcid: Some(orcid), .. }) if orcid == id));
+    }
     Ok(())
 }

@@ -10,7 +10,6 @@ use stencila_schema::{
 };
 
 mod cbor_hash;
-mod openalex;
 
 /// Canonicalize a node
 ///
@@ -52,6 +51,22 @@ fn is_ror(id: &Option<String>) -> bool {
     static REGEX: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(r"(?i)^0[a-hj-km-np-tv-z|0-9]{6}[0-9]{2}$").expect("invalid regex")
     });
+    REGEX.is_match(id)
+}
+
+/// Is an optional id a pseudo ORCID previously generated from OpenAlex
+fn is_legacy_openalex_orcid(id: &Option<String>) -> bool {
+    let Some(id) = id else { return false };
+    static REGEX: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^[AO]000-\d{4}-\d{4}-\d{4}$").expect("invalid regex"));
+    REGEX.is_match(id)
+}
+
+/// Is an optional id a pseudo ROR previously generated from OpenAlex
+fn is_legacy_openalex_ror(id: &Option<String>) -> bool {
+    let Some(id) = id else { return false };
+    static REGEX: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?i)^[AO]\d+$").expect("invalid regex"));
     REGEX.is_match(id)
 }
 
@@ -127,8 +142,7 @@ impl Canonicalize for Article {
             self.doi = reference.doi;
         }
 
-        // This will canonicalize ids based on authorship of the article, which
-        // is preferable to just based on names.
+        // Copy canonicalized author and affiliation identifiers to the article.
         for (author1, author2) in self
             .authors
             .iter_mut()
@@ -221,14 +235,8 @@ impl Canonicalize for AuthorRole {
 
 impl Canonicalize for Organization {
     async fn canonicalize(&mut self) -> Result<()> {
-        if !is_ror(&self.ror) && !openalex::is_authorship_ror(&self.ror) {
-            // Attempt to get ROR from OpenAlex, falling back to generating an
-            // ROR from the hash of the organization
-            let ror = match openalex::ror(&self.name).await? {
-                Some(ror) => ror,
-                None => cbor_hash::ror(self)?,
-            };
-            self.ror = Some(ror);
+        if !is_ror(&self.ror) && !is_legacy_openalex_ror(&self.ror) {
+            self.ror = Some(cbor_hash::ror(self)?);
         }
 
         Ok(())
@@ -237,14 +245,8 @@ impl Canonicalize for Organization {
 
 impl Canonicalize for Person {
     async fn canonicalize(&mut self) -> Result<()> {
-        if !is_orcid(&self.orcid) && !openalex::is_authorship_orcid(&self.orcid) {
-            // Attempt to get ORCID from OpenAlex, falling back to generating an
-            // ORCID from the hash of the person
-            let orcid = match openalex::orcid(&self.family_names, &self.given_names).await? {
-                Some(orcid) => orcid,
-                None => cbor_hash::orcid(self)?,
-            };
-            self.orcid = Some(orcid);
+        if !is_orcid(&self.orcid) && !is_legacy_openalex_orcid(&self.orcid) {
+            self.orcid = Some(cbor_hash::orcid(self)?);
         }
 
         // Walk over properties that are not walked otherwise, in parallel.
@@ -262,20 +264,12 @@ impl Canonicalize for Person {
 
 impl Canonicalize for Reference {
     async fn canonicalize(&mut self) -> Result<()> {
-        // Canonicalize using OpenAlex. This will canonicalize the
-        // DOI of the reference as well as the ORCIDs of the authors
-        // and the RORs of their affiliations.
-        openalex::reference(self).await?;
-
-        // If the DOI is still missing then fallback to generating a DOI from the
-        // hash of the reference
+        // Derive a stable local identifier when the reference has no DOI.
         if self.doi.is_none() {
             self.doi = Some(cbor_hash::doi_reference(self)?);
         }
 
         // Walk over properties that are not walked otherwise, in parallel.
-        // This provides a fallback to canonicalize authors and their affiliations
-        // if that was not done by OpenAlex canonicalization above
 
         let authors = self
             .authors

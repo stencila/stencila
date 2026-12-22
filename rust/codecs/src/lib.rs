@@ -62,7 +62,6 @@ use stencila_codec_markdown::MarkdownCodec;
 use stencila_codec_meca::MecaCodec;
 use stencila_codec_mira::MiraCodec;
 use stencila_codec_odt::OdtCodec;
-use stencila_codec_openalex::OpenAlexCodec;
 use stencila_codec_oxa::OxaCodec;
 use stencila_codec_pandoc::PandocCodec;
 use stencila_codec_pdf::PdfCodec;
@@ -337,9 +336,6 @@ pub async fn from_identifier(identifier: &str, options: Option<DecodeOptions>) -
 
     // Try codecs that provide metadata from a reference (could be a citation, or a DOI)
     let reference = text_to_reference(identifier);
-    if let Ok(node) = OpenAlexCodec::from_reference(&reference).await {
-        return Ok(node);
-    }
     if let Ok(node) = CrossrefCodec::from_reference(&reference).await {
         return Ok(node);
     }

@@ -10167,25 +10167,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stencila-codec-openalex"
-version = "0.0.0"
-dependencies = [
- "glob",
- "governor",
- "indexmap 2.14.0",
- "insta",
- "itertools 0.14.0",
- "reqwest 0.13.3",
- "serde",
- "serde_json",
- "stencila-codec",
- "stencila-codec-text",
- "stencila-version",
- "tokio",
- "tracing",
-]
-
-[[package]]
 name = "stencila-codec-oxa"
 version = "0.0.0"
 dependencies = [
@@ -10467,7 +10448,6 @@ dependencies = [
  "stencila-codec-meca",
  "stencila-codec-mira",
  "stencila-codec-odt",
- "stencila-codec-openalex",
  "stencila-codec-oxa",
  "stencila-codec-pandoc",
  "stencila-codec-pdf",
@@ -11106,18 +11086,14 @@ dependencies = [
  "base64 0.22.1",
  "eyre",
  "futures",
- "human_name",
  "insta",
  "pretty_assertions",
  "regex",
  "seahash",
  "serde_json",
  "stencila-codec-cbor",
- "stencila-codec-openalex",
- "stencila-codec-text",
  "stencila-schema",
  "tokio",
- "tracing",
 ]
 
 [[package]]

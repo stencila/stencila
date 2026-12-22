@@ -48,7 +48,6 @@ stencila-codec-meca = { path = "../codec-meca" }
 stencila-codec-mira = { path = "../codec-mira" }
 stencila-codec-odt = { path = "../codec-odt" }
 stencila-codec-oxa = { path = "../codec-oxa" }
-stencila-codec-openalex = { path = "../codec-openalex" }
 stencila-codec-pandoc = { path = "../codec-pandoc" }
 stencila-codec-pdf = { path = "../codec-pdf" }
 stencila-codec-pmc = { path = "../codec-pmc" }
