@@ -11,22 +11,8 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use serde_with::skip_serializing_none;
 
-/// Pattern for workspace IDs: ws followed by 10 lowercase alphanumeric chars
-pub const WORKSPACE_ID_PATTERN: &str = r"^ws[a-z0-9]{10}$";
-
-/// Pattern for watch IDs: wa followed by 10 lowercase alphanumeric chars
-pub const WATCH_ID_PATTERN: &str = r"^wa[a-z0-9]{10}$";
-
 /// Pattern for domain names
 pub const DOMAIN_PATTERN: &str = r"^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$";
-
-/// Compiled regex for workspace IDs
-static WORKSPACE_ID_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(WORKSPACE_ID_PATTERN).expect("Invalid regex"));
-
-/// Compiled regex for watch IDs
-static WATCH_ID_REGEX: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(WATCH_ID_PATTERN).expect("Invalid regex"));
 
 /// Compiled regex for domain names
 static DOMAIN_REGEX: LazyLock<Regex> =
@@ -65,10 +51,7 @@ pub use {
         RegionSpec, RowConfig, SocialLinkPlatform, SocialLinksStyle,
     },
     outputs::{OutputCommand, OutputConfig, OutputTarget, config_add_output, config_remove_output},
-    remotes::{
-        RemoteSpread, RemoteValue, config_add_remote, config_set_remote_spread,
-        config_update_remote_watch,
-    },
+    remotes::{RemoteSpread, RemoteValue, config_add_remote, config_set_remote_spread},
     singleton::{ConfigChangeEvent, get, load_and_validate, subscribe},
     site::{
         AuthorSpec, AutoIndexConfig, AutoIndexSpec, FeaturedContent, FeaturedCta, GlideConfig,
@@ -143,7 +126,7 @@ pub struct Config {
     #[schemars(skip)]
     pub workspace_dir: PathBuf,
 
-    /// Workspace configuration.
+    /// Legacy workspace metadata.
     pub workspace: Option<WorkspaceConfig>,
 
     /// Remote synchronization configuration.

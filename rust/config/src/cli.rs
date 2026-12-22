@@ -73,7 +73,6 @@ pub static INIT_AFTER_LONG_HELP: &str = cstr!(
 /// Configuration collected during init
 #[derive(Debug, Default)]
 struct InitConfig {
-    workspace_id: Option<String>,
     site_root: Option<String>,
     home_page: Option<String>,
     exclude_patterns: Vec<String>,
@@ -141,9 +140,6 @@ impl Init {
         analysis: &RepoAnalysis,
     ) -> Result<InitConfig> {
         let mut config = InitConfig::default();
-
-        // Check for workspace ID from environment variable
-        config.workspace_id = std::env::var("STENCILA_WORKSPACE_ID").ok();
 
         // Site root selection - allow (none) to skip site configuration
         let mut skip_site = false;
@@ -276,13 +272,6 @@ impl Init {
         let config_path = dir.join("stencila.toml");
         let mut content = String::new();
 
-        // [workspace] section - always first
-        if let Some(ref id) = config.workspace_id {
-            writeln!(content, "[workspace]")?;
-            writeln!(content, "id = \"{}\"", id)?;
-            writeln!(content)?;
-        }
-
         // [site] section
         let has_site_config = config.site_root.is_some()
             || !config.exclude_patterns.is_empty()
@@ -350,10 +339,6 @@ impl Init {
 
     fn print_summary(&self, config: &InitConfig) {
         message!("✅ Created stencila.toml");
-
-        if let Some(ref id) = config.workspace_id {
-            message!("   🔗 Workspace: {}", id);
-        }
 
         if let Some(ref root) = config.site_root {
             message!("   📁 Site root: {}", root);

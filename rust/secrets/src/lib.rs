@@ -54,8 +54,7 @@ impl Secret {
 
 pub const GHOST_ADMIN_API_KEY: &str = "GHOST_ADMIN_API_KEY";
 pub const GITHUB_TOKEN: &str = "GITHUB_TOKEN";
-pub const STENCILA_API_KEY: &str = "STENCILA_API_KEY";
-pub const STENCILA_API_TOKEN: &str = "STENCILA_API_TOKEN";
+const RETIRED_CLOUD_SECRETS: &[&str] = &["STENCILA_API_KEY", "STENCILA_API_TOKEN"];
 
 /// A list of secrets used by Stencila
 static SECRETS: LazyLock<Vec<Secret>> = LazyLock::new(|| {
@@ -71,12 +70,6 @@ static SECRETS: LazyLock<Vec<Secret>> = LazyLock::new(|| {
             GITHUB_TOKEN,
             "GitHub API Token",
             "Used to access the GitHub REST API",
-        ),
-        Secret::new(
-            SecretCategory::ReadWriteApiKey,
-            STENCILA_API_KEY,
-            "Stencila API Key",
-            "Used to access Stencila Cloud services",
         ),
     ]
 });
@@ -95,6 +88,14 @@ pub fn name_validator(name: &str) -> Result<String, String> {
             possible_values.join(", ")
         ))
     }
+}
+
+/// Accept retired Cloud keys for deletion so existing keyring entries can be cleaned up.
+fn delete_name_validator(name: &str) -> Result<String, String> {
+    if RETIRED_CLOUD_SECRETS.contains(&name) {
+        return Ok(name.to_string());
+    }
+    name_validator(name)
 }
 
 /// Create a keyring entry for the secret
@@ -223,10 +224,7 @@ pub fn env_or_get(name: &str) -> Result<String> {
 pub fn delete(name: &str) -> Result<()> {
     tracing::trace!("Deleting secret `{name}`");
 
-    if !cfg!(test)
-        && !SECRETS.iter().any(|secret| secret.name == name)
-        && name != STENCILA_API_TOKEN
-    {
+    if !cfg!(test) && delete_name_validator(name).is_err() {
         bail!("Only secrets used by Stencila can be deleted by Stencila")
     }
 
@@ -243,6 +241,14 @@ pub fn delete(name: &str) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn retired_cloud_keys_are_only_accepted_for_deletion() {
+        for name in RETIRED_CLOUD_SECRETS {
+            assert!(name_validator(name).is_err());
+            assert!(delete_name_validator(name).is_ok());
+        }
+    }
 
     #[test]
     fn set_get_delete() -> Result<()> {

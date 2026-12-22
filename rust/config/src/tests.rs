@@ -9,8 +9,6 @@ use figment::{
 use serial_test::serial;
 use tempfile::TempDir;
 
-use crate::config_update_remote_watch;
-
 use super::{
     CONFIG_FILENAME, CONFIG_LOCAL_FILENAME, Config, ContentCredentialsProfile,
     ContentCredentialsSigner, find_config_file,
@@ -573,113 +571,48 @@ fn test_user_config_includes_toml() -> Result<()> {
 }
 
 #[test]
-fn test_config_update_remote_watch_finds_config_from_file_path() -> Result<()> {
-    // Create a temporary workspace with a config file and a document
+fn test_load_legacy_cloud_metadata_without_validating_ids() -> Result<()> {
     let workspace = TempDir::new()?;
-    let workspace_path = workspace.path();
-
-    // Create a nested directory structure
-    let docs_dir = workspace_path.join("docs");
-    fs::create_dir_all(&docs_dir)?;
-
-    // Create a stencila.toml in the workspace root
-    let config_path = workspace_path.join(CONFIG_FILENAME);
     fs::write(
-        &config_path,
+        workspace.path().join(CONFIG_FILENAME),
         r#"
+[workspace]
+id = "archived-workspace"
+watch = "archived-watch"
+
 [remotes]
-"docs/test.md" = "https://docs.google.com/document/d/abc123"
+"docs/test.md" = [
+    { url = "https://docs.google.com/document/d/abc123", watch = "old-document-watch" },
+    "https://example.org/document.md",
+]
 "#,
     )?;
 
-    // Create the document file
-    let doc_path = docs_dir.join("test.md");
-    fs::write(&doc_path, "# Test")?;
-
-    // Change to a completely different directory (simulating running command from outside workspace)
-    let original_dir = std::env::current_dir()?;
-    let temp_cwd = TempDir::new()?;
-    std::env::set_current_dir(temp_cwd.path())?;
-
-    // Try to update watch ID - this should find the config based on file path, not CWD
-    let result = config_update_remote_watch(
-        &doc_path,
-        "https://docs.google.com/document/d/abc123",
-        Some("watch_123".to_string()),
+    let config = crate::load_and_validate(workspace.path())?;
+    assert_eq!(
+        config
+            .workspace
+            .as_ref()
+            .and_then(|workspace| workspace.id.as_deref()),
+        Some("archived-workspace")
     );
-
-    // Restore original directory first before temp_cwd is dropped
-    std::env::set_current_dir(&original_dir)?;
-
-    // Verify the update succeeded
-    assert!(
-        result.is_ok(),
-        "Should find config based on file path, not CWD: {:?}",
-        result.err()
+    assert_eq!(
+        config
+            .workspace
+            .as_ref()
+            .and_then(|workspace| workspace.watch.as_deref()),
+        Some("archived-watch")
     );
-
-    // Verify the config was actually updated
-    let updated_config = fs::read_to_string(&config_path)?;
-    assert!(
-        updated_config.contains("watch_123"),
-        "Config should contain the watch ID"
+    let remotes = config
+        .remotes
+        .as_ref()
+        .and_then(|remotes| remotes.get("docs/test.md"))
+        .ok_or_else(|| eyre!("Expected legacy remote entries"))?;
+    assert_eq!(remotes.to_vec().len(), 2);
+    assert_eq!(
+        remotes.find_watch("https://docs.google.com/document/d/abc123"),
+        Some("old-document-watch")
     );
-    assert!(
-        updated_config.contains("watch = \"watch_123\""),
-        "Watch field should be set correctly"
-    );
-
-    // Drop temp directories in correct order
-    drop(temp_cwd);
-    drop(workspace);
-
-    Ok(())
-}
-
-#[test]
-fn test_config_update_remote_watch_removes_watch_id() -> Result<()> {
-    // Create a temporary workspace
-    let workspace = TempDir::new()?;
-    let workspace_path = workspace.path();
-
-    // Create stencila.toml with an existing watch ID
-    let config_path = workspace_path.join(CONFIG_FILENAME);
-    fs::write(
-        &config_path,
-        r#"
-[remotes]
-"test.md" = { url = "https://docs.google.com/document/d/abc123", watch = "watch_123" }
-"#,
-    )?;
-
-    // Create the document file
-    let doc_path = workspace_path.join("test.md");
-    fs::write(&doc_path, "# Test")?;
-
-    // Remove the watch ID by passing None
-    config_update_remote_watch(&doc_path, "https://docs.google.com/document/d/abc123", None)?;
-
-    // Verify the watch field was removed and entry converted back to plain string
-    let updated_config = fs::read_to_string(&config_path)?;
-    assert!(
-        !updated_config.contains("watch ="),
-        "Watch field should be removed: {}",
-        updated_config
-    );
-    assert!(
-        updated_config.contains(r#""test.md" = "https://docs.google.com/document/d/abc123""#),
-        "Entry should be converted back to plain string: {}",
-        updated_config
-    );
-
-    // Verify the config can still be parsed correctly
-    let cfg = config_isolated(workspace_path)?;
-    let remotes = cfg.remotes.as_ref().expect("Expected remotes");
-    let test_md = remotes.get("test.md").expect("Expected test.md remote");
-    assert!(matches!(test_md, RemoteValue::Single(RemoteTarget::Url(_))));
-    if let RemoteValue::Single(RemoteTarget::Url(url)) = test_md {
-        assert_eq!(url.as_str(), "https://docs.google.com/document/d/abc123");
-    }
 
     Ok(())
 }
@@ -1089,28 +1022,12 @@ fn test_pattern_constants_match_schemars() {
             .map(String::from)
     }
 
-    // Check workspace.id pattern
-    let ws_pattern = find_pattern(&schema_json, &["WorkspaceConfig", "id"]);
-    assert_eq!(
-        ws_pattern.as_deref(),
-        Some(crate::WORKSPACE_ID_PATTERN),
-        "WorkspaceConfig.id schemars pattern doesn't match WORKSPACE_ID_PATTERN constant"
-    );
-
     // Check site.domain pattern
     let domain_pattern = find_pattern(&schema_json, &["SiteConfig", "domain"]);
     assert_eq!(
         domain_pattern.as_deref(),
         Some(crate::DOMAIN_PATTERN),
         "SiteConfig.domain schemars pattern doesn't match DOMAIN_PATTERN constant"
-    );
-
-    // Check remotes watch pattern
-    let watch_pattern = find_pattern(&schema_json, &["RemoteWatch", "watch"]);
-    assert_eq!(
-        watch_pattern.as_deref(),
-        Some(crate::WATCH_ID_PATTERN),
-        "RemoteWatch.watch schemars pattern doesn't match WATCH_ID_PATTERN constant"
     );
 }
 

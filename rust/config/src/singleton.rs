@@ -69,20 +69,9 @@ pub fn load_and_validate(workspace_dir: &Path) -> Result<Config> {
     // Set the workspace directory on the config
     config.workspace_dir = workspace_dir.to_path_buf();
 
-    // Validate workspace configuration
-    if let Some(workspace) = &config.workspace {
-        workspace.validate()?;
-    }
-
     // Validate site configuration
     if let Some(site) = &config.site {
         site.validate()?;
-    }
-
-    // Warn if site features require workspace.id but it's not configured
-    let has_workspace_id = config.workspace.as_ref().is_some_and(|w| w.id.is_some());
-    if let Some(site) = &config.site {
-        site.warn_if_missing_workspace_id(has_workspace_id);
     }
 
     // Validate site navigation items (must be internal routes)

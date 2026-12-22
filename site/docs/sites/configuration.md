@@ -5,7 +5,7 @@ description: A user-friendly guide to configuring published Stencila sites with 
 
 Stencila sites are configured in `stencila.toml` at the root of your workspace.
 The `[site]` section lets you control how your published site looks, how content
-is routed, which interactive features are enabled, and how readers move around it.
+is routed, and how readers move around it.
 
 This guide is intended as a practical, user-facing companion to the more detailed
 configuration reference under [`/docs/config/site/`](/docs/config/site/). If you
@@ -63,7 +63,7 @@ From there, you can add:
 - **structure**: navigation, labels, descriptions, featured content
 - **publishing rules**: routes, access, exclude patterns, output formats
 - **layout**: headers, sidebars, footers, search, and responsive behavior
-- **interactivity**: reviews, uploads, remotes, actions, and glide navigation
+- **navigation behavior**: glide navigation and search
 
 Here is a typical starting configuration for a documentation site:
 
@@ -74,7 +74,6 @@ domain = "docs.acme.org"
 author = "Acme Inc"
 root = "docs"
 search = true
-reviews = true
 
 [site.logo]
 default = "logo.svg"
@@ -107,9 +106,6 @@ These are the main fields you are most likely to use in `[site]`.
 | `exclude` | array of strings | Excludes matching files from publishing |
 | `search` | boolean or table | Enables and configures client-side search |
 | `sitemap` | boolean or table | Generates sitemap files for crawlers and other tooling |
-| `reviews` | boolean or table | Enables page comments and suggestions |
-| `uploads` | boolean or table | Enables file uploads via GitHub PRs |
-| `remotes` | boolean or table | Enables adding Google Docs or Microsoft 365 files via PRs |
 | `formats` | array of strings | Adds extra output formats for site content |
 
 ## Branding and identity
@@ -366,7 +362,7 @@ this is usually an advanced setting.
 
 ### `[site.access]`
 
-Controls access levels for routes.
+Sets route visibility metadata for navigation, search, and sitemaps. Static hosting must enforce access to restricted content separately.
 
 ```toml
 [site.access]
@@ -476,14 +472,8 @@ Common built-in components include:
 - `copyright`
 - `social-links`
 - `edit-source`
-- `edit-on:gdocs`
-- `edit-on:m365`
 - `copy-markdown`
 - `site-search`
-- `site-review`
-
-The generated component reference also documents `edit-on` as a configurable
-component type.
 
 #### Main content area
 
@@ -651,105 +641,11 @@ In practice:
 Use sitemaps when you want external crawlers or downstream tooling to discover
 your published routes more reliably.
 
-## Reader interactions and contribution flows
+## Legacy hosted settings
 
-These features are especially useful for team documentation, data publishing,
-and collaborative knowledge bases. Several of them require `workspace.id`
-because enforcement happens through Stencila Cloud.
-
-In practice, you will usually want `workspace.id` configured before using
-reviews, uploads, remotes, restricted access, or custom domain management.
-
-### `[site.reviews]`
-
-Enables page comments and suggestions.
-
-```toml
-# Simple form
-[site]
-reviews = true
-
-# Detailed form
-[site.reviews]
-enabled = true
-public = true
-anon = false
-types = ["comment", "suggestion"]
-min-selection = 10
-max-selection = 5000
-shortcuts = false
-include = ["docs/**"]
-exclude = ["api/**"]
-```
-
-You can limit where reviews appear with `include` and `exclude`, and you can
-control whether they are available on spread routes with `spread-routes`.
-
-### `[site.uploads]`
-
-Enables file uploads through GitHub pull requests.
-
-```toml
-# Simple form
-[site]
-uploads = true
-
-# Detailed form
-[site.uploads]
-enabled = true
-public = false
-anon = false
-path = "data"
-include = ["data/**"]
-exclude = ["api/**"]
-extensions = ["csv", "json", "xlsx"]
-spread-routes = false
-```
-
-This is useful for workflows where contributors need to submit datasets or other
-files without writing directly to the repository.
-
-### `[site.remotes]`
-
-Enables adding Google Docs or Microsoft 365 documents via GitHub PRs.
-
-```toml
-# Simple form
-[site]
-remotes = true
-
-# Detailed form
-[site.remotes]
-enabled = true
-path = "content"
-default-format = "smd"
-allowed-formats = ["smd", "md"]
-default-sync-direction = "bi"
-public = false
-anon = false
-user-path = true
-require-message = false
-include = ["docs/**"]
-exclude = ["api/**"]
-```
-
-This is useful when teams author in cloud editors but want the site backed by a
-repository.
-
-### `[site.actions]`
-
-Controls the floating action button zone used by reviews, uploads, and remotes.
-
-```toml
-[site.actions]
-position = "bottom-right"
-direction = "vertical"
-mode = "collapsed"
-```
-
-`position` can be `bottom-right`, `bottom-left`, `top-right`, or `top-left`.
-`direction` can be `vertical` or `horizontal`. `mode` can be `collapsed` or
-`expanded`.
+Existing configurations can retain `workspace.id`, `workspace.watch`, and the
+hosted review, upload, remote, and action settings. Local rendering omits those
+controls.
 
 ## Automatic index pages
 
@@ -799,7 +695,6 @@ If you are building a typical docs site, a good progression is:
 3. enable `search = true`
 4. add `logo`, `socials`, and any custom `labels`
 5. define `nav` only if the automatic structure is not enough
-6. add `reviews`, `uploads`, or `remotes` only if you need contribution flows
 
 ## See also
 

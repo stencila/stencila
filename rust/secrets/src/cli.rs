@@ -10,7 +10,7 @@ use stencila_cli_utils::{
     tabulated::{Attribute, Cell, CellAlignment, Color, Tabulated},
 };
 
-use crate::{delete, list, name_validator, set};
+use crate::{delete, delete_name_validator, list, name_validator, set};
 
 /// Manage secrets
 #[derive(Debug, Parser)]
@@ -26,7 +26,7 @@ pub static CLI_AFTER_LONG_HELP: &str = cstr!(
   <b>stencila secrets</>
 
   <dim># Set a secret interactively (prompts for value)</dim>
-  <b>stencila secrets set</> <g>STENCILA_API_KEY</>
+  <b>stencila secrets set</> <g>GITHUB_TOKEN</>
 
   <dim># Set a secret from stdin (pipe the value)</dim>
   <y>echo \"ghp_abc123...\"</> <b>|</> <b>stencila secrets set</> <g>GITHUB_TOKEN</>
@@ -35,8 +35,8 @@ pub static CLI_AFTER_LONG_HELP: &str = cstr!(
   <b>stencila secrets delete</> <g>GHOST_ADMIN_API_KEY</>
 
   <dim># Use the add/remove aliases instead</dim>
-  <b>stencila secrets add</> <g>STENCILA_API_KEY</>
-  <b>stencila secrets remove</> <g>STENCILA_API_KEY</>
+  <b>stencila secrets add</> <g>GITHUB_TOKEN</>
+  <b>stencila secrets remove</> <g>GITHUB_TOKEN</>
 
 <bold><b>Security</b></bold>
   Secrets are stored securely using your system's keyring.
@@ -60,7 +60,7 @@ struct List;
 /// Set a secret used by Stencila
 ///
 /// You will be prompted for the secret. Alternatively, you can echo the
-/// password into this command i.e. `echo <KEY> | stencila secrets set STENCILA_API_KEY`
+/// password into this command i.e. `echo <KEY> | stencila secrets set GITHUB_TOKEN`
 #[derive(Debug, Args)]
 #[command(alias = "add", after_long_help = SET_AFTER_LONG_HELP)]
 struct Set {
@@ -77,12 +77,11 @@ pub static SET_AFTER_LONG_HELP: &str = cstr!(
   <dim># Set a secret from stdin</dim>
   <y>echo \"ghp_abc123...\"</> <b>|</> <b>stencila secrets set</> <g>GITHUB_TOKEN</>
 
-  <dim># Set API keys for different services</dim>
+  <dim># Set a Ghost API key</dim>
   <b>stencila secrets set</> <g>GHOST_ADMIN_API_KEY</>
-  <b>stencila secrets set</> <g>STENCILA_API_KEY</>
 
   <dim># Use the add alias instead</dim>
-  <b>stencila secrets add</> <g>STENCILA_API_KEY</>
+  <b>stencila secrets add</> <g>GITHUB_TOKEN</>
 
 <bold><b>Security</b></bold>
   When setting secrets interactively, your input will be
@@ -96,7 +95,7 @@ pub static SET_AFTER_LONG_HELP: &str = cstr!(
 #[command(alias = "remove", after_long_help = DELETE_AFTER_LONG_HELP)]
 struct Delete {
     /// The name of the secret
-    #[arg(value_parser = name_validator)]
+    #[arg(value_parser = delete_name_validator)]
     name: String,
 }
 
@@ -105,12 +104,11 @@ pub static DELETE_AFTER_LONG_HELP: &str = cstr!(
   <dim># Delete a specific secret</dim>
   <b>stencila secrets delete</> <g>GITHUB_TOKEN</>
 
-  <dim># Delete API keys</dim>
+  <dim># Delete a Ghost API key</dim>
   <b>stencila secrets delete</> <g>GHOST_ADMIN_API_KEY</>
-  <b>stencila secrets delete</> <g>STENCILA_API_KEY</>
 
   <dim># Use the remove alias instead</dim>
-  <b>stencila secrets remove</> <g>STENCILA_API_KEY</>
+  <b>stencila secrets remove</> <g>GITHUB_TOKEN</>
 
 <bold><b>Warning</b></bold>
   This permanently removes the secret from your system's
