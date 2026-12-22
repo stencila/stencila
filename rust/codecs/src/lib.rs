@@ -41,7 +41,6 @@ use stencila_codec_atproto::AtProtoCodec;
 use stencila_codec_biblio::decode::text_to_reference;
 use stencila_codec_cbor::CborCodec;
 use stencila_codec_cff::CffCodec;
-use stencila_codec_crossref::CrossrefCodec;
 use stencila_codec_csl::CslCodec;
 use stencila_codec_csv::CsvCodec;
 use stencila_codec_debug::DebugCodec;
@@ -334,11 +333,8 @@ pub async fn from_identifier(identifier: &str, options: Option<DecodeOptions>) -
         return from_url(identifier, options).await;
     }
 
-    // Try codecs that provide metadata from a reference (could be a citation, or a DOI)
+    // Try DOI metadata lookup for a citation or DOI.
     let reference = text_to_reference(identifier);
-    if let Ok(node) = CrossrefCodec::from_reference(&reference).await {
-        return Ok(node);
-    }
     if let Ok(node) = DoiCodec::from_reference(&reference).await {
         return Ok(node);
     }

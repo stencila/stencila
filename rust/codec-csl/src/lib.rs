@@ -9,7 +9,7 @@ mod name;
 mod ordinary;
 mod title;
 
-/// Export `Item` for use by other codecs that use CSL (e.g. Crossref codec)
+/// Export `Item` for use by other codecs that use CSL.
 pub use item::Item;
 
 /// A codec for CSL-JSON (Citation Style Language JSON)

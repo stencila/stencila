@@ -9692,25 +9692,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stencila-codec-crossref"
-version = "0.0.0"
-dependencies = [
- "glob",
- "insta",
- "itertools 0.14.0",
- "monostate 1.0.2",
- "regex",
- "reqwest 0.13.3",
- "serde",
- "serde_json",
- "stencila-codec",
- "stencila-codec-csl",
- "stencila-codec-text",
- "stencila-version",
- "tracing",
-]
-
-[[package]]
 name = "stencila-codec-csl"
 version = "0.0.0"
 dependencies = [
@@ -10427,7 +10408,6 @@ dependencies = [
  "stencila-codec-biblio",
  "stencila-codec-cbor",
  "stencila-codec-cff",
- "stencila-codec-crossref",
  "stencila-codec-csl",
  "stencila-codec-csv",
  "stencila-codec-debug",
