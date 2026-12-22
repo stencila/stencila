@@ -9764,19 +9764,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stencila-codec-doi"
-version = "0.0.0"
-dependencies = [
- "regex",
- "reqwest 0.13.3",
- "stencila-codec",
- "stencila-codec-csl",
- "stencila-version",
- "tracing",
- "url",
-]
-
-[[package]]
 name = "stencila-codec-dom"
 version = "0.0.0"
 dependencies = [
@@ -10405,7 +10392,6 @@ dependencies = [
  "stencila-codec",
  "stencila-codec-arxiv",
  "stencila-codec-atproto",
- "stencila-codec-biblio",
  "stencila-codec-cbor",
  "stencila-codec-cff",
  "stencila-codec-csl",
@@ -10413,7 +10399,6 @@ dependencies = [
  "stencila-codec-debug",
  "stencila-codec-directory",
  "stencila-codec-docx",
- "stencila-codec-doi",
  "stencila-codec-dom",
  "stencila-codec-email",
  "stencila-codec-html",

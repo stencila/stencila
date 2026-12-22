@@ -23,7 +23,6 @@ stencila-cli-utils = { path = "../cli-utils" }
 stencila-codec = { path = "../codec" }
 stencila-codec-atproto = { path = "../codec-atproto" }
 stencila-codec-arxiv = { path = "../codec-arxiv" }
-stencila-codec-biblio = { path = "../codec-biblio" }
 stencila-codec-cbor = { path = "../codec-cbor" }
 stencila-codec-cff = { path = "../codec-cff" }
 stencila-codec-csl = { path = "../codec-csl" }
@@ -31,7 +30,6 @@ stencila-codec-csv = { path = "../codec-csv" }
 stencila-codec-debug = { path = "../codec-debug" }
 stencila-codec-directory = { path = "../codec-directory" }
 stencila-codec-docx = { path = "../codec-docx" }
-stencila-codec-doi = { path = "../codec-doi" }
 stencila-codec-dom = { path = "../codec-dom" }
 stencila-codec-email = { path = "../codec-email" }
 stencila-codec-html = { path = "../codec-html" }

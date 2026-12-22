@@ -38,7 +38,6 @@ use stencila_node_structuring::structuring;
 
 use stencila_codec_arxiv::ArxivCodec;
 use stencila_codec_atproto::AtProtoCodec;
-use stencila_codec_biblio::decode::text_to_reference;
 use stencila_codec_cbor::CborCodec;
 use stencila_codec_cff::CffCodec;
 use stencila_codec_csl::CslCodec;
@@ -46,7 +45,6 @@ use stencila_codec_csv::CsvCodec;
 use stencila_codec_debug::DebugCodec;
 use stencila_codec_directory::DirectoryCodec;
 use stencila_codec_docx::DocxCodec;
-use stencila_codec_doi::DoiCodec;
 use stencila_codec_dom::DomCodec;
 use stencila_codec_email::EmailCodec;
 use stencila_codec_html::HtmlCodec;
@@ -325,18 +323,12 @@ pub async fn from_identifier(identifier: &str, options: Option<DecodeOptions>) -
         return Ok(node);
     }
 
-    // Read from a generic URL (ignoring DOI URLs which are handled below)
-    if ((identifier.starts_with("https://") || identifier.starts_with("http://"))
-        && !identifier.contains("doi.org/"))
+    // Read generic URLs after trying repository-specific identifiers.
+    if identifier.starts_with("https://")
+        || identifier.starts_with("http://")
         || identifier.starts_with("file://")
     {
         return from_url(identifier, options).await;
-    }
-
-    // Try DOI metadata lookup for a citation or DOI.
-    let reference = text_to_reference(identifier);
-    if let Ok(node) = DoiCodec::from_reference(&reference).await {
-        return Ok(node);
     }
 
     bail!("Unable to decode identifier into a node: {identifier}")
@@ -409,6 +401,12 @@ pub async fn from_url(input: &str, options: Option<DecodeOptions>) -> Result<Nod
 
     let url = Url::parse(input)?;
     check_conversion_url(&url)?;
+    if matches!(
+        url.host_str(),
+        Some("doi.org" | "dx.doi.org" | "www.doi.org")
+    ) {
+        bail!("Unsupported conversion input: generic DOI lookup is unavailable");
+    }
     match url.scheme() {
         "http" | "https" => {
             // TODO: Enable HTTP caching to avoid unnecessary requests
@@ -1414,6 +1412,21 @@ mod identifier_tests {
         check_conversion_url(&Url::parse(
             "https://raw.githubusercontent.com/example/repo/main/example.md",
         )?)?;
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn generic_doi_url_does_not_fall_back_to_a_download() -> Result<()> {
+        let input = "https://doi.org/10.1234/example";
+        let error = from_identifier(input, None)
+            .await
+            .err()
+            .ok_or_eyre("Expected a generic DOI URL to be rejected")?;
+        assert!(
+            error
+                .to_string()
+                .contains("generic DOI lookup is unavailable")
+        );
         Ok(())
     }
 
