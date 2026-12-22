@@ -69,7 +69,6 @@ use stencila_codec_text::TextCodec;
 use stencila_codec_tiptap::TiptapCodec;
 use stencila_codec_xlsx::XlsxCodec;
 use stencila_codec_yaml::YamlCodec;
-use stencila_codec_zenodo::ZenodoCodec;
 
 //#[cfg(feature = "stencila-codec-polars")]
 //use stencila_codec_polars::PolarsCodec;
@@ -230,24 +229,15 @@ pub async fn from_str_with_info(
         .await
 }
 
-/// Get the codec that supports a given identifier
+/// Get the decode codec for an existing local path.
 pub fn codec_for_identifier(identifier: &str) -> Option<Box<dyn Codec>> {
-    let path = PathBuf::from(identifier);
-    if path.exists() {
-        let format = Format::from_path(&path);
-        get(None, Some(&format), Some(CodecDirection::Decode)).ok()
-    } else {
-        codec_for_non_path_identifier(normalize_doi_identifier(identifier))
+    let path = Path::new(identifier);
+    if !path.exists() {
+        return None;
     }
-}
 
-/// Get the codec that supports a non-path identifier.
-fn codec_for_non_path_identifier(identifier: &str) -> Option<Box<dyn Codec>> {
-    if ZenodoCodec::supports_identifier(identifier) {
-        Some(Box::new(ZenodoCodec))
-    } else {
-        None
-    }
+    let format = Format::from_path(path);
+    get(None, Some(&format), Some(CodecDirection::Decode)).ok()
 }
 
 /// Normalize the optional label commonly used in front of a DOI.
@@ -282,34 +272,7 @@ pub async fn from_identifier(identifier: &str, options: Option<DecodeOptions>) -
     if is_openrxiv_doi(identifier) {
         bail!("Unsupported conversion input: openRxiv DOI {identifier}");
     }
-    if let Ok(url) = Url::parse(identifier) {
-        check_conversion_url(&url)?;
-    }
 
-    // Try codecs that supports identifiers (including specific URLs)
-    if let Some((mut node, .., codec_structuring_options)) =
-        if ZenodoCodec::supports_identifier(identifier) {
-            Some(ZenodoCodec::from_identifier(identifier, options.clone()).await?)
-        } else {
-            None
-        }
-    {
-        // Merge any user supplied structuring options with the codec's defaults
-        // for the format resolved from the identifier
-        let mut structuring_options = options
-            .map(|opts| opts.structuring_options)
-            .unwrap_or_default();
-        structuring_options.merge(codec_structuring_options);
-
-        // Perform any structuring
-        if structuring_options.should_perform_any() {
-            structuring(&mut node, structuring_options).await?;
-        }
-
-        return Ok(node);
-    }
-
-    // Read generic URLs after trying repository-specific identifiers.
     if identifier.starts_with("https://")
         || identifier.starts_with("http://")
         || identifier.starts_with("file://")
@@ -349,6 +312,17 @@ fn check_conversion_url(url: &Url) -> Result<()> {
     }
 
     match url.host_str() {
+        Some("zenodo.org" | "www.zenodo.org")
+            if url
+                .path()
+                .trim_end_matches('/')
+                .rsplit_once('/')
+                .is_some_and(|(prefix, id)| {
+                    matches!(prefix, "/record" | "/records" | "/api/records") && !id.is_empty()
+                }) =>
+        {
+            bail!("Unsupported conversion input: Zenodo record URL {url}");
+        }
         Some("pmc.ncbi.nlm.nih.gov") if url.path().starts_with("/articles/PMC") => {
             bail!("Unsupported conversion input: PubMed Central URL {url}");
         }
@@ -1392,6 +1366,8 @@ mod identifier_tests {
             "https://github.com/example/repo/issues/1",
             "https://github.com/example/repo/pull/1",
             "https://github.com/example/repo/blob/main/example.md",
+            "https://zenodo.org/records/12345678/",
+            "https://zenodo.org/api/records/12345678",
             "https://pmc.ncbi.nlm.nih.gov/articles/PMC1234567/",
             "https://arxiv.org/abs/2507.11254",
             "https://www.biorxiv.org/content/10.1101/2025.07.15.664907v1",
@@ -1405,6 +1381,9 @@ mod identifier_tests {
 
         check_conversion_url(&Url::parse(
             "https://raw.githubusercontent.com/example/repo/main/example.md",
+        )?)?;
+        check_conversion_url(&Url::parse(
+            "https://zenodo.org/records/12345678/files/example.csv",
         )?)?;
         Ok(())
     }
@@ -1425,18 +1404,8 @@ mod identifier_tests {
     }
 
     #[test]
-    fn maps_repository_dois_to_codecs() -> Result<()> {
-        let cases = [
-            ("10.5281/zenodo.12345678", "zenodo"),
-            ("doi:10.5281/zenodo.12345678", "zenodo"),
-        ];
-
-        for (identifier, expected) in cases {
-            let codec = codec_for_identifier(identifier)
-                .ok_or_eyre(format!("No codec found for `{identifier}`"))?;
-            assert_eq!(codec.name(), expected);
-        }
-
-        Ok(())
+    fn does_not_resolve_zenodo_record_dois() {
+        assert!(codec_for_identifier("10.5281/zenodo.12345678").is_none());
+        assert!(codec_for_identifier("doi:10.5281/zenodo.12345678").is_none());
     }
 }
