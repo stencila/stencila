@@ -14,7 +14,6 @@ roxmltree = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
-stencila-codec-arxiv = { path = "../codec-arxiv" }
 stencila-codec-pmc = { path = "../codec-pmc" }
 stencila-codecs = { path = "../codecs" }
 stencila-version = { path = "../version" }

@@ -36,7 +36,6 @@ use stencila_codec_utils::rebase_edits;
 use stencila_node_strip::{StripNode, StripTargets};
 use stencila_node_structuring::structuring;
 
-use stencila_codec_arxiv::ArxivCodec;
 use stencila_codec_atproto::AtProtoCodec;
 use stencila_codec_cbor::CborCodec;
 use stencila_codec_cff::CffCodec;
@@ -122,9 +121,6 @@ pub fn list() -> Vec<Box<dyn Codec>> {
         Box::new(TiptapCodec),
         Box::new(XlsxCodec),
         Box::new(YamlCodec),
-        // arXiv codec supports from HTML but because after all others supporting HTML
-        // will need to be explicitly chosen
-        Box::new(ArxivCodec),
     ]
 }
 
@@ -249,9 +245,7 @@ pub fn codec_for_identifier(identifier: &str) -> Option<Box<dyn Codec>> {
 
 /// Get the codec that supports a non-path identifier.
 fn codec_for_non_path_identifier(identifier: &str) -> Option<Box<dyn Codec>> {
-    if ArxivCodec::supports_identifier(identifier) {
-        Some(Box::new(ArxivCodec))
-    } else if PmcCodec::supports_identifier(identifier) {
+    if PmcCodec::supports_identifier(identifier) {
         Some(Box::new(PmcCodec))
     } else if ZenodoCodec::supports_identifier(identifier) {
         Some(Box::new(ZenodoCodec))
@@ -298,9 +292,7 @@ pub async fn from_identifier(identifier: &str, options: Option<DecodeOptions>) -
 
     // Try codecs that supports identifiers (including specific URLs)
     if let Some((mut node, .., codec_structuring_options)) =
-        if ArxivCodec::supports_identifier(identifier) {
-            Some(ArxivCodec::from_identifier(identifier, options.clone()).await?)
-        } else if PmcCodec::supports_identifier(identifier) {
+        if PmcCodec::supports_identifier(identifier) {
             Some(PmcCodec::from_identifier(identifier, options.clone()).await?)
         } else if ZenodoCodec::supports_identifier(identifier) {
             Some(ZenodoCodec::from_identifier(identifier, options.clone()).await?)
@@ -363,6 +355,9 @@ fn check_conversion_url(url: &Url) -> Result<()> {
     }
 
     match url.host_str() {
+        Some("arxiv.org" | "www.arxiv.org" | "export.arxiv.org") => {
+            bail!("Unsupported conversion input: arXiv URL {url}");
+        }
         Some("biorxiv.org" | "www.biorxiv.org" | "medrxiv.org" | "www.medrxiv.org")
             if url
                 .path()
@@ -1400,6 +1395,7 @@ mod identifier_tests {
             "https://github.com/example/repo/issues/1",
             "https://github.com/example/repo/pull/1",
             "https://github.com/example/repo/blob/main/example.md",
+            "https://arxiv.org/abs/2507.11254",
             "https://www.biorxiv.org/content/10.1101/2025.07.15.664907v1",
             "https://doi.org/10.64898/2026.05.08.723863",
         ] {
@@ -1433,8 +1429,6 @@ mod identifier_tests {
     #[test]
     fn maps_repository_dois_to_codecs() -> Result<()> {
         let cases = [
-            ("10.48550/arXiv.2507.11254", "arxiv"),
-            ("doi:10.48550/arXiv.2507.11254", "arxiv"),
             ("10.5281/zenodo.12345678", "zenodo"),
             ("doi:10.5281/zenodo.12345678", "zenodo"),
         ];

@@ -47,8 +47,6 @@ export class ConvertBackend extends Container {
     ].join(" && "),
   ];
   allowedHosts = [
-    "export.arxiv.org",
-    "arxiv.org",
     "doi.org",
     "www.ncbi.nlm.nih.gov",
     "pmc.ncbi.nlm.nih.gov",

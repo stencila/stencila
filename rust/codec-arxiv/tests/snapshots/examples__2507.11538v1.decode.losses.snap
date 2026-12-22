@@ -1,5 +1,0 @@
----
-source: rust/codec-arxiv/tests/examples.rs
-expression: info.losses
----
-"<figcaption class=\"ltx_caption ltx_centering\">": 1

@@ -25,7 +25,6 @@ use axum::{
 use bytes::Bytes;
 use eyre::Report;
 use serde::{Deserialize, Serialize};
-use stencila_codec_arxiv::ArxivCodec;
 use stencila_codec_pmc::PmcCodec;
 use stencila_codecs::{self, CodecDirection, DecodeOptions, EncodeOptions, Format};
 use stencila_version::STENCILA_VERSION;
@@ -631,15 +630,12 @@ enum InputSource {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum IdentifierKind {
-    Arxiv,
     Pmc,
 }
 
 impl IdentifierKind {
     fn from_identifier(identifier: &str) -> Option<Self> {
-        if ArxivCodec::supports_identifier(identifier) {
-            Some(Self::Arxiv)
-        } else if PmcCodec::supports_identifier(identifier) {
+        if PmcCodec::supports_identifier(identifier) {
             Some(Self::Pmc)
         } else {
             None
@@ -676,7 +672,7 @@ async fn prepare_request(raw: RawConvertRequest) -> Result<ConvertRequest, AppEr
                 AppError::new(
                     StatusCode::BAD_REQUEST,
                     "unsupported_url",
-                    "Only arXiv and PMC identifiers or URLs are supported",
+                    "Only PMC identifiers or URLs are supported",
                 )
             })?;
             InputSource::Identifier {
@@ -1056,18 +1052,8 @@ pub fn output_filename(input_filename: &str, format: &Format) -> String {
     format!("{stem}.{extension}", extension = format.extension())
 }
 
-fn arxiv_filename(identifier: &str) -> String {
-    let sanitized = sanitize_filename(identifier);
-    let stem = sanitized
-        .strip_prefix("arXiv-")
-        .or_else(|| sanitized.strip_prefix("arxiv-"))
-        .unwrap_or(&sanitized);
-    format!("arxiv-{stem}")
-}
-
 fn identifier_filename(kind: IdentifierKind, identifier: &str) -> String {
     match kind {
-        IdentifierKind::Arxiv => arxiv_filename(identifier),
         IdentifierKind::Pmc => format!("pmc-{}", sanitize_filename(identifier)),
     }
 }
@@ -1222,10 +1208,7 @@ mod tests {
 
     #[test]
     fn allows_supported_remote_identifiers() {
-        assert_eq!(
-            IdentifierKind::from_identifier("2507.11254"),
-            Some(IdentifierKind::Arxiv)
-        );
+        assert_eq!(IdentifierKind::from_identifier("2507.11254"), None);
         assert_eq!(
             IdentifierKind::from_identifier(
                 "https://www.biorxiv.org/content/10.1101/2025.07.15.664907v1"

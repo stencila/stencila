@@ -9604,32 +9604,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stencila-codec-arxiv"
-version = "0.0.0"
-dependencies = [
- "base64 0.22.1",
- "flate2",
- "futures",
- "glob",
- "insta",
- "regex",
- "reqwest 0.13.3",
- "stencila-codec",
- "stencila-codec-biblio",
- "stencila-codec-pandoc",
- "stencila-codec-utils",
- "stencila-dirs",
- "stencila-node-media",
- "stencila-version",
- "tar",
- "tempfile",
- "tl",
- "tokio",
- "tracing",
- "url",
-]
-
-[[package]]
 name = "stencila-codec-atproto"
 version = "0.0.0"
 dependencies = [
@@ -10390,7 +10364,6 @@ dependencies = [
  "stencila-ask",
  "stencila-cli-utils",
  "stencila-codec",
- "stencila-codec-arxiv",
  "stencila-codec-atproto",
  "stencila-codec-cbor",
  "stencila-codec-cff",
@@ -10550,7 +10523,6 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.11.0",
- "stencila-codec-arxiv",
  "stencila-codec-pmc",
  "stencila-codecs",
  "stencila-version",

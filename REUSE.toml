@@ -154,8 +154,6 @@ SPDX-FileComment = "Generated from the Stencila schema. Edit the schema and gene
 
 [[annotations]]
 path = [
-    "rust/codec-arxiv/tests/examples/**",
-    "rust/codec-arxiv/tests/snapshots/**",
     "rust/codec-cff/tests/examples/**",
     "rust/codec-cff/tests/snapshots/**",
     "rust/codec-csl/tests/examples/**",
