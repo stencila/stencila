@@ -52,26 +52,21 @@ impl Secret {
 
 // Constants exported to avoid typos when using public functions
 
-pub const GHOST_ADMIN_API_KEY: &str = "GHOST_ADMIN_API_KEY";
 pub const GITHUB_TOKEN: &str = "GITHUB_TOKEN";
-const RETIRED_CLOUD_SECRETS: &[&str] = &["STENCILA_API_KEY", "STENCILA_API_TOKEN"];
+const RETIRED_SECRETS: &[&str] = &[
+    "GHOST_ADMIN_API_KEY",
+    "STENCILA_API_KEY",
+    "STENCILA_API_TOKEN",
+];
 
 /// A list of secrets used by Stencila
 static SECRETS: LazyLock<Vec<Secret>> = LazyLock::new(|| {
-    vec![
-        Secret::new(
-            SecretCategory::ReadWriteApiKey,
-            GHOST_ADMIN_API_KEY,
-            "Ghost Admin API Key",
-            "Used to read from and publish to Ghost",
-        ),
-        Secret::new(
-            SecretCategory::RestApiKey,
-            GITHUB_TOKEN,
-            "GitHub API Token",
-            "Used to access the GitHub REST API",
-        ),
-    ]
+    vec![Secret::new(
+        SecretCategory::RestApiKey,
+        GITHUB_TOKEN,
+        "GitHub API Token",
+        "Used to access the GitHub REST API",
+    )]
 });
 
 /// Validate a name is a known secret
@@ -90,9 +85,9 @@ pub fn name_validator(name: &str) -> Result<String, String> {
     }
 }
 
-/// Accept retired Cloud keys for deletion so existing keyring entries can be cleaned up.
+/// Accept retired keys for deletion so existing keyring entries can be cleaned up.
 fn delete_name_validator(name: &str) -> Result<String, String> {
-    if RETIRED_CLOUD_SECRETS.contains(&name) {
+    if RETIRED_SECRETS.contains(&name) {
         return Ok(name.to_string());
     }
     name_validator(name)
@@ -243,8 +238,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn retired_cloud_keys_are_only_accepted_for_deletion() {
-        for name in RETIRED_CLOUD_SECRETS {
+    fn retired_keys_are_only_accepted_for_deletion() {
+        for name in RETIRED_SECRETS {
             assert!(name_validator(name).is_err());
             assert!(delete_name_validator(name).is_ok());
         }

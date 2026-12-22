@@ -5393,27 +5393,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "jsonwebtoken"
-version = "10.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0529410abe238729a60b108898784df8984c87f6054c9c4fcacc47e4803c1ce1"
-dependencies = [
- "base64 0.22.1",
- "ed25519-dalek",
- "getrandom 0.2.16",
- "hmac",
- "js-sys",
- "p256",
- "p384",
- "rand 0.8.5",
- "rsa",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "signature",
-]
-
-[[package]]
 name = "jupyter-protocol"
 version = "1.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -11318,33 +11297,7 @@ version = "0.0.0"
 dependencies = [
  "clap",
  "eyre",
- "stencila-publish-ghost",
  "stencila-publish-zenodo",
-]
-
-[[package]]
-name = "stencila-publish-ghost"
-version = "0.0.0"
-dependencies = [
- "chrono",
- "clap",
- "eyre",
- "jsonwebtoken",
- "reqwest 0.13.3",
- "serde",
- "serde_json",
- "serde_with",
- "stencila-cli-utils",
- "stencila-codec-text",
- "stencila-document",
- "stencila-node-media",
- "stencila-remotes",
- "stencila-secrets",
- "strum 0.28.0",
- "tempfile",
- "tokio",
- "tracing",
- "url",
 ]
 
 [[package]]

@@ -8,7 +8,6 @@ repository.workspace = true
 [dependencies]
 clap = { workspace = true }
 eyre = { workspace = true }
-stencila-publish-ghost = { "path" = "../publish-ghost" }
 stencila-publish-zenodo = { path = "../publish-zenodo" }
 
 [lints]

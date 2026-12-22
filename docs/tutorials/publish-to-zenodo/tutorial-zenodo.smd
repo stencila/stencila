@@ -155,10 +155,8 @@ You'd now be able to run:
 
 ```
 export STENCILA_ZENODO_TOKEN=XvIQ6SQ27sqACdGPlkzuNy6SFtML34r608VNuedU0NT0cacYB3CUNixO5Uzv
-stencila publish ghost somefile.smd --sandbox
+stencila publish zenodo somefile.smd --sandbox
 ```
-
-You can select `--post` or `--page` to create a post or a page in your Ghost CMS.
 
 the contents of `somefile.smd` might be something like:
 
@@ -191,28 +189,8 @@ We used a very good method!
 The end!
 ```
 
-With the above `stencila publish ghost` command, Stencila will convert the `.smd` file to Lexical, import it into Ghost and write back the ID of the file into the headers of the file. This ID, now persisted in the file, links the file to Ghost and prevents you from having to specify it at the commandline. In this way updates can be pushed to the document each time you make changes to the source text of the file.
-
-The metadata section after you push once would look like:
-
-```
----
-title: My research report 
-description: A research report on something very interesting
-tags: ['report','science']
-slug: research-report
-identifiers:
-  - https://myawesomepage.ghost.org/ghost/api/admin/posts/678efc86c03bfb0001d3f1a1/
----
-```
-
-This identifier in the `identifiers` key is what enables you to be able to re-run `stencila publish ghost` on the same file and have it update your CMS page. `description:` is mapped to the `excerpt` in Ghost and is used for [Open Graph](https://ogp.me/) metadata for the page, used for link previews and such.
-
-With this file connected by the `identifier` value, you'll be able to make additions or changes to the file and simply re-run `stencila publish ghost somefile.smd` against it and have any changes pushed up to Ghost.
-
 ## Key Points
 
 
 - Metadata values in YAML headers can be used to simplify calls to the `publish zenodo` utility. While many options can be specifed, or overridden using command-line flags, having values in the metadata can simplify workflows.
 - To create an API token at Zenodo you need to create an "Application" in your Zenodo profile, with an access token, and share with the Stencila CLI your  token using either a commandline flag `--token` or environment variable `STENCILA_ZENODO_TOKEN`
-- We've shown you how to push a test document up to your Ghost instance. Now you can create your own customizations and integrations to make runnable documents push to Ghost.

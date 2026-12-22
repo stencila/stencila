@@ -791,7 +791,6 @@ impl Cli {
             if !publish_response.status().is_success() {
                 tracing::debug!(response = ?publish_response, "Details from HTTP response to publish deposition");
 
-                // TODO: use diagnostics from publish-ghost
                 bail!(
                     "Failed to publish deposition: {}",
                     publish_response.text().await?

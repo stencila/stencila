@@ -32,7 +32,7 @@ pub static CLI_AFTER_LONG_HELP: &str = cstr!(
   <y>echo \"ghp_abc123...\"</> <b>|</> <b>stencila secrets set</> <g>GITHUB_TOKEN</>
 
   <dim># Delete a secret</dim>
-  <b>stencila secrets delete</> <g>GHOST_ADMIN_API_KEY</>
+  <b>stencila secrets delete</> <g>GITHUB_TOKEN</>
 
   <dim># Use the add/remove aliases instead</dim>
   <b>stencila secrets add</> <g>GITHUB_TOKEN</>
@@ -77,9 +77,6 @@ pub static SET_AFTER_LONG_HELP: &str = cstr!(
   <dim># Set a secret from stdin</dim>
   <y>echo \"ghp_abc123...\"</> <b>|</> <b>stencila secrets set</> <g>GITHUB_TOKEN</>
 
-  <dim># Set a Ghost API key</dim>
-  <b>stencila secrets set</> <g>GHOST_ADMIN_API_KEY</>
-
   <dim># Use the add alias instead</dim>
   <b>stencila secrets add</> <g>GITHUB_TOKEN</>
 
@@ -103,9 +100,6 @@ pub static DELETE_AFTER_LONG_HELP: &str = cstr!(
     "<bold><b>Examples</b></bold>
   <dim># Delete a specific secret</dim>
   <b>stencila secrets delete</> <g>GITHUB_TOKEN</>
-
-  <dim># Delete a Ghost API key</dim>
-  <b>stencila secrets delete</> <g>GHOST_ADMIN_API_KEY</>
 
   <dim># Use the remove alias instead</dim>
   <b>stencila secrets remove</> <g>GITHUB_TOKEN</>

@@ -1,6 +1,6 @@
 ---
 name: publishing
-description: Publishing Stencila documents - rendering to HTML/PDF/DOCX with themes, building and pushing workspace sites, publishing to Ghost or Zenodo, and signing outputs with content credentials. Use when the user wants to publish, deploy a site, apply a theme, produce final outputs, or push to Ghost, Zenodo or Stencila Cloud.
+description: Publishing Stencila documents - rendering to HTML/PDF/DOCX with themes, building workspace sites, publishing to Zenodo, and signing outputs with content credentials. Use when the user wants to publish, deploy a site, apply a theme, produce final outputs, or publish to Zenodo.
 user-invocable: false
 ---
 
@@ -46,14 +46,9 @@ NO_COLOR=1 stencila site preview --yes   # local preview with live reload
 ## Publishing to services
 
 ```sh
-NO_COLOR=1 stencila publish ghost article.smd --yes    # Ghost blog post/page
 NO_COLOR=1 stencila publish zenodo article.smd --yes   # Zenodo deposit
 ```
 
-- Ghost: `--post` (default) or `--page`, `--draft` or `--publish`,
-  `--title`, `--slug`, `--tag`, `--schedule <SCHEDULE>`. Requires
-  `--domain` and `--key` (or the corresponding secrets, see
-  `stencila secrets`).
 - Zenodo: starts as a draft deposit; `--sandbox` targets the Zenodo sandbox,
   `--reserve-doi` reserves a DOI, `--doi` supplies an existing one, plus
   metadata flags (`--title`, `--description`, `--license`, `--keywords`,

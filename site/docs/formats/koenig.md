@@ -7,7 +7,7 @@ description: Serialization format for the Ghost CMS editor
 
 [Koenig](https://github.com/TryGhost/Koenig) is the editor developed by and used within the [Ghost](https://ghost.org) content management system. Koenig is built on the [Lexical](https://lexical.dev) editor framework and extends [Lexical JSON](../lexical) with additional card types for Ghost-specific content such as image galleries, embedded content, and email CTAs.
 
-Stencila supports conversion to/from Koenig JSON to enable publishing Stencila documents to Ghost.
+Stencila supports conversion to/from Koenig JSON for exchanging documents with the Ghost editor.
 
 # Usage
 
