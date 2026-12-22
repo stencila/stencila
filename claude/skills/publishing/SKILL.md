@@ -1,6 +1,6 @@
 ---
 name: publishing
-description: Publishing Stencila documents - rendering to HTML/PDF/DOCX with themes, building workspace sites, publishing to Zenodo, and signing outputs with content credentials. Use when the user wants to publish, deploy a site, apply a theme, produce final outputs, or publish to Zenodo.
+description: Publishing Stencila documents - rendering to HTML/PDF/DOCX with themes, building workspace sites, and signing outputs with content credentials. Use when the user wants to publish, deploy a site, apply a theme, produce final outputs.
 user-invocable: false
 ---
 
@@ -42,17 +42,6 @@ NO_COLOR=1 stencila site preview --yes   # local preview with live reload
 ```
 
 `site add` and `site remove` manage explicit routes.
-
-## Publishing to services
-
-```sh
-NO_COLOR=1 stencila publish zenodo article.smd --yes   # Zenodo deposit
-```
-
-- Zenodo: starts as a draft deposit; `--sandbox` targets the Zenodo sandbox,
-  `--reserve-doi` reserves a DOI, `--doi` supplies an existing one, plus
-  metadata flags (`--title`, `--description`, `--license`, `--keywords`,
-  `--publication-date`). Use `--dry-run` to see what would be deposited.
 
 ## Content credentials (C2PA signing)
 

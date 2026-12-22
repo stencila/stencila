@@ -9433,7 +9433,6 @@ dependencies = [
  "stencila-node-suggestions",
  "stencila-node-supplements",
  "stencila-node-type",
- "stencila-publish",
  "stencila-remotes",
  "stencila-schema",
  "stencila-secrets",
@@ -11289,36 +11288,6 @@ name = "stencila-parsers"
 version = "0.1.0"
 dependencies = [
  "stencila-parser",
-]
-
-[[package]]
-name = "stencila-publish"
-version = "0.0.0"
-dependencies = [
- "clap",
- "eyre",
- "stencila-publish-zenodo",
-]
-
-[[package]]
-name = "stencila-publish-zenodo"
-version = "0.0.0"
-dependencies = [
- "clap",
- "eyre",
- "proptest",
- "regex",
- "reqwest 0.13.3",
- "serde",
- "serde_json",
- "stencila-cli-utils",
- "stencila-codec",
- "stencila-codec-text",
- "stencila-document",
- "tempfile",
- "tokio",
- "tracing",
- "url",
 ]
 
 [[package]]

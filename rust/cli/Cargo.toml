@@ -54,7 +54,6 @@ stencila-node-strip = { path = "../node-strip" }
 stencila-node-suggestions = { path = "../node-suggestions" }
 stencila-node-supplements = { path = "../node-supplements" }
 stencila-node-type = { path = "../node-type" }
-stencila-publish = { path = "../publish" }
 stencila-remotes = { path = "../remotes" }
 stencila-schema = { path = "../schema" }
 stencila-secrets = { path = "../secrets" }

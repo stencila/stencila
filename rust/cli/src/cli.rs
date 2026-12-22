@@ -252,7 +252,6 @@ pub enum Command {
     Graph(graph::Cli),
 
     Open(open::Cli),
-    Publish(stencila_publish::Cli),
     Demo(demo::Demo),
 
     Outputs(outputs::Cli),
@@ -319,7 +318,6 @@ impl Cli {
             Command::Graph(graph) => graph.run().await,
 
             Command::Open(open) => open.run().await,
-            Command::Publish(publish) => publish.run().await,
             Command::Demo(demo) => demo.run().await,
 
             Command::Outputs(outputs) => outputs.run().await,

@@ -31,8 +31,8 @@ pub const COMMAND_GROUPS: &[CommandGroup] = &[
         commands: &["compile", "lint", "execute", "render"],
     },
     CommandGroup {
-        label: "View & Publish",
-        commands: &["open", "publish", "demo", "site"],
+        label: "View & Site",
+        commands: &["open", "demo", "site"],
     },
     CommandGroup {
         label: "Resources",
