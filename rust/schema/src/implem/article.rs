@@ -1169,7 +1169,7 @@ fn encode_article_author(
     author: &Author,
     roles: &[AuthorRoleName],
     contrib_type: &str,
-    affiliations: &BTreeMap<String, String>,
+    affiliations: &BTreeMap<String, JatsId>,
     context: &mut JatsEncodeContext,
 ) {
     context
@@ -1271,7 +1271,7 @@ fn encode_article_author(
                     context
                         .enter_elem("xref")
                         .push_attr("ref-type", "aff")
-                        .push_attr("rid", id)
+                        .push_ids("rid", std::slice::from_ref(id))
                         .exit_elem();
                 }
             }
@@ -1477,8 +1477,10 @@ fn encode_funding_source(funder: &PersonOrOrganization, context: &mut JatsEncode
     context.exit_elem_omit_empty().exit_elem_omit_empty();
 }
 
-fn encode_affiliation(organization: &Organization, id: &str, context: &mut JatsEncodeContext) {
-    context.enter_elem("aff").push_attr("id", id);
+fn encode_affiliation(organization: &Organization, id: &JatsId, context: &mut JatsEncodeContext) {
+    context
+        .enter_elem("aff")
+        .push_ids("id", std::slice::from_ref(id));
     add_organization_losses(organization, context);
     let name = organization_name(organization);
     let ror = organization
@@ -1529,13 +1531,7 @@ fn encode_contrib_group(
     let organizations = article_affiliations(contributors);
     let affiliations = organizations
         .iter()
-        .enumerate()
-        .map(|(index, organization)| {
-            (
-                affiliation_key(organization),
-                format!("{prefix}{}", index + 1),
-            )
-        })
+        .map(|organization| (affiliation_key(organization), context.generate_id(prefix)))
         .collect::<BTreeMap<_, _>>();
     context.enter_elem("contrib-group");
     if contrib_type != "author" {
@@ -2270,7 +2266,7 @@ impl JatsCodec for Article {
         {
             context.enter_elem("ref-list");
             for (reference, id) in references.iter().zip(reference_ids) {
-                reference.to_jats_with_id(&id, context);
+                reference.to_jats_with_id(id, context);
             }
             context.exit_elem_omit_empty();
         }

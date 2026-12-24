@@ -224,6 +224,11 @@ fn examples() -> Result<()> {
             "unresolved cross reference targets in {name}: {unresolved:?}"
         );
 
+        // Ids made by the encoder have to differ from each other, and from those
+        // of the source
+        let repeated = &repeated_ids(&jats)? - &repeated_ids(&original)?;
+        assert!(repeated.is_empty(), "repeated ids in {name}: {repeated:?}");
+
         // Internal navigation belongs in `<xref>`, so no emitted `<ext-link>`
         // should address a fragment of this document
         let local = local_ext_links(&jats)?;
@@ -715,6 +720,25 @@ fn element_ids<'input>(document: &'input roxmltree::Document) -> BTreeSet<&'inpu
         .descendants()
         .filter_map(|node| node.attribute("id"))
         .collect()
+}
+
+/// Find the ids that more than one element of a document has.
+fn repeated_ids(jats: &str) -> Result<BTreeSet<String>> {
+    let document = roxmltree::Document::parse_with_options(
+        jats,
+        roxmltree::ParsingOptions {
+            allow_dtd: true,
+            ..Default::default()
+        },
+    )?;
+    let mut seen = BTreeSet::new();
+
+    Ok(document
+        .descendants()
+        .filter_map(|node| node.attribute("id"))
+        .filter(|id| !seen.insert(*id))
+        .map(String::from)
+        .collect())
 }
 
 /// Find the targets of cross references, of any kind, that no longer resolve.

@@ -338,8 +338,8 @@ fn encode_person_group<T>(
 }
 
 impl Reference {
-    pub(super) fn to_jats_with_id(&self, id: &str, context: &mut JatsEncodeContext) {
-        context.enter_elem("ref").push_attr("id", id);
+    pub(super) fn to_jats_with_id(&self, id: JatsId, context: &mut JatsEncodeContext) {
+        context.enter_elem("ref").push_ids("id", &[id]);
 
         if self.work_type.is_some() && publication_type(self.work_type).is_none() {
             context.add_loss("Reference.workType");
@@ -610,7 +610,7 @@ impl Reference {
 impl JatsCodec for Reference {
     fn to_jats(&self, context: &mut JatsEncodeContext) {
         let id = context.register_reference_id(self.id.as_deref(), "ref1");
-        self.to_jats_with_id(&id, context);
+        self.to_jats_with_id(id, context);
     }
 }
 

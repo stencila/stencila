@@ -66,15 +66,15 @@ impl JatsCodec for Citation {
 
         // A citation can point at more than one reference, so each target is
         // resolved separately to the id that its reference is emitted with
-        let target = self
+        let targets = self
             .target
             .split_whitespace()
-            .map(|target| context.resolve_reference_id(target).to_string())
-            .join(" ");
+            .map(|target| context.resolve_reference_id(target))
+            .collect_vec();
         context
             .enter_elem("xref")
             .push_attr("ref-type", "bibr")
-            .push_attr("rid", target);
+            .push_ids("rid", &targets);
         if let Some(prefix) = &self.options.citation_prefix {
             context.push_text(prefix);
         }

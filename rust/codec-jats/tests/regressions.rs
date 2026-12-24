@@ -1482,3 +1482,57 @@ fn license_text_stays_with_its_license() -> Result<()> {
     assert_eq!(labels(&info.losses), ["Article.extra"]);
     Ok(())
 }
+
+#[test]
+fn generated_ids_are_unique_in_the_document() -> Result<()> {
+    let contributor = |name: &str| {
+        format!(
+            "<contrib-group><contrib contrib-type=\"author\"><name><surname>{name}</surname></name><aff><institution>{name} Institute</institution></aff></contrib></contrib-group>"
+        )
+    };
+    let (article, ..) = article(&format!(
+        r#"<article><front><article-meta>{}</article-meta></front>
+        <body><sec id="aff1"><title>One</title><p>See <xref ref-type="sec" rid="aff1">one</xref></p></sec>
+        <sec id="ref1"><title>Two</title><p>See <xref ref-type="bibr" rid="r2">B</xref></p></sec></body>
+        <back><ref-list><ref><mixed-citation>A</mixed-citation></ref><ref id="r2"><mixed-citation>B</mixed-citation></ref></ref-list></back>
+        <sub-article><front-stub>{}</front-stub><body><p>Text</p></body></sub-article></article>"#,
+        contributor("Ann"),
+        contributor("Bob")
+    ))?;
+    let (jats, ..) = encode(&Node::Article(article), None)?;
+
+    let document = roxmltree::Document::parse(&jats)?;
+    let mut ids = std::collections::BTreeMap::new();
+    for node in document.descendants() {
+        if let Some(id) = node.attribute("id") {
+            let other = ids.insert(id, node.tag_name().name());
+            assert_eq!(other, None, "duplicate {id} in {jats}");
+        }
+    }
+
+    // The ids from the source are kept, and the generated ones avoid them
+    assert_eq!(ids.get("aff1"), Some(&"sec"));
+    assert_eq!(ids.get("ref1"), Some(&"sec"));
+    assert_eq!(ids.get("r2"), Some(&"ref"));
+    assert_eq!(ids.values().filter(|tag| **tag == "aff").count(), 2);
+
+    // Each contributor refers to their own affiliation
+    for (name, institution) in [("Ann", "Ann Institute"), ("Bob", "Bob Institute")] {
+        let group = document.descendants().find(|node| {
+            node.has_tag_name("contrib-group")
+                && node.descendants().any(|child| child.text() == Some(name))
+        });
+        let rid =
+            group.and_then(|group| group.descendants().find_map(|child| child.attribute("rid")));
+        let affiliation = document
+            .descendants()
+            .find(|node| node.has_tag_name("aff") && node.attribute("id") == rid)
+            .ok_or_else(|| stencila_codec::eyre::eyre!("no affiliation for {name} in {jats}"))?;
+        assert!(
+            affiliation
+                .descendants()
+                .any(|child| child.text() == Some(institution))
+        );
+    }
+    Ok(())
+}

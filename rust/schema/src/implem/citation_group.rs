@@ -65,16 +65,16 @@ impl JatsCodec for CitationGroup {
         // trips. Each target is resolved separately to the id that its
         // reference is emitted with.
         if let Some(content) = &self.content {
-            let target = self
+            let targets = self
                 .items
                 .iter()
                 .flat_map(|item| item.target.split_whitespace())
-                .map(|target| context.resolve_reference_id(target).to_string())
-                .join(" ");
+                .map(|target| context.resolve_reference_id(target))
+                .collect_vec();
             context
                 .enter_elem("xref")
                 .push_attr("ref-type", "bibr")
-                .push_attr("rid", target);
+                .push_ids("rid", &targets);
             content.to_jats(context);
             context.exit_elem();
             return;
