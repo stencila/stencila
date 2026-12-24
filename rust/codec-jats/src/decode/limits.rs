@@ -5,6 +5,10 @@
 //! aborts the process rather than returning an error. The XML is therefore
 //! scanned, without recursion, before it is parsed.
 //!
+//! The parser limits how deeply entities are nested, but not how often one is
+//! referred to by the content of the document. A small document can therefore
+//! expand to a very large one, so the size it will have is limited as well.
+//!
 //! The scan follows the grammar of the parser. It does not validate the XML: at
 //! anything that the parser would reject it stops, because the parser will not
 //! get any further either.
@@ -25,13 +29,25 @@ const MAX_DEPTH: usize = 100;
 /// The parser rejects any deeper nesting, and any entity that refers to itself.
 const MAX_ENTITY_DEPTH: usize = 10;
 
+/// The number of bytes that expanding entities may add to a document of any size
+///
+/// Entities in articles, if there are any, are for characters or short phrases.
+/// A document that is larger than this may also be doubled in size by them.
+const MAX_EXPANSION: usize = 1024 * 1024;
+
 /// Check that XML is within the limits on what is decoded
 pub(super) fn check_limits(xml: &str) -> Result<()> {
     let (entities, content) = read_prolog(xml);
-    let Extent { deepest, .. } = Extent::of(content, &measure_entities(&entities));
+    let Extent { deepest, size, .. } = Extent::of(content, &measure_entities(&entities));
 
     if deepest > MAX_DEPTH {
         bail!("XML elements are nested more than {MAX_DEPTH} deep");
+    }
+
+    let expansion = size.saturating_sub(content.len());
+    let max_expansion = MAX_EXPANSION.max(xml.len());
+    if expansion > max_expansion {
+        bail!("XML entities expand to more than {max_expansion} bytes");
     }
 
     Ok(())
@@ -47,12 +63,17 @@ struct Extent {
     /// The value of an entity need not close the elements that it opens, in
     /// which case they contain what follows the reference to the entity.
     open: usize,
+    /// The size of the content in bytes
+    size: usize,
 }
 
 impl Extent {
     /// Measure some content, given the extent of each entity it may refer to
     fn of(content: &str, entities: &HashMap<&str, Extent>) -> Self {
-        let mut extent = Self::default();
+        let mut extent = Self {
+            size: content.len(),
+            ..Default::default()
+        };
         let mut rest = content;
         while let Some(index) = rest.find(['<', '&']) {
             rest = &rest[index..];
@@ -89,6 +110,7 @@ impl Extent {
         {
             self.deepest = self.deepest.max(self.open.saturating_add(entity.deepest));
             self.open = self.open.saturating_add(entity.open);
+            self.size = self.size.saturating_add(entity.size);
         }
         reference
     }
@@ -355,5 +377,54 @@ mod tests {
         assert!(!exceeds(
             "<!DOCTYPE a [<!ENTITY e '&e;'>]><a>&e;&undeclared;&amp;&#38;&</a>"
         ));
+    }
+
+    #[test]
+    fn limits_expansion() {
+        let document = |declarations: &str, content: &str| {
+            format!("<!DOCTYPE a [{declarations}]><a>{content}</a>")
+        };
+        let kilobyte = format!("<!ENTITY k '{}'>", "k".repeat(1024));
+        let megabyte = format!("{kilobyte}<!ENTITY m '{}'>", "&k;".repeat(1024));
+
+        // Within the limit
+        assert!(!exceeds(&document(
+            "<!ENTITY e 'short'>",
+            &"&e;".repeat(1000)
+        )));
+        assert!(!exceeds(&document(&kilobyte, &"&k;".repeat(1000))));
+
+        // A large entity that is not referred to, or is only written about
+        assert!(!exceeds(&document(&megabyte, "")));
+        assert!(!exceeds(&document(
+            &megabyte,
+            "<![CDATA[&m;&m;]]><!--&m;&m;--><?pi &m;&m;?>&amp;m;"
+        )));
+
+        // In text, in attributes, and within other entities
+        assert!(exceeds(&document(&kilobyte, &"&k;".repeat(1100))));
+        assert!(exceeds(&document(
+            &kilobyte,
+            &format!("<b c='{}'/>", "&k;".repeat(1100))
+        )));
+        assert!(exceeds(&document(&megabyte, "&m;")));
+
+        // Exponential expansion
+        let laughs = (1..=9)
+            .map(|level| {
+                let previous = format!("&l{};", level - 1).repeat(100);
+                format!("<!ENTITY l{level} '{previous}'>")
+            })
+            .collect::<String>();
+        assert!(exceeds(&document(
+            &format!("<!ENTITY l0 'ha'>{laughs}"),
+            "&l9;"
+        )));
+
+        // A large document may be doubled in size, but no more than that
+        let text = "x".repeat(2 * MAX_EXPANSION);
+        let large = format!("<!ENTITY t '{text}'>");
+        assert!(!exceeds(&document(&large, "&t;")));
+        assert!(exceeds(&document(&large, "&t;&t;")));
     }
 }

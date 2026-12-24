@@ -1254,3 +1254,28 @@ fn deeply_nested_elements_are_an_error() -> Result<()> {
     assert!(on_worker_stack(nested(100_000))?.is_err());
     Ok(())
 }
+
+#[test]
+fn entities_are_expanded_within_a_limit() -> Result<()> {
+    let jats = |times: usize| {
+        format!(
+            r#"<!DOCTYPE article PUBLIC "-//NLM//DTD JATS//EN" "JATS.dtd" [<!ENTITY e "{}">]><article><body><p>{}</p></body></article>"#,
+            "x".repeat(1024),
+            "&e;".repeat(times)
+        )
+    };
+
+    let (article, ..) = article(&jats(10))?;
+    let Some(Block::Paragraph(paragraph)) = article.content.first() else {
+        stencila_codec::eyre::bail!("expected a paragraph")
+    };
+    let text = stencila_codec_text_trait::to_text(&paragraph.content);
+    assert_eq!(text.len(), 10 * 1024);
+
+    let error = match decode(&jats(10_000), None) {
+        Ok(..) => stencila_codec::eyre::bail!("expected an error"),
+        Err(error) => error.to_string(),
+    };
+    assert!(error.contains("entities expand"), "{error}");
+    Ok(())
+}
