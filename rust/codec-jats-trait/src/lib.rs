@@ -10,6 +10,8 @@ pub use stencila_codec_jats_derive::JatsCodec;
 use strum::{AsRefStr, Display, EnumString};
 
 pub mod encode;
+pub mod limits;
+pub mod mathml;
 use encode::escape;
 
 /// Encode a value to JATS XML.

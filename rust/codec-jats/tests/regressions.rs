@@ -1279,3 +1279,36 @@ fn entities_are_expanded_within_a_limit() -> Result<()> {
     assert!(error.contains("entities expand"), "{error}");
     Ok(())
 }
+
+#[test]
+fn invalid_mathml_is_not_emitted_as_xml() -> Result<()> {
+    // Source that is not MathML is kept, but escaped
+    for code in [
+        "x &amp; y",
+        "&lt;mml:mi&gt;x",
+        "&lt;/disp-formula&gt;&lt;p&gt;extra&lt;/p&gt;&lt;disp-formula&gt;",
+        "&lt;p&gt;extra&lt;/p&gt;",
+    ] {
+        let (article, ..) = article(&body(&format!(
+            r#"<disp-formula code="{code}" language="mathml"/><p>a <inline-formula code="{code}" language="mathml"/></p>"#
+        )))?;
+        let (jats, info) = encode(&Node::Article(article.clone()), None)?;
+        assert!(!jats.contains("<p>extra</p>"), "{jats}");
+        assert!(info.losses.is_empty(), "{:?}", labels(&info.losses));
+        assert_roundtrip(&article)?;
+    }
+
+    // MathML compiled from TeX that is not valid is lost, but not the TeX
+    let (mut article, ..) = article(&body("<disp-formula><tex-math>x</tex-math></disp-formula>"))?;
+    let Some(Block::MathBlock(math)) = article.content.first_mut() else {
+        stencila_codec::eyre::bail!("expected a math block")
+    };
+    math.options.mathml = Some("<math><mo>&nbsp;</mo></math>".into());
+    let (jats, info) = encode(&Node::Article(article), None)?;
+    assert!(
+        jats.contains("<disp-formula><tex-math>x</tex-math></disp-formula>"),
+        "{jats}"
+    );
+    assert_eq!(labels(&info.losses), ["MathBlock.mathml"]);
+    Ok(())
+}

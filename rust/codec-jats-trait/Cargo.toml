@@ -6,6 +6,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+roxmltree = { workspace = true }
 stencila-codec-info = { path = "../codec-info" }
 stencila-codec-jats-derive = { path = "../codec-jats-derive" }
 strum = { workspace = true }

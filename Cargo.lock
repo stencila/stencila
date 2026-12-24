@@ -9840,6 +9840,7 @@ dependencies = [
 name = "stencila-codec-jats-trait"
 version = "0.0.0"
 dependencies = [
+ "roxmltree 0.21.1",
  "stencila-codec-info",
  "stencila-codec-jats-derive",
  "strum 0.28.0",

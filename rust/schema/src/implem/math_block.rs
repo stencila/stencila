@@ -2,7 +2,7 @@ use stencila_codec_info::lost_options;
 
 use crate::{MathBlock, MessageLevel, prelude::*};
 
-use super::math::{encode_jats_math, encodes_as_jats_math};
+use super::math::JatsMath;
 
 impl MathBlock {
     pub fn has_warnings_errors_or_exceptions(&self) -> bool {
@@ -23,17 +23,21 @@ impl JatsCodec for MathBlock {
     fn to_jats(&self, context: &mut JatsEncodeContext) {
         // The math is emitted as JATS elements below; the source is only kept in
         // attributes of Stencila's own when JATS has no element for its language
-        let recoverable = encodes_as_jats_math(self.math_language.as_deref(), &self.code);
+        let math = JatsMath::new(
+            &self.code,
+            self.math_language.as_deref(),
+            self.options.mathml.as_deref(),
+        );
 
         context.enter_elem("disp-formula");
-        if !recoverable {
+        if !math.is_recoverable() {
             context.push_attr("code", self.code.as_str());
         }
         if let Some(id) = &self.id {
             context.push_attr("id", id);
         }
         if let Some(lang) = &self.math_language
-            && !recoverable
+            && !math.is_recoverable()
         {
             context.push_attr("language", lang);
         }
@@ -47,12 +51,7 @@ impl JatsCodec for MathBlock {
             context.enter_elem("label").push_text(label).exit_elem();
         }
 
-        encode_jats_math(
-            &self.code,
-            self.math_language.as_deref(),
-            self.options.mathml.as_deref(),
-            context,
-        );
+        math.encode("MathBlock.mathml", context);
 
         for image in self.options.images.iter().flatten() {
             image.to_jats(context);

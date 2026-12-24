@@ -2,33 +2,32 @@ use stencila_codec_info::lost_options;
 
 use crate::{MathInline, prelude::*};
 
-use super::math::{encode_jats_math, encodes_as_jats_math};
+use super::math::JatsMath;
 
 impl JatsCodec for MathInline {
     fn to_jats(&self, context: &mut JatsEncodeContext) {
         // See `MathBlock::to_jats` for why the source is not always emitted as
         // an attribute
-        let recoverable = encodes_as_jats_math(self.math_language.as_deref(), &self.code);
+        let math = JatsMath::new(
+            &self.code,
+            self.math_language.as_deref(),
+            self.options.mathml.as_deref(),
+        );
 
         context.enter_elem("inline-formula");
-        if !recoverable {
+        if !math.is_recoverable() {
             context.push_attr("code", self.code.as_str());
         }
         if let Some(id) = &self.id {
             context.push_attr("id", id);
         }
         if let Some(lang) = &self.math_language
-            && !recoverable
+            && !math.is_recoverable()
         {
             context.push_attr("language", lang);
         }
 
-        encode_jats_math(
-            &self.code,
-            self.math_language.as_deref(),
-            self.options.mathml.as_deref(),
-            context,
-        );
+        math.encode("MathInline.mathml", context);
 
         for image in self.options.images.iter().flatten() {
             image.to_jats(context);

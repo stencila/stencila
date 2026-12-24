@@ -1,4 +1,4 @@
-//! Limits on the XML that is decoded
+//! Limits on the XML that is parsed
 //!
 //! JATS is decoded recursively, as it is parsed by `roxmltree`, so the nesting
 //! of its elements determines how much stack is used, and overflowing the stack
@@ -13,9 +13,7 @@
 //! anything that the parser would reject it stops, because the parser will not
 //! get any further either.
 
-use std::collections::HashMap;
-
-use stencila_codec::eyre::{Result, bail};
+use std::{collections::HashMap, fmt};
 
 /// The maximum depth to which elements may be nested
 ///
@@ -36,22 +34,44 @@ const MAX_ENTITY_DEPTH: usize = 10;
 const MAX_EXPANSION: usize = 1024 * 1024;
 
 /// Check that XML is within the limits on what is decoded
-pub(super) fn check_limits(xml: &str) -> Result<()> {
+pub fn check_limits(xml: &str) -> Result<(), XmlLimitError> {
     let (entities, content) = read_prolog(xml);
     let Extent { deepest, size, .. } = Extent::of(content, &measure_entities(&entities));
 
     if deepest > MAX_DEPTH {
-        bail!("XML elements are nested more than {MAX_DEPTH} deep");
+        return Err(XmlLimitError::Depth(MAX_DEPTH));
     }
 
     let expansion = size.saturating_sub(content.len());
     let max_expansion = MAX_EXPANSION.max(xml.len());
     if expansion > max_expansion {
-        bail!("XML entities expand to more than {max_expansion} bytes");
+        return Err(XmlLimitError::Expansion(max_expansion));
     }
 
     Ok(())
 }
+
+/// A limit that some XML exceeds
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum XmlLimitError {
+    /// The depth to which elements may be nested
+    Depth(usize),
+    /// The number of bytes that entities may expand to
+    Expansion(usize),
+}
+
+impl fmt::Display for XmlLimitError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Depth(max) => write!(formatter, "XML elements are nested more than {max} deep"),
+            Self::Expansion(max) => {
+                write!(formatter, "XML entities expand to more than {max} bytes")
+            }
+        }
+    }
+}
+
+impl std::error::Error for XmlLimitError {}
 
 /// The extent of some XML content once the entities in it are expanded
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
