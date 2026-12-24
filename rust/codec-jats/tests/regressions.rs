@@ -1186,3 +1186,71 @@ fn additional_articles_in_a_set_are_reported() -> Result<()> {
     assert!(has_loss(&info, "//pmc-articleset/article"));
     Ok(())
 }
+
+/// Decode and encode on a thread with the stack that a Tokio worker thread has
+fn on_worker_stack(jats: String) -> Result<Result<String>> {
+    std::thread::Builder::new()
+        .stack_size(2 * 1024 * 1024)
+        .spawn(move || {
+            let (node, ..) = decode(&jats, None)?;
+            let options = stencila_codec::EncodeOptions {
+                compact: Some(false),
+                ..Default::default()
+            };
+            Ok(encode(&node, Some(options))?.0)
+        })?
+        .join()
+        .map_err(|_| stencila_codec::eyre::eyre!("decoding panicked"))
+}
+
+#[test]
+fn deeply_nested_elements_are_an_error() -> Result<()> {
+    for (open, close) in [
+        ("<sec>", "</sec>"),
+        ("<sec id=\"s\">", "</sec>"),
+        ("<bold>", "</bold>"),
+        ("<unknown>", "</unknown>"),
+        ("<boxed-text>", "</boxed-text>"),
+        ("<statement>", "</statement>"),
+        ("<fig>", "</fig>"),
+        ("<list><list-item>", "</list-item></list>"),
+        ("<p><disp-quote>", "</disp-quote></p>"),
+        ("<p><fn>", "</fn></p>"),
+        (
+            "<table-wrap><table><tr><td>",
+            "</td></tr></table></table-wrap>",
+        ),
+        ("<fig><caption>", "</caption></fig>"),
+        ("<disp-formula>", "</disp-formula>"),
+        ("<math>", "</math>"),
+    ] {
+        let nested = |depth: usize| {
+            let times = depth / open.matches('<').count();
+            let inner = [open.repeat(times), "x".into(), close.repeat(times)].concat();
+            // Inline elements are decoded within a paragraph, others in the body
+            [body(&format!("<p>{inner}</p>")), body(&inner)]
+        };
+        for jats in nested(90) {
+            on_worker_stack(jats)??;
+        }
+        for jats in nested(100_000) {
+            let error = match on_worker_stack(jats)? {
+                Ok(..) => stencila_codec::eyre::bail!("expected an error for {open}"),
+                Err(error) => error.to_string(),
+            };
+            assert!(error.contains("nested more than"), "{open}: {error}");
+        }
+    }
+
+    // Sub-articles are decoded recursively too
+    let nested = |times: usize| {
+        format!(
+            "<article>{}{}</article>",
+            "<sub-article>".repeat(times),
+            "</sub-article>".repeat(times)
+        )
+    };
+    on_worker_stack(nested(90))??;
+    assert!(on_worker_stack(nested(100_000))?.is_err());
+    Ok(())
+}

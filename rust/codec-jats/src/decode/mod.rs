@@ -13,6 +13,7 @@ use stencila_codec::{
 mod back;
 mod body;
 mod front;
+mod limits;
 mod media;
 mod names;
 mod utilities;
@@ -38,6 +39,8 @@ pub(super) fn decode_with_directory(
     jats: &str,
     directory: Option<&Path>,
 ) -> Result<(Node, DecodeInfo)> {
+    limits::check_limits(jats)?;
+
     let dom = Document::parse_with_options(
         jats,
         ParsingOptions {
