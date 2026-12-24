@@ -1422,3 +1422,63 @@ fn adjacent_tex_and_mathml_are_the_same_math() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn license_text_stays_with_its_license() -> Result<()> {
+    const BY: &str = "https://creativecommons.org/licenses/by/4.0/";
+    const NC: &str = "https://creativecommons.org/licenses/by-nc/4.0/";
+    let license = |url: &str, text: &str| {
+        let href = if url.is_empty() {
+            String::new()
+        } else {
+            format!(r#" xlink:href="{url}""#)
+        };
+        let text = if text.is_empty() {
+            String::new()
+        } else {
+            format!("<license-p>{text}</license-p>")
+        };
+        format!("<license{href}>{text}</license>")
+    };
+
+    for licenses in [
+        // One license, with and without a URL
+        vec![(BY, "One")],
+        vec![("", "One")],
+        // Text on both licenses, or only on one of them
+        vec![(BY, "One"), (NC, "Two")],
+        vec![(BY, ""), (NC, "Two")],
+        vec![(BY, "One"), (NC, "")],
+        // A license without a URL
+        vec![(BY, ""), ("", "Two")],
+        vec![("", "One"), (NC, "")],
+        // The same license, stated twice
+        vec![(BY, "One"), (BY, "Two")],
+    ] {
+        let expected = licenses
+            .iter()
+            .map(|(url, text)| license(url, text))
+            .collect::<String>();
+        let (article, info) = article(&meta(&format!("<permissions>{expected}</permissions>")))?;
+        assert!(info.losses.is_empty(), "{:?}", labels(&info.losses));
+        assert_roundtrip(&article)?;
+        let (jats, info) = encode(&Node::Article(article), None)?;
+        assert!(jats.contains(&expected), "expected {expected} in {jats}");
+        assert!(info.losses.is_empty(), "{:?}", labels(&info.losses));
+    }
+
+    // Text is not moved to another license when its own is removed
+    let (mut article, ..) = article(&meta(&format!(
+        "<permissions>{}{}</permissions>",
+        license(BY, "One"),
+        license(NC, "Two")
+    )))?;
+    article.options.licenses = Some(vec![
+        stencila_codec::stencila_schema::CreativeWorkVariantOrString::String(NC.into()),
+    ]);
+    let (jats, info) = encode(&Node::Article(article), None)?;
+    assert!(jats.contains(&license(NC, "Two")), "{jats}");
+    assert!(!jats.contains("One"), "{jats}");
+    assert_eq!(labels(&info.losses), ["Article.extra"]);
+    Ok(())
+}

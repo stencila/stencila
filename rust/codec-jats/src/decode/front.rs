@@ -333,9 +333,11 @@ struct ArticleMetaExtra {
     /// The `<copyright-statement>`, `<copyright-year>` and `<copyright-holder>`
     copyright: Vec<(&'static str, String)>,
 
-    /// The prose of a `<license>`, which can state restrictions that the
-    /// license URL alone does not convey
-    license_text: Option<String>,
+    /// The URL and prose of each `<license>`
+    ///
+    /// The prose can state restrictions that the license URL alone does not
+    /// convey, so has to stay with the license that it is about.
+    licenses: Vec<(Option<String>, Option<String>)>,
 
     /// The `<fn>` elements of `<author-notes>`
     author_notes: Vec<Object>,
@@ -499,8 +501,26 @@ impl ArticleMetaExtra {
             extra.insert(name.to_string(), Primitive::String(value));
         }
 
-        if let Some(text) = self.license_text {
-            extra.insert("licenseText".to_string(), Primitive::String(text));
+        if self.licenses.iter().any(|(.., text)| text.is_some()) {
+            let text = match self.licenses.as_slice() {
+                // The only license, so there is no doubt what the text is about
+                [(_, Some(text))] => Primitive::String(text.clone()),
+                licenses => Primitive::Array(Array(
+                    licenses
+                        .iter()
+                        .map(|(url, text)| {
+                            let mut license = Object::new();
+                            for (name, value) in [("url", url), ("text", text)] {
+                                if let Some(value) = value {
+                                    license.insert(name.into(), Primitive::String(value.clone()));
+                                }
+                            }
+                            Primitive::Object(license)
+                        })
+                        .collect(),
+                )),
+            };
+            extra.insert("licenseText".to_string(), text);
         }
 
         if !self.author_notes.is_empty() {
@@ -1432,16 +1452,17 @@ fn decode_license(
         };
     }
 
+    let license = (url.clone(), (!text.is_empty()).then_some(text));
+    if license != (None, None) && !extra.licenses.contains(&license) {
+        extra.licenses.push(license);
+    }
+
     if let Some(url) = url {
         let licenses = article.options.licenses.get_or_insert_default();
         let license = CreativeWorkVariantOrString::String(url);
         if !licenses.contains(&license) {
             licenses.push(license);
         }
-    }
-
-    if !text.is_empty() && extra.license_text.is_none() {
-        extra.license_text = Some(text);
     }
 }
 

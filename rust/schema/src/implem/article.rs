@@ -759,7 +759,7 @@ struct ArticleExtra<'a> {
     copyright_statement: Option<&'a str>,
     copyright_year: Option<&'a str>,
     copyright_holder: Option<&'a str>,
-    license_text: Option<&'a str>,
+    license_texts: Vec<LicenseText<'a>>,
     author_notes: Vec<AuthorNote<'a>>,
 }
 
@@ -771,6 +771,14 @@ struct PubDate<'a> {
     date_type: Option<&'a str>,
     format: Option<&'a str>,
     date: &'a str,
+}
+
+/// The prose of a license of an article
+enum LicenseText<'a> {
+    /// The prose of the only license, or of the first one if others were added
+    First(&'a str),
+    /// The prose, if any, of one of several licenses, and its URL if it has one
+    Of(Option<&'a str>, Option<&'a str>),
 }
 
 /// A note about the contributors of an article
@@ -890,7 +898,26 @@ fn article_extra<'a>(article: &'a Article, context: &mut JatsEncodeContext) -> A
             "copyrightStatement" => extra.copyright_statement = string(value),
             "copyrightYear" => extra.copyright_year = string(value),
             "copyrightHolder" => extra.copyright_holder = string(value),
-            "licenseText" => extra.license_text = string(value),
+            "licenseText" => match value {
+                Primitive::String(text) => {
+                    extra.license_texts = vec![LicenseText::First(text.as_str())];
+                }
+                Primitive::Array(values) => {
+                    for value in values.iter() {
+                        if let Primitive::Object(object) = value {
+                            extra.license_texts.push(LicenseText::Of(
+                                object.get("url").and_then(string),
+                                object.get("text").and_then(string),
+                            ));
+                        } else {
+                            context.add_loss("Article.extra");
+                        }
+                    }
+                }
+                _ => {
+                    context.add_loss("Article.extra");
+                }
+            },
             // Emitted as the `xml:lang` of the `<article>`
             "inLanguage" => {}
             _ => {
@@ -1044,7 +1071,7 @@ fn encode_permissions(article: &Article, extra: &ArticleExtra, context: &mut Jat
         && extra.copyright_statement.is_none()
         && extra.copyright_year.is_none()
         && extra.copyright_holder.is_none()
-        && extra.license_text.is_none()
+        && extra.license_texts.is_empty()
     {
         return;
     }
@@ -1060,39 +1087,62 @@ fn encode_permissions(article: &Article, extra: &ArticleExtra, context: &mut Jat
         }
     }
 
-    // Any license prose belongs to the first license, which is where the
-    // decoder takes it from
-    let mut license_text = extra.license_text;
-
+    let mut urls = Vec::new();
     for license in licenses {
         match license {
-            CreativeWorkVariantOrString::String(url) => {
-                context.enter_elem("license").push_attr("xlink:href", url);
-                encode_license_text(&mut license_text, context);
-                context.exit_elem();
-            }
+            CreativeWorkVariantOrString::String(url) => urls.push(url.as_str()),
             _ => {
                 context.add_loss("Article.licenses");
             }
         }
     }
-    if license_text.is_some() {
-        context.enter_elem("license");
-        encode_license_text(&mut license_text, context);
-        context.exit_elem_omit_empty();
+
+    // Licenses with prose are first, in their original order
+    let mut encoded = Vec::new();
+    for license in &extra.license_texts {
+        let (url, text) = match license {
+            LicenseText::First(text) => (urls.first().copied(), Some(*text)),
+            LicenseText::Of(url, text) => (*url, *text),
+        };
+        if let Some(url) = url {
+            // The article is no longer under the license that the prose is
+            // about, so it would be wrong to state it for any other license
+            if !urls.contains(&url) {
+                if text.is_some() {
+                    context.add_loss("Article.extra");
+                }
+                continue;
+            }
+            encoded.push(url);
+        }
+        encode_license(url, text, context);
+    }
+    for url in urls {
+        if !encoded.contains(&url) {
+            encode_license(Some(url), None, context);
+        }
     }
 
     context.exit_elem_omit_empty();
 }
 
-/// Emit the prose of a license, once, as `<license-p>` paragraphs
-fn encode_license_text(text: &mut Option<&str>, context: &mut JatsEncodeContext) {
-    let Some(text) = text.take() else {
-        return;
-    };
-
-    for paragraph in text.split("\n\n").filter(|para| !para.trim().is_empty()) {
+/// Emit a `<license>`, with any prose as `<license-p>` paragraphs
+fn encode_license(url: Option<&str>, text: Option<&str>, context: &mut JatsEncodeContext) {
+    context.enter_elem("license");
+    if let Some(url) = url {
+        context.push_attr("xlink:href", url);
+    }
+    for paragraph in text
+        .unwrap_or_default()
+        .split("\n\n")
+        .filter(|paragraph| !paragraph.trim().is_empty())
+    {
         encode_text_element(context, "license-p", paragraph);
+    }
+    if url.is_some() {
+        context.exit_elem();
+    } else {
+        context.exit_elem_omit_empty();
     }
 }
 
