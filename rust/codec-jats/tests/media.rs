@@ -208,3 +208,118 @@ fn image_valued_inline_media_keeps_description() -> Result<()> {
     assert_eq!(image.media_type, None);
     Ok(())
 }
+
+#[tokio::test]
+async fn media_outside_article_directory_are_not_referenced() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let inside = dir.path().join("article");
+    std::fs::create_dir_all(inside.join("figures"))?;
+    let secret = dir.path().join("secret.png");
+    image::RgbImage::new(2, 2).save(&secret)?;
+    image::RgbImage::new(2, 2).save(inside.join("figures/f.png"))?;
+    let secret = secret.to_string_lossy();
+
+    let decode = async |content: String, embed_media: bool| -> Result<(String, Vec<String>)> {
+        let path = inside.join("article.xml");
+        std::fs::write(
+            &path,
+            format!(
+                r#"<article xmlns:xlink="http://www.w3.org/1999/xlink"><body>{content}</body></article>"#
+            ),
+        )?;
+        let options = DecodeOptions {
+            reproducible: Some(false),
+            embed_media: Some(embed_media),
+            ..Default::default()
+        };
+        let (node, _, info) = JatsCodec.from_path(&path, Some(options)).await?;
+        let losses = info.losses.iter().map(|(label, _)| label.to_string());
+        Ok((serde_json::to_string(&node)?, losses.collect()))
+    };
+
+    for href in [
+        "../secret.png".to_string(),
+        "../secret".to_string(),
+        "figures/../../secret.png".to_string(),
+        "../not-there.png".to_string(),
+        "x:/../../secret.png".to_string(),
+        secret.to_string(),
+        format!("/{secret}"),
+    ] {
+        for content in [
+            format!(r#"<fig><graphic xlink:href="{href}"/></fig>"#),
+            format!(r#"<p><inline-graphic xlink:href="{href}"/></p>"#),
+            format!(r#"<supplementary-material xlink:href="{href}"/>"#),
+        ] {
+            let (json, losses) = decode(content, true).await?;
+            assert!(!json.contains("data:image"), "{href}: {json}");
+            assert!(!json.contains("secret"), "{href}: {json}");
+            assert!(
+                losses
+                    .iter()
+                    .any(|loss| loss.contains(&format!("(outside article directory: {href})"))),
+                "{href}: {losses:?}"
+            );
+        }
+
+        // The losses of the fields of a citation are not itemized
+        let (json, ..) = decode(
+            format!(
+                r#"<p><mixed-citation><inline-graphic xlink:href="{href}"/></mixed-citation></p>"#
+            ),
+            true,
+        )
+        .await?;
+        assert!(!json.contains("data:image"), "{href}: {json}");
+        assert!(!json.contains("secret"), "{href}: {json}");
+    }
+
+    // Files below the directory, and URLs, are still referenced
+    for (href, expected) in [
+        ("figures/f.png", "figures/f.png"),
+        ("figures/../figures/f", "figures/../figures/f.png"),
+        ("//example.org/f.png", "//example.org/f.png"),
+        ("https://example.org/f.png", "https://example.org/f.png"),
+    ] {
+        let (json, losses) = decode(
+            format!(r#"<fig><graphic xlink:href="{href}"/></fig>"#),
+            false,
+        )
+        .await?;
+        assert!(json.contains(&format!("\"{expected}\"")), "{href}: {json}");
+        assert!(losses.is_empty(), "{href}: {losses:?}");
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+#[tokio::test]
+async fn media_symlinked_outside_article_directory_are_not_referenced() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let inside = dir.path().join("article");
+    std::fs::create_dir(&inside)?;
+    let secret = dir.path().join("secret.png");
+    image::RgbImage::new(2, 2).save(&secret)?;
+    std::os::unix::fs::symlink(&secret, inside.join("link.png"))?;
+    std::os::unix::fs::symlink(dir.path(), inside.join("up"))?;
+
+    let path = inside.join("article.xml");
+    for href in ["link.png", "link", "up/secret.png", "up/secret"] {
+        std::fs::write(
+            &path,
+            format!(
+                r#"<article xmlns:xlink="http://www.w3.org/1999/xlink"><body><fig><graphic xlink:href="{href}"/></fig></body></article>"#
+            ),
+        )?;
+        let (node, _, info) = JatsCodec.from_path(&path, options()).await?;
+        let json = serde_json::to_string(&node)?;
+        assert!(json.contains(r#""contentUrl":"""#), "{href}: {json}");
+        assert!(
+            info.losses
+                .iter()
+                .any(|(loss, _)| loss.contains("outside article directory")),
+            "{href}"
+        );
+    }
+    Ok(())
+}

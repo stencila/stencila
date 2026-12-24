@@ -1581,7 +1581,7 @@ pub fn decode_inlines<'a, 'input: 'a, I: Iterator<Item = Node<'a, 'input>>>(
                             // The parts of a citation are bibliographic fields
                             // rather than prose, so what is lost is the
                             // citation as a whole rather than each of them
-                            let mut discarded = DecodeContext::default();
+                            let mut discarded = losses.discarding();
                             let inner = if is_citation_element(tag) {
                                 &mut discarded
                             } else {
