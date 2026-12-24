@@ -6,7 +6,8 @@ use stencila_codec::{
     DecodeInfo, DecodeOptions,
     eyre::{OptionExt, Result},
     stencila_schema::{
-        Article, ArticleOptions, Block, CreativeWorkVariant, Node, Object, Primitive, Section,
+        Article, ArticleOptions, Block, CreativeWorkType, CreativeWorkVariant, Node, Object,
+        Primitive, Section,
     },
 };
 
@@ -158,11 +159,13 @@ fn decode_article(path: &str, root: &roxmltree::Node, losses: &mut DecodeContext
                 notes.append(&mut article.content);
             }
             "sub-article" => {
-                parts.push(CreativeWorkVariant::Article(decode_article(
-                    &child_path,
-                    &child,
-                    losses,
-                )));
+                let mut part = decode_article(&child_path, &child, losses);
+                // An additional abstract is also a part, without a title or
+                // content, so state that this is an article
+                if part.r#abstract.is_some() && part.title.is_none() && part.content.is_empty() {
+                    part.work_type = Some(CreativeWorkType::Article);
+                }
+                parts.push(CreativeWorkVariant::Article(part));
             }
             _ => record_node_lost(path, &child, losses),
         }

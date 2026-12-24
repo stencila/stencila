@@ -920,6 +920,8 @@ fn article_extra<'a>(article: &'a Article, context: &mut JatsEncodeContext) -> A
             },
             // Emitted as the `xml:lang` of the `<article>`
             "inLanguage" => {}
+            // Emitted as the `id` of the `<abstract>`
+            "abstractId" if abstract_id(article).is_some() => {}
             _ => {
                 context.add_loss("Article.extra");
             }
@@ -1580,18 +1582,34 @@ impl<'a> ArticlePart<'a> {
     /// A part that carries only an `abstract` came from an additional abstract
     /// element; any other nested article came from a `<sub-article>`. Parts that
     /// are neither have no representation.
+    ///
+    /// Anything that an abstract element can not have, such as a DOI, means that
+    /// a part is a sub-article. So does a `work_type`, which the decoder adds to
+    /// a sub-article that has only an abstract.
     fn of(part: &'a CreativeWorkVariant) -> Option<Self> {
         let CreativeWorkVariant::Article(article) = part else {
             return None;
         };
-        Some(
-            if article.r#abstract.is_some() && article.content.is_empty() && article.title.is_none()
-            {
-                Self::Abstract(article)
-            } else {
-                Self::SubArticle(article)
-            },
-        )
+        let options = &article.options;
+        let is_abstract = article.r#abstract.is_some()
+            && article.content.is_empty()
+            && article.title.is_none()
+            && article.work_type.is_none()
+            && article.doi.is_none()
+            && article.authors.is_none()
+            && article.date_published.is_none()
+            && article.references.is_none()
+            && options.identifiers.is_none()
+            && options.editors.is_none()
+            && options.keywords.is_none()
+            && options.licenses.is_none()
+            && options.is_part_of.is_none()
+            && options.parts.is_none();
+        Some(if is_abstract {
+            Self::Abstract(article)
+        } else {
+            Self::SubArticle(article)
+        })
     }
 }
 
@@ -1634,13 +1652,50 @@ fn article_language(article: &Article) -> Option<&str> {
         })
 }
 
+/// The id of the primary abstract of an article
+fn abstract_id(article: &Article) -> Option<&str> {
+    match article.options.extra.as_ref()?.get("abstractId") {
+        Some(Primitive::String(id)) if has_abstract(article) => Some(id.as_str()),
+        _ => None,
+    }
+}
+
+/// Emit the primary `<abstract>` of an article
+fn encode_abstract(article: &Article, context: &mut JatsEncodeContext) {
+    let Some(content) = article
+        .r#abstract
+        .as_ref()
+        .filter(|content| !content.is_empty())
+    else {
+        return;
+    };
+
+    context.enter_elem("abstract");
+    if let Some(id) = abstract_id(article) {
+        context.push_attr("id", id);
+    }
+    content.to_jats(context);
+    context.exit_elem_omit_empty();
+}
+
+/// Whether an abstract part is a translation into a language that is not known
+fn is_unspecified_translation(article: &Article) -> bool {
+    article_language(article).is_none()
+        && article
+            .options
+            .extra
+            .as_ref()
+            .is_some_and(|extra| extra.get("isTranslation") == Some(&Primitive::Boolean(true)))
+}
+
 /// Whether an abstract part is emitted as a `<trans-abstract>`
 ///
-/// A part with a language is a translation. So is a part with neither a
+/// A part with a language, or which states that it is one, is a translation. So is a part with neither a
 /// language nor a type when the article has no primary abstract, because as an
 /// `<abstract>` it would be decoded as the primary abstract.
 fn is_trans_abstract(article: &Article, has_primary: bool) -> bool {
     article_language(article).is_some()
+        || is_unspecified_translation(article)
         || (!has_primary && article.options.genre.iter().flatten().next().is_none())
 }
 
@@ -1648,9 +1703,13 @@ fn is_trans_abstract(article: &Article, has_primary: bool) -> bool {
 ///
 /// JATS requires every `<abstract>` to come before any `<trans-abstract>`, so the
 /// parts are emitted in that order, otherwise keeping their order.
+///
+/// `language` is that of the element that the abstracts are within, which they
+/// inherit unless they have their own.
 fn encode_extra_abstracts(
     parts: &[ArticlePart],
     has_primary: bool,
+    language: Option<&str>,
     context: &mut JatsEncodeContext,
 ) {
     let (translations, abstracts): (Vec<_>, Vec<_>) = parts
@@ -1662,12 +1721,17 @@ fn encode_extra_abstracts(
         .partition(|article| is_trans_abstract(article, has_primary));
     for article in abstracts.into_iter().chain(translations) {
         add_article_losses(article, false, true, false, context);
-        encode_extra_abstract(article, has_primary, context);
+        encode_extra_abstract(article, has_primary, language, context);
     }
 }
 
 /// Emit an additional abstract, using `<trans-abstract>` for a translation
-fn encode_extra_abstract(article: &Article, has_primary: bool, context: &mut JatsEncodeContext) {
+fn encode_extra_abstract(
+    article: &Article,
+    has_primary: bool,
+    inherited_language: Option<&str>,
+    context: &mut JatsEncodeContext,
+) {
     let Some(content) = article
         .r#abstract
         .as_ref()
@@ -1682,9 +1746,11 @@ fn encode_extra_abstract(article: &Article, has_primary: bool, context: &mut Jat
 
     let language = article_language(article);
     if article.options.extra.as_ref().is_some_and(|extra| {
-        extra
-            .keys()
-            .any(|key| key != "inLanguage" || language.is_none())
+        extra.keys().any(|key| match key.as_str() {
+            "inLanguage" => language.is_none(),
+            "isTranslation" => language.is_none() && !is_unspecified_translation(article),
+            _ => true,
+        })
     }) {
         context.add_loss("Article.extra");
     }
@@ -1696,6 +1762,8 @@ fn encode_extra_abstract(article: &Article, has_primary: bool, context: &mut Jat
     });
     if let Some(language) = language {
         context.push_attr("xml:lang", language);
+    } else if is_unspecified_translation(article) && inherited_language.is_some() {
+        context.push_attr("xml:lang", "");
     }
     if let Some(id) = &article.id {
         context.push_attr("id", id);
@@ -1711,12 +1779,20 @@ fn encode_extra_abstract(article: &Article, has_primary: bool, context: &mut Jat
 ///
 /// The nested work's own metadata goes in a `<front-stub>`, which is the
 /// article metadata of a sub-article.
-fn encode_sub_article(article: &Article, context: &mut JatsEncodeContext) {
+///
+/// `inherited_language` is the language of the article that it is nested in.
+fn encode_sub_article(
+    article: &Article,
+    inherited_language: Option<&str>,
+    context: &mut JatsEncodeContext,
+) {
     let language = article_language(article);
     if article.options.extra.as_ref().is_some_and(|extra| {
-        extra
-            .keys()
-            .any(|key| key != "inLanguage" || language.is_none())
+        extra.keys().any(|key| match key.as_str() {
+            "inLanguage" => language.is_none(),
+            "abstractId" => abstract_id(article).is_none(),
+            _ => true,
+        })
     }) {
         context.add_loss("Article.extra");
     }
@@ -1758,15 +1834,7 @@ fn encode_sub_article(article: &Article, context: &mut JatsEncodeContext) {
     {
         encode_contrib_group(authors, "author", "aff", context);
     }
-    if let Some(content) = article
-        .r#abstract
-        .as_ref()
-        .filter(|content| !content.is_empty())
-    {
-        context.enter_elem("abstract");
-        content.to_jats(context);
-        context.exit_elem_omit_empty();
-    }
+    encode_abstract(article, context);
     // Only abstracts can be nested in a sub-article, not further sub-articles
     let parts = article_parts(article, context);
     if parts
@@ -1775,7 +1843,12 @@ fn encode_sub_article(article: &Article, context: &mut JatsEncodeContext) {
     {
         context.add_loss("Article.parts");
     }
-    encode_extra_abstracts(&parts, has_abstract(article), context);
+    encode_extra_abstracts(
+        &parts,
+        has_abstract(article),
+        language.or(inherited_language),
+        context,
+    );
     context.exit_elem_omit_empty();
 
     context.enter_elem("body");
@@ -1956,6 +2029,9 @@ fn register_link_targets(
     if let Some(id) = &article.id {
         targets.context.register_link_target(id, JatsRefType::Other);
     }
+    if let Some(id) = abstract_id(article) {
+        targets.context.register_link_target(id, JatsRefType::Other);
+    }
     targets.walk(&article.r#abstract);
     targets.walk(&article.content);
     register_part_link_targets(&mut targets, parts);
@@ -1970,6 +2046,11 @@ fn register_part_link_targets(targets: &mut LinkTargets<'_>, parts: &[ArticlePar
             ArticlePart::SubArticle(..) => true,
         };
         if is_emitted && let Some(id) = &article.id {
+            targets.context.register_link_target(id, JatsRefType::Other);
+        }
+        if let ArticlePart::SubArticle(article) = part
+            && let Some(id) = abstract_id(article)
+        {
             targets.context.register_link_target(id, JatsRefType::Other);
         }
         targets.walk(&article.r#abstract);
@@ -2190,16 +2271,8 @@ impl JatsCodec for Article {
             context.push_attr("xlink:href", url).exit_elem();
         }
 
-        if let Some(abstract_content) = self
-            .r#abstract
-            .as_ref()
-            .filter(|content| !content.is_empty())
-        {
-            context.enter_elem("abstract");
-            abstract_content.to_jats(context);
-            context.exit_elem_omit_empty();
-        }
-        encode_extra_abstracts(&parts, has_abstract(self), context);
+        encode_abstract(self, context);
+        encode_extra_abstracts(&parts, has_abstract(self), article_language(self), context);
         if let Some(keywords) = self.options.keywords.as_ref() {
             context.enter_elem("kwd-group");
             for keyword in keywords
@@ -2275,7 +2348,7 @@ impl JatsCodec for Article {
         for part in &parts {
             if let ArticlePart::SubArticle(article) = part {
                 add_article_losses(article, false, true, false, context);
-                encode_sub_article(article, context);
+                encode_sub_article(article, article_language(self), context);
             }
         }
 

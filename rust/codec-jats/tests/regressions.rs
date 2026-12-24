@@ -1621,3 +1621,82 @@ fn publication_dates_are_not_taken_from_other_fields() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn sub_articles_with_only_an_abstract_are_kept() -> Result<()> {
+    const ABSTRACT: &str = "<abstract><p>Summary.</p></abstract>";
+    for (attrs, doi) in [
+        ("", ""),
+        (r#" id="s1" article-type="translation" xml:lang="fr""#, ""),
+        (
+            r#" id="s1""#,
+            r#"<article-id pub-id-type="doi">10.1234/s1</article-id>"#,
+        ),
+    ] {
+        let expected =
+            format!("<sub-article{attrs}><front-stub>{doi}{ABSTRACT}</front-stub></sub-article>");
+        for primary in ["", ABSTRACT] {
+            let (article, info) = article(&format!(
+                "<article><front><article-meta>{primary}</article-meta></front>{expected}</article>"
+            ))?;
+            assert!(info.losses.is_empty(), "{:?}", labels(&info.losses));
+            assert_roundtrip(&article)?;
+            let (jats, info) = encode(&Node::Article(article), None)?;
+            assert!(jats.contains(&expected), "expected {expected} in {jats}");
+            assert!(info.losses.is_empty(), "{:?}", labels(&info.losses));
+        }
+    }
+
+    // A part that was not decoded from JATS, so is not marked as an article
+    let (mut article, ..) = article("<article/>")?;
+    article.options.parts = Some(vec![CreativeWorkVariant::Article(Article {
+        doi: Some("10.1234/s1".into()),
+        r#abstract: Some(vec![stencila_codec::stencila_schema::shortcuts::p([
+            stencila_codec::stencila_schema::shortcuts::t("Summary."),
+        ])]),
+        ..Default::default()
+    })]);
+    let (jats, ..) = encode(&Node::Article(article), None)?;
+    assert!(
+        jats.contains("<sub-article><front-stub><article-id"),
+        "{jats}"
+    );
+    assert!(jats.contains("10.1234/s1"), "{jats}");
+    Ok(())
+}
+
+#[test]
+fn abstracts_keep_their_element_and_id() -> Result<()> {
+    for (lang, abstracts) in [
+        // A translation without a language
+        (
+            "",
+            r#"<abstract id="a"><p>One.</p></abstract><trans-abstract id="t"><p>Two.</p></trans-abstract>"#,
+        ),
+        // ... including when it would otherwise inherit one
+        (
+            r#" xml:lang="pt""#,
+            r#"<abstract id="a"><p>One.</p></abstract><trans-abstract xml:lang="" id="t"><p>Two.</p></trans-abstract>"#,
+        ),
+    ] {
+        let sub_article = format!(
+            "<sub-article><front-stub><title-group><article-title>Sub</article-title></title-group>{}</front-stub></sub-article>",
+            abstracts.replace(r#"id=""#, r#"id="sub-"#)
+        );
+        let (article, info) = article(&format!(
+            r##"<article{lang}><front><article-meta>{abstracts}</article-meta></front>
+            <body><p><xref ref-type="other" rid="a">Abstract</xref></p></body>{sub_article}</article>"##
+        ))?;
+        assert!(info.losses.is_empty(), "{:?}", labels(&info.losses));
+        assert_roundtrip(&article)?;
+        let (jats, info) = encode(&Node::Article(article), None)?;
+        assert!(jats.contains(abstracts), "expected {abstracts} in {jats}");
+        assert!(
+            jats.contains(&sub_article),
+            "expected {sub_article} in {jats}"
+        );
+        assert!(jats.contains(r#"rid="a">Abstract</xref>"#), "{jats}");
+        assert!(info.losses.is_empty(), "{:?}", labels(&info.losses));
+    }
+    Ok(())
+}

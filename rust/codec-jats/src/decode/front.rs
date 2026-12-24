@@ -810,28 +810,36 @@ fn decode_abstract(path: &str, node: &Node, article: &mut Article, losses: &mut 
         .collect();
 
     if is_primary {
+        if let Some(id) = node.attribute("id") {
+            article
+                .options
+                .extra
+                .get_or_insert_default()
+                .insert("abstractId".to_string(), Primitive::String(id.to_string()));
+        }
         article.r#abstract = Some(content);
         return;
     }
+
+    let language = node
+        .ancestors()
+        .find_map(|ancestor| ancestor.attribute((NS_XML_URI, "lang")))
+        .filter(|language| !language.is_empty());
+    let extra = is_translation.then(|| match language {
+        Some(language) => Object::from([(
+            "inLanguage",
+            Primitive::String(language.to_ascii_lowercase()),
+        )]),
+        // Otherwise nothing would distinguish it from an ordinary abstract
+        None => Object::from([("isTranslation", Primitive::Boolean(true))]),
+    });
 
     let part = CreativeWorkVariant::Article(Article {
         id: node.attribute("id").map(String::from),
         r#abstract: Some(content),
         options: Box::new(ArticleOptions {
             genre: abstract_type.map(|abstract_type| vec![abstract_type]),
-            extra: is_translation
-                .then(|| {
-                    node.ancestors()
-                        .find_map(|ancestor| ancestor.attribute((NS_XML_URI, "lang")))
-                })
-                .flatten()
-                .filter(|language| !language.is_empty())
-                .map(|language| {
-                    Object::from([(
-                        "inLanguage",
-                        Primitive::String(language.to_ascii_lowercase()),
-                    )])
-                }),
+            extra,
             ..Default::default()
         }),
         ..Default::default()
