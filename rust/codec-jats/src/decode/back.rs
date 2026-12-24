@@ -340,7 +340,10 @@ fn decode_citation(
     let text = citation_text(text_node);
 
     if !text.is_empty() {
-        let parsed = text_to_reference(&text);
+        let mut parsed = text_to_reference(&text);
+        parsed.date = parsed
+            .date
+            .and_then(|date| publication_date(date, text_node));
         if reference.authors.is_none() || reference.title.is_none() {
             fill_missing(&mut reference, parsed);
         } else {
@@ -355,6 +358,132 @@ fn decode_citation(
     }
 
     reference
+}
+
+/// Whether an element of a citation only formats the text that is within it
+fn is_inline_formatting(node: &Node) -> bool {
+    matches!(
+        node.tag_name().name(),
+        "bold"
+            | "italic"
+            | "monospace"
+            | "named-content"
+            | "overline"
+            | "roman"
+            | "sans-serif"
+            | "sc"
+            | "styled-content"
+            | "sub"
+            | "sup"
+            | "underline"
+    )
+}
+
+/// Check that a date parsed from the text of a citation is its publication date
+///
+/// Text parsing takes a number that looks like a year from anywhere in the text,
+/// including from a title, a page, or the date that a web page was accessed. If
+/// that is where the date is from, then returns the first year in the citation
+/// that is not from any of those, if there is one.
+fn publication_date(date: Date, node: &Node) -> Option<Date> {
+    let years = publication_years(node);
+    if years.iter().any(|year| date.value.starts_with(year)) {
+        return Some(date);
+    }
+    years.into_iter().next().map(Date::new)
+}
+
+/// Find the years in a citation that could be the year of publication
+///
+/// Only looks in dates and in text that is not marked up as some other field.
+fn publication_years(node: &Node) -> Vec<String> {
+    fn collect(node: &Node, text: &mut String) {
+        for child in node.children() {
+            if child.is_text() {
+                text.push_str(child.text().unwrap_or_default());
+            } else if is_inline_formatting(&child) {
+                collect(&child, text);
+            } else if child.is_element() {
+                text.push(' ');
+                if matches!(child.tag_name().name(), "date" | "year") {
+                    collect(&child, text);
+                    text.push(' ');
+                }
+            }
+        }
+    }
+    let mut text = String::new();
+    collect(node, &mut text);
+
+    const MONTHS: [&str; 12] = [
+        "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
+    ];
+    let mut years = Vec::new();
+    // Whether within a phrase such as "accessed on 3 May 2020"
+    let mut is_access_date = false;
+    for word in text.split_whitespace() {
+        let lower = word
+            .trim_matches(|char: char| !char.is_alphanumeric())
+            .to_lowercase();
+        if matches!(
+            lower.as_str(),
+            "accessed" | "retrieved" | "cited" | "viewed" | "visited"
+        ) {
+            is_access_date = true;
+            continue;
+        }
+
+        let word_years = years_in(word);
+        if is_access_date {
+            is_access_date = word_years.is_empty()
+                && (lower.chars().all(|char| char.is_ascii_digit())
+                    || matches!(lower.as_str(), "on" | "date")
+                    || MONTHS.iter().any(|month| lower.starts_with(month)));
+            if !word_years.is_empty() {
+                continue;
+            }
+        }
+        years.extend(word_years);
+    }
+    years
+}
+
+/// Find the years in a word, which may also have other numbers and punctuation
+/// in it, e.g. `2004;12:1999-2005`
+fn years_in(word: &str) -> Vec<String> {
+    let lower = word.to_lowercase();
+    if lower.contains("://") || lower.contains("doi") || lower.starts_with("10.") {
+        return Vec::new();
+    }
+
+    let mut years = Vec::new();
+    let mut before = None;
+    let mut rest = word;
+    while let Some(start) = rest.find(|char: char| char.is_ascii_digit()) {
+        before = rest[..start].chars().next_back().or(before);
+        let number = &rest[start..];
+        let end = number
+            .find(|char: char| !char.is_ascii_digit())
+            .unwrap_or(number.len());
+        let (number, after) = number.split_at(end);
+
+        // A number after a colon or dash is a page, or part of an identifier
+        let is_separate = !before.is_some_and(|char| {
+            char.is_alphabetic() || matches!(char, ':' | '-' | '\u{2010}'..='\u{2015}' | '/' | '_')
+        });
+        if is_separate
+            && number.len() == 4
+            && number
+                .parse()
+                .is_ok_and(|year: u32| (1200..=2050).contains(&year))
+        {
+            years.push(number.to_string());
+        }
+
+        before = number.chars().next_back();
+        rest = after;
+    }
+    years
 }
 
 /// Get the text of a citation, for parsing
@@ -380,21 +509,7 @@ fn citation_text(node: &Node) -> String {
             {
                 continue;
             } else if child.is_element() {
-                let is_field = !matches!(
-                    child.tag_name().name(),
-                    "bold"
-                        | "italic"
-                        | "monospace"
-                        | "named-content"
-                        | "overline"
-                        | "roman"
-                        | "sans-serif"
-                        | "sc"
-                        | "styled-content"
-                        | "sub"
-                        | "sup"
-                        | "underline"
-                );
+                let is_field = !is_inline_formatting(&child);
                 if is_field {
                     text.push(' ');
                 }

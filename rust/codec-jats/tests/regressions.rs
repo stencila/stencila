@@ -1536,3 +1536,88 @@ fn generated_ids_are_unique_in_the_document() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn publication_dates_are_not_taken_from_other_fields() -> Result<()> {
+    const NAME: &str = "<name><surname>Smith</surname><given-names>J</given-names></name>";
+    for (citation, expected) in [
+        // Nothing in the citation is a publication date
+        (
+            format!(
+                "{NAME} <article-title>Trends since 1999</article-title>. <source>A Journal</source>"
+            ),
+            None,
+        ),
+        (
+            format!("{NAME} <article-title>Trends</article-title>. <source>Census 2001</source>"),
+            None,
+        ),
+        (
+            format!(
+                "{NAME} <article-title>Trends</article-title>. <volume>5</volume>:<fpage>1999</fpage>-<lpage>2004</lpage>"
+            ),
+            None,
+        ),
+        (
+            format!(
+                "{NAME} <article-title>Trends</article-title>. <source>A Journal</source> 5:1999-2004"
+            ),
+            None,
+        ),
+        (
+            "<article-title>Trends since 1999</article-title>".into(),
+            None,
+        ),
+        // The date that a web page was accessed
+        (
+            format!("{NAME} <article-title>Trends</article-title> (accessed on 3 May 2020)"),
+            None,
+        ),
+        (
+            format!(
+                "{NAME} <article-title>Trends</article-title> <date-in-citation>2020</date-in-citation>"
+            ),
+            None,
+        ),
+        // The date is after another field that has a year in it
+        (
+            format!(
+                "{NAME} <article-title>Trends since 1999</article-title>. <source>A Journal</source> 2004;5:1-2"
+            ),
+            Some("2004"),
+        ),
+        // The date is in the text between fields
+        (
+            format!("{NAME} (<bold>2004</bold>) <article-title>Trends since 1999</article-title>"),
+            Some("2004"),
+        ),
+        (
+            format!(
+                "{NAME} <article-title>Highly cited papers</article-title>. A Journal, 2004 [cited 2005 Jan 3]"
+            ),
+            Some("2004"),
+        ),
+        // The date is an element
+        (
+            format!("{NAME} <year>2004</year> <article-title>Trends since 1999</article-title>"),
+            Some("2004"),
+        ),
+        // The citation is only text
+        (
+            "Smith, J. (2004). Highly cited papers. A Journal, 5, 1-2.".into(),
+            Some("2004"),
+        ),
+    ] {
+        for tag in ["mixed-citation", "element-citation"] {
+            let (article, ..) = article(&refs(&format!(
+                r#"<ref id="r1"><{tag}>{citation}</{tag}></ref>"#
+            )))?;
+            let reference = article.references.iter().flatten().next();
+            let date = reference
+                .and_then(|reference| reference.date.as_ref())
+                .map(|date| date.value.as_str());
+            assert_eq!(date, expected, "{citation}");
+        }
+    }
+    Ok(())
+}

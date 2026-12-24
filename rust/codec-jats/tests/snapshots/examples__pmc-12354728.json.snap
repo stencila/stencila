@@ -929,7 +929,7 @@ expression: article
       ],
       "date": {
         "type": "Date",
-        "value": "2025"
+        "value": "2015"
       },
       "text": "Wilting, A. et al. Prionailurus planiceps. IUCN Red List. Threatened Species. e.T18148A50662095 10.2305/IUCN.UK.2015-2.RLTS.T18148A50662095.en (Accessed 4 Apr 2025) (2015)."
     },
@@ -2140,7 +2140,7 @@ expression: article
       ],
       "date": {
         "type": "Date",
-        "value": "2025"
+        "value": "2016"
       },
       "text": "Ross, J. et al. Pardofelis marmorata. IUCN Red List. Threatened Species. e.T16218A97164299 10.2305/IUCN.UK.2016-1.RLTS.T16218A97164299.en (Accessed 6 Apr 2025) (2016)."
     },
