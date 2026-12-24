@@ -966,17 +966,98 @@ struct FormulaMath {
     mathml: Option<String>,
 }
 
+/// A part of the content of a formula
+enum FormulaPart<'a, 'input> {
+    /// Math stated as TeX, as MathML, or as both
+    Math {
+        tex: Option<Node<'a, 'input>>,
+        mathml: Option<Node<'a, 'input>>,
+    },
+    /// Text, or an element with formatted text in it
+    Markup(Node<'a, 'input>),
+}
+
+impl FormulaPart<'_, '_> {
+    /// Whether this is only whitespace between other parts
+    fn is_blank(&self) -> bool {
+        matches!(self, Self::Markup(node) if non_empty_text_deep(node).is_none())
+    }
+}
+
+/// Collect the parts of a formula in document order
+///
+/// The forms within an `<alternatives>` are one part. So are a `<tex-math>` and
+/// a MathML element that are next to each other, which is how both forms of the
+/// same math are written when there is no `<alternatives>` around them.
+fn formula_parts<'a, 'input>(
+    path: &str,
+    node: &Node<'a, 'input>,
+    parts: &mut Vec<FormulaPart<'a, 'input>>,
+    losses: &mut DecodeContext,
+) {
+    let child_of = |node: &Node<'a, 'input>, tag: &str| {
+        node.children()
+            .find(|child| child.is_element() && child.tag_name().name() == tag)
+    };
+
+    for child in node.children() {
+        if child.is_text() {
+            parts.push(FormulaPart::Markup(child));
+            continue;
+        }
+        if !child.is_element() {
+            continue;
+        }
+
+        let tag = child.tag_name().name();
+        match tag {
+            "label" | "graphic" | "inline-graphic" => {}
+            "tex-math" => match parts.iter_mut().rev().find(|part| !part.is_blank()) {
+                Some(FormulaPart::Math { tex, .. }) if tex.is_none() => *tex = Some(child),
+                _ => parts.push(FormulaPart::Math {
+                    tex: Some(child),
+                    mathml: None,
+                }),
+            },
+            "math" => match parts.iter_mut().rev().find(|part| !part.is_blank()) {
+                Some(FormulaPart::Math { mathml, .. }) if mathml.is_none() => *mathml = Some(child),
+                _ => parts.push(FormulaPart::Math {
+                    tex: None,
+                    mathml: Some(child),
+                }),
+            },
+            "alternatives" => {
+                let tex = child_of(&child, "tex-math");
+                let mathml = child_of(&child, "math");
+                // Otherwise, the alternatives are all images
+                if tex.is_some() || mathml.is_some() {
+                    parts.push(FormulaPart::Math { tex, mathml });
+                }
+            }
+            _ if child
+                .descendants()
+                .any(|descendant| matches!(descendant.tag_name().name(), "tex-math" | "math")) =>
+            {
+                // The math within a wrapper is kept, but not the wrapper
+                record_node_lost(path, &child, losses);
+                formula_parts(&extend_path(path, tag), &child, parts, losses);
+            }
+            _ => parts.push(FormulaPart::Markup(child)),
+        }
+    }
+}
+
 /// Decode the math of a formula
 ///
-/// JATS states math as MathML, as TeX, or as both within `<alternatives>`, so
-/// both are searched for among the descendants. TeX is preferred as the `code`
-/// because it is what an author wrote; MathML is kept as well, in `mathml`, so
-/// that it does not have to be derived from the TeX again.
+/// JATS states math as MathML, as TeX, or as both within `<alternatives>`. TeX
+/// is preferred as the `code` because it is what an author wrote; MathML is kept
+/// as well, in `mathml`, so that it does not have to be derived from the TeX
+/// again.
 ///
-/// A formula may also state its math in pieces, as more than one MathML
-/// element with text between them, which are combined so that none of them
-/// are dropped. A formula with neither MathML nor TeX may state its math as
-/// text with formatting such as superscripts, which is converted to TeX.
+/// A formula may also state its math in several parts, with text between them,
+/// which are combined, in order, so that none of them are dropped. A formula with
+/// neither MathML nor TeX may state its math as text with formatting such as
+/// superscripts, which is converted to TeX.
 fn decode_formula_math(path: &str, node: &Node, losses: &mut DecodeContext) -> FormulaMath {
     // Stencila's own attributes, which are only present when the JATS was
     // encoded from a math language that JATS has no element for
@@ -990,36 +1071,46 @@ fn decode_formula_math(path: &str, node: &Node, losses: &mut DecodeContext) -> F
         };
     }
 
-    // The pieces of a formula that states its math as more than one MathML
-    // element, or as MathML with text alongside it
-    let pieces = node
-        .children()
-        .filter(|child| {
-            child.has_tag_name("math")
-                || child
-                    .text()
-                    .is_some_and(|text| child.is_text() && !text.trim().is_empty())
+    let mut parts = Vec::new();
+    formula_parts(path, node, &mut parts, losses);
+
+    let maths = parts
+        .iter()
+        .filter_map(|part| match part {
+            FormulaPart::Math { tex, mathml } => Some((tex, mathml)),
+            FormulaPart::Markup(..) => None,
         })
         .collect_vec();
-    if pieces.len() > 1
-        && pieces.iter().any(Node::is_element)
-        && let Some(mathml) = combine_mathml(&pieces)
-    {
-        return FormulaMath {
-            code: mathml.into(),
-            math_language: Some("mathml".into()),
-            mathml: None,
-        };
-    }
 
-    let descendant = |name: &str| {
-        node.descendants()
-            .find(|child| child.is_element() && child.tag_name().name() == name)
+    let (tex, mathml) = match maths.as_slice() {
+        [] => {
+            let mut tex = String::new();
+            text_to_tex(path, node, &mut tex, losses);
+            (Some(tex), None)
+        }
+        [(tex, mathml)] if parts.iter().filter(|part| !part.is_blank()).count() == 1 => (
+            tex.map(|node| tex_text(&node)),
+            mathml.and_then(|node| serialize_node(node).ok()),
+        ),
+        [(first_tex, ..), ..] => {
+            let all_tex = maths.iter().all(|(tex, ..)| tex.is_some());
+            let all_mathml = maths.iter().all(|(.., mathml)| mathml.is_some());
+            if all_tex || (!all_mathml && first_tex.is_some()) {
+                let tex = combine_tex(path, &parts, losses);
+                // Any losses are the same as those for the TeX
+                let mathml = all_mathml
+                    .then(|| combine_mathml(path, &parts, &mut losses.discarding()))
+                    .flatten();
+                (Some(tex), mathml)
+            } else {
+                (None, combine_mathml(path, &parts, losses))
+            }
+        }
     };
 
-    let mathml = descendant("math").and_then(|node| serialize_node(node).ok());
-    let tex = descendant("tex-math").and_then(|node| non_empty_text_deep(&node));
-
+    let tex = tex
+        .map(|tex| tex.trim().to_string())
+        .filter(|tex| !tex.is_empty());
     match (tex, mathml) {
         (Some(tex), mathml) => FormulaMath {
             code: tex.into(),
@@ -1033,49 +1124,168 @@ fn decode_formula_math(path: &str, node: &Node, losses: &mut DecodeContext) -> F
             math_language: Some("mathml".into()),
             mathml: None,
         },
-        (None, None) => {
-            let mut tex = String::new();
-            text_to_tex(path, node, &mut tex, losses);
-            let tex = tex.trim();
-            if tex.is_empty() {
-                FormulaMath {
-                    code: Cord::default(),
-                    math_language,
-                    mathml: None,
-                }
-            } else {
-                FormulaMath {
-                    code: tex.into(),
-                    math_language: Some("tex".into()),
-                    mathml: None,
-                }
-            }
-        }
+        (None, None) => FormulaMath {
+            code: Cord::default(),
+            math_language,
+            mathml: None,
+        },
     }
 }
 
-/// Combine the pieces of a formula into a single MathML element
+/// Get the TeX of a `<tex-math>`
 ///
-/// The content of each MathML piece, and any text between them, become one
-/// row of the combined element.
-fn combine_mathml(pieces: &[Node]) -> Option<String> {
+/// Whitespace is kept because it can be significant in TeX. For example, a line
+/// ending ends a comment.
+fn tex_text(node: &Node) -> String {
+    node.descendants()
+        .filter(Node::is_text)
+        .filter_map(|descendant| descendant.text())
+        .collect::<String>()
+        .trim()
+        .to_string()
+}
+
+/// Get the math of a TeX fragment, without the delimiters, or the document, that
+/// is around it, so that it can be combined with others
+fn tex_body(tex: &str) -> &str {
+    let mut body = tex
+        .split_once("\\begin{document}")
+        .and_then(|(_, rest)| rest.split_once("\\end{document}"))
+        .map_or(tex, |(body, _)| body)
+        .trim();
+    for (open, close) in [("$$", "$$"), ("$", "$"), ("\\(", "\\)"), ("\\[", "\\]")] {
+        if let Some(inner) = body
+            .strip_prefix(open)
+            .and_then(|rest| rest.strip_suffix(close))
+        {
+            body = inner.trim();
+            break;
+        }
+    }
+    body
+}
+
+/// Combine the parts of a formula into TeX
+///
+/// A part that is only stated as MathML is lost.
+fn combine_tex(path: &str, parts: &[FormulaPart], losses: &mut DecodeContext) -> String {
+    let mut tex = String::new();
+    for part in parts {
+        match part {
+            FormulaPart::Math {
+                tex: Some(node), ..
+            } => {
+                let text = tex_text(node);
+                tex.push_str(tex_body(&text));
+                // Keep what follows apart from a trailing command, or comment
+                tex.push(if text.contains('%') { '\n' } else { ' ' });
+            }
+            FormulaPart::Math { mathml, .. } => {
+                if let Some(node) = mathml {
+                    record_node_lost(path, node, losses);
+                }
+            }
+            FormulaPart::Markup(node) if node.is_text() => {
+                let text = node.text().unwrap_or_default();
+                let is_prose = text
+                    .split(|char: char| !char.is_alphabetic())
+                    .any(|word| word.chars().nth(1).is_some())
+                    && !text.contains(['\\', '^', '~']);
+                if is_prose {
+                    tex.push_str(&format!("\\text{{{}}}", escape_tex(text)));
+                } else {
+                    tex.push_str(&escape_tex(text));
+                }
+            }
+            FormulaPart::Markup(node) => element_to_tex(path, node, &mut tex, losses),
+        }
+    }
+    tex
+}
+
+/// Combine the parts of a formula into a single MathML element
+///
+/// The content of each MathML element, and any text between them, become one row
+/// of the combined element. A part that is only stated as TeX is lost.
+fn combine_mathml(path: &str, parts: &[FormulaPart], losses: &mut DecodeContext) -> Option<String> {
     const MATHML: &str = "http://www.w3.org/1998/Math/MathML";
 
     let mut row = String::new();
-    for piece in pieces {
-        if piece.is_text() {
-            let text = piece.text()?.trim();
-            row.push_str(&format!("<mml:mtext>{}</mml:mtext>", escape(text)));
-        } else {
-            for child in piece.children().filter(Node::is_element) {
-                row.push_str(&serialize_node(child).ok()?);
+    for part in parts {
+        match part {
+            FormulaPart::Math {
+                mathml: Some(node), ..
+            } => {
+                for child in node.children().filter(Node::is_element) {
+                    row.push_str(&serialize_node(child).ok()?);
+                }
             }
+            FormulaPart::Math { tex, .. } => {
+                if let Some(node) = tex {
+                    record_node_lost(path, node, losses);
+                }
+            }
+            FormulaPart::Markup(node) => markup_to_mathml(path, node, "mtext", &mut row, losses),
         }
     }
 
-    Some(format!(
-        "<mml:math xmlns:mml=\"{MATHML}\"><mml:mrow>{row}</mml:mrow></mml:math>"
-    ))
+    // Serialize the whole element so that it is the same as when it is decoded
+    // again, without the namespace declarations that each part needed on its own
+    let mathml = format!("<mml:math xmlns:mml=\"{MATHML}\"><mml:mrow>{row}</mml:mrow></mml:math>");
+    let document = roxmltree::Document::parse(&mathml).ok()?;
+    serialize_node(document.root_element()).ok()
+}
+
+/// Convert text, or an element with formatted text in it, to MathML
+///
+/// Text is put in elements that start with `token`. As for TeX, formatting with
+/// no equivalent has its text kept, and is recorded as lost.
+fn markup_to_mathml(
+    path: &str,
+    node: &Node,
+    token: &str,
+    mathml: &mut String,
+    losses: &mut DecodeContext,
+) {
+    if node.is_text() {
+        let text = node.text().unwrap_or_default().trim();
+        if !text.is_empty() {
+            let name = token.split(' ').next().unwrap_or(token);
+            mathml.push_str(&format!("<mml:{token}>{}</mml:{name}>", escape(text)));
+        }
+        return;
+    }
+    if !node.is_element() {
+        return;
+    }
+
+    let tag = node.tag_name().name();
+    let node_path = extend_path(path, tag);
+    let (before, token, after) = match tag {
+        "italic" => ("", "mi", ""),
+        "bold" => ("", "mi mathvariant=\"bold\"", ""),
+        "roman" => ("", "mi mathvariant=\"normal\"", ""),
+        "sup" => (
+            "<mml:msup><mml:mrow/><mml:mrow>",
+            token,
+            "</mml:mrow></mml:msup>",
+        ),
+        "sub" => (
+            "<mml:msub><mml:mrow/><mml:mrow>",
+            token,
+            "</mml:mrow></mml:msub>",
+        ),
+        _ => {
+            record_node_lost(path, node, losses);
+            ("", token, "")
+        }
+    };
+    record_attrs_lost(&node_path, node, [], losses);
+    mathml.push_str(before);
+    for child in node.children() {
+        markup_to_mathml(&node_path, &child, token, mathml, losses);
+    }
+    mathml.push_str(after);
 }
 
 /// Convert the text, and formatting, of a formula to TeX
@@ -1086,31 +1296,32 @@ fn text_to_tex(path: &str, node: &Node, tex: &mut String, losses: &mut DecodeCon
     for child in node.children() {
         if child.is_text() {
             tex.push_str(&escape_tex(child.text().unwrap_or_default()));
-            continue;
+        } else if child.is_element() {
+            element_to_tex(path, &child, tex, losses);
         }
-        if !child.is_element() {
-            continue;
-        }
-
-        let tag = child.tag_name().name();
-        let child_path = extend_path(path, tag);
-        let (before, after) = match tag {
-            "label" | "graphic" | "inline-graphic" | "alternatives" => continue,
-            "italic" => ("", ""),
-            "bold" => ("\\mathbf{", "}"),
-            "roman" => ("\\mathrm{", "}"),
-            "sup" => ("^{", "}"),
-            "sub" => ("_{", "}"),
-            _ => {
-                record_node_lost(path, &child, losses);
-                ("", "")
-            }
-        };
-        record_attrs_lost(&child_path, &child, [], losses);
-        tex.push_str(before);
-        text_to_tex(&child_path, &child, tex, losses);
-        tex.push_str(after);
     }
+}
+
+/// Convert an element with formatted text in it to TeX
+fn element_to_tex(path: &str, node: &Node, tex: &mut String, losses: &mut DecodeContext) {
+    let tag = node.tag_name().name();
+    let node_path = extend_path(path, tag);
+    let (before, after) = match tag {
+        "label" | "graphic" | "inline-graphic" | "alternatives" => return,
+        "italic" => ("", ""),
+        "bold" => ("\\mathbf{", "}"),
+        "roman" => ("\\mathrm{", "}"),
+        "sup" => ("^{", "}"),
+        "sub" => ("_{", "}"),
+        _ => {
+            record_node_lost(path, node, losses);
+            ("", "")
+        }
+    };
+    record_attrs_lost(&node_path, node, [], losses);
+    tex.push_str(before);
+    text_to_tex(&node_path, node, tex, losses);
+    tex.push_str(after);
 }
 
 /// Escape the characters of text that have a special meaning in TeX

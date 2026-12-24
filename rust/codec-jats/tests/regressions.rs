@@ -1312,3 +1312,113 @@ fn invalid_mathml_is_not_emitted_as_xml() -> Result<()> {
     assert_eq!(labels(&info.losses), ["MathBlock.mathml"]);
     Ok(())
 }
+
+/// Decode a display formula, returning its code, language, MathML, and losses
+fn formula(content: &str) -> Result<(String, String, Option<String>, Vec<String>)> {
+    let (article, info) = article(&body(&format!("<disp-formula>{content}</disp-formula>")))?;
+    let (jats, ..) = encode(&Node::Article(article.clone()), None)?;
+    assert_eq!(
+        decode(&jats, None)?.0,
+        Node::Article(article.clone()),
+        "{jats}"
+    );
+    let Some(Block::MathBlock(math)) = article.content.first() else {
+        stencila_codec::eyre::bail!("expected a math block")
+    };
+    Ok((
+        math.code.to_string(),
+        math.math_language.clone().unwrap_or_default(),
+        math.options.mathml.clone(),
+        labels(&info.losses).into_iter().map(String::from).collect(),
+    ))
+}
+
+#[test]
+fn whitespace_in_tex_is_kept() -> Result<()> {
+    let (code, ..) = formula("<tex-math>\n  x% comment\n  +y\n</tex-math>")?;
+    assert_eq!(code, "x% comment\n  +y");
+    Ok(())
+}
+
+#[test]
+fn all_parts_of_formulas_are_kept_in_order() -> Result<()> {
+    const X: &str = "<mml:math><mml:mi>x</mml:mi></mml:math>";
+    const Y: &str = "<mml:math><mml:mi>y</mml:mi></mml:math>";
+
+    // Of TeX, with any delimiters, and formatted text
+    for (content, expected) in [
+        ("<tex-math>x</tex-math> + <tex-math>y</tex-math>", "x  + y"),
+        (
+            "<tex-math>$x$</tex-math>=<tex-math>$$y$$</tex-math>",
+            "x =y",
+        ),
+        (
+            "<tex-math>\\documentclass{minimal}\\begin{document}$$x$$\\end{document}</tex-math><tex-math>\\(y\\)</tex-math>",
+            "x y",
+        ),
+        ("<tex-math>x % note</tex-math>+y", "x % note\n+y"),
+        (
+            "where <tex-math>x_1</tex-math> holds",
+            "\\text{where }x_1 \\text{ holds}",
+        ),
+        ("<tex-math>x</tex-math><sup>2</sup>", "x ^{2}"),
+    ] {
+        let (code, language, mathml, losses) = formula(content)?;
+        assert_eq!(code, expected, "{content}");
+        assert_eq!(language, "tex");
+        assert_eq!(mathml, None);
+        assert!(losses.is_empty(), "{content}: {losses:?}");
+    }
+
+    // Of MathML and formatted text
+    let (code, language, _, losses) = formula(&format!(
+        "{X} + <italic>y</italic><sup>2</sup><bold>z</bold>"
+    ))?;
+    assert_eq!(language, "mathml");
+    let mut from = 0;
+    for expected in [
+        ">x</mml:mi>",
+        "<mml:mtext>+</mml:mtext>",
+        "<mml:mi>y</mml:mi>",
+        "<mml:msup><mml:mrow></mml:mrow><mml:mrow><mml:mtext>2</mml:mtext></mml:mrow></mml:msup>",
+        "<mml:mi mathvariant=\"bold\">z</mml:mi>",
+    ] {
+        let Some(index) = code[from..].find(expected) else {
+            stencila_codec::eyre::bail!("{expected} not found, in order, in {code}")
+        };
+        from += index;
+    }
+    assert!(losses.is_empty(), "{losses:?}");
+
+    // Of alternatives, both forms of which are combined
+    let (code, language, mathml, losses) = formula(&format!(
+        "<alternatives><tex-math>x</tex-math>{X}</alternatives>+<alternatives>{Y}<tex-math>y</tex-math></alternatives>"
+    ))?;
+    assert_eq!((code.as_str(), language.as_str()), ("x +y", "tex"));
+    assert!(mathml.is_some_and(|mathml| mathml.contains(">x<") && mathml.contains(">y<")));
+    assert!(losses.is_empty(), "{losses:?}");
+
+    // Math in a form that can not be combined with the others is reported
+    let (code, _, _, losses) = formula(&format!("<tex-math>x</tex-math>+{Y}"))?;
+    assert_eq!(code, "x +");
+    assert_eq!(losses, ["//article/body/disp-formula/math"]);
+    Ok(())
+}
+
+#[test]
+fn adjacent_tex_and_mathml_are_the_same_math() -> Result<()> {
+    const X: &str = "<mml:math><mml:mi>x</mml:mi></mml:math>";
+    for content in [
+        format!("<tex-math>x</tex-math>{X}"),
+        format!("{X}\n<tex-math>x</tex-math>"),
+        format!(
+            "<label>(1)</label><alternatives>{X}<graphic/><tex-math>x</tex-math></alternatives>"
+        ),
+    ] {
+        let (code, language, mathml, losses) = formula(&content)?;
+        assert_eq!((code.as_str(), language.as_str()), ("x", "tex"));
+        assert!(mathml.is_some_and(|mathml| mathml.contains(">x</mml:mi>")));
+        assert!(losses.is_empty(), "{content}: {losses:?}");
+    }
+    Ok(())
+}
