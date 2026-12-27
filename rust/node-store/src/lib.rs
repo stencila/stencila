@@ -1,5 +1,6 @@
 //! Interface between Stencila Schema and Automerge
 
+use std::io::{self, Read};
 use std::path::Path;
 use std::time::SystemTime;
 
@@ -7,8 +8,9 @@ use async_trait::async_trait;
 use automerge::ROOT;
 use eyre::{Context, Result, bail};
 use smol_str::SmolStr;
+use stencila_codec_utils::temp_file_for_atomic_write;
 use stencila_node_strip::StripNode;
-use tokio::fs::{read, write};
+use tokio::{fs::read, task::spawn_blocking};
 
 pub use automerge::{
     self, AutoCommit as WriteStore, ChangeHash as CommitHash, ObjId, ObjType, Prop,
@@ -59,11 +61,6 @@ pub trait ReadNode: StripNode + Sized {
     /// Read a Stencila Schema node from an Automerge file
     async fn read(path: &Path) -> Result<(WriteStore, Self)> {
         let store = load_store(path).await?;
-
-        // If the following call to `Self::load` fails it can be useful to use `inspect_store(&store)?`
-        // to inspect the shape of the data in the store
-        inspect_store(&store)?;
-
         let node = Self::load(&store)?;
 
         Ok((store, node))
@@ -183,7 +180,9 @@ pub trait ReadNode: StripNode + Sized {
 /// A trait for writing a Stencila node to an Automerge store
 #[async_trait]
 pub trait WriteNode {
-    /// Write a Stencila node to an Automerge store
+    /// Commit a node in memory and atomically replace the store file.
+    ///
+    /// If saving fails, the commit remains in memory and the previous file is intact.
     async fn write(
         &self,
         store: &mut WriteStore,
@@ -193,8 +192,7 @@ pub trait WriteNode {
         self.dump(store)?;
 
         let time = SystemTime::now()
-            .duration_since(SystemTime::UNIX_EPOCH)
-            .expect("Time went backwards?!")
+            .duration_since(SystemTime::UNIX_EPOCH)?
             .as_secs() as i64;
 
         // Create commit options: `CommitOptions` is not `Clone`,
@@ -212,7 +210,10 @@ pub trait WriteNode {
         });
 
         let bytes = store.save();
-        write(path, bytes).await?;
+        let destination = path.to_owned();
+        spawn_blocking(move || save_store(&destination, bytes.as_slice()))
+            .await?
+            .wrap_err_with(|| format!("Unable to save file `{}`", path.display()))?;
 
         Ok(change)
     }
@@ -220,7 +221,7 @@ pub trait WriteNode {
     /// Dump a Stencila node to an Automerge store
     ///
     /// Because Automerge stores must have a map at the root, this method calls
-    /// the `dump_map` method. As such it will fail if that method is not
+    /// the `sync_map` method. As such it will fail if that method is not
     /// implemented for the node type (e.g. `Number` and `Vec` nodes).
     fn dump(&self, store: &mut WriteStore) -> Result<()> {
         self.sync_map(store, &ROOT)
@@ -251,6 +252,32 @@ pub trait WriteNode {
     }
 }
 
+/// Stage the store beside its destination so the final rename is atomic.
+fn save_store(path: &Path, mut source: impl Read) -> Result<()> {
+    // Replace the target of a symlink, preserving the link itself.
+    let target;
+    let path = if path.is_symlink() {
+        target = path.canonicalize()?;
+        &target
+    } else {
+        path
+    };
+    if let Ok(metadata) = path.metadata() {
+        if !metadata.is_file() {
+            bail!("Expected a regular file at `{}`", path.display());
+        }
+        if metadata.permissions().readonly() {
+            bail!("File `{}` is read-only", path.display());
+        }
+    }
+
+    let mut file = temp_file_for_atomic_write(path)?;
+    io::copy(&mut source, &mut file)?;
+    file.as_file().sync_all()?;
+    file.persist(path).map_err(|error| error.error)?;
+    Ok(())
+}
+
 /// Load an Automerge store into memory
 pub async fn load_store(path: &Path) -> Result<WriteStore> {
     if !path.exists() {
@@ -271,4 +298,61 @@ pub fn inspect_store<S: ReadStore>(store: &S) -> Result<String> {
     Ok(serde_json::to_string_pretty(&automerge::AutoSerde::from(
         store,
     ))?)
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::HashMap;
+
+    use super::*;
+
+    #[tokio::test]
+    async fn replace_boxed_root() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("store");
+        let mut store = WriteStore::new();
+        let mut node = Box::new(HashMap::from([("key".to_string(), 1_i64)]));
+        node.write(&mut store, &path, "first").await?;
+        node.insert("key".to_string(), 2);
+        let change = node.write(&mut store, &path, "second").await?;
+
+        let (mut saved, loaded) = Box::<HashMap<String, i64>>::read(&path).await?;
+        assert_eq!(loaded, node);
+        assert_eq!(saved.get_heads(), [change]);
+        Ok(())
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn save_through_symlink() -> Result<()> {
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("store");
+        let link = dir.path().join("link");
+        std::fs::write(&path, b"first")?;
+        std::os::unix::fs::symlink("store", &link)?;
+        save_store(&link, b"second".as_slice())?;
+        assert!(link.is_symlink());
+        assert_eq!(std::fs::read(path)?, b"second");
+        Ok(())
+    }
+
+    #[test]
+    fn failed_save_preserves_previous_file() -> Result<()> {
+        struct FailedRead;
+        impl Read for FailedRead {
+            fn read(&mut self, _: &mut [u8]) -> io::Result<usize> {
+                Err(io::Error::other("simulated failure"))
+            }
+        }
+
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("store");
+        let original = WriteStore::new().save();
+        save_store(&path, original.as_slice())?;
+        let partial = b"incomplete".as_slice().chain(FailedRead);
+        assert!(save_store(&path, partial).is_err());
+        assert_eq!(std::fs::read(&path)?, original);
+        assert_eq!(dir.path().read_dir()?.count(), 1);
+        Ok(())
+    }
 }

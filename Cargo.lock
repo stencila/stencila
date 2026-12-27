@@ -11151,11 +11151,13 @@ dependencies = [
  "proptest",
  "serde_json",
  "smol_str",
+ "stencila-codec-utils",
  "stencila-codecs",
  "stencila-node-store-derive",
  "stencila-node-strip",
  "stencila-node-type",
  "stencila-schema",
+ "tempfile",
  "tokio",
 ]
 

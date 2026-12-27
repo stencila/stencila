@@ -7,6 +7,10 @@ where
     fn load_prop<S: ReadStore>(store: &S, obj_id: &ObjId, prop: Prop) -> Result<Self> {
         Ok(Box::new(T::load_prop(store, obj_id, prop)?))
     }
+
+    fn load_map<S: ReadStore>(store: &S, obj_id: &ObjId) -> Result<Self> {
+        Ok(Box::new(T::load_map(store, obj_id)?))
+    }
 }
 
 impl<T> WriteNode for Box<T>
