@@ -20,6 +20,10 @@ impl<T> WriteNode for Option<T>
 where
     T: WriteNode,
 {
+    fn list_key(&self) -> Option<ListKey> {
+        self.as_ref().and_then(WriteNode::list_key)
+    }
+
     fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
         match self {
             // There is a value so insert it into the store

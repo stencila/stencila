@@ -17,6 +17,10 @@ impl<T> WriteNode for Box<T>
 where
     T: WriteNode,
 {
+    fn list_key(&self) -> Option<ListKey> {
+        self.as_ref().list_key()
+    }
+
     fn sync_map(&self, store: &mut WriteStore, obj_id: &ObjId) -> Result<()> {
         self.as_ref().sync_map(store, obj_id)
     }

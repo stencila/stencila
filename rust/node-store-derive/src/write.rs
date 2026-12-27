@@ -36,7 +36,14 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
                 store.put::<_,_,&str>(obj_id, "type", stringify!(#struct_name))?;
             }
         } else if field_name == "uid" {
-            // Never put the uid into the Automerge map (because we use the ObjId on load)
+            // ReadNode stores the object ID in the uid. Fresh nodes have no store ID.
+            methods.extend(quote! {
+                fn list_key(&self) -> Option<stencila_node_store::ListKey> {
+                    stencila_node_store::ObjId::try_from(self.uid.as_slice())
+                        .ok()
+                        .map(stencila_node_store::ListKey::Object)
+                }
+            });
             continue;
         } else if field_name == "options" {
             // Sync options into the Automerge map (i.e. "flatten" them)
@@ -153,6 +160,25 @@ pub fn derive_enum(input: &DeriveInput, data: &DataEnum) -> TokenStream {
     let enum_name = &input.ident;
 
     let mut methods = TokenStream::new();
+
+    let keys = data.variants.iter().map(|variant| {
+        let name = &variant.ident;
+        match variant.fields {
+            Fields::Unit => quote! {
+                Self::#name => Some(stencila_node_store::ListKey::String(stringify!(#name).into())),
+            },
+            _ => quote! {
+                Self::#name(value) => value.list_key(),
+            },
+        }
+    });
+    methods.extend(quote! {
+        fn list_key(&self) -> Option<stencila_node_store::ListKey> {
+            match self {
+                #(#keys)*
+            }
+        }
+    });
 
     // Derive `sync_map` method
     let mut cases = TokenStream::new();

@@ -1,5 +1,5 @@
 use stencila_node_store::{
-    ReadNode, WriteNode, WriteStore,
+    ListKey, ReadNode, WriteNode, WriteStore,
     automerge::{ObjId, Prop, ScalarValue, transaction::Transactable},
 };
 
@@ -16,6 +16,10 @@ impl ReadNode for Null {
 }
 
 impl WriteNode for Null {
+    fn list_key(&self) -> Option<ListKey> {
+        Some(ListKey::Null)
+    }
+
     fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
         match prop {
             Prop::Map(key) => store.put(obj_id, key, ScalarValue::Null)?,

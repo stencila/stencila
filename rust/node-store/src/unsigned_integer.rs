@@ -11,6 +11,10 @@ impl ReadNode for u64 {
 }
 
 impl WriteNode for u64 {
+    fn list_key(&self) -> Option<ListKey> {
+        Some(ListKey::UnsignedInteger(*self))
+    }
+
     fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
         match prop {
             Prop::Map(key) => store.put(obj_id, key, *self)?,

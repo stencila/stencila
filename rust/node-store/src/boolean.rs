@@ -11,6 +11,10 @@ impl ReadNode for bool {
 }
 
 impl WriteNode for bool {
+    fn list_key(&self) -> Option<ListKey> {
+        Some(ListKey::Boolean(*self))
+    }
+
     fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
         match prop {
             Prop::Map(key) => store.put(obj_id, key, *self)?,

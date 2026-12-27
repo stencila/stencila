@@ -11,6 +11,10 @@ impl ReadNode for f64 {
 }
 
 impl WriteNode for f64 {
+    fn list_key(&self) -> Option<ListKey> {
+        Some(ListKey::Number(self.to_bits()))
+    }
+
     fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
         match prop {
             Prop::Map(key) => store.put(obj_id, key, *self)?,

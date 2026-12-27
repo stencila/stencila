@@ -5,4 +5,4 @@ pub(crate) use automerge::{
 
 pub(crate) use eyre::Result;
 
-pub(crate) use crate::{ReadNode, WriteNode};
+pub(crate) use crate::{ListKey, ReadNode, WriteNode};

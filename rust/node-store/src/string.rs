@@ -13,6 +13,10 @@ impl ReadNode for String {
 }
 
 impl WriteNode for String {
+    fn list_key(&self) -> Option<ListKey> {
+        Some(ListKey::String(self.as_str().into()))
+    }
+
     fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
         match prop {
             Prop::Map(key) => store.put(obj_id, key, self)?,

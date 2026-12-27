@@ -193,6 +193,88 @@ fn vec() -> Result<()> {
     Ok(())
 }
 
+#[test]
+fn resize_scalar_list() -> Result<()> {
+    type Root = HashMap<String, Vec<i64>>;
+    let mut store = WriteStore::new();
+    for values in [
+        vec![1, 2],
+        vec![1, 2, 3, 4],
+        vec![1],
+        vec![],
+        vec![2, 3],
+        vec![1, 2, 2, 3, 4],
+        vec![5, 6],
+    ] {
+        let root = Root::from([("values".into(), values)]);
+        root.dump(&mut store)?;
+        assert_eq!(Root::load(&store)?, root);
+    }
+    Ok(())
+}
+
+#[test]
+fn merge_scalar_deletion_and_edit() -> Result<()> {
+    type Root = HashMap<String, Vec<i64>>;
+    let root = |values| Root::from([("values".into(), values)]);
+    let mut store = WriteStore::new();
+    root(vec![1, 2]).dump(&mut store)?;
+    let mut fork = store.fork();
+    root(vec![2]).dump(&mut store)?;
+    root(vec![1, 20]).dump(&mut fork)?;
+    store.merge(&mut fork)?;
+    assert_eq!(Root::load(&store)?, root(vec![20]));
+    Ok(())
+}
+
+#[test]
+fn merge_list_changes_and_nested_edit() -> Result<()> {
+    let text = |value: &str| Inline::Text(Text::from(value));
+    for insert in [false, true] {
+        let mut store = WriteStore::new();
+        Paragraph::new(vec![text("one"), text("two")]).dump(&mut store)?;
+        let mut fork = store.fork();
+        let mut structural = Paragraph::load(&store)?;
+        let mut edited = Paragraph::load(&fork)?;
+
+        if insert {
+            structural.content.insert(0, text("zero"));
+        } else {
+            structural.content.remove(0);
+        }
+        let Inline::Text(second) = &mut edited.content[1] else {
+            eyre::bail!("Expected a text node")
+        };
+        second.value = Cord::from("two!");
+        structural.dump(&mut store)?;
+        edited.dump(&mut fork)?;
+        store.merge(&mut fork)?;
+
+        let expected = if insert {
+            vec![text("zero"), text("one"), text("two!")]
+        } else {
+            vec![text("two!")]
+        };
+        assert_eq!(Paragraph::load(&store)?.content, expected);
+    }
+    Ok(())
+}
+
+#[test]
+fn update_unicode_text() -> Result<()> {
+    use stencila_node_store::automerge::TextEncoding;
+
+    for encoding in [TextEncoding::UnicodeCodePoint, TextEncoding::Utf16CodeUnit] {
+        let mut store = WriteStore::new_with_encoding(encoding);
+        for value in ["a", "é", "é🦀", "é🦀漢字", "é🦀字", "e\u{301}🦀字", ""] {
+            let text = Text::from(value);
+            text.dump(&mut store)?;
+            assert_eq!(Text::load(&store)?.value.as_str(), value);
+        }
+    }
+    Ok(())
+}
+
 /// Test loading & dumping of `HashMap`s
 #[test]
 fn hash_map() -> Result<()> {

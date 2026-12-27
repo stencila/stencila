@@ -31,6 +31,7 @@ mod option;
 mod string;
 mod unsigned_integer;
 mod vec;
+pub use vec::ListKey;
 
 mod utilities;
 pub use utilities::*;
@@ -180,6 +181,13 @@ pub trait ReadNode: StripNode + Sized {
 /// A trait for writing a Stencila node to an Automerge store
 #[async_trait]
 pub trait WriteNode {
+    /// Identify an item when reconciling a list. Loaded nodes use their
+    /// Automerge object ID, while scalars can only be matched by value.
+    /// Items without a key are updated by position between matched items.
+    fn list_key(&self) -> Option<ListKey> {
+        None
+    }
+
     /// Commit a node in memory and atomically replace the store file.
     ///
     /// If saving fails, the commit remains in memory and the previous file is intact.

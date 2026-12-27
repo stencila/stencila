@@ -11150,6 +11150,7 @@ dependencies = [
  "pretty_assertions",
  "proptest",
  "serde_json",
+ "similar 3.1.0",
  "smol_str",
  "stencila-codec-utils",
  "stencila-codecs",

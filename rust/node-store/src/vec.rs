@@ -1,7 +1,39 @@
-use automerge::iter::ListRangeItem;
+use automerge::{ScalarValueRef, ValueRef, iter::ListRangeItem};
 use eyre::Result;
+use similar::{Algorithm, capture_diff_slices};
+use smol_str::SmolStr;
 
 use crate::prelude::*;
+
+/// The common identity of a stored list item and its in-memory counterpart.
+#[derive(Debug, PartialEq, Eq, Hash)]
+pub enum ListKey {
+    Object(ObjId),
+    Null,
+    Boolean(bool),
+    Integer(i64),
+    UnsignedInteger(u64),
+    /// The bit representation of a floating-point value.
+    Number(u64),
+    String(SmolStr),
+}
+
+impl ListKey {
+    fn from_item(item: ListRangeItem<'_>) -> Option<Self> {
+        Some(match item.value {
+            ValueRef::Object(_) => Self::Object(item.id()),
+            ValueRef::Scalar(value) => match value {
+                ScalarValueRef::Null => Self::Null,
+                ScalarValueRef::Boolean(value) => Self::Boolean(value),
+                ScalarValueRef::Int(value) => Self::Integer(value),
+                ScalarValueRef::Uint(value) => Self::UnsignedInteger(value),
+                ScalarValueRef::F64(value) => Self::Number(value.to_bits()),
+                ScalarValueRef::Str(value) => Self::String(value.as_ref().into()),
+                _ => return None,
+            },
+        })
+    }
+}
 
 impl<T> ReadNode for Vec<T>
 where
@@ -47,16 +79,26 @@ where
         let existing = store.get(obj_id, prop.clone())?;
 
         if let Some((Value::Object(ObjType::List), prop_obj_id)) = existing {
-            // Existing object is a map so dump to it
-            // TODO: correlate nodes with existing ones: create two arrays with unique id
-            // (but shared on both sides) then do a patience diff to compare
-            for (index, node) in self.iter().enumerate() {
-                node.put_prop(store, &prop_obj_id, index.into())?;
-            }
-
-            // Delete any extra items in the store
-            for index in self.len()..store.length(prop_obj_id.clone()) {
-                store.delete(prop_obj_id.clone(), Prop::Seq(index))?;
+            let old = store
+                .list_range(&prop_obj_id, ..)
+                .map(ListKey::from_item)
+                .collect::<Vec<_>>();
+            let new = self.iter().map(WriteNode::list_key).collect::<Vec<_>>();
+            for op in capture_diff_slices(Algorithm::Patience, &old, &new) {
+                // Earlier edits have already shifted this range to its new index.
+                let (_, before, after) = op.as_tag_tuple();
+                for (offset, node) in self[after.clone()].iter().enumerate() {
+                    let prop = Prop::Seq(after.start + offset);
+                    if offset < before.len() {
+                        // Matching IDs may still have changes inside the object.
+                        node.put_prop(store, &prop_obj_id, prop)?;
+                    } else {
+                        node.insert_prop(store, &prop_obj_id, prop)?;
+                    }
+                }
+                for index in (after.end..after.start + before.len()).rev() {
+                    store.delete(&prop_obj_id, index)?;
+                }
             }
         } else {
             if existing.is_some() {
