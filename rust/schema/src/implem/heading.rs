@@ -18,10 +18,18 @@ impl JatsCodec for Heading {
 
 impl Heading {
     pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
-        use stencila_codec_html_trait::encode::{attr, elem};
+        use stencila_codec_html_trait::encode::{elem, json_attr};
+
+        let level = self.level.clamp(1, 6);
+        if level != self.level {
+            context.losses.add("Heading.level");
+        }
+        context
+            .losses
+            .merge(lost_options!(self, label_type, label, authors, provenance));
         elem(
-            &["h", &self.level.clamp(1, 6).to_string()].concat(),
-            &[attr("id", &self.id.to_html_attr(context))],
+            &format!("h{level}"),
+            &[json_attr("id", &self.id.to_html_attr(context))],
             &[self.content.to_html(context)],
         )
     }

@@ -26,6 +26,7 @@ jats:
   derive: false
 html:
   elem: td
+  special: true
 proptest: {}
 required:
   - content

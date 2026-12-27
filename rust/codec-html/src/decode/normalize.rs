@@ -32,6 +32,11 @@ pub(super) fn tags(mut html: &str) -> String {
             output.push_str(tail);
             break;
         };
+        // Declarations and processing instructions are not HTML elements.
+        if tag.starts_with(['!', '?']) {
+            html = &tag[end + 1..];
+            continue;
+        }
         let name_end = tag[..end]
             .find(|c: char| c.is_ascii_whitespace() || c == '/')
             .unwrap_or(end);
@@ -39,7 +44,6 @@ pub(super) fn tags(mut html: &str) -> String {
         if name.bytes().any(|byte| byte.is_ascii_uppercase()) {
             name.to_mut().make_ascii_lowercase();
         }
-        let self_closing = tag[..end].ends_with('/');
         while let Some(last) = open.last() {
             if closing && *last == name {
                 open.pop();
@@ -55,11 +59,8 @@ pub(super) fn tags(mut html: &str) -> String {
         }
         output.push_str(if closing { "</" } else { "<" });
         output.push_str(&name);
-        if closing {
-            output.push('>');
-        } else {
-            output.push_str(&tag[name_end..=end]);
-        }
+        let self_closing = !closing && attributes(&tag[name_end..end], &mut output);
+        output.push('>');
         html = &tag[end + 1..];
 
         if !closing && !self_closing && matches!(name.as_ref(), "script" | "style") {
@@ -83,6 +84,61 @@ pub(super) fn tags(mut html: &str) -> String {
     output
 }
 
+/// tl can consume the next attribute after a boolean attribute and
+/// treats a slash in an unquoted URL as the end of the tag. Give all
+/// attributes a quoted value, preserving case and entities in values.
+fn attributes(mut rest: &str, output: &mut String) -> bool {
+    loop {
+        rest = rest.trim_ascii_start();
+        if rest.is_empty() {
+            return false;
+        }
+        if rest == "/" {
+            // Without the space, tl includes the slash in the tag name.
+            output.push_str(" /");
+            return true;
+        }
+
+        let end = rest
+            .find(|c: char| c.is_ascii_whitespace() || matches!(c, '=' | '/'))
+            .unwrap_or(rest.len());
+        if end == 0 {
+            // Skip a stray '=' or '/' in a malformed tag.
+            rest = &rest[1..];
+            continue;
+        }
+        output.push(' ');
+        let start = output.len();
+        output.push_str(&rest[..end]);
+        output[start..].make_ascii_lowercase();
+        rest = rest[end..].trim_ascii_start();
+        let Some(after) = rest.strip_prefix('=') else {
+            output.push_str("=\"\"");
+            continue;
+        };
+        output.push('=');
+        rest = after.trim_ascii_start();
+        if let Some(quote @ ('"' | '\'')) = rest.chars().next() {
+            let Some(end) = rest[1..].find(quote) else {
+                output.push_str(rest);
+                return false;
+            };
+            let (quoted, tail) = rest.split_at(end + 2);
+            output.push_str(quoted);
+            rest = tail;
+        } else {
+            let end = rest
+                .find(|c: char| c.is_ascii_whitespace())
+                .unwrap_or(rest.len());
+            let (value, tail) = rest.split_at(end);
+            output.push('"');
+            output.push_str(value);
+            output.push('"');
+            rest = tail;
+        }
+    }
+}
+
 const TRACKED: &[&str] = &[
     "head", "template", "noscript", "title", "p", "ol", "ul", "li", "table", "thead", "tbody",
     "tfoot", "tr", "th", "td",
@@ -92,7 +148,7 @@ const HEAD_CONTENT: &[&str] = &[
     "base", "link", "meta", "noscript", "script", "style", "template", "title",
 ];
 
-const PARAGRAPH_BOUNDARIES: &[&str] = &[
+pub(super) const PARAGRAPH_BOUNDARIES: &[&str] = &[
     "address",
     "article",
     "aside",

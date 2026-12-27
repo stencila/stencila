@@ -33,15 +33,29 @@ pub fn decode(html: &str, _options: Option<DecodeOptions>) -> Result<(Node, Deco
         .as_ref()
         .map_or(dom.children(), |children| children.top().as_slice());
     let body = find_tag(parser, roots, "body");
-    let content = if let Some(body) = body {
+    if let Some(body) = body {
         decoder.attributes(body, &["id", "lang"]);
-        decoder.blocks(body.children().top().as_slice())
+    }
+    let body_children = body.map(HTMLTag::children);
+    let nodes = body_children
+        .as_ref()
+        .map_or(roots, |children| children.top().as_slice());
+
+    // The HTML encoder wraps the document in an article element. Only
+    // promote its ID when doing so cannot hide another target or sibling.
+    let mut id = body.and_then(|tag| attr(tag, "id"));
+    let content = if id.is_none()
+        && let Some(wrapper) = sole_article(parser, nodes)
+    {
+        id = attr(wrapper, "id");
+        decoder.attributes(wrapper, &["id"]);
+        decoder.blocks(wrapper.children().top().as_slice())
     } else {
-        decoder.blocks(roots)
+        decoder.blocks(nodes)
     };
 
     let mut article = Article::new(content);
-    article.id = body.and_then(|tag| attr(tag, "id"));
+    article.id = id;
     let title = match find_tag(parser, roots, "head") {
         Some(head) => find_tag(parser, head.children().top().as_slice(), "title"),
         None => find_tag(parser, roots, "title"),
@@ -66,6 +80,21 @@ pub fn decode(html: &str, _options: Option<DecodeOptions>) -> Result<(Node, Deco
     ))
 }
 
+fn sole_article<'a>(parser: &'a Parser<'a>, nodes: &[NodeHandle]) -> Option<&'a HTMLTag<'a>> {
+    let mut visible = nodes
+        .iter()
+        .filter_map(|handle| handle.get(parser))
+        .filter(|node| {
+            node.as_raw()
+                .is_some_and(|text| !text.as_utf8_str().trim_ascii().is_empty())
+                || node
+                    .as_tag()
+                    .is_some_and(|tag| !ignore(&tag.name().as_utf8_str()))
+        });
+    let first = visible.next()?.as_tag()?;
+    (first.name().as_utf8_str() == "article" && visible.next().is_none()).then_some(first)
+}
+
 fn find_tag<'a>(
     parser: &'a Parser<'a>,
     nodes: &[NodeHandle],
@@ -77,12 +106,11 @@ fn find_tag<'a>(
         .find(|tag| tag.name().as_utf8_str().eq_ignore_ascii_case(name))
 }
 
-fn attr(tag: &HTMLTag, name: &str) -> Option<String> {
+fn attr(tag: &HTMLTag, name: &'static str) -> Option<String> {
     tag.attributes()
-        .iter()
-        .find(|(key, _)| key.eq_ignore_ascii_case(name))
-        .and_then(|(_, value)| value)
-        .map(|value| decode_html_entities(&value).into_owned())
+        .get(name)
+        .flatten()
+        .map(|value| decode_html_entities(&value.as_utf8_str()).into_owned())
 }
 
 fn ignore(name: &str) -> bool {
@@ -100,12 +128,9 @@ struct Decoder<'a> {
 impl Decoder<'_> {
     fn attributes(&mut self, tag: &HTMLTag, supported: &[&str]) {
         for (key, _) in tag.attributes().iter() {
-            if !supported.iter().any(|name| key.eq_ignore_ascii_case(name)) {
-                self.losses.add(format!(
-                    "{}@{}",
-                    tag.name().as_utf8_str(),
-                    key.to_ascii_lowercase()
-                ));
+            if !supported.contains(&key.as_ref()) {
+                self.losses
+                    .add(format!("{}@{}", tag.name().as_utf8_str(), key));
             }
         }
     }
@@ -153,9 +178,15 @@ impl Decoder<'_> {
 
     /// Group contiguous phrasing content into an implicit paragraph.
     fn blocks(&mut self, nodes: &[NodeHandle]) -> Vec<Block> {
-        let parser = self.parser;
         let mut blocks = Vec::new();
         let mut run = Inlines::default();
+        self.collect_blocks(nodes, &mut blocks, &mut run);
+        run.finish(&mut blocks);
+        blocks
+    }
+
+    fn collect_blocks(&mut self, nodes: &[NodeHandle], blocks: &mut Vec<Block>, run: &mut Inlines) {
+        let parser = self.parser;
         for child in nodes.iter().filter_map(|handle| handle.get(parser)) {
             if let Some(text) = child.as_raw() {
                 run.text(&text.as_utf8_str());
@@ -169,9 +200,17 @@ impl Decoder<'_> {
             if run.element(self, tag, &name) {
                 continue;
             }
-            run.finish(&mut blocks);
+            if !normalize::PARAGRAPH_BOUNDARIES.contains(&name.as_ref()) {
+                // Transparent wrappers may contain both text and blocks. Reuse
+                // the surrounding run until we actually encounter a block.
+                self.losses.add(&name);
+                self.collect_blocks(tag.children().top().as_slice(), blocks, run);
+                continue;
+            }
+            run.finish(blocks);
             let block = match name.as_ref() {
                 "div" | "section" => self.div(tag),
+                "article" if attr(tag, "id").is_some() => self.div(tag),
                 "ol" | "ul" => self.list(tag, &name),
                 "table" => self.table(tag),
                 "figure" => self.figure(tag),
@@ -235,8 +274,6 @@ impl Decoder<'_> {
             };
             blocks.push(block);
         }
-        run.finish(&mut blocks);
-        blocks
     }
 
     fn figure(&mut self, tag: &HTMLTag) -> Block {
@@ -250,7 +287,11 @@ impl Decoder<'_> {
             if let Some(caption) = handle.get(self.parser).and_then(tl::Node::as_tag)
                 && caption.name().as_utf8_str() == "figcaption"
             {
-                self.attributes(caption, &[]);
+                if attr(caption, "slot").as_deref() == Some("caption") {
+                    self.attributes(caption, &["slot"]);
+                } else {
+                    self.attributes(caption, &[]);
+                }
                 figure
                     .caption
                     .get_or_insert_default()
@@ -264,10 +305,15 @@ impl Decoder<'_> {
     }
 
     fn list(&mut self, tag: &HTMLTag, name: &str) -> Block {
-        self.attributes(tag, &["id"]);
         let order = if name == "ol" {
-            ListOrder::Ascending
+            self.attributes(tag, &["id", "reversed"]);
+            if tag.attributes().contains("reversed") {
+                ListOrder::Descending
+            } else {
+                ListOrder::Ascending
+            }
         } else {
+            self.attributes(tag, &["id"]);
             ListOrder::Unordered
         };
         let parser = self.parser;

@@ -1,6 +1,19 @@
 use crate::{Cord, Text, prelude::*};
 
 impl Text {
+    pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
+        use stencila_codec_html_trait::encode::elem;
+
+        // A hard break is a newline in Text. Leave newlines in code alone.
+        let (name, attrs, mut children) = self.to_html_parts(context);
+        for text in &mut children {
+            if text.contains('\n') {
+                *text = text.replace('\n', "<br/>");
+            }
+        }
+        elem(name, &attrs, &children)
+    }
+
     pub fn to_value_string(&self) -> String {
         self.value.to_string()
     }

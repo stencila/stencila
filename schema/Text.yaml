@@ -28,6 +28,7 @@ dom:
   derive: false
 html:
   elem: span
+  special: true
 jats:
   derive: false
 latex:

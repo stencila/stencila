@@ -8,17 +8,24 @@ impl Section {
     pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
         use stencila_codec_html_trait::encode::{attr, elem};
 
-        let (tag, attrs) = match &self.section_type {
-            Some(SectionType::Main) => ("main", vec![]),
-            Some(SectionType::Header) => ("header", vec![]),
-            Some(SectionType::Footer) => ("footer", vec![]),
-            Some(typ) => ("section", vec![attr("id", &typ.to_string().to_lowercase())]),
-            None => ("section", vec![]),
+        context
+            .losses
+            .merge(lost_options!(self, authors, provenance));
+        let mut id = self.id.as_deref().map(|id| attr("id", id));
+        let tag = match &self.section_type {
+            Some(SectionType::Main) => "main",
+            Some(SectionType::Header) => "header",
+            Some(SectionType::Footer) => "footer",
+            Some(typ) => {
+                if self.id.is_some() {
+                    context.losses.add("Section.sectionType");
+                }
+                id.get_or_insert_with(|| attr("id", &typ.to_string().to_lowercase()));
+                "section"
+            }
+            None => "section",
         };
-
-        let children = self.content.to_html(context);
-
-        elem(tag, &attrs, &[children])
+        elem(tag, id.as_slice(), &[self.content.to_html(context)])
     }
 }
 

@@ -73,3 +73,192 @@ async fn standalone_does_not_assign_a_language_or_emit_an_empty_title() -> Resul
     assert!(html.contains("<title>Untitled</title>"), "{html}");
     Ok(())
 }
+
+async fn check_round_trip(source: &str, check: impl Fn(&str)) -> Result<()> {
+    use stencila_codec_html::decode;
+    let (original, imported) = decode(source, None)?;
+    assert!(
+        imported.losses.is_empty(),
+        "{source}: {:?}",
+        imported.losses.iter().collect::<Vec<_>>()
+    );
+    for compact in [true, false] {
+        let (html, info) = HtmlCodec
+            .to_string(
+                &original,
+                Some(EncodeOptions {
+                    compact: Some(compact),
+                    ..Default::default()
+                }),
+            )
+            .await?;
+        check(&html);
+        assert!(info.losses.is_empty());
+        let (round_trip, decoded) = decode(&html, None)?;
+        assert_eq!(original, round_trip, "{html}");
+        assert!(
+            decoded.losses.is_empty(),
+            "{html}: {:?}",
+            decoded.losses.iter().collect::<Vec<_>>()
+        );
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn table_cells_captions_and_row_groups_survive_export() -> Result<()> {
+    let source = r#"<table id="values">
+        <caption>Values</caption>
+        <thead><tr><th colspan="2">Header</th></tr></thead>
+        <tbody><tr id="pair"><td>A</td><td>B</td></tr></tbody>
+        <tfoot><tr><td>End</td></tr></tfoot>
+    </table>"#;
+    check_round_trip(source, |html| {
+        assert!(
+            html.contains("<caption>") && html.contains("<thead>") && html.contains("<tfoot>"),
+            "{html}"
+        );
+        assert!(
+            html.contains("<th colspan='2'>") && html.contains("<td>"),
+            "{html}"
+        );
+    })
+    .await
+}
+
+#[tokio::test]
+async fn figure_caption_and_image_id_survive_export() -> Result<()> {
+    let source = r#"<figure id="fig">
+        <img id="plot" src="data.png" alt="A &amp; B">
+        <figcaption>Plot <em>one</em>.</figcaption>
+    </figure>"#;
+    check_round_trip(source, |html| {
+        assert!(
+            html.contains("<figcaption") && html.contains("id='plot'"),
+            "{html}"
+        );
+    })
+    .await
+}
+
+#[tokio::test]
+async fn text_and_attribute_entities_are_escaped_once() -> Result<()> {
+    let source = r#"<p>A &amp; B <a href="?x=1&amp;y=2" title="&quot;quoted&quot;">a &lt; b</a>
+        <img src="a.png" alt="" title="'quote'"></p>"#;
+    check_round_trip(source, |html| {
+        assert!(html.contains("alt=''"), "{html}");
+        assert!(!html.contains("&amp;amp;"), "{html}");
+    })
+    .await
+}
+
+#[tokio::test]
+async fn line_breaks_survive_without_changing_code() -> Result<()> {
+    check_round_trip(
+        "<p>Line one<br>Line two<br><br>End</p><pre>Line one\nLine two</pre>",
+        |html| {
+            assert_eq!(html.matches("<br").count(), 3, "{html}");
+            assert!(html.contains("<pre>Line one\nLine two</pre>"), "{html}");
+        },
+    )
+    .await
+}
+
+#[tokio::test]
+async fn inline_css_and_classes_survive_together() -> Result<()> {
+    let source = r#"<div class="box" style="color: red">
+        <p><span class="lead featured" style="font-family: 'A &amp; B'">Text</span></p>
+    </div>"#;
+    check_round_trip(source, |html| {
+        assert!(
+            html.contains("class='box'") && html.contains("style='color: red'"),
+            "{html}"
+        );
+        assert!(
+            html.contains("class='lead featured'") && html.contains("style='font-family:"),
+            "{html}"
+        );
+    })
+    .await
+}
+
+#[tokio::test]
+async fn internal_targets_survive_on_containers_and_formatted_text() -> Result<()> {
+    let source = r##"<section id="intro">
+        <p><a href="#points">Points</a></p>
+        <ol id="points"><li id="first">The <b id="goal">goal</b></li></ol>
+    </section>"##;
+    check_round_trip(source, |html| {
+        for id in ["intro", "points", "first", "goal"] {
+            assert!(html.contains(&format!("id='{id}'")), "{html}");
+        }
+    })
+    .await
+}
+
+#[tokio::test]
+async fn reports_loss_when_heading_level_is_outside_html_range() -> Result<()> {
+    use stencila_codec::stencila_schema::shortcuts::h;
+    let article = art([h(9, [t("Deep heading")])]);
+    let (html, info) = HtmlCodec.to_string(&article, None).await?;
+    assert!(html.contains("<h6>"), "{html}");
+    assert_eq!(
+        info.losses.iter().collect::<Vec<_>>(),
+        [("Heading.level", 1)]
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn list_direction_and_void_elements_use_html_markup() -> Result<()> {
+    check_round_trip(
+        r##"<ol reversed><li>Two</li><li>One</li></ol><hr><p><img src="a.png"></p>"##,
+        |html| {
+            assert!(html.contains("<ol reversed"), "{html}");
+            assert!(
+                !html.contains("</img>") && !html.contains("</hr>"),
+                "{html}"
+            );
+        },
+    )
+    .await
+}
+
+#[tokio::test]
+async fn body_id_remains_an_internal_link_target() -> Result<()> {
+    check_round_trip(
+        r##"<body id="start"><p><a href="#start">Back</a></p></body>"##,
+        |html| {
+            assert!(
+                html.contains("id='start'") && html.contains("href='#start'"),
+                "{html}"
+            );
+        },
+    )
+    .await
+}
+
+#[tokio::test]
+async fn reports_flattened_image_formatting_and_omitted_metadata() -> Result<()> {
+    use stencila_codec::stencila_schema::{ImageObject, Inline, shortcuts::em};
+
+    let mut image = ImageObject {
+        content_url: "plot.png".into(),
+        caption: Some(vec![em([t("Results")])]),
+        media_type: Some("image/png".into()),
+        ..Default::default()
+    };
+    image.options.description = Some("Study results".into());
+    let node = art([p([Inline::ImageObject(image)])]);
+    let (html, info) = HtmlCodec.to_string(&node, None).await?;
+    assert!(html.contains("alt='Results'"), "{html}");
+    assert_eq!(
+        info.losses.iter().collect::<Vec<_>>(),
+        [
+            ("ImageObject.caption", 1),
+            ("ImageObject.description", 1),
+            ("ImageObject.mediaType", 1)
+        ]
+    );
+    Ok(())
+}

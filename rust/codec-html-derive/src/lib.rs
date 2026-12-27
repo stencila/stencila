@@ -70,23 +70,15 @@ pub fn derive(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
 fn derive_struct(type_attr: TypeAttr) -> TokenStream {
     let struct_name = type_attr.ident;
 
-    if type_attr.special {
-        return quote! {
-            impl stencila_codec_html_trait::HtmlCodec for #struct_name {
-                fn to_html(&self, context: &mut HtmlEncodeContext) -> String {
-                    self.to_html_special(context)
-                }
-
-                fn to_html_parts(&self, _context: &mut HtmlEncodeContext) -> (&str, Vec<String>, Vec<String>) {
-                    ("", Vec::new(), Vec::new())
-                }
-
-                fn to_html_attr(&self, _context: &mut HtmlEncodeContext) -> String {
-                    String::new()
-                }
+    // A custom renderer can reuse the derived attributes and children.
+    // The node still needs its JSON representation when nested in an attribute.
+    let special = type_attr.special.then(|| {
+        quote! {
+            fn to_html(&self, context: &mut HtmlEncodeContext) -> String {
+                self.to_html_special(context)
             }
-        };
-    }
+        }
+    });
 
     let elem = type_attr
         .elem
@@ -149,7 +141,7 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             };
 
             quote! {
-                attrs.push(attr(stringify!(#attr_name), &self.#field_name.to_html_attr(context)));
+                attrs.push(json_attr(#attr_name, &self.#field_name.to_html_attr(context)));
             }
         };
         fields.extend(field_tokens)
@@ -157,8 +149,10 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
 
     quote! {
         impl stencila_codec_html_trait::HtmlCodec for #struct_name {
+            #special
+
             fn to_html_parts(&self, context: &mut HtmlEncodeContext) -> (&str, Vec<String>, Vec<String>) {
-                use stencila_codec_html_trait::encode::{attr, elem};
+                use stencila_codec_html_trait::encode::{attr, elem, json_attr};
 
                 let mut attrs = vec![#attrs];
                 let mut children = Vec::new();

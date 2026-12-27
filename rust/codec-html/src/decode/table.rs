@@ -41,10 +41,17 @@ impl Decoder<'_> {
                     self.rows(child, role, table);
                 }
                 "tr" => {
-                    self.attributes(child, &["id"]);
+                    self.attributes(child, &["id", "data-row-type"]);
+                    let declared = attr(child, "data-row-type").and_then(|value| {
+                        let role = value.parse::<TableRowType>().ok();
+                        if role.is_none() || (row_type.is_some() && role != row_type) {
+                            self.losses.add("tr@data-row-type");
+                        }
+                        role
+                    });
                     table.rows.push(TableRow {
                         id: attr(child, "id"),
-                        row_type,
+                        row_type: row_type.or(declared),
                         cells: self.cells(child),
                         ..Default::default()
                     });
@@ -79,7 +86,7 @@ impl Decoder<'_> {
                 content: self.blocks(tag.children().top().as_slice()),
                 ..Default::default()
             };
-            let mut span = |key: &str| {
+            let mut span = |key: &'static str| {
                 let raw = attr(tag, key)?;
                 let value = raw.trim().parse::<i64>().ok().filter(|n| *n > 0);
                 if value.is_none() {

@@ -17,7 +17,7 @@ use super::vertical_alignment::VerticalAlignment;
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 #[derive(derive_more::Display)]
 #[display("TableCell")]
-#[html(elem = "td")]
+#[html(elem = "td", special)]
 pub struct TableCell {
     /// The type of this item.
     #[cfg_attr(feature = "proptest", proptest(value = "Default::default()"))]

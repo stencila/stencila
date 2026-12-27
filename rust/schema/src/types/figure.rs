@@ -99,6 +99,7 @@ pub struct Figure {
     #[cfg_attr(feature = "proptest-low", proptest(strategy = r#"option::of(vec_paragraphs(2))"#))]
     #[cfg_attr(feature = "proptest-high", proptest(strategy = r#"option::of(vec_paragraphs(2))"#))]
     #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"option::of(vec_blocks_non_recursive(3))"#))]
+    #[html(slot = "figcaption")]
     pub caption: Option<Vec<Block>>,
 
     /// The content of the figure.

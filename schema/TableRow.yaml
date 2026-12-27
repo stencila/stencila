@@ -38,6 +38,8 @@ properties:
       formats: [md, smd, myst, ipynb, qmd, tiptap]
     dom:
       elem: tr
+    html:
+      content: true
     proptest:
       min:
         description: Generate a single, arbitrary, table cell.

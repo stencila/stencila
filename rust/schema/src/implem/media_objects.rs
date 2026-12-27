@@ -3,17 +3,30 @@ use stencila_codec_info::{lost_options, lost_options_of};
 use crate::{AudioObject, ImageObject, Inline, MediaObject, VideoObject, prelude::*};
 
 macro_rules! html_attrs {
-    ($object:expr) => {{
+    ($type_name:literal, $object:expr, $context:expr, $($extra:ident),+) => {{
         use stencila_codec_html_trait::encode::attr;
+
+        $context.losses.merge(lost_options!($object, work_type, doi, media_type));
+        $context.losses.merge(super::utils::html_metadata_losses!(
+            $type_name, $object, authors, provenance, bitrate, content_size, embed_url, $($extra),+
+        ));
 
         let mut attrs = vec![attr("src", $object.content_url.as_str())];
 
-        if let Some(caption) = &$object.caption {
-            attrs.push(attr("alt", caption.to_text().trim()))
+        if let Some(id) = &$object.id {
+            attrs.push(attr("id", id));
         }
 
-        if let Some(title) = &$object.title {
-            attrs.push(attr("title", title.to_text().trim()))
+        for (property, name, inlines) in [
+            ("caption", "alt", &$object.caption),
+            ("title", "title", &$object.title),
+        ] {
+            if let Some(inlines) = inlines {
+                if inlines.iter().any(|inline| !matches!(inline, Inline::Text(_))) {
+                    $context.losses.add_named_prop($type_name, property);
+                }
+                attrs.push(attr(name, &inlines.to_text()));
+            }
         }
 
         attrs
@@ -174,10 +187,10 @@ impl JatsCodec for MediaObject {
 }
 
 impl AudioObject {
-    pub fn to_html_special(&self, _context: &mut HtmlEncodeContext) -> String {
+    pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
         use stencila_codec_html_trait::encode::elem;
 
-        let mut attrs = html_attrs!(self);
+        let mut attrs = html_attrs!("AudioObject", self, context, transcript);
         attrs.push("controls".to_string());
 
         elem("audio", &attrs, &[])
@@ -243,10 +256,14 @@ impl ImageObject {
             .unwrap_or(false)
     }
 
-    pub fn to_html_special(&self, _context: &mut HtmlEncodeContext) -> String {
+    pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
         use stencila_codec_html_trait::encode::elem;
 
-        elem("img", &html_attrs!(self), &[])
+        elem(
+            "img",
+            &html_attrs!("ImageObject", self, context, thumbnail),
+            &[],
+        )
     }
 }
 
@@ -349,10 +366,10 @@ impl MarkdownCodec for ImageObject {
 }
 
 impl VideoObject {
-    pub fn to_html_special(&self, _context: &mut HtmlEncodeContext) -> String {
+    pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
         use stencila_codec_html_trait::encode::elem;
 
-        let mut attrs = html_attrs!(self);
+        let mut attrs = html_attrs!("VideoObject", self, context, thumbnail, transcript);
         attrs.push("controls".to_string());
 
         elem("video", &attrs, &[])

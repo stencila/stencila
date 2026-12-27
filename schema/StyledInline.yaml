@@ -18,6 +18,7 @@ dom:
   derive: false
 html:
   elem: span
+  special: true
 jats:
   elem: styled-content
 latex:

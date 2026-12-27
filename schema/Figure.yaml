@@ -52,6 +52,8 @@ properties:
       formats: [md, smd, myst, ipynb, qmd]
     dom:
       elem: figcaption
+    html:
+      slot: figcaption
     jats:
       elem: caption
     proptest:

@@ -19,7 +19,7 @@ use super::string::String;
 #[derive(derive_more::Display)]
 #[display("StyledBlock")]
 #[patch(authors_on = "self")]
-#[html(elem = "div")]
+#[html(elem = "div", special)]
 pub struct StyledBlock {
     /// The type of this item.
     #[cfg_attr(feature = "proptest", proptest(value = "Default::default()"))]
@@ -111,6 +111,7 @@ pub struct StyledBlockOptions {
     /// A space separated list of class names associated with the node.
     #[serde(alias = "class-list", alias = "class_list")]
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
+    #[html(attr = "class")]
     pub class_list: Option<String>,
 }
 

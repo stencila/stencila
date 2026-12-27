@@ -2,6 +2,22 @@ use crate::{
     Block, HorizontalAlignment, Paragraph, TableCell, TableCellType, VerticalAlignment, prelude::*,
 };
 
+impl TableCell {
+    pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
+        use stencila_codec_html_trait::encode::{attr, elem};
+
+        let name = match self.cell_type {
+            Some(TableCellType::HeaderCell) => "th",
+            _ => "td",
+        };
+        let (_, mut attrs, _) = self.options.to_html_parts(context);
+        if let Some(id) = &self.id {
+            attrs.push(attr("id", id));
+        }
+        elem(name, &attrs, &[self.content.to_html(context)])
+    }
+}
+
 impl JatsCodec for TableCell {
     fn to_jats(&self, _context: &mut JatsEncodeContext) {
         // Empty implementation because needs to be handled by table row

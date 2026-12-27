@@ -9769,6 +9769,7 @@ dependencies = [
  "itertools 0.14.0",
  "serde_json",
  "stencila-codec-html-derive",
+ "stencila-codec-info",
 ]
 
 [[package]]

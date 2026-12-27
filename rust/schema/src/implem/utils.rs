@@ -7,6 +7,70 @@ use stencila_node_type::NodeType;
 
 use crate::{Author, Block, DateTime};
 
+/// Metadata omitted when a table or media object is rendered as native HTML.
+macro_rules! html_metadata_losses {
+    ($type_name:literal, $object:expr, $($extra:ident),+) => {
+        stencila_codec_info::lost_options_of!(
+            $type_name,
+            $object.options,
+            alternate_names,
+            description,
+            identifiers,
+            images,
+            name,
+            url,
+            about,
+            contributors,
+            editors,
+            maintainers,
+            comments,
+            date_created,
+            date_received,
+            date_accepted,
+            date_modified,
+            date_published,
+            funders,
+            funded_by,
+            genre,
+            keywords,
+            is_part_of,
+            licenses,
+            parts,
+            publisher,
+            bibliography,
+            references,
+            text,
+            repository,
+            path,
+            commit,
+            worktree_status,
+            version,
+            $($extra),+
+        )
+    };
+}
+pub(super) use html_metadata_losses;
+
+/// Emit CSS as an inline style. Keep other style languages as source metadata.
+pub(super) fn styled_html(
+    (name, mut attrs, children): (&str, Vec<String>, Vec<String>),
+    code: &str,
+    language: Option<&str>,
+) -> String {
+    use stencila_codec_html_trait::encode::{attr, elem};
+
+    let css = language.is_some_and(|lang| lang.eq_ignore_ascii_case("css"));
+    if css || (code.is_empty() && language.is_none()) {
+        attrs.retain(|value| {
+            !value.starts_with("data-code=") && !value.starts_with("data-style-language=")
+        });
+        if css {
+            attrs.push(attr("style", code));
+        }
+    }
+    elem(name, &attrs, &children)
+}
+
 /// How to encode a present but empty JATS caption.
 pub(super) enum EmptyJatsCaption {
     Keep,

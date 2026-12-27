@@ -117,32 +117,54 @@ impl Table {
     pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
         use stencila_codec_html_trait::encode::{attr, elem};
 
-        let label = self
-            .label
-            .as_ref()
-            .map(|label| elem("span", &[attr("slot", "label")], &[label.to_html(context)]));
+        context.losses.merge(lost_options!(
+            self,
+            work_type,
+            doi,
+            authors,
+            provenance,
+            id_automatically,
+            label_automatically,
+            notes
+        ));
+        context
+            .losses
+            .merge(super::utils::html_metadata_losses!("Table", self, title));
+        let mut children = Vec::new();
+        if self.label.is_some() || self.caption.is_some() {
+            let mut content = Vec::new();
+            if let Some(label) = &self.label {
+                content.push(elem(
+                    "span",
+                    &[attr("slot", "label")],
+                    &[label.to_html(context)],
+                ));
+            }
+            if let Some(caption) = &self.caption {
+                content.push(caption.to_html(context));
+            }
+            children.push(elem("caption", &[], &content));
+        }
 
-        let caption = self.caption.as_ref().map(|caption| {
-            elem(
-                "span",
-                &[attr("slot", "caption")],
-                &[caption.to_html(context)],
-            )
-        });
-
-        let caption = if label.is_some() && caption.is_some() {
-            elem(
-                "caption",
-                &[],
-                &[label.unwrap_or_default(), caption.unwrap_or_default()],
-            )
-        } else {
-            String::new()
+        let group = |row: &TableRow| match row.row_type {
+            Some(TableRowType::HeaderRow) => "thead",
+            Some(TableRowType::FooterRow) => "tfoot",
+            _ => "tbody",
         };
+        for rows in self
+            .rows
+            .chunk_by(|left, right| group(left) == group(right))
+        {
+            let Some(first) = rows.first() else { continue };
+            let content = rows
+                .iter()
+                .map(|row| row.to_html(context))
+                .collect::<Vec<_>>();
+            children.push(elem(group(first), &[], &content));
+        }
 
-        let body = elem("tbody", &[], &[self.rows.to_html(context)]);
-
-        elem("table", &[], &[caption, body])
+        let id = self.id.as_deref().map(|id| attr("id", id));
+        elem("table", id.as_slice(), &children)
     }
 }
 

@@ -15,7 +15,7 @@ pub(super) fn encode(node: &Node, options: Option<EncodeOptions>) -> Result<(Str
         ..
     } = options.unwrap_or_default();
 
-    let mut context = HtmlEncodeContext {};
+    let mut context = HtmlEncodeContext::default();
 
     let html = node.to_html(&mut context);
     let html = if standalone == Some(true) {
@@ -47,7 +47,13 @@ pub(super) fn encode(node: &Node, options: Option<EncodeOptions>) -> Result<(Str
         Some(false) => indent(&html)?,
     };
 
-    Ok((html, EncodeInfo::none()))
+    Ok((
+        html,
+        EncodeInfo {
+            losses: context.losses,
+            ..Default::default()
+        },
+    ))
 }
 
 /// Indent only containers whose children are blocks. The whitespace inside

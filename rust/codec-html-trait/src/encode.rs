@@ -4,20 +4,25 @@ use html_escape::{encode_safe, encode_single_quoted_attribute};
 use inflector::Inflector;
 use itertools::Itertools;
 
-/// Generate a HTML attribute
-///
-/// Ensures the attribute name is kebab case. Removes any superfluous outer quotes
-/// from the values and does necessary escaping of the attribute value.
+/// Generate an attribute from a raw string, including an explicitly empty value.
 pub fn attr(name: &str, value: &str) -> String {
+    let name = name.to_kebab_case();
+    let value = encode_single_quoted_attribute(value);
+    [&name, "='", &value, "'"].concat()
+}
+
+/// Generated fields use JSON so arrays and objects can be nested. Only
+/// unwrap JSON strings. An absent optional field produces no JSON at all.
+pub fn json_attr(name: &str, value: &str) -> String {
     if value.is_empty() {
         return String::new();
     }
-
-    let name = name.to_kebab_case();
-
-    let value = encode_single_quoted_attribute(value.trim_matches('"').trim_matches('\''));
-
-    [&name, "='", &value, "'"].concat()
+    if value.starts_with('"')
+        && let Ok(string) = serde_json::from_str::<String>(value)
+    {
+        return attr(name, &string);
+    }
+    attr(name, value)
 }
 
 /// Generate escaped HTML text
@@ -36,18 +41,12 @@ pub fn elem(name: &str, attrs: &[String], children: &[String]) -> String {
         .filter(|attr| !attr.trim().is_empty())
         .join(" ");
 
+    let space = if attrs.is_empty() { "" } else { " " };
+    // Void elements have no end tag. The slash also keeps the output
+    // readable by the XML formatter used for non-compact HTML.
+    if matches!(name, "br" | "hr" | "img" | "input") {
+        return format!("<{name}{space}{attrs} />");
+    }
     let children = children.join("");
-
-    [
-        "<",
-        name,
-        if attrs.is_empty() { "" } else { " " },
-        &attrs,
-        ">",
-        &children,
-        "</",
-        name,
-        ">",
-    ]
-    .concat()
+    format!("<{name}{space}{attrs}>{children}</{name}>")
 }

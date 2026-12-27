@@ -407,3 +407,65 @@ fn plain_body_text_ends_an_optional_head() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn decodes_unquoted_link_and_image_paths_without_losing_siblings() -> Result<()> {
+    use stencila_codec::stencila_schema::shortcuts::{img, lnk};
+    let (node, info) = decode(
+        "<p><A HREF=https://example.org/path?a=1&amp;b=2>Visit</A> <IMG SRC=/images/photo.jpg> end</p>",
+        None,
+    )?;
+    assert_eq!(
+        node,
+        art([p([
+            lnk([t("Visit")], "https://example.org/path?a=1&b=2"),
+            t(" "),
+            img("/images/photo.jpg"),
+            t(" end")
+        ])])
+    );
+    assert!(info.losses.is_empty());
+    Ok(())
+}
+
+#[test]
+fn unknown_inline_markup_does_not_split_an_implicit_paragraph() -> Result<()> {
+    use stencila_codec::stencila_schema::shortcuts::{sec, stg};
+    let (node, info) = decode(
+        "<div>Before <mark>some <b>bold</b> words</mark> after.<p>Next</p></div>",
+        None,
+    )?;
+    assert_eq!(
+        node,
+        art([sec([
+            p([t("Before some "), stg([t("bold")]), t(" words after.")]),
+            p([t("Next")])
+        ])])
+    );
+    assert_eq!(info.losses.iter().collect::<Vec<_>>(), [("mark", 1)]);
+    Ok(())
+}
+
+#[test]
+fn boolean_list_attributes_do_not_hide_link_targets() -> Result<()> {
+    use stencila_codec::stencila_schema::{Block, List, ListOrder, shortcuts::li};
+    let (node, info) = decode("<ol REVERSED ID=steps><li>Last</li></ol>", None)?;
+    assert_eq!(
+        node,
+        art([Block::List(List {
+            id: Some("steps".into()),
+            order: ListOrder::Descending,
+            items: vec![li([t("Last")])],
+            ..Default::default()
+        })])
+    );
+    assert!(info.losses.is_empty());
+    Ok(())
+}
+
+#[test]
+fn doctype_before_a_fragment_is_not_visible_text() -> Result<()> {
+    let (node, _) = decode("<!DOCTYPE html><p>Somebody</p>", None)?;
+    assert_eq!(node, art([p([t("Somebody")])]));
+    Ok(())
+}

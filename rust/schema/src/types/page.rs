@@ -110,6 +110,7 @@ pub struct PageOptions {
     /// A space separated list of class names associated with the node.
     #[serde(alias = "class-list", alias = "class_list")]
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
+    #[html(attr = "class")]
     pub class_list: Option<String>,
 }
 

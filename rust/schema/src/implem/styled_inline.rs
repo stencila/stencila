@@ -2,6 +2,16 @@ use stencila_codec_info::lost_options;
 
 use crate::{StyledInline, prelude::*};
 
+impl StyledInline {
+    pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
+        super::utils::styled_html(
+            self.to_html_parts(context),
+            &self.code,
+            self.style_language.as_deref(),
+        )
+    }
+}
+
 impl DomCodec for StyledInline {
     fn to_dom(&self, context: &mut DomEncodeContext) {
         context.enter_node(self.node_type(), self.node_id());

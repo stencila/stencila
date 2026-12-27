@@ -1,7 +1,8 @@
 use html_escape::decode_html_entities;
 use stencila_codec::stencila_schema::{
-    Block, CodeInline, ImageObject, Inline, Link, StyledInline,
-    shortcuts::{em, p, qi, stg, stk, sub, sup, t, u},
+    Block, CodeInline, Emphasis, ImageObject, Inline, Link, QuoteInline, Strikeout, Strong,
+    StyledInline, Subscript, Superscript, Underline,
+    shortcuts::{p, t},
 };
 use tl::HTMLTag;
 
@@ -107,7 +108,27 @@ impl Inlines {
     /// Return false for unrecognized elements so the caller can handle
     /// block children or transparently traverse an unknown inline wrapper.
     pub(super) fn element(&mut self, decoder: &mut Decoder, tag: &HTMLTag, name: &str) -> bool {
+        macro_rules! mark {
+            ($variant:ident) => {{
+                decoder.attributes(tag, &["id"]);
+                self.wrap(decoder, tag, |content| {
+                    Inline::$variant($variant {
+                        id: attr(tag, "id"),
+                        content,
+                        ..Default::default()
+                    })
+                });
+            }};
+        }
+
         match name {
+            "em" | "i" => mark!(Emphasis),
+            "q" => mark!(QuoteInline),
+            "strong" | "bold" | "b" => mark!(Strong),
+            "u" => mark!(Underline),
+            "sup" => mark!(Superscript),
+            "sub" => mark!(Subscript),
+            "s" | "del" | "strike" => mark!(Strikeout),
             "br" => {
                 decoder.attributes(tag, &[]);
                 self.trailing_space = false;
@@ -155,20 +176,7 @@ impl Inlines {
                     });
                 }
             }
-            _ => {
-                let mark: fn(Vec<Inline>) -> Inline = match name {
-                    "em" | "i" => em,
-                    "q" => qi,
-                    "strong" | "bold" | "b" => stg,
-                    "u" => u,
-                    "sup" => sup,
-                    "sub" => sub,
-                    "s" | "del" | "strike" => stk,
-                    _ => return false,
-                };
-                decoder.attributes(tag, &[]);
-                self.wrap(decoder, tag, mark);
-            }
+            _ => return false,
         }
         true
     }

@@ -19,7 +19,10 @@ pub use stencila_codec_html_derive::HtmlCodec;
 pub mod encode;
 
 #[derive(Default)]
-pub struct HtmlEncodeContext {}
+pub struct HtmlEncodeContext {
+    /// Properties dropped or approximated by HTML renderers.
+    pub losses: stencila_codec_info::Losses,
+}
 
 pub trait HtmlCodec {
     /// Encode a Stencila Schema node to HTML
@@ -31,7 +34,7 @@ pub trait HtmlCodec {
     /// Encode a Stencila Schema node as the parts of a HTML element
     ///
     /// Implementations should return the element name, a vector of
-    /// filly formed attribute strings, and a vector of child elements.
+    /// fully formed attribute strings, and a vector of child elements.
     fn to_html_parts(&self, context: &mut HtmlEncodeContext) -> (&str, Vec<String>, Vec<String>);
 
     /// Encode a Stencila Schema node as an HTML attribute **value**
@@ -39,6 +42,6 @@ pub trait HtmlCodec {
     /// Implementations should return the node represented as a JSON
     /// string (including quotes around strings) so that the `Vec`
     /// implementation of this method can construct valid JSON. The
-    /// `encode::attr` function will deal with superfluous quotes.
+    /// `encode::json_attr` function unwraps JSON strings for scalar attributes.
     fn to_html_attr(&self, context: &mut HtmlEncodeContext) -> String;
 }
