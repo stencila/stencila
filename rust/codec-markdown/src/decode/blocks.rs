@@ -1944,22 +1944,19 @@ fn myst_to_block(code: &mdast::Code, context: &mut Context) -> Option<Block> {
 
     let args = code.meta.as_deref();
 
-    // Extract directive options and separate them from the value of the directive
+    // Only leading fields belong to this directive. Leave nested options and
+    // colon fences in the body for the next level of parsing.
     let mut options: IndexMap<&str, &str> = IndexMap::new();
-    let mut value = String::new();
-    for line in code.value.lines() {
-        if line.starts_with(':') && line.chars().filter(|&c| c == ':').count() > 1 {
-            let (key, value) = line[1..].split_once(':').unwrap_or_default();
-            options.insert(key.trim(), value.trim());
-        } else {
-            value.push_str(line);
-            if !value.is_empty() {
-                value.push('\n');
-            }
+    let mut value = code.value.as_str();
+    for line in code.value.split_inclusive('\n') {
+        if let Some((key, option)) = line.strip_prefix(':').and_then(|s| s.split_once(':'))
+            && !key.trim().is_empty()
+        {
+            options.insert(key.trim(), option.trim());
+        } else if !line.trim().is_empty() {
+            break;
         }
-    }
-    if value.ends_with('\n') {
-        value.pop();
+        value = &value[line.len()..];
     }
 
     // Transform into a Stencila block based on the name
@@ -1980,7 +1977,7 @@ fn myst_to_block(code: &mdast::Code, context: &mut Context) -> Option<Block> {
             claim_type: Some(claim_type),
             label,
             relations,
-            content: decode_blocks(&value, context),
+            content: decode_blocks(value, context),
             ..Default::default()
         };
         claim.options.title = args
@@ -2001,7 +1998,7 @@ fn myst_to_block(code: &mdast::Code, context: &mut Context) -> Option<Block> {
             .map(str::trim)
             .filter(|title| !title.is_empty())
             .map(|title| decode_inlines(title, context));
-        let content = decode_blocks(&value, context);
+        let content = decode_blocks(value, context);
         let block = kind.into_block(ResearchBlockFields {
             id,
             label,
@@ -2030,7 +2027,7 @@ fn myst_to_block(code: &mdast::Code, context: &mut Context) -> Option<Block> {
                     "seealso" => AdmonitionType::Note,
                     type_ => type_.parse().unwrap_or_default(),
                 },
-                content: decode_blocks(&value, context),
+                content: decode_blocks(value, context),
                 title: args.map(|arg| decode_inlines(arg, context)),
                 is_folded: options.get("class").map(|&class| class == "dropdown"),
                 ..Default::default()
@@ -2068,7 +2065,7 @@ fn myst_to_block(code: &mdast::Code, context: &mut Context) -> Option<Block> {
         }
         "figure" => {
             let (content, caption) = if let Some(url) = code.meta.as_ref() {
-                let caption = decode_blocks(&value, context);
+                let caption = decode_blocks(value, context);
                 (
                     vec![Block::ImageObject(ImageObject {
                         content_url: url.into(),
@@ -2077,9 +2074,9 @@ fn myst_to_block(code: &mdast::Code, context: &mut Context) -> Option<Block> {
                     caption,
                 )
             } else {
-                let value = myst_figure_separate_targets(&value);
+                let panels = myst_figure_separate_targets(value);
                 myst_figure_body(
-                    decode_blocks(&value, context),
+                    decode_blocks(&panels, context),
                     options.contains_key("no-subfigures"),
                     context,
                 )
@@ -2110,7 +2107,7 @@ fn myst_to_block(code: &mdast::Code, context: &mut Context) -> Option<Block> {
         }
         "table" => {
             let rows = if let Some(Block::Table(Table { rows, .. })) =
-                decode_blocks(&value, context).first()
+                decode_blocks(value, context).first()
             {
                 rows.clone()
             } else {
@@ -2137,12 +2134,12 @@ fn myst_to_block(code: &mdast::Code, context: &mut Context) -> Option<Block> {
             suggestion_status: options
                 .get("status")
                 .and_then(|value| SuggestionStatus::from_keyword(value).ok()),
-            content: decode_blocks(&value, context),
+            content: decode_blocks(value, context),
             ..Default::default()
         }),
         "style" => Block::StyledBlock(StyledBlock {
             code: args.unwrap_or_default().into(),
-            content: decode_blocks(&value, context),
+            content: decode_blocks(value, context),
             ..Default::default()
         }),
         _ => {
@@ -2270,9 +2267,11 @@ fn myst_figure_separate_targets(value: &str) -> String {
     let mut lines = Vec::new();
     let mut fence = super::CodeFence::default();
     for line in value.lines() {
-        lines.push(line);
         if !fence.consume(line) && myst_figure_target_label(line.trim()).is_some() {
-            lines.push("");
+            // A target needs separation on both sides, including from a preceding image.
+            lines.extend(["", line, ""]);
+        } else {
+            lines.push(line);
         }
     }
 

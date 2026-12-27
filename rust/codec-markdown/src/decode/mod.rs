@@ -344,7 +344,11 @@ fn decode_blocks(md: &str, context: &mut Context) -> Vec<Block> {
 
     let captures = FOOTNOTE_REGEX.captures_iter(md);
 
-    let mut md = md.to_string();
+    let mut md = if matches!(context.format, Format::Myst) {
+        preprocess_myst(md, &mut Offsets::default())
+    } else {
+        md.to_string()
+    };
     for capture in captures {
         md.push_str("\n\n");
         md.push_str(&capture[0]);
@@ -510,56 +514,47 @@ fn preprocess_with_offsets(input: &str, offsets: &mut Offsets) -> String {
     output
 }
 
-/// Convert MyST colon-fenced directives to backtick-fenced directives.
+/// Convert only the outermost MyST directives. Nested directives are handled
+/// when their parent's body is parsed, regardless of their relative fence widths.
 fn preprocess_myst(myst: &str, offsets: &mut Offsets) -> String {
-    fn colons_to_backticks(line: &str) -> String {
-        let chars = line.chars();
-
-        // Count the number of leading colons
-        let mut colons = 0;
-        for c in chars {
-            if c == ':' {
-                colons += 1
-            } else {
-                break;
-            }
-        }
-
-        // Replace colons with backticks such that there are more
-        // backticks when there are fewer colons (for descending nesting).
-        // Assumes no more than 30 colons.
-        let backticks = 30usize.saturating_sub(colons);
-        let backticks = "`".repeat(backticks);
-
-        [&backticks, &line[colons..]].concat()
-    }
-
-    let mut md = String::new();
+    // Literal backtick fences in the body must never close the synthetic fence.
+    let width = myst
+        .lines()
+        .filter_map(markdown_fence_marker)
+        .filter_map(|(marker, len, _)| (marker == '`').then_some(len))
+        .max()
+        .unwrap_or(2)
+        + 1;
+    let backticks = "`".repeat(width);
+    let mut md = String::with_capacity(myst.len());
     let mut depth = 0;
     let mut fence = CodeFence::default();
     for (start, line) in lines(myst) {
         offsets.mark(md.len(), start);
-        if fence.consume(line) {
-            md.push_str(line);
-        } else if line.starts_with(":::")
-            && line.contains(":::{")
-            && !(line.contains(":::{if}")
-                || line.contains(":::{elif}")
-                || line.contains(":::{else}")
-                || line.contains(":::{for}"))
-        {
-            depth += 1;
-            md.push_str(&colons_to_backticks(line));
-        } else if depth > 0 && line.starts_with(":::") {
-            depth -= 1;
-            md.push_str(&colons_to_backticks(line));
+        let mut convert = false;
+        let rest = line.trim_start_matches(':');
+        if !fence.consume(line) && line.starts_with(":::") {
+            if rest.trim().is_empty() && depth > 0 {
+                depth -= 1;
+                convert = depth == 0;
+            } else if let Some((name, _)) = rest.strip_prefix('{').and_then(|s| s.split_once('}'))
+                && !matches!(name, "elif" | "else")
+                && (depth > 0 || !matches!(name, "if" | "for"))
+            {
+                // At top level control flow is handled by the block parser.
+                convert = depth == 0;
+                depth += 1;
+            }
+        }
+        if convert {
+            md.push_str(&backticks);
+            md.push_str(rest);
         } else {
             md.push_str(line);
-        };
+        }
         offsets.mark(md.len(), start + line.len());
         md.push('\n');
     }
-
     md
 }
 
