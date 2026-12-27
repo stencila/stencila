@@ -1,251 +1,321 @@
-use tl::{HTMLTag, Parser, ParserOptions, RawChildren, parse};
+mod inlines;
+mod normalize;
+mod table;
+
+use html_escape::decode_html_entities;
+use inlines::Inlines;
+use tl::{HTMLTag, NodeHandle, Parser, ParserOptions, parse};
 
 use stencila_codec::{
-    DecodeInfo, DecodeOptions,
-    eyre::{Result, bail},
+    DecodeInfo, DecodeOptions, Losses,
+    eyre::Result,
     stencila_schema::{
-        Article, Block, ImageObject, Inline, Link, Node, StyledBlock, StyledInline,
-        shortcuts::{em, h1, h2, h3, h4, h5, h6, p, sec, stg, stk, sub, sup, t, u},
+        Article, Block, CodeBlock, Figure, Heading, List, ListItem, ListOrder, Node, Object,
+        Paragraph, Primitive, QuoteBlock, Section, StyledBlock, ThematicBreak, shortcuts::t,
     },
 };
 
-/// Decode a HTML string to a Stencila Schema [`Node`]
-///
-/// This is the main entry point for decoding. It parses the HTML, and then traverses the
-/// DOM, building an [`Article`] from it (currently HTML is always treated as an article,
-/// not any other type of `CreativeWork`).
+/// Decode an HTML document or fragment into an [`Article`].
 pub fn decode(html: &str, _options: Option<DecodeOptions>) -> Result<(Node, DecodeInfo)> {
-    // Wrap in a <body> if necessary
-    let html = if !html.contains("body") {
-        ["<body>", html, "</body>"].concat()
-    } else {
-        html.to_string()
-    };
-
-    // Parse the HTML
-    let dom = parse(&html, ParserOptions::default())?;
+    let source = normalize::tags(html);
+    let dom = parse(&source, ParserOptions::default())?;
     let parser = dom.parser();
-
-    // Extract the body to decode blocks from
-    let Some(body) = dom
-        .query_selector("body")
-        .and_then(|mut nodes| nodes.next())
-        .and_then(|body| body.get(parser))
-        .and_then(|body| body.as_tag())
-    else {
-        bail!("No <body> tag in HTML")
+    let mut decoder = Decoder {
+        parser,
+        losses: Losses::none(),
+    };
+    let html = find_tag(parser, dom.children(), "html");
+    if let Some(tag) = html {
+        decoder.attributes(tag, &["lang"]);
+    }
+    let roots = html.map(HTMLTag::children);
+    let roots = roots
+        .as_ref()
+        .map_or(dom.children(), |children| children.top().as_slice());
+    let body = find_tag(parser, roots, "body");
+    let content = if let Some(body) = body {
+        decoder.attributes(body, &["id", "lang"]);
+        decoder.blocks(body.children().top().as_slice())
+    } else {
+        decoder.blocks(roots)
     };
 
-    // Decode blocks and create article
-    let content = decode_blocks(parser, body.children().top());
-
-    let node = Node::Article(Article {
-        content,
-        ..Default::default()
-    });
-
-    Ok((node, DecodeInfo::none()))
+    let mut article = Article::new(content);
+    article.id = body.and_then(|tag| attr(tag, "id"));
+    if let Some(head) = find_tag(parser, roots, "head")
+        && let Some(title) = find_tag(parser, head.children().top().as_slice(), "title")
+    {
+        article.title = Some(vec![t(
+            decode_html_entities(&title.inner_text(parser)).into_owned()
+        )]);
+    }
+    if let Some(lang) = body
+        .and_then(|tag| attr(tag, "lang"))
+        .or_else(|| html.and_then(|tag| attr(tag, "lang")))
+    {
+        article.options.extra = Some(Object::from([("lang", Primitive::String(lang))]));
+    }
+    Ok((
+        Node::Article(article),
+        DecodeInfo {
+            losses: decoder.losses,
+            ..Default::default()
+        },
+    ))
 }
 
-/// Decode block elements
-fn decode_blocks(parser: &Parser, nodes: &RawChildren) -> Vec<Block> {
-    let mut blocks = Vec::new();
-    for child in nodes.iter().flat_map(|handle| handle.get(parser)) {
-        let block = if let Some(tag) = child.as_tag() {
-            let name = tag.name().as_utf8_str();
-            match name.as_ref() {
-                "div" => decode_div(parser, tag),
-                "h1" | "h2" | "h3" | "h4" | "h5" | "h6" => decode_h(parser, tag, &name),
-                "p" => decode_p(parser, tag),
-                // Inlines where block is expected
-                "a" => p([decode_a(parser, tag)]),
-                "img" => p([decode_img(parser, tag)]),
-                "span" => p(decode_span(parser, tag)),
-                // Unhandled tag: just decode children into blocks
-                _ => {
-                    blocks.append(&mut decode_blocks(parser, tag.children().top()));
-                    continue;
+fn find_tag<'a>(
+    parser: &'a Parser<'a>,
+    nodes: &[NodeHandle],
+    name: &str,
+) -> Option<&'a HTMLTag<'a>> {
+    nodes
+        .iter()
+        .filter_map(|handle| handle.get(parser)?.as_tag())
+        .find(|tag| tag.name().as_utf8_str().eq_ignore_ascii_case(name))
+}
+
+fn attr(tag: &HTMLTag, name: &str) -> Option<String> {
+    tag.attributes()
+        .iter()
+        .find(|(key, _)| key.eq_ignore_ascii_case(name))
+        .and_then(|(_, value)| value)
+        .map(|value| decode_html_entities(&value).into_owned())
+}
+
+fn ignore(name: &str) -> bool {
+    matches!(
+        name,
+        "head" | "title" | "style" | "script" | "template" | "noscript" | "meta" | "link" | "base"
+    )
+}
+
+struct Decoder<'a> {
+    parser: &'a Parser<'a>,
+    losses: Losses,
+}
+
+impl Decoder<'_> {
+    fn attributes(&mut self, tag: &HTMLTag, supported: &[&str]) {
+        for (key, _) in tag.attributes().iter() {
+            if !supported.iter().any(|name| key.eq_ignore_ascii_case(name)) {
+                self.losses.add(format!(
+                    "{}@{}",
+                    tag.name().as_utf8_str(),
+                    key.to_ascii_lowercase()
+                ));
+            }
+        }
+    }
+
+    fn language(&mut self, tag: &HTMLTag) -> Option<String> {
+        let classes = attr(tag, "class").unwrap_or_default();
+        let language = classes.split_ascii_whitespace().find_map(|class| {
+            class
+                .strip_prefix("language-")
+                .filter(|lang| !lang.is_empty())
+        });
+        if classes.split_ascii_whitespace().count() > usize::from(language.is_some()) {
+            self.losses
+                .add(format!("{}@class", tag.name().as_utf8_str()));
+        }
+        language
+            .map(String::from)
+            .or_else(|| attr(tag, "data-programming-language"))
+    }
+
+    fn code_text(&mut self, tag: &HTMLTag, text: &mut String) {
+        let parser = self.parser;
+        for child in tag
+            .children()
+            .top()
+            .iter()
+            .filter_map(|handle| handle.get(parser))
+        {
+            if let Some(raw) = child.as_raw() {
+                text.push_str(&decode_html_entities(&raw.as_utf8_str()));
+            } else if let Some(tag) = child.as_tag() {
+                let name = tag.name().as_utf8_str();
+                match name.as_ref() {
+                    "br" => text.push('\n'),
+                    "code" => self.code_text(tag, text),
+                    _ if ignore(&name) => {}
+                    _ => {
+                        self.losses.add(&name);
+                        self.code_text(tag, text);
+                    }
                 }
             }
-        } else if let Some(text) = child.as_raw() {
-            // At block level, ignore whitespace
-            let text = text.try_as_utf8_str().unwrap_or_default().trim();
-            if !text.is_empty() {
-                p([t(text)])
-            } else {
+        }
+    }
+
+    /// Group contiguous phrasing content into an implicit paragraph.
+    fn blocks(&mut self, nodes: &[NodeHandle]) -> Vec<Block> {
+        let parser = self.parser;
+        let mut blocks = Vec::new();
+        let mut run = Inlines::default();
+        for child in nodes.iter().filter_map(|handle| handle.get(parser)) {
+            if let Some(text) = child.as_raw() {
+                run.text(&text.as_utf8_str());
                 continue;
             }
-        } else {
-            continue;
-        };
-        blocks.push(block);
-    }
-    blocks
-}
-
-/// Decode a <div> element into either a [`StyledBlock`] or [`Section`] node
-fn decode_div(parser: &Parser, tag: &HTMLTag) -> Block {
-    let attrs = tag.attributes();
-    let content = decode_blocks(parser, tag.children().top());
-    if let Some(classes) = attrs.class() {
-        Block::StyledBlock(StyledBlock {
-            code: classes.as_utf8_str().into(),
-            style_language: Some("tailwind".to_string()),
-            content,
-            ..Default::default()
-        })
-    } else if let Some(style) = attrs.get("style").flatten() {
-        Block::StyledBlock(StyledBlock {
-            code: style.as_utf8_str().into(),
-            style_language: Some("css".to_string()),
-            content,
-            ..Default::default()
-        })
-    } else {
-        sec(content)
-    }
-}
-
-/// Decode a <h1>, <h2>,... element into a [`Heading`]
-fn decode_h(parser: &Parser, tag: &HTMLTag, name: &str) -> Block {
-    let content = decode_inlines(parser, tag.children().top());
-    match name {
-        "h1" => h1(content),
-        "h2" => h2(content),
-        "h3" => h3(content),
-        "h4" => h4(content),
-        "h5" => h5(content),
-        _ => h6(content),
-    }
-}
-
-/// Decode a <p> element into a [`Paragraph`]
-fn decode_p(parser: &Parser, tag: &HTMLTag) -> Block {
-    p(decode_inlines(parser, tag.children().top()))
-}
-
-/// Decode inline elements
-fn decode_inlines(parser: &Parser, nodes: &RawChildren) -> Vec<Inline> {
-    let mut inlines = Vec::new();
-    for child in nodes.iter().flat_map(|handle| handle.get(parser)) {
-        let inline = if let Some(tag) = child.as_tag() {
+            let Some(tag) = child.as_tag() else { continue };
             let name = tag.name().as_utf8_str();
-            match name.as_ref() {
-                "em" | "i" | "strong" | "bold" | "u" | "sub" | "sup" | "s" => {
-                    decode_mark(parser, tag, &name)
+            if ignore(&name) {
+                continue;
+            }
+            if run.element(self, tag, &name) {
+                continue;
+            }
+            run.finish(&mut blocks);
+            let block = match name.as_ref() {
+                "div" | "section" => self.div(tag),
+                "ol" | "ul" => self.list(tag, &name),
+                "table" => self.table(tag),
+                "figure" => self.figure(tag),
+                "hr" => {
+                    self.attributes(tag, &["id"]);
+                    Block::ThematicBreak(ThematicBreak {
+                        id: attr(tag, "id"),
+                        ..Default::default()
+                    })
                 }
-                "a" => decode_a(parser, tag),
-                "img" => decode_img(parser, tag),
-                "span" => {
-                    inlines.append(&mut decode_span(parser, tag));
-                    continue;
+                "pre" => {
+                    self.attributes(tag, &["id", "class", "data-programming-language"]);
+                    let mut language = self.language(tag);
+                    if let Some(inner) = find_tag(parser, tag.children().top().as_slice(), "code") {
+                        self.attributes(inner, &["class", "data-programming-language"]);
+                        language = self.language(inner).or(language);
+                    }
+                    let mut text = String::new();
+                    self.code_text(tag, &mut text);
+                    Block::CodeBlock(CodeBlock {
+                        id: attr(tag, "id"),
+                        code: text.into(),
+                        programming_language: language,
+                        ..Default::default()
+                    })
                 }
-                // Unhandled tag: just decode children into inlines
+                "blockquote" => {
+                    self.attributes(tag, &["id"]);
+                    Block::QuoteBlock(QuoteBlock {
+                        id: attr(tag, "id"),
+                        content: self.blocks(tag.children().top().as_slice()),
+                        ..Default::default()
+                    })
+                }
+                "h1" | "h2" | "h3" | "h4" | "h5" | "h6" => {
+                    self.attributes(tag, &["id"]);
+                    Block::Heading(Heading {
+                        id: attr(tag, "id"),
+                        level: i64::from(name.as_bytes()[1] - b'0'),
+                        content: Inlines::decode(self, tag),
+                        ..Default::default()
+                    })
+                }
+                "p" => {
+                    self.attributes(tag, &["id"]);
+                    Block::Paragraph(Paragraph {
+                        id: attr(tag, "id"),
+                        content: Inlines::decode(self, tag),
+                        ..Default::default()
+                    })
+                }
                 _ => {
-                    inlines.append(&mut decode_inlines(parser, tag.children().top()));
+                    if name == "article" {
+                        self.attributes(tag, &[]);
+                    } else {
+                        self.losses.add(&name);
+                    }
+                    blocks.extend(self.blocks(tag.children().top().as_slice()));
                     continue;
                 }
-            }
-        } else if let Some(text) = child.as_raw() {
-            // Trim inline text, but no smaller than a space
-            let mut text = text.try_as_utf8_str().unwrap_or_default().trim();
-            if text.is_empty() {
-                text = " ";
-            }
-            t(text)
-        } else {
-            continue;
+            };
+            blocks.push(block);
+        }
+        run.finish(&mut blocks);
+        blocks
+    }
+
+    fn figure(&mut self, tag: &HTMLTag) -> Block {
+        self.attributes(tag, &["id"]);
+        let mut figure = Figure {
+            id: attr(tag, "id"),
+            ..Default::default()
         };
-        inlines.push(inline);
+        let mut content = Vec::new();
+        for handle in tag.children().top().iter() {
+            if let Some(caption) = handle.get(self.parser).and_then(tl::Node::as_tag)
+                && caption.name().as_utf8_str() == "figcaption"
+            {
+                self.attributes(caption, &[]);
+                figure
+                    .caption
+                    .get_or_insert_default()
+                    .extend(self.blocks(caption.children().top().as_slice()));
+            } else {
+                content.push(*handle);
+            }
+        }
+        figure.content = self.blocks(&content);
+        Block::Figure(figure)
     }
-    inlines
-}
 
-/// Decode a simple inline "mark" element
-fn decode_mark(parser: &Parser, tag: &HTMLTag, name: &str) -> Inline {
-    let content = decode_inlines(parser, tag.children().top());
-    match name {
-        "em" | "i" => em(content),
-        "strong" | "bold" => stg(content),
-        "u" => u(content),
-        "sup" => sup(content),
-        "sub" => sub(content),
-        "s" => stk(content),
-        _ => em(content),
+    fn list(&mut self, tag: &HTMLTag, name: &str) -> Block {
+        self.attributes(tag, &["id"]);
+        let order = if name == "ol" {
+            ListOrder::Ascending
+        } else {
+            ListOrder::Unordered
+        };
+        let parser = self.parser;
+        let mut items = Vec::new();
+        for child in tag
+            .children()
+            .top()
+            .iter()
+            .filter_map(|handle| handle.get(parser)?.as_tag())
+        {
+            if child.name().as_utf8_str() != "li" {
+                self.losses.add(child.name().as_utf8_str());
+                continue;
+            }
+            self.attributes(child, &["id"]);
+            items.push(ListItem {
+                id: attr(child, "id"),
+                content: self.blocks(child.children().top().as_slice()),
+                ..Default::default()
+            });
+        }
+        Block::List(List {
+            id: attr(tag, "id"),
+            order,
+            items,
+            ..Default::default()
+        })
     }
-}
 
-/// Decode an <a> element into a [`Link`] node
-fn decode_a(parser: &Parser, tag: &HTMLTag) -> Inline {
-    let attrs = tag.attributes();
-    let target = attrs
-        .get("href")
-        .flatten()
-        .map(|bytes| bytes.as_utf8_str())
-        .unwrap_or_default()
-        .to_string();
-    let title = attrs
-        .get("title")
-        .flatten()
-        .map(|bytes| bytes.as_utf8_str().to_string());
-
-    let content = decode_inlines(parser, tag.children().top());
-
-    Inline::Link(Link {
-        target,
-        content,
-        title,
-        ..Default::default()
-    })
-}
-
-/// Decode a <img> element into a [`ImageObject`] node
-fn decode_img(_parser: &Parser, tag: &HTMLTag) -> Inline {
-    let attrs = tag.attributes();
-    let content_url = attrs
-        .get("src")
-        .flatten()
-        .map(|bytes| bytes.as_utf8_str())
-        .unwrap_or_default()
-        .to_string();
-    let caption = attrs
-        .get("alt")
-        .flatten()
-        .map(|bytes| bytes.as_utf8_str().to_string())
-        .map(|alt| vec![t(alt)]);
-    let title = attrs
-        .get("title")
-        .flatten()
-        .map(|bytes| bytes.as_utf8_str().to_string())
-        .map(|alt| vec![t(alt)]);
-
-    Inline::ImageObject(ImageObject {
-        content_url,
-        caption,
-        title,
-        ..Default::default()
-    })
-}
-
-/// Decode a <span> element into either a [`StyledInline`] or [`Text`] node
-fn decode_span(parser: &Parser, tag: &HTMLTag) -> Vec<Inline> {
-    let attrs = tag.attributes();
-    let content = decode_inlines(parser, tag.children().top());
-    if let Some(classes) = attrs.class() {
-        vec![Inline::StyledInline(StyledInline {
-            code: classes.as_utf8_str().into(),
-            style_language: Some("tailwind".to_string()),
+    fn div(&mut self, tag: &HTMLTag) -> Block {
+        self.attributes(tag, &["id", "class", "style"]);
+        let id = attr(tag, "id");
+        let content = self.blocks(tag.children().top().as_slice());
+        let style = attr(tag, "style");
+        let classes = attr(tag, "class");
+        if style.is_none() && classes.is_none() {
+            return Block::Section(Section {
+                id,
+                content,
+                ..Default::default()
+            });
+        }
+        let mut block = StyledBlock {
+            id,
             content,
+            style_language: style.as_ref().map(|_| "css".into()),
+            code: style.unwrap_or_default().into(),
             ..Default::default()
-        })]
-    } else if let Some(style) = attrs.get("style").flatten() {
-        vec![Inline::StyledInline(StyledInline {
-            code: style.as_utf8_str().into(),
-            style_language: Some("css".to_string()),
-            content,
-            ..Default::default()
-        })]
-    } else {
-        content
+        };
+        block.options.class_list = classes;
+        Block::StyledBlock(block)
     }
 }
