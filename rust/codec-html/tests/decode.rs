@@ -318,3 +318,92 @@ fn preserves_section_boundaries_quotes_and_thematic_breaks() -> Result<()> {
     assert!(info.losses.is_empty());
     Ok(())
 }
+
+#[test]
+fn optional_paragraph_end_tags_do_not_merge_blocks() -> Result<()> {
+    use stencila_codec::stencila_schema::shortcuts::{em, sec};
+    let (node, info) = decode("<div><p>One <em>word</em><p>Two</div><p>Three", None)?;
+    assert_eq!(
+        node,
+        art([
+            sec([p([t("One "), em([t("word")])]), p([t("Two")])]),
+            p([t("Three")])
+        ])
+    );
+    assert!(info.losses.is_empty());
+    Ok(())
+}
+
+#[test]
+fn optional_list_item_end_tags_respect_nested_lists() -> Result<()> {
+    use stencila_codec::stencila_schema::{
+        ListItem,
+        shortcuts::{li, ol, ul},
+    };
+    let (node, info) = decode("<ul><li>A<ol><li>1<li>2</ol><li><p>B</ul><p>End", None)?;
+    assert_eq!(
+        node,
+        art([
+            ul([
+                ListItem::new(vec![p([t("A")]), ol([li([t("1")]), li([t("2")])])]),
+                li([t("B")])
+            ]),
+            p([t("End")])
+        ])
+    );
+    assert!(info.losses.is_empty());
+    Ok(())
+}
+
+#[test]
+fn optional_table_end_tags_keep_rows_and_nested_tables_separate() -> Result<()> {
+    use stencila_codec::stencila_schema::{
+        TableCell, TableRowType,
+        shortcuts::{tbl, td, th, tr},
+    };
+    let (node, info) = decode(
+        "<table><thead><tr><th>A<th>B<tbody><tr><td>1<td><table><tr><td>2</table><tr><td>3<td>4</table><p>End",
+        None,
+    )?;
+    let mut header = tr([th([t("A")]), th([t("B")])]);
+    header.row_type = Some(TableRowType::HeaderRow);
+    let inner = tbl([tr([td([t("2")])])]);
+    let first = tr([td([t("1")]), TableCell::new(vec![inner])]);
+    let second = tr([td([t("3")]), td([t("4")])]);
+    assert_eq!(node, art([tbl([header, first, second]), p([t("End")])]));
+    assert!(info.losses.is_empty());
+    Ok(())
+}
+
+#[test]
+fn omitted_head_end_does_not_hide_the_body() -> Result<()> {
+    use stencila_codec::stencila_schema::{Article, Node};
+    let mut expected = Article::new(vec![p([t("Visible")])]);
+    expected.title = Some(vec![t("Report")]);
+    for start in ["<body>", ""] {
+        let html = format!(
+            "<html><head><title>Report</title><meta charset='utf-8'>{start}<p>Visible</html>"
+        );
+        let (node, _) = decode(&html, None)?;
+        assert_eq!(node, Node::Article(expected.clone()));
+    }
+    Ok(())
+}
+
+#[test]
+fn plain_body_text_ends_an_optional_head() -> Result<()> {
+    use stencila_codec::stencila_schema::{Article, Node};
+    let expected = Node::Article(Article {
+        title: Some(vec![t("Report")]),
+        content: vec![p([t("Visible")])],
+        ..Default::default()
+    });
+    for html in [
+        "<head><title>Report</title> Visible",
+        "<title>Report</title> Visible",
+    ] {
+        let (node, _) = decode(html, None)?;
+        assert_eq!(node, expected);
+    }
+    Ok(())
+}

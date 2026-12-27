@@ -42,9 +42,11 @@ pub fn decode(html: &str, _options: Option<DecodeOptions>) -> Result<(Node, Deco
 
     let mut article = Article::new(content);
     article.id = body.and_then(|tag| attr(tag, "id"));
-    if let Some(head) = find_tag(parser, roots, "head")
-        && let Some(title) = find_tag(parser, head.children().top().as_slice(), "title")
-    {
+    let title = match find_tag(parser, roots, "head") {
+        Some(head) => find_tag(parser, head.children().top().as_slice(), "title"),
+        None => find_tag(parser, roots, "title"),
+    };
+    if let Some(title) = title {
         article.title = Some(vec![t(
             decode_html_entities(&title.inner_text(parser)).into_owned()
         )]);
