@@ -9739,10 +9739,13 @@ dependencies = [
 name = "stencila-codec-html"
 version = "0.0.0"
 dependencies = [
+ "html-escape",
  "quick-xml 0.37.5",
  "stencila-codec",
  "stencila-codec-html-trait",
+ "stencila-codec-text-trait",
  "tl",
+ "tokio",
 ]
 
 [[package]]
