@@ -230,52 +230,101 @@ fn decode_inlines(md: &str, context: &mut Context) -> Vec<Inline> {
     }
 }
 
+/// Parse the marker at the start of a Markdown fenced code line.
+fn markdown_fence_marker(line: &str) -> Option<(char, usize, &str)> {
+    let trimmed = line.trim_start_matches(' ');
+    if line.len() - trimmed.len() > 3 {
+        return None;
+    }
+
+    let marker = trimmed.chars().next()?;
+    if !matches!(marker, '`' | '~') {
+        return None;
+    }
+
+    let marker_len = trimmed.chars().take_while(|char| *char == marker).count();
+    (marker_len >= 3).then(|| (marker, marker_len, &trimmed[marker_len..]))
+}
+
+#[derive(Default)]
+struct CodeFence(Option<(char, usize)>);
+
+impl CodeFence {
+    /// Includes both delimiters. Shorter fences and other markers are literal.
+    fn consume(&mut self, line: &str) -> bool {
+        let Some((marker, len, rest)) = markdown_fence_marker(line) else {
+            return self.0.is_some();
+        };
+        if let Some((open, width)) = self.0 {
+            if marker == open && len >= width && rest.trim().is_empty() {
+                self.0 = None;
+            }
+        } else if marker == '`' && rest.contains('`') {
+            return false;
+        } else {
+            self.0 = Some((marker, len));
+        }
+        true
+    }
+}
+
 /// Preprocess Markdown
 pub fn preprocess(input: &str) -> String {
     let mut output = String::new();
 
     let mut empty_line_needed = false;
+    static TAG: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"<(/?)(div|table|details)(?:\s[^>]*)?>").expect("valid HTML tag regex")
+    });
     let mut html_tag = None;
+    let mut depth = 0usize;
+    let mut fence = CodeFence::default();
     let mut in_math_block = false;
     for line in input.lines() {
-        // Wrap certain top level HTML tags in `RawBlock`s
-        if line.starts_with("<") && line.ends_with(">") {
-            if let Some(tag) = html_tag {
-                if line.starts_with(&["</", tag].concat()) {
-                    html_tag = None;
-
-                    output.push_str(line);
-                    output.push_str("\n``````````\n\n");
-                    continue;
-                }
-            } else if line == "<hr>" {
-                output.push_str("***\n\n");
-                continue;
-            } else {
-                if line.starts_with("<div") {
-                    html_tag = Some("div")
-                } else if line.starts_with("<table") {
-                    html_tag = Some("table")
-                } else if line.starts_with("<details") {
-                    html_tag = Some("details")
-                }
-
-                if html_tag.is_some() {
-                    output.push_str("``````````html raw\n");
-                    output.push_str(line);
-                    output.push('\n');
-                    continue;
-                }
-            }
-        }
-
-        // If the previous line needs an empty line after it ensure that
         if empty_line_needed && !line.is_empty() {
             output.push('\n');
         }
+        empty_line_needed = false;
+        if html_tag.is_none() && !in_math_block {
+            if fence.consume(line) {
+                output.push_str(line);
+                output.push('\n');
+                continue;
+            }
+            if line == "<hr>" {
+                output.push_str("***\n\n");
+                continue;
+            }
+        }
 
-        let in_special = in_math_block || html_tag.is_some();
+        // Include matching tags on the opening line and nested elements.
+        if html_tag.is_some() || (!in_math_block && line.starts_with('<') && line.ends_with('>')) {
+            for caps in TAG.captures_iter(line) {
+                let Some(name) = caps.get(2) else { continue };
+                if html_tag.is_none() && name.start() == 1 {
+                    html_tag = Some(name.as_str());
+                    output.push_str("``````````html raw\n");
+                }
+                if html_tag == Some(name.as_str()) {
+                    if caps[1].is_empty() {
+                        depth += 1;
+                    } else {
+                        depth = depth.saturating_sub(1);
+                    }
+                }
+            }
+            if html_tag.is_some() {
+                output.push_str(line);
+                output.push('\n');
+                if depth == 0 {
+                    output.push_str("``````````\n\n");
+                    html_tag = None;
+                }
+                continue;
+            }
+        }
 
+        let in_special = in_math_block;
         if !in_special && line.starts_with(":::") {
             // Ensure that there is an empty line before this line but
             // not if this is at the start of the document
@@ -345,8 +394,11 @@ fn preprocess_myst(myst: &str) -> String {
 
     let mut md = String::new();
     let mut depth = 0;
+    let mut fence = CodeFence::default();
     for line in myst.lines() {
-        if line.starts_with(":::")
+        if fence.consume(line) {
+            md.push_str(line);
+        } else if line.starts_with(":::")
             && line.contains(":::{")
             && !(line.contains(":::{if}")
                 || line.contains(":::{elif}")
@@ -542,16 +594,10 @@ fn extract_comment_definitions(input: &str) -> (String, IndexMap<String, Comment
     let mut defs = IndexMap::new();
     let mut current_id: Option<String> = None;
     let mut current_def = CommentDefinition::default();
-    let mut in_fenced_code = false;
+    let mut fence = CodeFence::default();
 
     for line in input.lines() {
-        // Track fenced code blocks to avoid matching inside them
-        let trimmed = line.trim_start();
-        if trimmed.starts_with("```") || trimmed.starts_with("~~~") {
-            in_fenced_code = !in_fenced_code;
-        }
-
-        if !in_fenced_code {
+        if !fence.consume(line) {
             if let Some(caps) = COMMENT_DEF_REGEX.captures(line) {
                 // Flush previous definition
                 if let Some(id) = current_id.take() {

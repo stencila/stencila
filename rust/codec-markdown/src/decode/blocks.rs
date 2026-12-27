@@ -2280,48 +2280,15 @@ fn myst_figure_target(block: &Block) -> Option<String> {
 /// Ensure MyST targets immediately before images parse as standalone blocks.
 fn myst_figure_separate_targets(value: &str) -> String {
     let mut lines = Vec::new();
-    let mut fence = None;
-
+    let mut fence = super::CodeFence::default();
     for line in value.lines() {
-        let marker = markdown_fence_marker(line);
-
-        if let Some((fence_char, fence_len)) = fence {
-            lines.push(line);
-            if marker.is_some_and(|(marker_char, marker_len, rest)| {
-                marker_char == fence_char && marker_len >= fence_len && rest.trim().is_empty()
-            }) {
-                fence = None;
-            }
-            continue;
-        }
-
-        if let Some((marker_char, marker_len, ..)) = marker {
-            fence = Some((marker_char, marker_len));
-        }
-
         lines.push(line);
-        if marker.is_none() && myst_figure_target_label(line.trim()).is_some() {
+        if !fence.consume(line) && myst_figure_target_label(line.trim()).is_some() {
             lines.push("");
         }
     }
 
     lines.join("\n")
-}
-
-/// Parse the marker at the start of a Markdown fenced code line.
-fn markdown_fence_marker(line: &str) -> Option<(char, usize, &str)> {
-    let trimmed = line.trim_start_matches(' ');
-    if line.len() - trimmed.len() > 3 {
-        return None;
-    }
-
-    let marker = trimmed.chars().next()?;
-    if !matches!(marker, '`' | '~') {
-        return None;
-    }
-
-    let marker_len = trimmed.chars().take_while(|char| *char == marker).count();
-    (marker_len >= 3).then(|| (marker, marker_len, &trimmed[marker_len..]))
 }
 
 /// Parse the label from MyST target syntax.

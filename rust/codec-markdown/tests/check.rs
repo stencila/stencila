@@ -160,7 +160,6 @@ async fn unbalanced_backticks() -> Result<()> {
 
 "#).await?, @r"
     1 Unpaired opening backtick fence
-    3 Unpaired opening backtick fence
     ");
 
     Ok(())
