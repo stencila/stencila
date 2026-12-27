@@ -15,11 +15,10 @@ use stencila_codec_markdown::MarkdownCodec;
 use stencila_node_strip::{StripScope, StripTargets, strip};
 use stencila_schema::{
     Article, Author, AuthorRole, AuthorRoleName, Block, Claim, CodeChunk, Cord, CordAuthorship,
-    CordOp, Figure, Inline, InstructionBlock, InstructionType, Node, NodeId, NodePath,
-    NodeProperty, NodeSlot, Paragraph, Patch, PatchContext, PatchNode, PatchOp, PatchValue, Person,
-    Primitive, ProvenanceCategory, ProvenanceCount, ResearchObjectRelation,
-    ResearchObjectRelationKind, SoftwareApplication, Strong, SuggestionBlock, SuggestionStatus,
-    Text, TimeUnit, authorship, diff, merge, patch,
+    CordOp, Figure, Inline, Node, NodeId, NodePath, NodeProperty, NodeSlot, Paragraph, Patch,
+    PatchContext, PatchNode, PatchOp, PatchValue, Person, Primitive, ProvenanceCategory,
+    ProvenanceCount, ResearchObjectRelation, ResearchObjectRelationKind, SoftwareApplication,
+    Strong, Text, TimeUnit, authorship, diff, merge, patch,
     shortcuts::{art, p, sec, t},
 };
 
@@ -1117,114 +1116,6 @@ fn authorship_on_nodes() -> Result<()> {
 
     // Provenance on Vec<Inline>?
     assert!(para.content.provenance().is_some());
-
-    Ok(())
-}
-
-/// Test an archive patch for a new instruction
-#[test]
-#[allow(clippy::unwrap_used)]
-fn archive_patch_new() -> Result<()> {
-    // Archive an instruction with no accepted suggestion
-    let inb = InstructionBlock {
-        instruction_type: InstructionType::Create,
-        ..Default::default()
-    };
-    let mut article = Article::new(vec![Block::InstructionBlock(inb.clone())]);
-
-    patch(
-        &mut article,
-        Patch {
-            node_id: Some(inb.node_id()),
-            ops: vec![(NodePath::default(), PatchOp::Archive)],
-            ..Default::default()
-        },
-    )?;
-
-    assert_eq!(
-        article.options.archive.iter().flatten().next().unwrap(),
-        &Node::InstructionBlock(inb)
-    );
-    assert!(article.content.is_empty());
-
-    // Archive an instruction with an accepted suggestion with one block
-    let block = Block::Paragraph(Paragraph {
-        content: vec![t("one")],
-        authors: Some(vec![Author::SoftwareApplication(
-            SoftwareApplication::default(),
-        )]),
-        ..Default::default()
-    });
-    let mut suggest = SuggestionBlock::new(vec![block.clone()]);
-    suggest.suggestion_status = Some(SuggestionStatus::Accepted);
-    let inb = InstructionBlock {
-        instruction_type: InstructionType::Create,
-        suggestions: Some(vec![suggest]),
-        active_suggestion: Some(0),
-        ..Default::default()
-    };
-    let mut article = Article::new(vec![Block::InstructionBlock(inb.clone())]);
-
-    patch(
-        &mut article,
-        Patch {
-            node_id: Some(inb.node_id()),
-            ops: vec![(NodePath::default(), PatchOp::Archive)],
-            // The author of the patch is the accepter
-            authors: Some(vec![AuthorRole::default()]),
-            ..Default::default()
-        },
-    )?;
-
-    assert_eq!(
-        article.options.archive.iter().flatten().next().unwrap(),
-        &Node::InstructionBlock(inb)
-    );
-    if let Some(Block::Paragraph(Paragraph {
-        content, authors, ..
-    })) = article.content.first()
-    {
-        assert_eq!(content, &vec![t("one")]);
-        assert_eq!(
-            authors,
-            &Some(vec![
-                Author::SoftwareApplication(SoftwareApplication::default(),),
-                Author::AuthorRole(AuthorRole {
-                    role_name: AuthorRoleName::Accepter,
-                    ..Default::default()
-                })
-            ])
-        );
-    } else {
-        bail!("unexpected content");
-    };
-
-    // Archive an instruction with an accepted suggestion with two blocks
-    let blocks = vec![p([t("one")]), p([t("two")])];
-    let mut suggest = SuggestionBlock::new(blocks.clone());
-    suggest.suggestion_status = Some(SuggestionStatus::Accepted);
-    let inb = InstructionBlock {
-        instruction_type: InstructionType::Create,
-        suggestions: Some(vec![suggest]),
-        active_suggestion: Some(0),
-        ..Default::default()
-    };
-    let mut article = Article::new(vec![Block::InstructionBlock(inb.clone())]);
-
-    patch(
-        &mut article,
-        Patch {
-            node_id: Some(inb.node_id()),
-            ops: vec![(NodePath::default(), PatchOp::Archive)],
-            ..Default::default()
-        },
-    )?;
-
-    assert_eq!(
-        article.options.archive.iter().flatten().next().unwrap(),
-        &Node::InstructionBlock(inb)
-    );
-    assert_eq!(&article.content, &blocks);
 
     Ok(())
 }

@@ -14,40 +14,23 @@ old:
   provenance:
     - type: ProvenanceCount
       provenanceCategory: Hw
-      characterCount: 44
+      characterCount: 31
       characterPercent: 100
   content:
-    - type: InstructionBlock
-      instructionType: Edit
-      prompt:
-        type: PromptBlock
-        instructionType: Edit
-        query: more succinct
-      message:
-        type: InstructionMessage
-        content:
-          - type: Text
-            value:
-              string: more succinct
-              authorship:
-                - - 1
-                  - 0
-                  - 0
-                  - 13
-        authors:
-          - type: AuthorRole
-            author:
-              type: Person
-              givenNames:
-                - Alice
-            roleName: Importer
-        provenance:
-          - type: ProvenanceCount
-            provenanceCategory: Hw
-            characterCount: 13
-            characterPercent: 100
-      modelParameters:
-        type: ModelParameters
+    - type: SuggestionBlock
+      authors:
+        - type: AuthorRole
+          author:
+            type: Person
+            givenNames:
+              - Alice
+          roleName: Importer
+      provenance:
+        - type: ProvenanceCount
+          provenanceCategory: Hw
+          characterCount: 31
+          characterPercent: 100
+      feedback: more succinct
       content:
         - type: Paragraph
           content:
@@ -74,20 +57,8 @@ old:
 new:
   type: Article
   content:
-    - type: InstructionBlock
-      instructionType: Edit
-      prompt:
-        type: PromptBlock
-        instructionType: Edit
-        query: more succinct
-      message:
-        type: InstructionMessage
-        content:
-          - type: Text
-            value:
-              string: more succinct
-      modelParameters:
-        type: ModelParameters
+    - type: SuggestionBlock
+      feedback: more succinct
       content:
         - type: Paragraph
           content:
@@ -112,40 +83,29 @@ merged:
   provenance:
     - type: ProvenanceCount
       provenanceCategory: Hw
-      characterCount: 64
+      characterCount: 51
       characterPercent: 100
   content:
-    - type: InstructionBlock
-      instructionType: Edit
-      prompt:
-        type: PromptBlock
-        instructionType: Edit
-        query: more succinct
-      message:
-        type: InstructionMessage
-        content:
-          - type: Text
-            value:
-              string: more succinct
-              authorship:
-                - - 1
-                  - 0
-                  - 0
-                  - 13
-        authors:
-          - type: AuthorRole
-            author:
-              type: Person
-              givenNames:
-                - Alice
-            roleName: Importer
-        provenance:
-          - type: ProvenanceCount
-            provenanceCategory: Hw
-            characterCount: 13
-            characterPercent: 100
-      modelParameters:
-        type: ModelParameters
+    - type: SuggestionBlock
+      authors:
+        - type: AuthorRole
+          author:
+            type: Person
+            givenNames:
+              - Alice
+          roleName: Importer
+        - type: AuthorRole
+          author:
+            type: Person
+            givenNames:
+              - Bob
+          roleName: Writer
+      provenance:
+        - type: ProvenanceCount
+          provenanceCategory: Hw
+          characterCount: 51
+          characterPercent: 100
+      feedback: more succinct
       content:
         - type: Paragraph
           content:

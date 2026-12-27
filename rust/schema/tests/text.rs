@@ -6,10 +6,7 @@
 
 use stencila_codec_text_trait::to_text;
 
-use stencila_schema::{
-    Agent, Block, Date, DateTime, Organization, Paragraph, Periodical, Primitive, PropertyValue,
-    shortcuts::t,
-};
+use stencila_schema::{Date, DateTime, File, Organization, Periodical, Primitive, PropertyValue};
 
 /// A type whose whole meaning is a `value` reads as that value
 #[test]
@@ -45,18 +42,13 @@ fn name_bearing_types_have_text() {
 }
 
 /// A type that declares a `name` before its content still reads as its content
-///
-/// `Agent`, `File`, `Prompt`, `Skill` and `Workflow` all declare `name` first, so the
-/// identity tier must never take precedence over the content tier.
 #[test]
 fn content_wins_over_name() {
-    let agent = Agent {
-        name: "reviewer".to_string(),
-        content: Some(vec![Block::Paragraph(Paragraph::new(vec![t(
-            "The instructions",
-        )]))]),
+    let file = File {
+        name: "notes.txt".to_string(),
+        content: Some("The file contents".to_string()),
         ..Default::default()
     };
 
-    assert_eq!(to_text(&agent).trim(), "The instructions");
+    assert_eq!(to_text(&file), "The file contents");
 }

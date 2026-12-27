@@ -18,9 +18,6 @@ ops_count:
   footnote-add-text: 1
   insert-code-and-heading: 1
   insert-one-paragraph: 1
-  instruction-modify-command: 2
-  instruction-modify-text: 1
-  instruction-wrap: 1
   list-swap-items: 1
   move-middle-paragraphs: 1
   paragraph-copy-0.95: 3
@@ -29,6 +26,9 @@ ops_count:
   prepend-one-paragraph: 1
   section-add-paras: 1
   split-code-chunk: 2
+  suggestion-modify-feedback: 1
+  suggestion-modify-text: 1
+  suggestion-wrap: 1
   table-add-rows: 1
   table-change-content: 1
   table-switch-columns: 10
@@ -39,4 +39,4 @@ ops_count:
   unwrap-figure: 2
   wrap-emphasis: 2
   wrap-figure: 2
-ops_total: 58
+ops_total: 57

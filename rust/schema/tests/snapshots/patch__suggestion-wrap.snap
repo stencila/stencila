@@ -91,20 +91,8 @@ new:
         - type: Text
           value:
             string: Some okay text.
-    - type: InstructionBlock
-      instructionType: Edit
-      prompt:
-        type: PromptBlock
-        instructionType: Edit
-        query: more succinct
-      message:
-        type: InstructionMessage
-        content:
-          - type: Text
-            value:
-              string: more succinct
-      modelParameters:
-        type: ModelParameters
+    - type: SuggestionBlock
+      feedback: more succinct
       content:
         - type: Paragraph
           content:
@@ -134,7 +122,7 @@ merged:
   provenance:
     - type: ProvenanceCount
       provenanceCategory: Hw
-      characterCount: 78
+      characterCount: 65
       characterPercent: 100
   content:
     - type: Paragraph
@@ -159,37 +147,20 @@ merged:
           provenanceCategory: Hw
           characterCount: 15
           characterPercent: 100
-    - type: InstructionBlock
-      instructionType: Edit
-      prompt:
-        type: PromptBlock
-        instructionType: Edit
-        query: more succinct
-      message:
-        type: InstructionMessage
-        content:
-          - type: Text
-            value:
-              string: more succinct
-              authorship:
-                - - 1
-                  - 0
-                  - 0
-                  - 13
-        authors:
-          - type: AuthorRole
-            author:
-              type: Person
-              givenNames:
-                - Bob
-            roleName: Writer
-        provenance:
-          - type: ProvenanceCount
-            provenanceCategory: Hw
-            characterCount: 13
-            characterPercent: 100
-      modelParameters:
-        type: ModelParameters
+    - type: SuggestionBlock
+      authors:
+        - type: AuthorRole
+          author:
+            type: Person
+            givenNames:
+              - Bob
+          roleName: Writer
+      provenance:
+        - type: ProvenanceCount
+          provenanceCategory: Hw
+          characterCount: 31
+          characterPercent: 100
+      feedback: more succinct
       content:
         - type: Paragraph
           content:
@@ -239,20 +210,8 @@ ops:
   - - - content
     - Replace:
         - - 1
-          - type: InstructionBlock
-            instructionType: Edit
-            prompt:
-              type: PromptBlock
-              instructionType: Edit
-              query: more succinct
-            message:
-              type: InstructionMessage
-              content:
-                - type: Text
-                  value:
-                    string: more succinct
-            modelParameters:
-              type: ModelParameters
+          - type: SuggestionBlock
+            feedback: more succinct
             content:
               - type: Paragraph
                 content:

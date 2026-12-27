@@ -1,0 +1,136 @@
+---
+source: rust/schema/tests/patch.rs
+expression: "Fixture { old, new, ops: patch.ops, merged }"
+---
+old:
+  type: Article
+  authors:
+    - type: AuthorRole
+      author:
+        type: Person
+        givenNames:
+          - Alice
+      roleName: Importer
+  provenance:
+    - type: ProvenanceCount
+      provenanceCategory: Hw
+      characterCount: 27
+      characterPercent: 100
+  content:
+    - type: SuggestionBlock
+      authors:
+        - type: AuthorRole
+          author:
+            type: Person
+            givenNames:
+              - Alice
+          roleName: Importer
+      provenance:
+        - type: ProvenanceCount
+          provenanceCategory: Hw
+          characterCount: 27
+          characterPercent: 100
+      feedback: use metres
+      content:
+        - type: Paragraph
+          content:
+            - type: Text
+              value:
+                string: The five highest mountains.
+                authorship:
+                  - - 1
+                    - 0
+                    - 0
+                    - 27
+          authors:
+            - type: AuthorRole
+              author:
+                type: Person
+                givenNames:
+                  - Alice
+              roleName: Importer
+          provenance:
+            - type: ProvenanceCount
+              provenanceCategory: Hw
+              characterCount: 27
+              characterPercent: 100
+new:
+  type: Article
+  content:
+    - type: SuggestionBlock
+      feedback: use feet
+      content:
+        - type: Paragraph
+          content:
+            - type: Text
+              value:
+                string: The five highest mountains.
+merged:
+  type: Article
+  authors:
+    - type: AuthorRole
+      author:
+        type: Person
+        givenNames:
+          - Alice
+      roleName: Importer
+    - type: AuthorRole
+      author:
+        type: Person
+        givenNames:
+          - Bob
+      roleName: Writer
+  provenance:
+    - type: ProvenanceCount
+      provenanceCategory: Hw
+      characterCount: 27
+      characterPercent: 100
+  content:
+    - type: SuggestionBlock
+      authors:
+        - type: AuthorRole
+          author:
+            type: Person
+            givenNames:
+              - Alice
+          roleName: Importer
+        - type: AuthorRole
+          author:
+            type: Person
+            givenNames:
+              - Bob
+          roleName: Writer
+      provenance:
+        - type: ProvenanceCount
+          provenanceCategory: Hw
+          characterCount: 27
+          characterPercent: 100
+      feedback: use feet
+      content:
+        - type: Paragraph
+          content:
+            - type: Text
+              value:
+                string: The five highest mountains.
+                authorship:
+                  - - 1
+                    - 0
+                    - 0
+                    - 27
+          authors:
+            - type: AuthorRole
+              author:
+                type: Person
+                givenNames:
+                  - Alice
+              roleName: Importer
+          provenance:
+            - type: ProvenanceCount
+              provenanceCategory: Hw
+              characterCount: 27
+              characterPercent: 100
+ops:
+  - - - content
+      - 0
+      - feedback
+    - Set: use feet
