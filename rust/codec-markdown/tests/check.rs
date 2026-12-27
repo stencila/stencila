@@ -158,9 +158,7 @@ async fn unbalanced_backticks() -> Result<()> {
 
 ```python
 
-"#).await?, @r"
-    1 Unpaired opening backtick fence
-    ");
+"#).await?, @"1 Unpaired opening backtick fence");
 
     Ok(())
 }

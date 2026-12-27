@@ -533,7 +533,7 @@ impl MarkdownCodec for CodeChunk {
                 has_comments = true;
             }
 
-            if has_comments {
+            if has_comments && !self.code.starts_with("#| ") && !self.code.starts_with("//| ") {
                 context.newline();
             }
 

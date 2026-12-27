@@ -18,7 +18,7 @@ pub fn frontmatter(yaml: &str, node_type: Option<NodeType>) -> (Node, Vec<Compil
     let mut messages = Vec::new();
 
     // Deserialize YAML to a value, and add `type` properties if necessary
-    let (mut value, node_type) = match serde_yaml::from_str(yaml) {
+    let (mut value, _node_type) = match serde_yaml::from_str(yaml) {
         Ok(serde_json::Value::Object(mut value)) => {
             let node_type = node_type.or_else(|| {
                 value

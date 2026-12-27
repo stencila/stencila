@@ -4,13 +4,11 @@ use std::str::FromStr;
 
 use winnow::{
     LocatingSlice as Located, ModalResult, Parser,
-    ascii::{
-        Caseless, alphanumeric1, dec_int, digit1, float, multispace0, multispace1, take_escaped,
-    },
-    combinator::{alt, delimited, not, opt, peek, preceded, separated, separated_pair, terminated},
+    ascii::{Caseless, dec_int, float, multispace0, multispace1, take_escaped},
+    combinator::{alt, delimited, not, opt, peek, separated, separated_pair, terminated},
     error::ParserError,
     stream::Stream,
-    token::{none_of, take_until, take_while},
+    token::{none_of, take_while},
 };
 
 use stencila_codec::stencila_schema::{

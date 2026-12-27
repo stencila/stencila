@@ -48,6 +48,23 @@ pub(super) fn mds_to_inlines(mds: Vec<mdast::Node>, context: &mut Context) -> Ve
     //   - QMD code expressions e.g. `{python} 1+1`
     let mut nodes: Vec<(Inline, Range<usize>)> = Vec::new();
 
+    // Parse every text fragment, including those left over from role/attribute merging.
+    let format = context.format.clone();
+    let preserve = context.preserve_newlines;
+    let parse_text = |value: &str, offset: usize| {
+        inlines(value, &format)
+            .into_iter()
+            .map(move |(mut inline, span)| {
+                if !preserve
+                    && let Inline::Text(text) = &mut inline
+                    && text.value.contains('\n')
+                {
+                    text.value.string = text.value.replace('\n', " ");
+                }
+                (inline, offset + span.start..offset + span.end)
+            })
+    };
+
     let mut iter = mds.into_iter().peekable();
     while let Some(md) = iter.next() {
         match md {
@@ -57,14 +74,8 @@ pub(super) fn mds_to_inlines(mds: Vec<mdast::Node>, context: &mut Context) -> Ve
                     && let Some(mdast::Node::InlineCode(..)) = iter.peek()
                     && let Some((prefix, role_name)) = extract_trailing_role(&value)
                 {
-                    // Push any text before the role
-                    if !prefix.is_empty() {
-                        let span = position
-                            .as_ref()
-                            .map(|p| p.start.offset..(p.start.offset + prefix.len()))
-                            .unwrap_or_default();
-                        nodes.push((Inline::Text(Text::from(prefix)), span));
-                    }
+                    let start = position.as_ref().map_or(0, |p| p.start.offset);
+                    nodes.extend(parse_text(prefix, start));
 
                     // Consume the following InlineCode
                     let code_node = iter.next().expect("peeked node should exist");
@@ -76,26 +87,14 @@ pub(super) fn mds_to_inlines(mds: Vec<mdast::Node>, context: &mut Context) -> Ve
                     };
 
                     let span = code_pos
-                        .map(|p| p.start.offset..p.end.offset)
+                        .map(|p| start + prefix.len()..p.end.offset)
                         .unwrap_or_default();
                     let inline = apply_myst_role(&role_name, &code_value);
                     nodes.push((inline, span));
                     continue;
                 }
 
-                // Parse the text string for extensions not handled by the `markdown` crate e.g.
-                // subscripts, superscripts etc and sentinel text like EDIT_END
-                let mut parsed = inlines(&value, &context.format)
-                    .into_iter()
-                    .map(|(inline, span)| {
-                        let span = position
-                            .as_ref()
-                            .map(|p| (p.start.offset + span.start)..(p.start.offset + span.end))
-                            .unwrap_or_default();
-                        (inline, span)
-                    })
-                    .collect();
-                nodes.append(&mut parsed);
+                nodes.extend(parse_text(&value, position.map_or(0, |p| p.start.offset)));
             }
 
             mdast::Node::InlineCode(mdast::InlineCode { value, position }) => {
@@ -123,23 +122,10 @@ pub(super) fn mds_to_inlines(mds: Vec<mdast::Node>, context: &mut Context) -> Ve
                         _ => unreachable!(),
                     };
 
-                    let span = position
-                        .as_ref()
-                        .map(|p| p.start.offset..p.end.offset)
-                        .or_else(|| text_pos.as_ref().map(|p| p.start.offset..p.end.offset))
-                        .unwrap_or_default();
-
-                    let inline = apply_code_attrs(&value, &attrs_str);
-                    nodes.push((inline, span));
-
-                    // Push any remaining text after the attrs
-                    if !remaining_text.is_empty() {
-                        let rem_span = text_pos
-                            .as_ref()
-                            .map(|p| (p.start.offset + attrs_str.len())..p.end.offset)
-                            .unwrap_or_default();
-                        nodes.push((Inline::Text(Text::from(remaining_text)), rem_span));
-                    }
+                    let end = text_pos.map_or(0, |p| p.start.offset) + attrs_str.len();
+                    let start = position.map_or(0, |p| p.start.offset);
+                    nodes.push((apply_code_attrs(&value, &attrs_str), start..end));
+                    nodes.extend(parse_text(&remaining_text, end));
                     continue;
                 }
 
@@ -357,6 +343,8 @@ fn apply_myst_role(role_name: &str, code_value: &str) -> Inline {
 /// Transform MDAST inline nodes to Stencila inlines nodes
 fn md_to_inline(md: mdast::Node, context: &mut Context) -> Option<(Inline, Option<Position>)> {
     Some(match md {
+        mdast::Node::Break(mdast::Break { position }) => (Inline::Text(Text::from("\n")), position),
+
         mdast::Node::Delete(mdast::Delete { children, position }) => (
             Inline::Strikeout(Strikeout::new(mds_to_inlines(children, context))),
             position,

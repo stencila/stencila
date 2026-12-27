@@ -6,7 +6,6 @@ use markdown::{
     mdast::{self, AlignKind},
     unist::Position,
 };
-use serde_json::json;
 use winnow::{
     LocatingSlice as Located, ModalResult, Parser,
     ascii::{Caseless, multispace0, multispace1, space0},
@@ -1872,17 +1871,6 @@ fn md_to_block(md: mdast::Node, context: &mut Context) -> Option<(Block, Option<
         mdast::Node::Paragraph(mdast::Paragraph { children, position }) => {
             let mut inlines = mds_to_inlines(children, context);
 
-            if !context.preserve_newlines {
-                // Replace newlines in paragraphs with a space
-                for inline in inlines.iter_mut() {
-                    if let Inline::Text(Text { value, .. }) = inline
-                        && value.contains('\n')
-                    {
-                        value.string = value.replace('\n', " ");
-                    }
-                }
-            }
-
             let block = if let (
                 1,
                 Some(Inline::CodeExpression(CodeExpression {
@@ -2502,32 +2490,45 @@ fn code_to_block(code: mdast::Code, context: &mut Context) -> Block {
         let mut label_type = None;
         let mut label = None;
         let mut caption = None;
+        let mut value = value;
         if matches!(context.format, Format::Qmd) {
-            for line in value.lines() {
-                if let Some(rest) = line
+            // Only consume options we can emit again. Keep other options and the
+            // program verbatim, including option-like comments after the header.
+            let mut code = String::new();
+            let mut lines = value.split_inclusive('\n');
+            while let Some(line) = lines.next() {
+                let Some(rest) = line
                     .strip_prefix("#| ")
                     .or_else(|| line.strip_prefix("//| "))
-                {
-                    if let Some(value) = rest.strip_prefix("label:") {
+                else {
+                    if !(line == "\n" && (caption.is_some() || label.is_some())) {
+                        code.push_str(line);
+                    }
+                    for remaining in lines {
+                        code.push_str(remaining);
+                    }
+                    break;
+                };
+                match rest.trim().split_once(':') {
+                    Some(("label", value)) => {
                         label_automatically = Some(false);
                         label = Some(value.trim().to_string());
-                    } else if let Some(value) = rest.strip_prefix("fig-cap:") {
-                        label_type = Some(LabelType::FigureLabel);
+                    }
+                    Some((key @ ("fig-cap" | "tbl-cap"), value)) => {
+                        label_type = Some(if key == "fig-cap" {
+                            LabelType::FigureLabel
+                        } else {
+                            LabelType::TableLabel
+                        });
                         caption = Some(decode_blocks(
-                            value.trim().trim_start_matches('"').trim_end_matches('"'),
-                            context,
-                        ));
-                    } else if let Some(value) = rest.strip_prefix("tbl-cap:") {
-                        label_type = Some(LabelType::TableLabel);
-                        caption = Some(decode_blocks(
-                            value.trim().trim_start_matches('"').trim_end_matches('"'),
-                            context,
+                            value.trim().trim_matches('"'),
+                            &mut Context::new(Format::Qmd),
                         ));
                     }
-                } else {
-                    break;
+                    _ => code.push_str(line),
                 }
             }
+            value = code;
         }
 
         let id_automatically = code_id.is_some().then_some(false);

@@ -62,14 +62,16 @@ pub fn decode(content: &str, options: Option<DecodeOptions>) -> Result<(Node, De
     }
 
     // Do any necessary pre-processing of Markdown
+    let mut offsets = Offsets::default();
     let md = match format {
-        Format::Myst => preprocess_myst(content),
-        _ => preprocess(content),
+        Format::Myst => preprocess_myst(content, &mut offsets),
+        _ => preprocess_with_offsets(content, &mut offsets),
     };
 
     // Extract comment definitions before MDAST parsing
+    let mut comments = Offsets::default();
     let (md, comment_definitions) = if matches!(format, Format::Smd) {
-        extract_comment_definitions(&md)
+        extract_comment_definitions(&md, &mut comments)
     } else {
         (md, IndexMap::new())
     };
@@ -84,7 +86,8 @@ pub fn decode(content: &str, options: Option<DecodeOptions>) -> Result<(Node, De
     // Transform MDAST to blocks
     let mut context = Context::new(format);
     context.comment_definitions = comment_definitions;
-    let content = mds_to_blocks(children, &mut context);
+    let source = content;
+    let content = root_blocks(children, &mut context);
 
     // Decode frontmatter (which may have a `type`, but defaults to `Article`)
     let mut node = if let Some(yaml) = context.yaml.take() {
@@ -114,7 +117,7 @@ pub fn decode(content: &str, options: Option<DecodeOptions>) -> Result<(Node, De
         && let Node::Article(ref mut article) = node
     {
         let mut top_level: Vec<Comment> = Vec::new();
-        let mut replies: Vec<(String, Comment)> = Vec::new();
+        let mut replies: HashMap<String, Vec<Comment>> = HashMap::new();
 
         for (
             id,
@@ -126,7 +129,7 @@ pub fn decode(content: &str, options: Option<DecodeOptions>) -> Result<(Node, De
             },
         ) in mem::take(&mut context.comment_definitions)
         {
-            let content = decode_blocks(&content, &mut context);
+            let content = decode_blocks(&content, &mut Context::new(context.format.clone()));
             let parent_id = parent;
             let is_reply = parent_id.is_some();
 
@@ -161,15 +164,23 @@ pub fn decode(content: &str, options: Option<DecodeOptions>) -> Result<(Node, De
             };
 
             if let Some(parent_id) = parent_id {
-                replies.push((parent_id, comment));
+                replies.entry(parent_id).or_default().push(comment);
             } else {
                 top_level.push(comment);
             }
         }
 
-        // Nest replies into their parent comments
-        for (parent_id, reply) in replies {
-            nest_reply(&mut top_level, &parent_id, reply);
+        // Group by parent first so a child can precede its parent in the source.
+        let mut pending: Vec<_> = top_level.iter_mut().collect();
+        while let Some(comment) = pending.pop() {
+            if let Some(id) = &comment.id
+                && let Some(children) = replies.remove(id)
+            {
+                pending.extend(comment.options.comments.insert(children));
+            }
+        }
+        for _ in replies.values().flatten() {
+            context.lost("Comment.parentItem");
         }
 
         if !top_level.is_empty() {
@@ -183,11 +194,143 @@ pub fn decode(content: &str, options: Option<DecodeOptions>) -> Result<(Node, De
     let info = DecodeInfo {
         messages,
         losses: context.losses,
-        mapping: context.mapping,
+        mapping: source_mapping(source, &offsets, &comments, context.mapping),
         ..Default::default()
     };
 
     Ok((node, info))
+}
+
+/// Byte offsets at points where a preprocessing pass changes the distance
+/// between the source and the output. Unchanged regions need no storage.
+#[derive(Default)]
+struct Offsets(Vec<(usize, usize)>);
+
+impl Offsets {
+    fn mark(&mut self, output: usize, source: usize) {
+        let (last_out, last_src) = self.0.last().copied().unwrap_or_default();
+        if output - last_out != source - last_src {
+            self.0.push((output, source));
+        }
+    }
+
+    fn original(&self, byte: usize) -> usize {
+        let i = self.0.partition_point(|&(out, _)| out <= byte);
+        let (out, src) = self.0[..i].last().copied().unwrap_or_default();
+        let original = src + (byte - out);
+        self.0
+            .get(i)
+            .map_or(original, |&(_, next)| original.min(next))
+    }
+}
+
+/// Account for both CRLF and the missing final newline when tracking lines.
+fn lines(input: &str) -> impl Iterator<Item = (usize, &str)> {
+    let mut offset = 0;
+    input.split_inclusive('\n').map(move |line| {
+        let start = offset;
+        offset += line.len();
+        (
+            start,
+            line.strip_suffix("\r\n")
+                .or_else(|| line.strip_suffix('\n'))
+                .unwrap_or(line),
+        )
+    })
+}
+
+/// Translate parser byte offsets back through comment removal and preprocessing,
+/// then convert to the original document's character indices.
+fn source_mapping(
+    source: &str,
+    offsets: &Offsets,
+    comments: &Offsets,
+    mapping: Mapping,
+) -> Mapping {
+    // A multibyte character occupies one character position. Only store the
+    // cumulative excess bytes where the byte-to-character offset changes.
+    let mut unicode = Offsets::default();
+    for (index, (byte, ch)) in source.char_indices().enumerate() {
+        if ch.len_utf8() > 1 {
+            unicode.mark(byte + ch.len_utf8(), index + 1);
+        }
+    }
+    let to_char = |byte| {
+        let byte = offsets.original(comments.original(byte)).min(source.len());
+        unicode.original(byte)
+    };
+    let mut result = Mapping::default();
+    for entry in mapping.entries() {
+        let range = if entry.node_type == NodeType::Article {
+            0..unicode.original(source.len())
+        } else {
+            to_char(entry.range.start)..to_char(entry.range.end)
+        };
+        result.add(
+            range.start,
+            range.end,
+            entry.node_type,
+            entry.node_id.clone(),
+            entry.property,
+            entry.authorship,
+        );
+    }
+    result
+}
+
+/// Resolve forward references across the whole document, including nested blocks.
+fn root_blocks(mut children: Vec<mdast::Node>, context: &mut Context) -> Vec<Block> {
+    type Definitions = HashMap<String, mdast::Definition>;
+
+    fn collect(nodes: &[mdast::Node], defs: &mut Definitions) {
+        for node in nodes {
+            if let mdast::Node::Definition(def) = node {
+                defs.entry(def.identifier.clone())
+                    .or_insert_with(|| def.clone());
+            } else if let Some(children) = node.children() {
+                collect(children, defs);
+            }
+        }
+    }
+
+    fn resolve(nodes: &mut Vec<mdast::Node>, defs: &Definitions) {
+        nodes.retain(|node| !matches!(node, mdast::Node::Definition(_)));
+        for node in nodes {
+            if let Some(children) = node.children_mut() {
+                resolve(children, defs);
+            }
+            match node {
+                mdast::Node::LinkReference(link) => {
+                    if let Some(def) = defs.get(&link.identifier) {
+                        *node = mdast::Node::Link(mdast::Link {
+                            children: mem::take(&mut link.children),
+                            position: link.position.take(),
+                            url: def.url.clone(),
+                            title: def.title.clone(),
+                        });
+                    }
+                }
+                mdast::Node::ImageReference(image) => {
+                    if let Some(def) = defs.get(&image.identifier) {
+                        *node = mdast::Node::Image(mdast::Image {
+                            alt: mem::take(&mut image.alt),
+                            position: image.position.take(),
+                            url: def.url.clone(),
+                            title: def.title.clone(),
+                        });
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+
+    let mut defs = Definitions::new();
+    collect(&children, &mut defs);
+    if !defs.is_empty() {
+        resolve(&mut children, &defs);
+    }
+    mds_to_blocks(children, context)
 }
 
 /// Decode a Markdown string to blocks
@@ -209,7 +352,7 @@ fn decode_blocks(md: &str, context: &mut Context) -> Vec<Block> {
     }
 
     match to_mdast(&md, &parse_options(&context.format)) {
-        Ok(mdast::Node::Root(Root { children, .. })) => mds_to_blocks(children, context),
+        Ok(mdast::Node::Root(Root { children, .. })) => root_blocks(children, context),
         _ => vec![],
     }
 }
@@ -270,6 +413,10 @@ impl CodeFence {
 
 /// Preprocess Markdown
 pub fn preprocess(input: &str) -> String {
+    preprocess_with_offsets(input, &mut Offsets::default())
+}
+
+fn preprocess_with_offsets(input: &str, offsets: &mut Offsets) -> String {
     let mut output = String::new();
 
     let mut empty_line_needed = false;
@@ -280,10 +427,11 @@ pub fn preprocess(input: &str) -> String {
     let mut depth = 0usize;
     let mut fence = CodeFence::default();
     let mut in_math_block = false;
-    for line in input.lines() {
+    for (start, line) in lines(input) {
         if empty_line_needed && !line.is_empty() {
             output.push('\n');
         }
+        offsets.mark(output.len(), start);
         empty_line_needed = false;
         if html_tag.is_none() && !in_math_block {
             if fence.consume(line) {
@@ -292,7 +440,9 @@ pub fn preprocess(input: &str) -> String {
                 continue;
             }
             if line == "<hr>" {
-                output.push_str("***\n\n");
+                output.push_str("***");
+                offsets.mark(output.len(), start + line.len());
+                output.push_str("\n\n");
                 continue;
             }
         }
@@ -304,6 +454,7 @@ pub fn preprocess(input: &str) -> String {
                 if html_tag.is_none() && name.start() == 1 {
                     html_tag = Some(name.as_str());
                     output.push_str("``````````html raw\n");
+                    offsets.mark(output.len(), start);
                 }
                 if html_tag == Some(name.as_str()) {
                     if caps[1].is_empty() {
@@ -317,59 +468,50 @@ pub fn preprocess(input: &str) -> String {
                 output.push_str(line);
                 output.push('\n');
                 if depth == 0 {
-                    output.push_str("``````````\n\n");
+                    output.push_str("``````````");
+                    offsets.mark(output.len(), start + line.len());
+                    output.push_str("\n\n");
                     html_tag = None;
                 }
                 continue;
             }
         }
 
-        let in_special = in_math_block;
-        if !in_special && line.starts_with(":::") {
-            // Ensure that there is an empty line before this line but
-            // not if this is at the start of the document
+        if !in_math_block && line.starts_with(":::") {
             if !output.is_empty() && !output.ends_with("\n\n") {
-                if output.ends_with('\n') {
-                    output.push('\n');
-                } else {
-                    output.push_str("\n\n");
-                }
+                output.push('\n');
+                offsets.mark(output.len(), start);
             }
-            // Signal that an empty line is required before any following line
             empty_line_needed = true;
-        } else {
-            empty_line_needed = false;
         }
 
-        // Convert LaTeX style math blocks and inlines. This is done because LLMs often
-        // use LaTeX style delimiters when not prompted otherwise. This may be put behind
-        // an option if found to interfere with user expectations.
+        // Convert LaTeX delimiters and record the boundaries of each replacement.
         let trimmed = line.trim();
-
-        let line = if !in_special && trimmed == r"\[" {
-            in_math_block = true;
-            "$$".to_string()
-        } else if in_math_block && trimmed == r"\]" {
-            in_math_block = false;
-            "$$".to_string()
-        } else if !in_special {
-            line.replace(r"\(", r"$").replace(r"\)", r"$")
+        if (!in_math_block && trimmed == r"\[") || (in_math_block && trimmed == r"\]") {
+            in_math_block = !in_math_block;
+            output.push_str("$$");
+            offsets.mark(output.len(), start + line.len());
+        } else if !in_math_block && line.contains('\\') {
+            let mut from = 0;
+            for (i, _) in line.match_indices('\\') {
+                if matches!(line.as_bytes().get(i + 1), Some(b'(' | b')')) {
+                    output.push_str(&line[from..i]);
+                    output.push('$');
+                    from = i + 2;
+                    offsets.mark(output.len(), start + from);
+                }
+            }
+            output.push_str(&line[from..]);
         } else {
-            line.to_string()
-        };
-
-        output.push_str(&line);
+            output.push_str(line);
+        }
         output.push('\n');
     }
-
     output
 }
 
-/// Convert MyST colon-fenced directives to backtick-fenced directives
-///
-/// This conversion allows for more straightforward decoding in subsequent
-/// decoding steps because all MyST directives become code blocks.
-fn preprocess_myst(myst: &str) -> String {
+/// Convert MyST colon-fenced directives to backtick-fenced directives.
+fn preprocess_myst(myst: &str, offsets: &mut Offsets) -> String {
     fn colons_to_backticks(line: &str) -> String {
         let chars = line.chars();
 
@@ -395,7 +537,8 @@ fn preprocess_myst(myst: &str) -> String {
     let mut md = String::new();
     let mut depth = 0;
     let mut fence = CodeFence::default();
-    for line in myst.lines() {
+    for (start, line) in lines(myst) {
+        offsets.mark(md.len(), start);
         if fence.consume(line) {
             md.push_str(line);
         } else if line.starts_with(":::")
@@ -413,6 +556,7 @@ fn preprocess_myst(myst: &str) -> String {
         } else {
             md.push_str(line);
         };
+        offsets.mark(md.len(), start + line.len());
         md.push('\n');
     }
 
@@ -465,6 +609,9 @@ struct Context {
 
     /// Footnote content
     footnotes: HashMap<String, Vec<Block>>,
+
+    /// Resolved definitions for subsequent references, with nested notes filled in.
+    resolved_notes: HashMap<String, Vec<Block>>,
 
     /// Comment definitions extracted during preprocessing
     comment_definitions: IndexMap<String, CommentDefinition>,
@@ -563,9 +710,18 @@ impl VisitorMut for Context {
     fn visit_inline(&mut self, inline: &mut Inline) -> WalkControl {
         if let Inline::Note(note) = inline
             && let Some(id) = note.id.take()
-            && let Some(content) = self.footnotes.remove(&id)
         {
-            note.content = content;
+            if let Some(mut content) = self.footnotes.remove(&id) {
+                // Remove before descending so recursive references terminate.
+                self.walk(&mut content);
+                self.resolved_notes.insert(id, content.clone());
+                note.content = content;
+            } else if let Some(content) = self.resolved_notes.get(&id) {
+                // Repeated notes need distinct node IDs.
+                note.content = stencila_codec::stencila_schema::replicate(content)
+                    .unwrap_or_else(|_| content.clone());
+            }
+            return WalkControl::Break;
         }
 
         WalkControl::Continue
@@ -585,7 +741,10 @@ struct CommentDefinition {
     content: String,
 }
 
-fn extract_comment_definitions(input: &str) -> (String, IndexMap<String, CommentDefinition>) {
+fn extract_comment_definitions(
+    input: &str,
+    offsets: &mut Offsets,
+) -> (String, IndexMap<String, CommentDefinition>) {
     static COMMENT_DEF_REGEX: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(r"^\[>>([a-zA-Z0-9._-]+)\](\{[^}]*\})?:\s*(.*)$").expect("invalid regex")
     });
@@ -596,7 +755,7 @@ fn extract_comment_definitions(input: &str) -> (String, IndexMap<String, Comment
     let mut current_def = CommentDefinition::default();
     let mut fence = CodeFence::default();
 
-    for line in input.lines() {
+    for (start, line) in lines(input) {
         if !fence.consume(line) {
             if let Some(caps) = COMMENT_DEF_REGEX.captures(line) {
                 // Flush previous definition
@@ -653,6 +812,7 @@ fn extract_comment_definitions(input: &str) -> (String, IndexMap<String, Comment
             }
         }
 
+        offsets.mark(cleaned.len(), start);
         cleaned.push_str(line);
         cleaned.push('\n');
     }
@@ -664,19 +824,4 @@ fn extract_comment_definitions(input: &str) -> (String, IndexMap<String, Comment
     }
 
     (cleaned, defs)
-}
-
-/// Nest a reply comment into its parent's `comments` array
-fn nest_reply(comments: &mut [Comment], parent_id: &str, reply: Comment) {
-    for comment in comments.iter_mut() {
-        if comment.id.as_deref() == Some(parent_id) {
-            let replies = comment.options.comments.get_or_insert_with(Vec::new);
-            replies.push(reply);
-            return;
-        }
-        // Search nested replies
-        if let Some(ref mut nested) = comment.options.comments {
-            nest_reply(nested, parent_id, reply.clone());
-        }
-    }
 }

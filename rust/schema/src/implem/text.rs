@@ -62,7 +62,23 @@ impl MarkdownCodec for Text {
         context
             .enter_node(self.node_type(), self.node_id())
             .push_prop_fn(NodeProperty::Value, |context| {
-                self.value.to_markdown(context)
+                if self.value.contains('\n') {
+                    // Preserve hard breaks in prose without escaping newlines in code.
+                    let mut value = self.value.clone();
+                    let mut chars = value.string.chars();
+                    for run in &mut value.authorship {
+                        let breaks = chars
+                            .by_ref()
+                            .take(run.length as usize)
+                            .filter(|&c| c == '\n')
+                            .count();
+                        run.length += breaks as u32;
+                    }
+                    value.string = value.string.replace('\n', "\\\n");
+                    value.to_markdown(context);
+                } else {
+                    self.value.to_markdown(context);
+                }
             })
             .exit_node();
     }
