@@ -25,7 +25,6 @@ struct RenderProgressBar {
     spinner: ProgressBar,
     progress_bar: Option<ProgressBar>,
     completed: bool,
-    label: Option<String>,
 }
 
 impl RenderProgressBar {
@@ -34,21 +33,11 @@ impl RenderProgressBar {
             spinner: new_spinner(initial_message),
             progress_bar: None,
             completed: false,
-            label: None,
         }
-    }
-
-    /// Set a label to print before the progress bar starts
-    fn with_label(mut self, label: &str) -> Self {
-        self.label = Some(label.to_string());
-        self
     }
 
     fn on_files_found(&mut self, documents: usize) {
         self.spinner.finish_and_clear();
-        if let Some(label) = &self.label {
-            message(label);
-        }
         self.progress_bar = Some(new_items_bar(documents as u64, "documents"));
     }
 

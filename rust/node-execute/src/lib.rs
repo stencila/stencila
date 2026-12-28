@@ -34,7 +34,6 @@ mod citation_group;
 mod code_block;
 mod code_chunk;
 mod code_expression;
-mod code_utils;
 mod datatable;
 mod excerpt;
 mod figure;
@@ -433,18 +432,6 @@ impl Executor {
         }
     }
 
-    /// Create a fork of the executor that has `node_ids: None`
-    ///
-    /// This allows the newly forked executor to execute nodes that are not
-    /// listed in the `node_ids` of the parent executor, specifically within
-    /// newly created suggestions.
-    fn fork_for_all(&self) -> Self {
-        Self {
-            node_ids: None,
-            ..self.clone()
-        }
-    }
-
     /// Create a fork of the executor for [`Phase::Compile`]
     ///
     /// This allows the executor to compile nodes within parts of the document,
@@ -528,14 +515,6 @@ impl Executor {
         self.phase = Phase::Link;
         self.walk_ancestors.clear();
         root.walk_async(self).await?;
-
-        Ok(())
-    }
-
-    /// Run [`Phase::Compile`] and [`Phase::Link`] on a node
-    async fn compile_link<N: WalkNode + PatchNode + Debug>(&mut self, node: &mut N) -> Result<()> {
-        self.compile(node).await?;
-        self.link(node).await?;
 
         Ok(())
     }
@@ -919,16 +898,6 @@ impl Executor {
         root.walk_async(self).await
     }
 
-    /// Run the prepare and execute phases on content
-    async fn prepare_execute<W: WalkNode>(&mut self, node: &mut W) -> Result<()> {
-        for phase in [Phase::Prepare, Phase::Execute] {
-            self.phase = phase;
-            node.walk_async(self).await?;
-        }
-
-        Ok(())
-    }
-
     /// Run the compile, prepare and execute phases on content
     ///
     /// Used when recursively executing new content that has not necessarily been compiled
@@ -1146,7 +1115,7 @@ impl Executor {
     /// and options of the executor
     pub fn node_execution_status(
         &self,
-        node_type: NodeType,
+        _node_type: NodeType,
         node_id: &NodeId,
         execution_mode: &Option<ExecutionMode>,
         execution_required: &Option<ExecutionRequired>,

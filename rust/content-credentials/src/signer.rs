@@ -237,6 +237,10 @@ impl CredentialSigningConfig {
     }
 
     /// Reject explicit legacy requests for hosted signing.
+    ///
+    /// # Errors
+    ///
+    /// Always returns [`Error::CloudSigningUnsupported`].
     pub fn resolve_cloud() -> Result<Self> {
         Err(Error::CloudSigningUnsupported)
     }

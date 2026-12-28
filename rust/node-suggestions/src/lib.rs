@@ -3,9 +3,9 @@
 use std::collections::HashMap;
 
 use schema::{
-    Block, Claim, Evidence, Excerpt, Form, Heading, Inline, Island, Node,
-    NodeId, Page, Paragraph, Protocol, Question, QuoteBlock, Request, Section, StyledBlock,
-    SuggestionBlock, SuggestionInline, SuggestionType,
+    Block, Claim, Evidence, Excerpt, Form, Heading, Inline, Island, Node, NodeId, Page, Paragraph,
+    Protocol, Question, QuoteBlock, Request, Section, StyledBlock, SuggestionBlock,
+    SuggestionInline, SuggestionType,
 };
 
 mod ensure_ids;

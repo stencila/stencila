@@ -45,7 +45,7 @@ use std::{
 };
 
 use clap::ValueEnum;
-use eyre::{Result, bail};
+use eyre::Result;
 use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
 use serde_with::skip_serializing_none;

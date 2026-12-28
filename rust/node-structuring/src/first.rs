@@ -14,9 +14,9 @@ use stencila_codec_biblio::decode::{
 use stencila_codec_text_trait::to_text;
 use stencila_schema::{
     Admonition, Article, Author, Block, CreativeWorkVariant, Datatable, Figure, ForBlock, Heading,
-    IfBlockClause, ImageObject, IncludeBlock, Inline, ListItem, ListOrder, MathInline, Node,
-    NodeId, Paragraph, QuoteBlock, Reference, Section, SectionType, StyledBlock, TableCell,
-    TableRow, Text, VisitorAsync, WalkControl, WalkthroughStep,
+    IfBlockClause, IncludeBlock, Inline, ListItem, ListOrder, MathInline, Node, NodeId, Paragraph,
+    QuoteBlock, Reference, Section, SectionType, StyledBlock, TableCell, Text, VisitorAsync,
+    WalkControl, WalkthroughStep,
     shortcuts::{p, t},
 };
 
