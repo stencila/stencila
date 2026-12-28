@@ -321,13 +321,16 @@ pub async fn apply(
                 parts.insert(format!("word/media/{}", filename), bytes.clone());
 
                 // Add content type for the image
-                let extension = filename.rsplit('.').next().unwrap_or("png");
-                let mime_type = match extension {
-                    "png" => "image/png",
-                    "jpg" | "jpeg" => "image/jpeg",
-                    "gif" => "image/gif",
-                    "svg" => "image/svg+xml",
-                    _ => "image/png",
+                let extension = filename
+                    .rsplit_once('.')
+                    .ok_or_eyre("Missing image extension")?
+                    .1;
+                let mime_type = if extension == "svg" {
+                    "image/svg+xml"
+                } else {
+                    image::ImageFormat::from_extension(extension)
+                        .ok_or_eyre("Unknown image extension")?
+                        .to_mime_type()
                 };
                 content_types_xml = insert_default(&content_types_xml, extension, mime_type)?;
             }

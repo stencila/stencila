@@ -129,6 +129,122 @@ fn word_text_properties_preserve_json_literals() -> Result<()> {
 }
 
 #[tokio::test]
+async fn header_image_preserves_jpeg_format() -> Result<()> {
+    use tokio::{
+        io::{AsyncBufReadExt, AsyncWriteExt, BufReader},
+        net::TcpListener,
+    };
+
+    let mut output = std::io::Cursor::new(Vec::new());
+    image::DynamicImage::new_rgb8(2, 2).write_to(&mut output, image::ImageFormat::Jpeg)?;
+    let jpeg = output.into_inner();
+
+    // Serve the logo without a filename extension or Content-Type.
+    let listener = TcpListener::bind("127.0.0.1:0").await?;
+    let url = format!("http://{}/logo", listener.local_addr()?);
+    let response = jpeg.clone();
+    let server = tokio::spawn(async move {
+        let (socket, _) = listener.accept().await?;
+        let mut reader = BufReader::new(socket);
+        let mut line = String::new();
+        while reader.read_line(&mut line).await? > 0 && !line.trim().is_empty() {
+            line.clear();
+        }
+        let mut socket = reader.into_inner();
+        socket.write_all(b"HTTP/1.0 200 OK\r\n\r\n").await?;
+        socket.write_all(&response).await
+    });
+
+    let dir = tempdir()?;
+    std::fs::write(
+        dir.path().join("theme.css"),
+        format!(":root {{ --page-top-left-content: url({url}); }}"),
+    )?;
+    let path = dir.path().join("logo.docx");
+    DocxCodec
+        .to_path(&Node::Article(Article::default()), &path, None)
+        .await?;
+    let types = read_part(&path, "[Content_Types].xml")?;
+    assert!(types.contains(r#"Extension="jpg" ContentType="image/jpeg""#));
+    let mut zip = ZipArchive::new(std::fs::File::open(&path)?)?;
+    let mut bytes = Vec::new();
+    zip.by_name("word/media/image1.jpg")?
+        .read_to_end(&mut bytes)?;
+    assert_eq!(bytes, jpeg);
+    server.await??;
+    Ok(())
+}
+
+#[tokio::test]
+async fn first_page_only_headers_and_footers_are_linked() -> Result<()> {
+    let dir = tempdir()?;
+    std::fs::write(
+        dir.path().join("theme.css"),
+        r#":root {
+        --page1-top-left-content: "Cover";
+        --page1-bottom-left-content: "Confidential";
+    }"#,
+    )?;
+    let path = dir.path().join("cover.docx");
+    let article = Node::Article(Article {
+        content: vec![p([t("Cover page")])],
+        ..Default::default()
+    });
+    DocxCodec.to_path(&article, &path, None).await?;
+    let document = read_part(&path, "word/document.xml")?;
+    assert!(document.contains("<w:titlePg"));
+    assert!(document.contains(r#"<w:headerReference w:type="first" r:id="rIdHeader2""#));
+    assert!(document.contains(r#"<w:footerReference w:type="first" r:id="rIdFooter2""#));
+    assert_eq!(document.matches("<w:headerReference").count(), 1);
+    assert_eq!(document.matches("<w:footerReference").count(), 1);
+    assert!(read_part(&path, "word/header2.xml")?.contains("Cover"));
+    assert!(read_part(&path, "word/footer2.xml")?.contains("Confidential"));
+    Ok(())
+}
+
+#[tokio::test]
+async fn header_and_footer_preserve_text_fonts_and_counters() -> Result<()> {
+    let dir = tempdir()?;
+    std::fs::write(
+        dir.path().join("theme.css"),
+        r#":root {
+        --page-margin-font-family: "A & B";
+        --page-top-left-content: "'Tis the season";
+        --page-bottom-left-content: "Notes & credits " counter(page);
+        --page-bottom-right-content: counter(page) " / " counter(pages);
+    }"#,
+    )?;
+    let path = dir.path().join("title.docx");
+    let article = Node::Article(Article {
+        title: Some(vec![t("Research & Development")]),
+        content: vec![p([t("Example")])],
+        ..Default::default()
+    });
+    DocxCodec.to_path(&article, &path, None).await?;
+    for (part, expected) in [
+        (
+            "word/header1.xml",
+            vec!["'Tis the season", "Research & Development"],
+        ),
+        (
+            "word/footer1.xml",
+            vec!["Notes & credits ", "PAGE", "PAGE", " / ", "NUMPAGES"],
+        ),
+    ] {
+        let xml = read_part(&path, part)?;
+        let doc = roxmltree::Document::parse(&xml)?;
+        assert!(xml.contains(r#"w:ascii="A &amp; B""#));
+        let fields = doc
+            .descendants()
+            .filter(|node| matches!(node.tag_name().name(), "instrText" | "t"))
+            .filter_map(|node| node.text())
+            .collect::<Vec<_>>();
+        assert_eq!(fields, expected, "{part}");
+    }
+    Ok(())
+}
+
+#[tokio::test]
 async fn themed_export_preserves_code_and_highlighting_styles() -> Result<()> {
     let dir = tempdir()?;
     let path = dir.path().join("code.docx");

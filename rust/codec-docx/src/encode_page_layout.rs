@@ -35,23 +35,18 @@ pub(crate) fn build_section_properties(
         r#"<w:footnotePr><w:numFmt w:val="decimal"/><w:numRestart w:val="eachSect"/></w:footnotePr>"#,
     );
 
-    // Add header references if header exists (must come after footnotePr, before type)
+    // A cover page can have its own header or footer even if the rest of
+    // the document has none.
+    if has_first_header {
+        xml.push_str(r#"<w:headerReference w:type="first" r:id="rIdHeader2"/>"#);
+    }
     if has_header {
-        if has_first_header {
-            // First page header (header2.xml)
-            xml.push_str(r#"<w:headerReference w:type="first" r:id="rIdHeader2"/>"#);
-        }
-        // Default header (header1.xml)
         xml.push_str(r#"<w:headerReference w:type="default" r:id="rIdHeader1"/>"#);
     }
-
-    // Add footer references if footer exists
+    if has_first_footer {
+        xml.push_str(r#"<w:footerReference w:type="first" r:id="rIdFooter2"/>"#);
+    }
     if has_footer {
-        if has_first_footer {
-            // First page footer (footer2.xml)
-            xml.push_str(r#"<w:footerReference w:type="first" r:id="rIdFooter2"/>"#);
-        }
-        // Default footer (footer1.xml)
         xml.push_str(r#"<w:footerReference w:type="default" r:id="rIdFooter1"/>"#);
     }
 

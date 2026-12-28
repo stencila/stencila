@@ -3,8 +3,8 @@ use serde_json::Value;
 use std::collections::BTreeMap;
 
 use crate::encode_utils::{
-    build_paragraph_border, build_tab_stops, extract_url, get_color_hex, get_font_size_half_points,
-    get_var, resolve_border_tokens,
+    build_font_element, build_paragraph_border, build_tab_stops, escape_xml, extract_url,
+    get_color_hex, get_font_size_half_points, get_var, resolve_border_tokens,
 };
 
 /// Maximum height for images in headers/footers (0.5 inches = 720 twips)
@@ -51,21 +51,8 @@ fn parse_content_expression(content: &str) -> Option<Vec<ContentPart>> {
         return Some(vec![ContentPart::Url(url)]);
     }
 
-    // Check if it's a simple text string (quoted)
-    if (content.starts_with('"') && content.ends_with('"'))
-        || (content.starts_with('\'') && content.ends_with('\''))
-    {
-        let text = &content[1..content.len() - 1];
-        return Some(vec![ContentPart::Text(text.to_string())]);
-    }
-
-    // Check for simple counter expression
-    if content.starts_with("counter(") && content.ends_with(')') {
-        let inner = &content[8..content.len() - 1];
-        return parse_counter(inner).map(|part| vec![part]);
-    }
-
-    // Handle complex expressions with multiple parts
+    // A single counter and a sequence such as counter(page) "/" counter(pages)
+    // have the same delimiters. Consume one token at a time in both cases.
     let mut parts = Vec::new();
     let mut chars = content.char_indices().peekable();
 
@@ -73,19 +60,12 @@ fn parse_content_expression(content: &str) -> Option<Vec<ContentPart>> {
         match ch {
             // String literal
             '"' | '\'' => {
-                let quote = ch;
-                let start = i + 1;
-                let mut end = start;
-
-                // Find closing quote
-                for (j, c) in chars.by_ref() {
-                    if c == quote {
-                        end = j;
-                        break;
-                    }
-                }
-
-                let text = &content[start..end];
+                let Some((end, _)) = chars.find(|&(_, c)| c == ch) else {
+                    // Computed values can already be unquoted plain text
+                    // beginning with an apostrophe.
+                    return Some(vec![ContentPart::Text(content.to_string())]);
+                };
+                let text = &content[i + 1..end];
                 if !text.is_empty() {
                     parts.push(ContentPart::Text(text.to_string()));
                 }
@@ -137,12 +117,7 @@ fn parse_content_expression(content: &str) -> Option<Vec<ContentPart>> {
         }
     }
 
-    if parts.is_empty() {
-        // Fallback: treat as plain text
-        Some(vec![ContentPart::Text(content.to_string())])
-    } else {
-        Some(parts)
-    }
+    (!parts.is_empty()).then_some(parts)
 }
 
 /// Parse a counter expression
@@ -382,25 +357,23 @@ async fn fetch_and_prepare_image(
         ));
     }
 
-    // Handle raster images using the image crate
-    let img = match image::load_from_memory(&bytes) {
+    // The original bytes are embedded unchanged. Use their encoded format,
+    // independent of the URL, response headers and decoded pixel layout.
+    let format = match image::guess_format(&bytes) {
+        Ok(format) => format,
+        Err(error) => {
+            tracing::warn!("Unknown image format from {url}: {error}");
+            return None;
+        }
+    };
+    let extension = format.extensions_str().first()?.to_string();
+    let img = match image::load_from_memory_with_format(&bytes, format) {
         Ok(img) => img,
         Err(e) => {
             tracing::warn!("Failed to decode image from {}: {}", url, e);
             return None;
         }
     };
-
-    // Detect format from the loaded image
-    let format = img.color();
-    let extension = match format {
-        image::ColorType::Rgba8
-        | image::ColorType::Rgb8
-        | image::ColorType::La8
-        | image::ColorType::L8 => "png",
-        _ => "png", // Default to PNG for other formats
-    }
-    .to_string();
 
     // Get dimensions in pixels
     let (width_px, height_px) = img.dimensions();
@@ -455,13 +428,7 @@ fn build_field_code_run(part: &ContentPart, char_props: &str) -> String {
 /// # Returns
 /// XML string with character properties (w:rFonts, w:color, w:sz)
 fn build_char_props(vars: &BTreeMap<String, Value>) -> String {
-    let mut char_props = String::new();
-
-    if let Some(font) = get_var(vars, "page-margin-font-family") {
-        char_props.push_str(&format!(
-            r#"<w:rFonts w:ascii="{font}" w:hAnsi="{font}" w:eastAsia="{font}" w:cs=""/>"#
-        ));
-    }
+    let mut char_props = build_font_element(vars, "page-margin-font-family");
 
     if let Some(color) = get_color_hex(vars, "page-margin-color") {
         char_props.push_str(&format!(r#"<w:color w:val="{color}"/>"#));
@@ -510,30 +477,11 @@ async fn build_content_run(
         return String::new();
     };
 
-    // Handle simple cases (single part)
-    if parts.len() == 1 {
-        match &parts[0] {
-            ContentPart::Text(text) => {
-                return format!(
-                    r#"<w:r><w:rPr>{char_props}</w:rPr><w:t xml:space="preserve">{text}</w:t></w:r>"#
-                );
-            }
-            ContentPart::Url(url) => {
-                return build_image_run(url, media_files, base_index, max_height_twips)
-                    .await
-                    .unwrap_or_default();
-            }
-            ContentPart::PageCounter(_) | ContentPart::PagesCounter => {
-                return build_field_code_run(&parts[0], char_props);
-            }
-        }
-    }
-
-    // Handle complex expressions with multiple parts
     let mut xml = String::new();
     for part in parts {
         match part {
             ContentPart::Text(text) => {
+                let text = escape_xml(&text);
                 xml.push_str(&format!(
                     r#"<w:r><w:rPr>{char_props}</w:rPr><w:t xml:space="preserve">{text}</w:t></w:r>"#
                 ));
