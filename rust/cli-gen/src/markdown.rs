@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 
 use stencila_schema::{
-    Article, ArticleOptions, Block, Inline, Node, TableCell, TableRow,
+    Article, ArticleOptions, Block, Inline, Node, RawBlock, TableCell, TableRow,
     shortcuts::{cb, ci, h1, lnk, p, stg, t, tbl, td, th, tr},
 };
 
@@ -45,10 +45,8 @@ fn generate_content(doc: &CommandDoc) -> Vec<Block> {
     let mut content = Vec::new();
 
     // Description
-    if let Some(desc) = &doc.long_description {
-        content.push(p([t(desc)]));
-    } else if let Some(desc) = &doc.description {
-        content.push(p([t(desc)]));
+    if let Some(desc) = doc.long_description.as_ref().or(doc.description.as_ref()) {
+        content.push(help_markdown(desc));
     }
 
     // Usage section - prefix with full command path
@@ -113,6 +111,11 @@ fn generate_content(doc: &CommandDoc) -> Vec<Block> {
     content
 }
 
+/// Keep Markdown paragraphs and soft wrapping in the CLI help text.
+fn help_markdown(text: &str) -> Block {
+    Block::RawBlock(RawBlock::new("markdown".into(), format!("{text}\n").into()))
+}
+
 /// Render a help section as content blocks
 fn render_help_section(section: &HelpSection) -> Vec<Block> {
     let mut blocks = Vec::new();
@@ -123,7 +126,7 @@ fn render_help_section(section: &HelpSection) -> Vec<Block> {
     for para in section.content.split("\n\n") {
         let trimmed = para.trim();
         if !trimmed.is_empty() {
-            blocks.push(p([t(trimmed)]));
+            blocks.push(help_markdown(trimmed));
         }
     }
 

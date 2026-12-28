@@ -13,7 +13,7 @@ use tokio::fs::{create_dir_all, read_dir, read_to_string, remove_dir_all, remove
 
 use stencila_codecs::{EncodeOptions, Format};
 use stencila_schema::{
-    Article, ArticleOptions, Block, Inline, ListItem, Node, Table, shortcuts::*,
+    Article, ArticleOptions, Block, Inline, ListItem, Node, RawBlock, Table, shortcuts::*,
 };
 
 use crate::{
@@ -248,7 +248,12 @@ fn intro(_title: &str, schema: &Schema) -> Vec<Block> {
     let mut blocks = Vec::new();
 
     if let Some(comment) = &schema.comment {
-        blocks.push(p([t(comment)]));
+        // Schema comments are Markdown. Preserve their line wrapping and
+        // paragraph breaks instead of encoding each newline as a hard break.
+        blocks.push(Block::RawBlock(RawBlock::new(
+            "markdown".into(),
+            format!("{comment}\n").into(),
+        )));
     }
 
     if !matches!(schema.status, Status::Stable) {
@@ -644,8 +649,10 @@ fn proptests_anyof(title: &str, schema: &Schema) -> Vec<Block> {
 
             let description = options
                 .description
-                .clone()
-                .unwrap_or_else(|| String::from("Generate an arbitrary value of type."));
+                .as_deref()
+                .unwrap_or("Generate an arbitrary value of type.")
+                .trim()
+                .replace('\n', " ");
 
             let mut strategy = if options.skip {
                 vec![t("-")]
@@ -736,8 +743,10 @@ fn proptests_object(title: &str, schema: &Schema) -> Vec<Block> {
 
             let description = options
                 .description
-                .clone()
-                .unwrap_or_else(|| String::from("Generate an arbitrary value of type."));
+                .as_deref()
+                .unwrap_or("Generate an arbitrary value of type.")
+                .trim()
+                .replace('\n', " ");
 
             let mut strategy = if let Some(strategy) = &options.strategy {
                 vec![ci(strategy)]
@@ -1032,6 +1041,25 @@ async fn generate_index(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn intro_preserves_markdown_paragraphs() -> Result<()> {
+        let comment = "A wrapped\nparagraph.\n\nA [link](./text.md).";
+        let schema = Schema {
+            comment: Some(comment.into()),
+            ..Default::default()
+        };
+        let markdown = stencila_codecs::to_string(
+            &art(intro("Example", &schema)),
+            Some(EncodeOptions {
+                format: Some(Format::Markdown),
+                ..Default::default()
+            }),
+        )
+        .await?;
+        assert_eq!(markdown.trim(), comment);
+        Ok(())
+    }
 
     #[test]
     fn unknown_analogue_registry_is_an_error() -> Result<()> {
