@@ -238,6 +238,7 @@ pub(crate) fn escape_xml(input: &str) -> String {
 pub(crate) fn build_font_element(vars: &BTreeMap<String, Value>, var_name: &str) -> String {
     get_var(vars, var_name)
         .map(|family| {
+            let family = escape_xml(&family);
             format!(r#"<w:rFonts w:ascii="{family}" w:hAnsi="{family}" w:eastAsia="{family}" w:cs="" />"#)
         })
         .unwrap_or_default()

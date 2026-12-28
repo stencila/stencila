@@ -1,6 +1,8 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 
+use roxmltree::Document;
 use serde_json::Value;
+use stencila_codec::eyre::Result;
 
 use crate::encode_utils::{
     build_cell_borders_element, build_color_element, build_font_element,
@@ -10,6 +12,46 @@ use crate::encode_utils::{
     get_font_variant_element, get_text_align, get_twips, get_var, is_bold, is_italic,
     twips_to_half_points,
 };
+
+/// Keep Pandoc's named styles that the theme doesn't define. Some of these
+/// (notably SourceCode) determine how Pandoc reads the document back.
+pub(crate) fn merge_styles(original: &str, theme: &str) -> Result<String> {
+    const W: &str = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    let original_doc = Document::parse(original)?;
+    let root = original_doc.root_element();
+    let (Some(first), Some(last)) = (root.first_element_child(), root.last_element_child()) else {
+        return Ok(theme.to_owned());
+    };
+
+    // Keep the original root, including any namespace bindings used by the
+    // retained styles. The theme supplies the defaults and latent styles.
+    let mut merged = String::with_capacity(original.len() + theme.len());
+    merged.push_str(&original[..first.range().start]);
+    let theme_doc = Document::parse(theme)?;
+    let mut ids = HashSet::new();
+    for node in theme_doc
+        .root_element()
+        .children()
+        .filter(|node| node.is_element())
+    {
+        if let Some(id) = node.attribute((W, "styleId")) {
+            ids.insert(id);
+        }
+        merged.push_str(&theme[node.range()]);
+    }
+    for node in root
+        .children()
+        .filter(|node| node.has_tag_name((W, "style")))
+    {
+        if let Some(id) = node.attribute((W, "styleId"))
+            && ids.insert(id)
+        {
+            merged.push_str(&original[node.range()]);
+        }
+    }
+    merged.push_str(&original[last.range().end..]);
+    Ok(merged)
+}
 
 /// Generate a DOCX `styles.xml` file from a Stencila [`Theme`]
 ///

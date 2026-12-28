@@ -16,7 +16,7 @@ use stencila_codec_utils::move_file;
 use crate::encode_fonts::{embed_fonts, resolve_fonts};
 use crate::encode_headers_footers::{build_footer_xml, build_header_xml};
 use crate::encode_page_layout::build_section_properties;
-use crate::encode_theme::theme_to_styles;
+use crate::encode_theme::{merge_styles, theme_to_styles};
 use crate::encode_utils::escape_xml;
 
 /// Find the highest image number in existing media files
@@ -106,11 +106,13 @@ pub async fn apply(
         let props_part = format!("customXml/itemProps{id}.xml");
         let rel_part = format!("customXml/_rels/item{id}.xml.rels");
 
-        // Split any literal CDATA terminator across two adjacent sections.
-        let payload = payload.replace("]]>", "]]]]><![CDATA[>");
+        // LibreOffice can coalesce adjacent CDATA sections on save, exposing
+        // literal ]]> sequences in the JSON. Use ordinary XML text instead.
         let data_xml = format!(
             r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<data name="{name}"><![CDATA[{payload}]]></data>"#
+<data name="{}">{}</data>"#,
+            escape_xml(&name),
+            escape_xml(&payload),
         );
         parts.insert(data_part.clone(), data_xml.into_bytes());
 
@@ -167,7 +169,10 @@ pub async fn apply(
         parts.retain(|path, _| !path.starts_with("word/fonts/"));
 
         // Generate styles.xml using the resolved variables (with font names instead of CSS stacks)
-        let styles_xml = theme_to_styles(&resolved_variables);
+        let mut styles_xml = theme_to_styles(&resolved_variables);
+        if let Some(original) = parts.get(STYLES) {
+            styles_xml = merge_styles(std::str::from_utf8(original)?, &styles_xml)?;
+        }
         parts.insert(STYLES.to_string(), styles_xml.into_bytes());
 
         // Embed fonts if any were resolved

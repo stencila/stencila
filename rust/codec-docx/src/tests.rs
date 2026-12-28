@@ -11,8 +11,8 @@ use stencila_codec::{
     Codec, EncodeOptions,
     eyre::{Result, bail},
     stencila_schema::{
-        Article, ArticleOptions, Inline, Node, Object, Paragraph, Primitive,
-        shortcuts::{cc, ce, p, t},
+        Article, ArticleOptions, Block, Inline, Node, Object, Paragraph, Primitive,
+        shortcuts::{cb, cc, ce, p, t},
     },
 };
 use stencila_version::STENCILA_VERSION;
@@ -129,6 +129,86 @@ fn word_text_properties_preserve_json_literals() -> Result<()> {
 }
 
 #[tokio::test]
+async fn themed_export_preserves_code_and_highlighting_styles() -> Result<()> {
+    let dir = tempdir()?;
+    let path = dir.path().join("code.docx");
+    let article = Node::Article(Article {
+        content: vec![cb("x = 1", Some("python"))],
+        ..Default::default()
+    });
+    DocxCodec.to_path(&article, &path, None).await?;
+    let (Node::Article(decoded), ..) = DocxCodec.from_path(&path, None).await? else {
+        bail!("Expected an article");
+    };
+    let [Block::CodeBlock(block)] = decoded.content.as_slice() else {
+        bail!("Expected a code block");
+    };
+    assert_eq!(block.code.to_string(), "x = 1");
+
+    const W: &str = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    let styles = read_part(&path, "word/styles.xml")?;
+    let document = read_part(&path, "word/document.xml")?;
+    let mut ids = std::collections::HashSet::new();
+    let styles = roxmltree::Document::parse(&styles)?;
+    for id in styles
+        .descendants()
+        .filter_map(|node| node.attribute((W, "styleId")))
+    {
+        assert!(ids.insert(id), "duplicate style {id}");
+    }
+    for node in roxmltree::Document::parse(&document)?.descendants() {
+        if (node.has_tag_name((W, "pStyle")) || node.has_tag_name((W, "rStyle")))
+            && let Some(id) = node.attribute((W, "val"))
+        {
+            assert!(ids.contains(id), "missing style {id}");
+        }
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn save_as_preserves_source_styles_when_available() -> Result<()> {
+    let dir = tempdir()?;
+    let themed = dir.path().join("themed");
+    std::fs::create_dir(&themed)?;
+    std::fs::write(
+        themed.join("theme.css"),
+        r#":root {
+        --text-color-primary: #123456;
+        --text-font-family: "A & B";
+    }"#,
+    )?;
+    let original = themed.join("original.docx");
+    let source = dir.path().join("moved.docx");
+    let copy = dir.path().join("copy.docx");
+    let article = Node::Article(Article {
+        content: vec![p([t("Styled text")])],
+        ..Default::default()
+    });
+    DocxCodec.to_path(&article, &original, None).await?;
+    std::fs::rename(original, &source)?;
+    let (decoded, ..) = DocxCodec.from_path(&source, None).await?;
+
+    // The caller may not know the original path.
+    DocxCodec
+        .to_path(&decoded, &dir.path().join("fresh.docx"), None)
+        .await?;
+
+    // When the source is available, preserve its styles even outside the workspace.
+    let options = EncodeOptions {
+        from_path: Some(source),
+        ..Default::default()
+    };
+    DocxCodec.to_path(&decoded, &copy, Some(options)).await?;
+    let styles = read_part(&copy, "word/styles.xml")?;
+    assert!(styles.contains(r#"w:val="123456""#));
+    assert!(styles.contains(r#"w:ascii="A &amp; B""#));
+    DocxCodec.to_path(&decoded, &copy, None).await?;
+    assert!(read_part(&copy, "word/styles.xml")?.contains(r#"w:val="123456""#));
+    Ok(())
+}
+
+#[tokio::test]
 async fn resave_uses_current_encoding_options() -> Result<()> {
     let dir = tempdir()?;
     let path = dir.path().join("resave.docx");
@@ -178,7 +258,7 @@ async fn resave_uses_current_encoding_options() -> Result<()> {
 /// 4. Decode and verify inline code is preserved
 #[tokio::test]
 async fn preprocessing() -> Result<()> {
-    use stencila_codec::stencila_schema::{Block, CodeInline, Text};
+    use stencila_codec::stencila_schema::{CodeInline, Text};
 
     // Create an article with inline code
     let article = Node::Article(Article {

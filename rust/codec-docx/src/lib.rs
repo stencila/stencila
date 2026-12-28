@@ -155,8 +155,6 @@ impl Codec for DocxCodec {
     ) -> Result<EncodeInfo> {
         let mut options = options.unwrap_or_default();
 
-        let mut re_encoding = false;
-
         // Re-use any encoding options previously set and in `extra`s
         // This may be the case, for example, when saving a DOCX previously
         // rendered, and then saving it again after execution.
@@ -169,7 +167,18 @@ impl Codec for DocxCodec {
                 .as_ref()
                 .and_then(|extra| extra.get("encoding"))
         {
-            re_encoding = true;
+            // Reuse the original DOCX for styling unless the caller requested
+            // a different template or theme. The output may be a new file.
+            if options.template.is_none() && options.theme.is_none() {
+                let source = options.from_path.as_deref().unwrap_or(path);
+                if Format::from_path(source) == Format::Docx
+                    && source
+                        .metadata()
+                        .is_ok_and(|meta| meta.is_file() && meta.len() > 0)
+                {
+                    options.template = Some(source.to_owned());
+                }
+            }
 
             if options.render.is_none()
                 && let Some(Primitive::Boolean(render)) = previous_options.get("render")
@@ -200,33 +209,23 @@ impl Codec for DocxCodec {
             options.highlight = Some(true);
         }
 
-        let template_is_specified = if options.template.is_none() {
-            if re_encoding {
-                // Use the document itself as the template so that any styling
-                // changes are maintained
-                options.template = Some(path.into());
-            } else {
-                // Default to using builtin template by extracting it to cache
-                // The cache path includes the Stencila version so that it is cache-busted
-                // for each new version
-                use stencila_dirs::{DirType, get_app_dir};
-                let template = get_app_dir(DirType::Templates, false)?
-                    .join(STENCILA_VERSION)
-                    .join(DEFAULT_TEMPLATE);
-                if cfg!(debug_assertions) || !template.exists() {
-                    if let Some(parent) = template.parent() {
-                        create_dir_all(parent).await?;
-                    }
-                    let file =
-                        Templates::get(DEFAULT_TEMPLATE).ok_or_eyre("template does not exist")?;
-                    write(&template, file.data).await?;
+        let use_theme = options.template.is_none();
+        if use_theme {
+            // Cache the built-in template separately for each Stencila version.
+            use stencila_dirs::{DirType, get_app_dir};
+            let template = get_app_dir(DirType::Templates, false)?
+                .join(STENCILA_VERSION)
+                .join(DEFAULT_TEMPLATE);
+            if cfg!(debug_assertions) || !template.exists() {
+                if let Some(parent) = template.parent() {
+                    create_dir_all(parent).await?;
                 }
-                options.template = Some(template);
+                let file =
+                    Templates::get(DEFAULT_TEMPLATE).ok_or_eyre("template does not exist")?;
+                write(&template, file.data).await?;
             }
-            false
-        } else {
-            true
-        };
+            options.template = Some(template);
+        }
 
         // Append or populate a references section if the article has references
         let node = if let Node::Article(article) = node
@@ -253,7 +252,7 @@ impl Codec for DocxCodec {
         };
 
         // Get theme early (if no template was specified) to check for options like heading-numbering
-        let theme = if !template_is_specified {
+        let theme = if use_theme {
             let theme_name = options.theme.clone();
             let theme_path = options
                 .from_path
