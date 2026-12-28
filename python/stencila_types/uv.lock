@@ -734,7 +734,7 @@ wheels = [
 
 [[package]]
 name = "stencila-types"
-version = "2.19.0"
+version = "3.0.0a1"
 source = { editable = "." }
 dependencies = [
     { name = "beartype" },

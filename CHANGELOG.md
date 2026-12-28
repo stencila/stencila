@@ -1,3 +1,24 @@
+# [3.0.0-alpha.1](https://github.com/stencila/stencila/compare/v2.19.0...v3.0.0-alpha.1) (2026-12-28)
+
+This first 3.0 alpha focuses on document conversion, execution and collaboration. If your documents contain AI nodes or rely on the integrations listed below, test the upgrade on copies of your files.
+
+### Breaking changes
+
+* **Documents and APIs** — The document model and the Python and TypeScript bindings no longer include AI-specific types such as chats, instructions, prompts, agents, skills and workflows. The CLI no longer includes the AI commands, terminal UI, MCP server, LSP, account or database commands.
+
+* **Editing and publishing** — This release removes the browser editor, VS Code extension, Stencila Cloud integration and publishing to Ghost and Zenodo. Use `stencila outputs build` to build configured outputs locally.
+
+* **Import** — This release removes PDF decoding, DOI lookup and built-in imports from Crossref, OpenAlex, arXiv, PubMed Central and Zenodo. PDF export remains available.
+
+### Bug fixes
+
+* **JATS** — Preserve formula parts, TeX whitespace, license text and sub-articles that contain only an abstract. Avoid inferring publication years from unrelated numbers. Limit XML nesting and entity expansion, and restrict local media references to the article directory.
+
+* **HTML and Markdown** — Preserve more text, metadata and structure when converting HTML, including documents with omitted end tags. Keep fenced code, repeated footnotes, nested MyST directives and figure labels intact, and map source ranges back to the original Markdown.
+
+* **Collaboration** — Save Automerge documents atomically, preserve concurrent edits when list items change and handle edits to Unicode text correctly.
+
+
 # [2.19.0](https://github.com/stencila/stencila/compare/v2.18.0...v2.19.0) (2026-10-28)
 
 
