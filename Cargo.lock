@@ -9782,6 +9782,7 @@ dependencies = [
 name = "stencila-codec-ipynb"
 version = "0.0.0"
 dependencies = [
+ "base64 0.22.1",
  "jupyter-protocol",
  "nbformat",
  "serde_json",

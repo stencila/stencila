@@ -6,6 +6,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+base64 = { workspace = true }
 jupyter-protocol = "1.4.0"
 nbformat = "1.2.1"
 serde_json = { workspace = true }

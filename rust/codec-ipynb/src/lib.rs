@@ -1,10 +1,10 @@
 use std::{collections::HashMap, str::FromStr};
 
-use jupyter_protocol::{ExecutionCount, Media, MediaType};
+use base64::{Engine as _, engine::general_purpose::STANDARD};
 use nbformat::{
     Notebook, parse_notebook, serialize_notebook, upgrade_legacy_notebook, upgrade_v3_notebook,
     v4::{
-        Author as NotebookAuthor, Cell, CellId, CellMetadata, ErrorOutput, ExecuteResult, Metadata,
+        Author as NotebookAuthor, Cell, CellId, CellMetadata, ErrorOutput, Metadata,
         MultilineString, Notebook as NotebookV4, Output,
     },
 };
@@ -13,13 +13,19 @@ use serde_json::{Map, Value, json};
 use stencila_codec::{
     Codec, DecodeInfo, DecodeOptions, EncodeInfo, EncodeOptions, Losses, NodeId, async_trait,
     eyre::{Result, bail, eyre},
+    lost_options_of,
     stencila_format::Format,
     stencila_schema::{
-        Article, Author, Block, CodeChunk, CodeChunkOptions, ExecutionMessage, ImageObject,
-        LabelType, MessageLevel, Node, Object, Person, RawBlock,
+        Article, Author, Block, CodeChunk, CodeChunkOptions, ExecutionMessage, ImageObject, Inline,
+        LabelType, MessageLevel, Node, Person, RawBlock, VisitorMut, WalkControl,
     },
 };
-use stencila_codec_dom::to_dom;
+
+mod media;
+use media::{image_data, image_data_uri, node_from_media, node_to_output};
+
+#[cfg(test)]
+mod tests;
 
 /// A codec for Jupyter Notebooks
 pub struct IpynbCodec;
@@ -81,6 +87,18 @@ fn node_from_notebook(notebook: Notebook) -> Result<(Node, Losses)> {
         Notebook::Legacy(nb) => upgrade_legacy_notebook(nb).map_err(|error| eyre!(error))?,
     };
 
+    let mut losses = Losses::default();
+    if notebook.metadata.kernelspec.is_some() || notebook.metadata.language_info.is_some() {
+        losses.add("Notebook.kernelMetadata");
+    }
+    if notebook
+        .metadata
+        .additional
+        .keys()
+        .any(|key| key != "stencila")
+    {
+        losses.add("Notebook.metadata");
+    }
     let lang = notebook
         .metadata
         .kernelspec
@@ -89,16 +107,31 @@ fn node_from_notebook(notebook: Notebook) -> Result<(Node, Losses)> {
 
     let mut content = Vec::new();
     for cell in notebook.cells {
+        let meta = cell.metadata();
+        if meta.tags.is_some()
+            || meta.name.is_some()
+            || meta.collapsed.is_some()
+            || meta.scrolled.is_some()
+            || meta.deletable.is_some()
+            || meta.editable.is_some()
+            || meta.jupyter.is_some()
+            || meta.execution.is_some()
+            || meta
+                .additional
+                .keys()
+                .any(|key| !matches!(key.as_str(), "stencila" | "vscode"))
+        {
+            losses.add("Cell.metadata");
+        }
         match cell {
             Cell::Markdown {
                 source,
-                metadata,
                 attachments,
                 ..
             } => content.append(&mut blocks_from_markdown_cell(
                 source,
-                metadata,
                 attachments,
+                &mut losses,
             )?),
 
             Cell::Code {
@@ -113,6 +146,7 @@ fn node_from_notebook(notebook: Notebook) -> Result<(Node, Losses)> {
                 metadata,
                 execution_count,
                 lang.clone(),
+                &mut losses,
             )),
 
             Cell::Raw {
@@ -124,9 +158,17 @@ fn node_from_notebook(notebook: Notebook) -> Result<(Node, Losses)> {
     let authors = notebook.metadata.authors.and_then(|authors| {
         let authors: Vec<Author> = authors
             .into_iter()
-            .flat_map(|author| match Person::from_str(&author.name) {
-                Ok(person) => Some(Author::Person(person)),
-                _ => None,
+            .filter_map(|author| {
+                if !author.additional.is_empty() {
+                    losses.add("Author.metadata");
+                }
+                match Person::from_str(&author.name) {
+                    Ok(person) => Some(Author::Person(person)),
+                    Err(_) => {
+                        losses.add("Notebook.authors");
+                        None
+                    }
+                }
             })
             .collect();
 
@@ -149,7 +191,7 @@ fn node_from_notebook(notebook: Notebook) -> Result<(Node, Losses)> {
         ..Default::default()
     });
 
-    Ok((node, Losses::none()))
+    Ok((node, losses))
 }
 
 /// Convert a Stencila [`Node`] to a Jupyter [`Notebook`]
@@ -158,7 +200,30 @@ fn node_to_notebook(node: &Node) -> Result<(Notebook, Losses)> {
         bail!("Unable to encode a `{node}` as a notebook")
     };
 
+    let mut losses = lost_options_of!(
+        "Article",
+        article,
+        title,
+        references,
+        date_published,
+        doi,
+        frontmatter,
+        execution_mode,
+        work_type,
+        provenance
+    );
+    if article.r#abstract.is_some() {
+        losses.add("Article.abstract");
+    }
+    if *article.options != Default::default()
+        && let Value::Object(options) = serde_json::to_value(&article.options)?
+    {
+        for key in options.keys() {
+            losses.add_named_prop("Article", key);
+        }
+    }
     let mut cells = Vec::new();
+    let mut attachments = Map::new();
     let mut md = String::new();
     let mut node_id = None;
 
@@ -166,8 +231,22 @@ fn node_to_notebook(node: &Node) -> Result<(Notebook, Losses)> {
         match block {
             Block::CodeChunk(..) | Block::RawBlock(..) => {
                 let cell = match block {
-                    Block::CodeChunk(code_chunk) => code_chunk_to_code_cell(code_chunk)?,
-                    Block::RawBlock(raw_block) => raw_block_to_raw_cell(raw_block)?,
+                    Block::CodeChunk(code_chunk) => {
+                        code_chunk_to_code_cell(code_chunk, &mut losses)?
+                    }
+                    Block::RawBlock(raw_block) => {
+                        losses.merge(lost_options_of!(
+                            "RawBlock",
+                            raw_block,
+                            id,
+                            compilation_digest,
+                            compilation_messages,
+                            css,
+                            authors,
+                            provenance
+                        ));
+                        raw_block_to_raw_cell(raw_block)?
+                    }
                     _ => unreachable!(),
                 };
                 if !md.is_empty() {
@@ -175,7 +254,8 @@ fn node_to_notebook(node: &Node) -> Result<(Notebook, Losses)> {
                         id: node_id_to_cell_id(node_id.unwrap_or_else(NodeId::null))?,
                         source: vec![md.clone()],
                         metadata: cell_metadata_default(),
-                        attachments: None,
+                        attachments: (!attachments.is_empty())
+                            .then(|| Value::Object(std::mem::take(&mut attachments))),
                     });
                     md.clear();
                     node_id = None;
@@ -183,15 +263,22 @@ fn node_to_notebook(node: &Node) -> Result<(Notebook, Losses)> {
                 cells.push(cell);
             }
             block => {
-                let block_md = stencila_codec_markdown::encode(
+                // MyST emits only the contents of a styled block.
+                if matches!(block, Block::StyledBlock(_)) {
+                    losses.add("StyledBlock.code");
+                }
+                let mut copy = block.clone();
+                Images(|image: &mut ImageObject| attach_image(image, &mut attachments))
+                    .walk(&mut copy);
+                let (block_md, info) = stencila_codec_markdown::encode(
                     // Treat as an article so that footnotes are encoded
-                    &Node::Article(Article::new(vec![block.clone()])),
+                    &Node::Article(Article::new(vec![copy])),
                     Some(EncodeOptions {
                         format: Some(Format::Myst),
                         ..Default::default()
                     }),
-                )?
-                .0;
+                )?;
+                losses.merge(info.losses);
 
                 if !md.is_empty() {
                     md.push('\n');
@@ -208,7 +295,8 @@ fn node_to_notebook(node: &Node) -> Result<(Notebook, Losses)> {
             id: node_id_to_cell_id(node_id.unwrap_or_else(NodeId::null))?,
             source: vec![md],
             metadata: cell_metadata_default(),
-            attachments: None,
+            attachments: (!attachments.is_empty())
+                .then(|| Value::Object(std::mem::take(&mut attachments))),
         });
     }
 
@@ -216,14 +304,18 @@ fn node_to_notebook(node: &Node) -> Result<(Notebook, Losses)> {
         .authors
         .iter()
         .flatten()
-        .map(|author| match author {
+        .filter_map(|author| match author {
             Author::Person(person) => Some(NotebookAuthor {
                 name: person.as_string(),
                 additional: HashMap::new(),
             }),
-            _ => None,
+            _ => {
+                losses.add("Article.authors");
+                None
+            }
         })
-        .collect();
+        .collect::<Vec<_>>();
+    let authors = (!authors.is_empty()).then_some(authors);
 
     // Create a Stencila metadata object
     let mut stencila = HashMap::new();
@@ -246,19 +338,18 @@ fn node_to_notebook(node: &Node) -> Result<(Notebook, Losses)> {
         nbformat_minor: 5,
     });
 
-    Ok((notebook, Losses::none()))
+    Ok((notebook, losses))
 }
 
 /// Convert a Jupyter Markdown cell to Stencila [`Block`]s
 fn blocks_from_markdown_cell(
     source: Vec<String>,
-    // TODO: Use these?
-    _metadata: CellMetadata,
-    _attachments: Option<Value>,
+    attachments: Option<Value>,
+    losses: &mut Losses,
 ) -> Result<Vec<Block>> {
     let md = source.join("");
 
-    let (Node::Article(Article { content, .. }), ..) = stencila_codec_markdown::decode(
+    let (Node::Article(Article { mut content, .. }), info) = stencila_codec_markdown::decode(
         &md,
         Some(DecodeOptions {
             format: Some(Format::Myst),
@@ -269,6 +360,46 @@ fn blocks_from_markdown_cell(
         bail!("Expected an Article")
     };
 
+    losses.merge(info.losses);
+    let mut used = std::collections::HashSet::new();
+    Images(|image: &mut ImageObject| {
+        let Some(name) = image.content_url.strip_prefix("attachment:") else {
+            return;
+        };
+        let Some(bundle) = attachments
+            .as_ref()
+            .and_then(|map| map.get(name))
+            .and_then(Value::as_object)
+        else {
+            losses.add("MarkdownCell.missingAttachment");
+            return;
+        };
+        let Some((mime, payload)) = bundle
+            .iter()
+            .filter(|(mime, _)| mime.starts_with("image/"))
+            .min_by_key(|(mime, _)| (media::media_priority(mime), *mime))
+        else {
+            return;
+        };
+        let value = match payload {
+            Value::String(value) => value.clone(),
+            Value::Array(lines) => lines.iter().filter_map(Value::as_str).collect(),
+            _ => return,
+        };
+        if bundle.len() > 1 {
+            losses.add("Attachment.alternativeRepresentations");
+        }
+        used.insert(name.to_owned());
+        image.options.name = Some(name.to_owned());
+        image.media_type = Some(mime.clone());
+        image.content_url = image_data_uri(mime, &value);
+    })
+    .walk(&mut content);
+    if let Some(Value::Object(map)) = attachments {
+        for _ in map.keys().filter(|name| !used.contains(*name)) {
+            losses.add("MarkdownCell.attachments");
+        }
+    }
     Ok(content)
 }
 
@@ -279,18 +410,39 @@ fn code_chunk_from_code_cell(
     metadata: CellMetadata,
     execution_count: Option<i32>,
     mut programming_language: Option<String>,
+    losses: &mut Losses,
 ) -> Block {
     let mut nodes = Vec::new();
-    let mut errors = Vec::new();
+    let mut messages = Vec::new();
     for output in outputs {
+        if !messages.is_empty()
+            && !matches!(&output, Output::Error(_))
+            && !matches!(&output, Output::Stream { name, .. } if name == "stderr")
+        {
+            losses.add("Output.order");
+        }
         match output {
-            Output::ExecuteResult(result) => nodes.push(node_from_media(result.data)),
-            Output::DisplayData(data) => nodes.push(node_from_media(data.data)),
+            Output::ExecuteResult(result) => {
+                if !result.metadata.is_empty() {
+                    losses.add("Output.metadata");
+                }
+                nodes.push(node_from_media(result.data, losses));
+            }
+            Output::DisplayData(data) => {
+                losses.add("Output.displayData");
+                if !data.metadata.is_empty() {
+                    losses.add("Output.metadata");
+                }
+                nodes.push(node_from_media(data.data, losses));
+            }
             Output::Stream { name, text } => match name.as_str() {
-                "stderr" => errors.push(execution_message_from_stream(text)),
-                _ => nodes.push(node_from_multiline_string(text)),
+                "stderr" => messages.push(execution_message_from_stream(text)),
+                _ => {
+                    losses.add("Output.stream");
+                    nodes.push(node_from_multiline_string(text))
+                }
             },
-            Output::Error(error) => errors.push(execution_message_from_error_output(error)),
+            Output::Error(error) => messages.push(execution_message_from_error_output(error)),
         }
     }
 
@@ -314,11 +466,14 @@ fn code_chunk_from_code_cell(
             .get("label")
             .and_then(|value| value.as_str())
             .map(String::from);
-        if let Some(md) = meta.get("caption").and_then(|value| value.as_str())
-            && let Ok((Node::Article(Article { content, .. }), ..)) =
-                stencila_codec_markdown::decode(md, None)
-        {
-            caption = Some(content);
+        if let Some(md) = meta.get("caption").and_then(|value| value.as_str()) {
+            match stencila_codec_markdown::decode(md, None) {
+                Ok((Node::Article(article), info)) => {
+                    losses.merge(info.losses);
+                    caption = Some(article.content);
+                }
+                _ => losses.add("CodeChunk.caption"),
+            }
         }
     }
 
@@ -341,7 +496,7 @@ fn code_chunk_from_code_cell(
         outputs: (!nodes.is_empty()).then_some(nodes),
         options: Box::new(CodeChunkOptions {
             execution_count: execution_count.map(|count| count as i64),
-            execution_messages: (!errors.is_empty()).then_some(errors),
+            execution_messages: (!messages.is_empty()).then_some(messages),
             ..Default::default()
         }),
         ..Default::default()
@@ -349,7 +504,38 @@ fn code_chunk_from_code_cell(
 }
 
 /// Convert a Stencila [`CodeChunk`] to a Jupyter code cell
-fn code_chunk_to_code_cell(code_chunk: &CodeChunk) -> Result<Cell> {
+fn code_chunk_to_code_cell(code_chunk: &CodeChunk, losses: &mut Losses) -> Result<Cell> {
+    losses.merge(lost_options_of!(
+        "CodeChunk",
+        code_chunk,
+        id,
+        execution_mode,
+        execution_bounds,
+        is_echoed,
+        is_hidden,
+        authors,
+        provenance,
+        overlay,
+        id_automatically
+    ));
+    losses.merge(lost_options_of!(
+        "CodeChunk",
+        code_chunk.options,
+        compilation_digest,
+        compilation_messages,
+        execution_digest,
+        execution_tags,
+        execution_required,
+        execution_status,
+        execution_instance,
+        execution_ended,
+        execution_duration,
+        execution_bounded,
+        overlay_compiled,
+        overlay_compilation_digest,
+        overlay_compilation_messages,
+        execution_pure
+    ));
     let mut stencila = serde_json::Map::new();
     let mut vscode = serde_json::Map::new();
     if let Some(value) = &code_chunk.programming_language {
@@ -363,14 +549,14 @@ fn code_chunk_to_code_cell(code_chunk: &CodeChunk) -> Result<Cell> {
         stencila.insert("label".into(), json!(value));
     }
     if let Some(blocks) = &code_chunk.caption {
-        let md = stencila_codec_markdown::encode(
+        let (md, info) = stencila_codec_markdown::encode(
             &Node::Article(Article::new(blocks.clone())),
             Some(EncodeOptions {
                 format: Some(Format::Markdown),
                 ..Default::default()
             }),
-        )?
-        .0;
+        )?;
+        losses.merge(info.losses);
         stencila.insert("caption".into(), json!(md));
     }
 
@@ -417,263 +603,6 @@ fn code_chunk_to_code_cell(code_chunk: &CodeChunk) -> Result<Cell> {
         source: vec![code_chunk.code.to_string()],
         outputs,
     })
-}
-
-/// Convert a Jupyter [`Media`] to a Stencila [`Node`]
-fn node_from_media(media: Media) -> Node {
-    // First, try to convert to an interactive plot
-    for media_type in &media.content {
-        match media_type {
-            MediaType::Plotly(value) => {
-                return image_object_from_value("application/vnd.plotly.v1+json", value);
-            }
-            MediaType::VegaLiteV2(value) => {
-                return image_object_from_value("application/vnd.vegalite.v2+json", value);
-            }
-            MediaType::VegaLiteV3(value) => {
-                return image_object_from_value("application/vnd.vegalite.v3+json", value);
-            }
-            MediaType::VegaLiteV4(value) => {
-                return image_object_from_value("application/vnd.vegalite.v4+json", value);
-            }
-            MediaType::VegaLiteV5(value) => {
-                return image_object_from_value("application/vnd.vegalite.v5+json", value);
-            }
-            MediaType::VegaLiteV6(value) => {
-                return image_object_from_value("application/vnd.vegalite.v6+json", value);
-            }
-            _ => {}
-        }
-    }
-
-    // Second, try to convert to a static image
-    for media_type in &media.content {
-        match media_type {
-            MediaType::Svg(value) => return image_object_from_string("image/svg+xml", value),
-            MediaType::Png(value) => return image_object_from_string("image/png", value),
-            MediaType::Jpeg(value) => return image_object_from_string("image/jpeg", value),
-            MediaType::Gif(value) => return image_object_from_string("image/gif", value),
-            _ => {}
-        }
-    }
-
-    // Fallbacks
-    for media_type in media.content {
-        match media_type {
-            MediaType::Plain(value) => return Node::String(value),
-
-            // TODO: Parse these
-            MediaType::Html(value)
-            | MediaType::Latex(value)
-            | MediaType::Javascript(value)
-            | MediaType::Markdown(value) => return Node::String(value),
-
-            // TODO: Consider parsing some of these
-            MediaType::Json(value)
-            | MediaType::GeoJson(value)
-            | MediaType::WidgetView(value)
-            | MediaType::WidgetState(value)
-            | MediaType::VegaV3(value)
-            | MediaType::VegaV4(value)
-            | MediaType::VegaV5(value)
-            | MediaType::Vdom(value) => return object_from_json_value(value.clone()),
-
-            _ => {}
-        }
-    }
-
-    Node::String("Unhandled media type".into())
-}
-
-/// Convert a Stencila [`Node`] to a Jupyter [`Output`]
-fn node_to_output(node: &Node, execution_count: usize) -> Output {
-    Output::ExecuteResult(ExecuteResult {
-        data: Media {
-            content: node_to_media_types(node),
-        },
-        execution_count: ExecutionCount::new(execution_count),
-        metadata: Default::default(),
-    })
-}
-
-/// Convert a Stencila [`Node`] to a vector of [`MediaType`]s
-///
-/// This function returns multiple media type representations for rich display in Jupyter.
-/// The order matters: Jupyter frontends will typically use the first format they can render.
-fn node_to_media_types(node: &Node) -> Vec<MediaType> {
-    let mut media_types = Vec::new();
-
-    // Handle each node type with appropriate media representations
-    match node {
-        // Primitive types: prioritize plain text for readability, add JSON for roundtripping
-        Node::Null(null) => {
-            media_types.push(MediaType::Plain(null.to_string()));
-        }
-        Node::Boolean(bool) => {
-            media_types.push(MediaType::Plain(bool.to_string()));
-        }
-        Node::Integer(int) => {
-            media_types.push(MediaType::Plain(int.to_string()));
-        }
-        Node::UnsignedInteger(uint) => {
-            media_types.push(MediaType::Plain(uint.to_string()));
-        }
-        Node::Number(num) => {
-            media_types.push(MediaType::Plain(num.to_string()));
-        }
-        Node::String(string) => {
-            media_types.push(MediaType::Plain(string.clone()));
-        }
-
-        // Date/Time types: use plain text ISO format, add JSON
-        Node::Date(date) => {
-            media_types.push(MediaType::Plain(date.to_string()));
-            add_json_media_type(&mut media_types, node);
-        }
-        Node::DateTime(datetime) => {
-            media_types.push(MediaType::Plain(datetime.to_string()));
-            add_json_media_type(&mut media_types, node);
-        }
-        Node::Time(time) => {
-            media_types.push(MediaType::Plain(time.to_string()));
-            add_json_media_type(&mut media_types, node);
-        }
-        Node::Timestamp(timestamp) => {
-            media_types.push(MediaType::Plain(timestamp.to_string()));
-            add_json_media_type(&mut media_types, node);
-        }
-        Node::Duration(duration) => {
-            media_types.push(MediaType::Plain(duration.to_string()));
-            add_json_media_type(&mut media_types, node);
-        }
-
-        // Media object: because these tend to be large, only encode a
-        // single media type (rather than say HTML and JSON)
-        Node::ImageObject(image_object) => {
-            media_types.push(image_object_to_media_type(image_object));
-        }
-        Node::AudioObject(_audio_object) => {
-            // TODO: Add native audio media type if supported by jupyter_protocol
-            media_types.push(MediaType::Html(to_dom(node)));
-        }
-        Node::VideoObject(_video_object) => {
-            // TODO: Add native video media type if supported by jupyter_protocol
-            media_types.push(MediaType::Html(to_dom(node)));
-        }
-
-        // Math expressions: use LaTeX for native rendering
-        Node::MathBlock(math_block) => {
-            media_types.push(MediaType::Latex(math_block.code.to_string()));
-            media_types.push(MediaType::Html(to_dom(node)));
-            add_json_media_type(&mut media_types, node);
-        }
-        Node::MathInline(math_inline) => {
-            media_types.push(MediaType::Latex(math_inline.code.to_string()));
-            media_types.push(MediaType::Html(to_dom(node)));
-            add_json_media_type(&mut media_types, node);
-        }
-
-        // All other types: provide HTML and JSON
-        _ => {
-            media_types.push(MediaType::Html(to_dom(node)));
-            add_json_media_type(&mut media_types, node);
-        }
-    }
-
-    // Fallback if no media types were added
-    if media_types.is_empty() {
-        media_types.push(MediaType::Plain(format!(
-            "Unable to convert Stencila `{node}` to Jupyter output"
-        )));
-    }
-
-    media_types
-}
-
-/// Add a JSON media type representation of a node to the media types vector
-fn add_json_media_type(media_types: &mut Vec<MediaType>, node: &Node) {
-    if let Ok(value) = serde_json::to_value(node)
-        && value.is_object()
-    {
-        media_types.push(MediaType::Json(value));
-    }
-}
-
-/// Create a Stencila [`ImageObject`] from a JSON value
-fn image_object_from_value(media_type: &str, value: &Value) -> Node {
-    Node::ImageObject(ImageObject {
-        media_type: Some(media_type.into()),
-        content_url: serde_json::to_string(value).unwrap_or_default(),
-        ..Default::default()
-    })
-}
-
-/// Convert a Stencila [`ImageObject`] to a Jupyter [`MediaType`]
-fn image_object_to_media_type(image_object: &ImageObject) -> MediaType {
-    let url = &image_object.content_url;
-
-    // Determine the media type of the image, falling back to PNG
-    let media_type = match &image_object.media_type {
-        Some(media_type) => media_type,
-        None => {
-            if let (Some(start), Some(end)) = (url.find("data:"), url.find(";base64,")) {
-                &url[(start + 5)..end]
-            } else {
-                "image/png"
-            }
-        }
-    };
-
-    // Deserialize a visualization spec to a JSON value
-    let json_value = || -> Value {
-        serde_json::from_str(url)
-            .ok()
-            .filter(|value: &Value| value.is_object())
-            .unwrap_or_else(|| Value::Object(Map::new()))
-    };
-
-    match media_type {
-        "application/vnd.plotly.v1+json" => MediaType::Plotly(json_value()),
-        "application/vnd.vegalite.v2+json" => MediaType::VegaLiteV2(json_value()),
-        "application/vnd.vegalite.v3+json" => MediaType::VegaLiteV3(json_value()),
-        "application/vnd.vegalite.v4+json" => MediaType::VegaLiteV4(json_value()),
-        "application/vnd.vegalite.v5+json" => MediaType::VegaLiteV5(json_value()),
-        "application/vnd.vegalite.v6+json" => MediaType::VegaLiteV6(json_value()),
-        "application/vnd.vega.v3+json" => MediaType::VegaV3(json_value()),
-        "application/vnd.vega.v4+json" => MediaType::VegaV4(json_value()),
-        "application/vnd.vega.v5+json" => MediaType::VegaV5(json_value()),
-        "image/svg+xml" => MediaType::Svg(url.into()),
-        "image/png" => MediaType::Png(url.into()),
-        "image/jpeg" => MediaType::Jpeg(url.into()),
-        "image/gif" => MediaType::Gif(url.into()),
-        _ => MediaType::Png(url.clone()),
-    }
-}
-
-/// Create a Stencila [`ImageObject`] from a string value
-///
-/// Note that Jupyter stores the Base64 encoding of images without the dataURI
-/// so this function add them back in.
-fn image_object_from_string(media_type: &str, content_url: &str) -> Node {
-    Node::ImageObject(ImageObject {
-        media_type: Some(media_type.into()),
-        content_url: ["data:", media_type, ";base64,", content_url].concat(),
-        ..Default::default()
-    })
-}
-
-/// Create a Stencila [`Object`] from a JSON value
-fn object_from_json_value(value: Value) -> Node {
-    let object = match value {
-        Value::Object(obj) => obj,
-        _ => Map::new(),
-    };
-    Node::Object(Object(
-        object
-            .into_iter()
-            .map(|(key, value)| (key, serde_json::from_value(value).unwrap_or_default()))
-            .collect(),
-    ))
 }
 
 /// Convert a Jupyter code cell stream output to a Stencila [`Node`]
@@ -762,50 +691,59 @@ fn cell_metadata_default() -> CellMetadata {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
+/// Visit parsed image destinations without rewriting code or literal Markdown.
+struct Images<F>(F);
 
-    fn decode_cells(cells: Value) -> Result<(Node, Losses)> {
-        let notebook = json!({
-            "nbformat": 4, "nbformat_minor": 5,
-            "metadata": {"kernelspec": {"name":"python3", "display_name":"Python", "language":"python"}},
-            "cells": cells,
-        });
-        node_from_notebook(parse_notebook(&notebook.to_string())?)
+impl<F: FnMut(&mut ImageObject)> VisitorMut for Images<F> {
+    fn visit_block(&mut self, block: &mut Block) -> WalkControl {
+        if let Block::ImageObject(image) = block {
+            (self.0)(image);
+        }
+        WalkControl::Continue
     }
 
-    fn encode_cells(node: &Node) -> Result<Value> {
-        let (notebook, _) = node_to_notebook(node)?;
-        let mut value: Value = serde_json::from_str(&serialize_notebook(&notebook)?)?;
-        Ok(value["cells"].take())
+    fn visit_inline(&mut self, inline: &mut Inline) -> WalkControl {
+        if let Inline::ImageObject(image) = inline {
+            (self.0)(image);
+        }
+        WalkControl::Continue
     }
+}
 
-    #[test]
-    fn source_and_execution_details() -> Result<()> {
-        let (node, _) = decode_cells(json!([
-            {"cell_type":"code", "metadata":{"stencila":{"label":"A"}, "vscode":{}},
-             "source":["x = '''a\n","b'''"], "execution_count":7, "outputs":[
-                 {"output_type":"execute_result","execution_count":7,"metadata":{},"data":{"text/plain":"42"}},
-                 {"output_type":"stream","name":"stderr","text":"warning"},
-                 {"output_type":"error","ename":"ValueError","evalue":"bad","traceback":["a","b"]}
-             ]},
-            {"cell_type":"raw","metadata":{},"source":["a\n","b","c"]}
-        ]))?;
-        let decoded = serde_json::to_value(&node)?;
-        let messages = &decoded["content"][0]["executionMessages"];
-        assert_eq!(messages[0]["level"], "Warning");
-        assert_eq!(messages[1]["level"], "Exception");
-        let cells = encode_cells(&node)?;
-        assert_eq!(cells[0]["source"][0], "x = '''a\nb'''");
-        assert_eq!(cells[1]["source"][0], "a\nbc");
-        assert_eq!(cells[0]["metadata"]["vscode"]["languageId"], "python");
-        let outputs = &cells[0]["outputs"];
-        assert_eq!(outputs[0]["execution_count"], 7);
-        assert_eq!(outputs[1]["name"], "stderr");
-        assert_eq!(outputs[1]["text"], json!(["warning"]));
-        assert_eq!(outputs[2]["ename"], "ValueError");
-        assert_eq!(outputs[2]["traceback"], json!(["a", "b"]));
-        Ok(())
+fn attach_image(image: &mut ImageObject, attachments: &mut Map<String, Value>) {
+    let Some((mime, payload)) = image_data(&image.content_url) else {
+        return;
+    };
+    if !mime.starts_with("image/") {
+        return;
     }
+    let bundle = if mime == "image/svg+xml" {
+        let Some(svg) = STANDARD
+            .decode(payload)
+            .ok()
+            .and_then(|bytes| String::from_utf8(bytes).ok())
+        else {
+            return;
+        };
+        json!({ mime: svg })
+    } else {
+        json!({ mime: payload })
+    };
+    let original = image
+        .options
+        .name
+        .clone()
+        .unwrap_or_else(|| image.node_id().to_string());
+    let mut name = original.clone();
+    // Adjacent Markdown cells may use the same name for different images.
+    let mut suffix = 1;
+    while attachments
+        .get(&name)
+        .is_some_and(|existing| *existing != bundle)
+    {
+        name = format!("{suffix}-{original}");
+        suffix += 1;
+    }
+    image.content_url = format!("attachment:{name}");
+    attachments.insert(name, bundle);
 }
