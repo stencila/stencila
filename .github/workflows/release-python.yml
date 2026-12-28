@@ -144,12 +144,12 @@ jobs:
     needs: [publish-types, publish-sdk]
     runs-on: ubuntu-latest
     permissions:
-        actions: write
+      contents: read
+      actions: write
     env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout repository
-        # Needed only because `gh` errors if not in a repo
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.tag }}
@@ -157,4 +157,7 @@ jobs:
       - name: Trigger installation test workflow
         # Sleep for a while to allow published Python packages
         # to be made available on PyPI before attempting to install them
-        run: sleep 90 && gh workflow run install-python.yml
+        run: |
+          version=$(python3 -c "import tomllib; print(tomllib.load(open('python/stencila/pyproject.toml', 'rb'))['project']['version'])")
+          sleep 90
+          gh workflow run install-python.yml -f version="$version"

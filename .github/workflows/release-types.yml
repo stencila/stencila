@@ -50,7 +50,7 @@ jobs:
 
           const { name, version } = JSON.parse(readFileSync('ts/package.json', 'utf8'));
           assert.equal(name, '@stencila/types');
-          assert.match(process.env.RELEASE_TAG, /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/);
+          assert.match(process.env.RELEASE_TAG, /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-alpha\.(0|[1-9]\d*))?$/);
           assert.equal(process.env.RELEASE_TAG, `v${version}`, 'Release tag must match ts/package.json');
 
           const response = await fetch(`https://registry.npmjs.org/@stencila%2ftypes/${version}`);
@@ -68,7 +68,9 @@ jobs:
 
       - name: Publish @stencila/types
         if: steps.version.outputs.published != 'true'
-        run: npm publish --workspace=ts --access public --provenance --tag latest
+        run: npm publish --workspace=ts --access public --provenance --tag "$DIST_TAG"
+        env:
+          DIST_TAG: ${{ contains(inputs.tag, '-alpha.') && 'alpha' || 'latest' }}
 
       - name: Verify published package
         env:

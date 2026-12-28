@@ -409,19 +409,35 @@ Stencila is licensed under Apache-2.0 and uses [REUSE](https://reuse.software/) 
 
 ### Continuous integration and deployment
 
-Several Github Action workflows are used for testing and releases. All products (i.e CLI, Docker image, SKDs) are released at the same time with the same version number. To create and release a new version:
+Start on a clean `main` branch with the release workflows committed. Pass a version without the leading `v` to the bump script. It checks generated files, updates manifests and lockfiles, then pauses for you to edit `CHANGELOG.md` before it commits and tags the release.
 
-```console
-bash scripts/bump-version.sh <VERSION>
-git push && git push --tags
+For example, to prepare the first 3.0 alpha and review it locally, run
+
+```sh
+bash scripts/bump-version.sh 3.0.0-alpha.1
+git show
 ```
 
-| Workflow                                       | Purpose                                                                                                           | Status                                                                                                                                                                |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`test.yml`](.github/workflows/test.yml)       | Run linting, tests and other checks. Commit changes to any generated files.                                       | [![](https://img.shields.io/github/actions/workflow/status/stencila/stencila/test.yml?label=)](https://github.com/stencila/stencila/actions/workflows/test.yml)       |
-| [`version.yml`](.github/workflows/version.yml) | Trigger the `release.yml` workflow when a version tag is created.                                                 | [![](https://img.shields.io/github/actions/workflow/status/stencila/stencila/version.yml?label=)](https://github.com/stencila/stencila/actions/workflows/version.yml) |
-| [`release.yml`](.github/workflows/release.yml) | Create a release, including building and publishing CLI, Docker image and SDKs.                                   | [![](https://img.shields.io/github/actions/workflow/status/stencila/stencila/release.yml?label=)](https://github.com/stencila/stencila/actions/workflows/release.yml) |
-| [`install.yml`](.github/workflows/install.yml) | Test installation and usage of CLI, Docker image and SDKs across various operating systems and language versions. | [![](https://img.shields.io/github/actions/workflow/status/stencila/stencila/install.yml?label=)](https://github.com/stencila/stencila/actions/workflows/install.yml) |
+When ready to publish, push the branch first so GitHub uses the updated workflows, then push just the release tag.
+
+```sh
+git push && git push origin v3.0.0-alpha.1
+```
+
+Repeat with `3.0.0-alpha.2`, optionally `3.0.0-alpha.3`, then `3.0.0` for the stable release. Use the corresponding `v`-prefixed tag each time.
+
+The [version workflow](.github/workflows/version.yml) dispatches the following releases. The [Node SDK](.github/workflows/release-npm.yml) has a separate manual workflow.
+
+| Distribution | First alpha | Stable release |
+| --- | --- | --- |
+| [CLI](.github/workflows/release-cli.yml) | GitHub prerelease `v3.0.0-alpha.1` | Regular release `v3.0.0` |
+| Docker | `stencila/stencila:v3.0.0-alpha.1` | `stencila/stencila:v3.0.0` and `latest` |
+| [TypeScript types](.github/workflows/release-types.yml) | `@stencila/types@alpha` | `@stencila/types@latest` |
+| [Python packages](.github/workflows/release-python.yml) | `stencila==3.0.0a1` and `stencila-types==3.0.0a1` | Both at `3.0.0` |
+| [Web assets](.github/workflows/release-web.yml) | `/web/v3.0.0-alpha.1/` | `/web/v3.0.0/` |
+| [SchemaStore](.github/workflows/release-schemastore.yml) | Skipped | Submit schema updates |
+
+To try a specific CLI alpha on Linux or macOS, run `bash install.sh v3.0.0-alpha.1` from this repository. The default installer and `stencila upgrade` follow stable releases.
 
 ## 🙏 Acknowledgements
 

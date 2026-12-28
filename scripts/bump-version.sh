@@ -1,25 +1,36 @@
 #!/bin/bash
 
 # Unified script to bump the version across all Stencila components
-# Updates CLI, npm packages, and Python packages to a single unified version
+# Usage: bash scripts/bump-version.sh 3.0.0-alpha.1
+#        bash scripts/bump-version.sh 3.0.0
 
 set -e
 
 VERSION=$1
-SEMVER="^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$"
+NUMBER='(0|[1-9][0-9]*)'
+SEMVER="^${NUMBER}\\.${NUMBER}\\.${NUMBER}(-alpha\\.${NUMBER})?$"
 
 # Validate inputs
+if [[ $# -ne 1 || ! "$VERSION" =~ $SEMVER ]]; then
+    echo "Expected X.Y.Z or X.Y.Z-alpha.N (e.g. 3.0.0-alpha.1), got '$VERSION'" >&2
+    exit 1
+fi
+
+# PEP 440 spells 3.0.0-alpha.1 as 3.0.0a1. Cargo (including the Python
+# extension crate), npm and Git tags all use the SemVer spelling.
+PYTHON_VERSION=${VERSION/-alpha./a}
+
 if [[ -n $(git status -s) ]]; then
     echo 'Modified and/or untracked files! Commit or stash first.'
     exit 1
 fi
 
-if ! [[ "$VERSION" =~ $SEMVER ]]; then
-    echo "Version argument should be a semantic version number (stable versions only); got $VERSION"
+if git show-ref --verify --quiet "refs/tags/v$VERSION"; then
+    echo "Tag v$VERSION already exists." >&2
     exit 1
-else
-    echo "Bumping all components to version $VERSION"
 fi
+
+echo "Bumping all components to version $VERSION (Python $PYTHON_VERSION)"
 
 # 0. Ensure generated files are up-to-date
 echo "Checking generated files are up-to-date..."
@@ -34,7 +45,7 @@ if [[ -n $(git status -s) ]]; then
     echo ""
     if [[ $REPLY =~ ^[Yy]$ ]]; then
         git add .
-        git commit -m "chore(*): update generated files"
+        git commit -m "chore(rust): update generated files"
         echo "✅ Generated files committed."
     else
         echo "Aborting release. Please commit or stash the generated file changes first."
@@ -55,9 +66,8 @@ sed -i -e "s/\"version\": .*/\"version\": \"$VERSION\",/" web/package.json
 
 # 3. Update Python packages
 echo "Updating Python packages..."
-sed -i -e "s/^version = .*/version = \"$VERSION\"/" python/stencila_types/pyproject.toml
-sed -i -e "s/^version = .*/version = \"$VERSION\"/" python/stencila/pyproject.toml
-sed -i -e "s/\"stencila-types>=[^\"]*\"/\"stencila-types>=$VERSION\"/" python/stencila/pyproject.toml
+sed -i -e "s/^version = .*/version = \"$PYTHON_VERSION\"/" python/stencila_types/pyproject.toml python/stencila/pyproject.toml
+sed -i -e "s/\"stencila-types>=[^\"]*\"/\"stencila-types>=$PYTHON_VERSION\"/" python/stencila/pyproject.toml
 sed -i -e "s/^version = .*/version = \"$VERSION\"/" python/stencila/Cargo.toml
 
 # 4. Build and update lock files
@@ -66,7 +76,7 @@ echo "Building version crate and updating lock files..."
 # Note: DO NOT use `cargo generate-lockfile` as it would update ALL dependencies to their
 # latest versions, which is not desired during a version bump
 cargo build -p stencila-version
-npm install
+npm install --package-lock-only --ignore-scripts
 # A uv lockfile records the version of the package it locks, so both go stale on a
 # bump. Update them here, so that the tagged commit is self-consistent and can be
 # built and published as-is, rather than having CI commit the lockfiles back after
@@ -77,7 +87,7 @@ npm install
 # 5. Update main CHANGELOG
 echo "Updating main CHANGELOG..."
 # Get the previous version tag for the compare link
-PREV_VERSION=$(git describe --tags --abbrev=0 2>/dev/null || echo "vX.X.X")
+PREV_VERSION=$(git describe --tags --match 'v[0-9]*' --abbrev=0 2>/dev/null || echo "vX.X.X")
 sed -i "1i# [$VERSION](https://github.com/stencila/stencila/compare/$PREV_VERSION...v$VERSION) ($(date '+%Y-%m-%d'))\n\n\n### Bug Fixes\n\n\n### Features\n\n\n" CHANGELOG.md
 
 # 6. Prompt user to update changelogs before committing
@@ -96,7 +106,7 @@ echo ""
 # 7. Commit and tag
 echo "Creating git commit and tag..."
 git add .
-git commit -m "release: v$VERSION"
+git commit -m "chore(release): bump version to $VERSION"
 git tag "v$VERSION"
 
 echo ""
@@ -110,4 +120,4 @@ echo "  - Python packages (stencila_types, stencila), including uv.lock"
 echo ""
 echo "Next steps:"
 echo "  1. Review the commit: git show"
-echo "  2. Push the release: git push && git push --tags"
+echo "  2. Push the release: git push && git push origin v$VERSION"

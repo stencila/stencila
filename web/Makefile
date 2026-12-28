@@ -52,7 +52,7 @@ build: install
 	elif [ "$(VERSION)" = "dev" ]; then \
 		BASE_URL=https://stencila.dev/web/dev npm run build; \
 	elif [ -n "$(VERSION)" ]; then \
-		BASE_URL=https://stencila.dev/web/v$(VERSION) npm run build; \
+		BASE_URL=https://stencila.dev/web/v$(patsubst v%,%,$(VERSION)) npm run build; \
 	else \
 		npm run build; \
 	fi

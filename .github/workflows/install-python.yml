@@ -9,9 +9,13 @@
 name: Install Python packages
 
 on:
-  # Allow this workflow to be triggered by the `release.yml` workflow
+  # Allow this workflow to be triggered by the `release-python.yml` workflow
   # or manually at https://github.com/stencila/stencila/actions/workflows/install-python.yml
   workflow_dispatch:
+    inputs:
+      version:
+        description: Python package version to test (leave blank for latest stable)
+        type: string
 
 jobs:
   python:
@@ -38,9 +42,12 @@ jobs:
           python-version: ${{ matrix.version }}
 
       - name: Install package
-        run: python3 -m pip install stencila_types stencila
+        shell: bash
+        env:
+          PIN: ${{ inputs.version && format('=={0}', inputs.version) || '' }}
+        run: python -m pip install "stencila_types$PIN" "stencila$PIN"
 
       - name: Use stencila package
         # Use outer double quotes to avoid issues within inner double quotes on Windows
         # Imports everything from main modules to check from import errors (e.g. missing dependencies)
-        run: python3 -c "from stencila.convert import *"
+        run: python -c "from stencila.convert import *"

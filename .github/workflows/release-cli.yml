@@ -53,8 +53,9 @@ jobs:
         # Put `if` here (and not at higher level) because all subsequent jobs `need`
         # this one and so will not run if this one does not run
         if: ${{ inputs.create-release }}
-        run: gh release create ${{ inputs.tag }} --title ${{ inputs.tag }} --draft
+        run: gh release create "$RELEASE_TAG" --title "$RELEASE_TAG" --draft --prerelease=${{ contains(inputs.tag, '-') }}
         env:
+          RELEASE_TAG: ${{ inputs.tag }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   # Use the same build as the manual pre-release check.
@@ -131,20 +132,17 @@ jobs:
           context: .
           push: true
           tags: |
-            stencila/stencila:latest
             stencila/stencila:${{ inputs.tag }}
+            ${{ !contains(inputs.tag, '-') && 'stencila/stencila:latest' || '' }}
           labels: ${{ steps.meta.outputs.labels }}
 
   # Publish the draft release
-  # Wait for all packages to be published so that the `install.yml` workflow
-  # that this triggers tests this release and not a previous version
   publish-release:
     if: ${{ inputs.publish-release }}
     needs: [upload-cli]
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
@@ -155,8 +153,23 @@ jobs:
           ref: ${{ inputs.tag }}
 
       - name: Mark release as non-draft
-        run: gh release edit ${{ inputs.tag }} --draft=false
+        run: gh release edit "$RELEASE_TAG" --draft=false ${{ contains(inputs.tag, '-') && '--prerelease --latest=false' || '' }}
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
 
+  # Test the tagged image only after Docker has finished publishing it.
+  trigger-install:
+    needs: [publish-release, publish-docker]
+    if: >-
+      ${{ !cancelled() && inputs.trigger-install &&
+          needs.publish-release.result == 'success' &&
+          (needs.publish-docker.result == 'success' || !inputs.publish-docker) }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
       - name: Trigger installation test workflow
-        if: ${{ inputs.trigger-install }}
-        run: sleep 90 && gh workflow run install-cli.yml
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: gh workflow run install-cli.yml --repo "$GITHUB_REPOSITORY" -f tag="$RELEASE_TAG" -f docker=${{ inputs.publish-docker }}
