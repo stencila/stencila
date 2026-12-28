@@ -4,7 +4,7 @@ expression: "&latex"
 ---
 An autoref \autoref{tab:one}.
 
-A ref \autoref{tab:one}.
+A ref \ref{tab:one}.
 
 \begin{island}[tab:one]
 

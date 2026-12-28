@@ -17,6 +17,7 @@ tokio = { workspace = true }
 glob = { workspace = true }
 insta = { workspace = true }
 stencila-document = { path = "../document" }
+tempfile = { workspace = true }
 which = { workspace = true }
 
 [lints]

@@ -30,6 +30,7 @@ expression: article
     },
     {
       "type": "Heading",
+      "id": "sec:methodology",
       "level": 1,
       "content": [
         {
@@ -52,11 +53,8 @@ expression: article
       ]
     },
     {
-      "type": "Paragraph",
-      "content": []
-    },
-    {
       "type": "Heading",
+      "id": "sec:results",
       "level": 1,
       "content": [
         {
@@ -80,6 +78,7 @@ expression: article
     },
     {
       "type": "Heading",
+      "id": "sec:discussion",
       "level": 1,
       "content": [
         {
@@ -102,11 +101,8 @@ expression: article
       ]
     },
     {
-      "type": "Paragraph",
-      "content": []
-    },
-    {
       "type": "Heading",
+      "id": "sec:conclusion",
       "level": 1,
       "content": [
         {

@@ -211,7 +211,9 @@ pub(super) async fn fine(
     let mut extensions = crate::fine::Extensions::new(latex);
     let style = options.as_ref().and_then(|opts| opts.island_style.clone());
     let latex = extensions.transform(latex, &style);
-    let pandoc = pandoc_from_format(&latex, None, "latex", &options).await?;
+    // Request only authored identifiers. Otherwise Pandoc synthesizes a
+    // label from the text of every heading.
+    let pandoc = pandoc_from_format(&latex, None, "latex-auto_identifiers", &options).await?;
     let (mut node, info) = root_from_pandoc(pandoc, Format::Latex, &options)?;
     extensions.walk(&mut node);
 
@@ -345,7 +347,7 @@ pub(super) fn include_path(source: &str) -> String {
     }
 }
 
-fn raw(source: &str) -> Block {
+pub(super) fn raw(source: &str) -> Block {
     Block::RawBlock(RawBlock::new(Format::Latex.to_string(), source.into()))
 }
 
@@ -475,6 +477,8 @@ fn latex_to_blocks(latex: &str, island_style: &Option<String>) -> Vec<Block> {
                 Block::Island(island)
             }
             Item::PrintBibliography => print_bibliography(source),
+            // Keep BibTeX commands with the surrounding raw LaTeX.
+            Item::Bibtex => continue,
         };
         if start > cursor {
             blocks.push(raw(&latex[cursor..start]));

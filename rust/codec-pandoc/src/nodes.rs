@@ -91,7 +91,7 @@ fn article_to_pandoc(
         );
     }
 
-    if context.format == Format::Odt
+    if matches!(context.format, Format::Odt | Format::Latex | Format::Tex)
         && let Some(authors) = &article.authors
     {
         let names = authors
@@ -127,7 +127,18 @@ fn article_to_pandoc(
         );
     }
 
-    if context.format != Format::Odt
+    if matches!(context.format, Format::Latex | Format::Tex)
+        && let Some(content) = &article.r#abstract
+    {
+        meta.insert(
+            "abstract".into(),
+            pandoc::MetaValue::MetaBlocks(blocks_to_pandoc(
+                NodeProperty::Abstract,
+                content,
+                context,
+            )),
+        );
+    } else if context.format != Format::Odt
         && let Some(r#abstract) = &article.r#abstract
         && let Some(Block::Paragraph(paragraph)) = &r#abstract.first()
     {
@@ -181,10 +192,12 @@ fn article_from_pandoc(pandoc: pandoc::Pandoc, context: &mut PandocDecodeContext
                 );
             }
         } else if key == "abstract" {
-            r#abstract = Some(vec![Block::Paragraph(Paragraph {
-                content: inlines_from_meta_inlines(value, context),
-                ..Default::default()
-            })]);
+            r#abstract = Some(match value {
+                pandoc::MetaValue::MetaBlocks(blocks) => blocks_from_pandoc(blocks, context),
+                other => vec![Block::Paragraph(Paragraph::new(inlines_from_meta_inlines(
+                    other, context,
+                )))],
+            });
         }
     }
 

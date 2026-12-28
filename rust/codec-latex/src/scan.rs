@@ -160,6 +160,10 @@ impl<'a> Scanner<'a> {
                 self.option();
                 PrintBibliography
             }
+            "bibliography" | "bibliographystyle" => {
+                self.arg()?;
+                Bibtex
+            }
             "label" | "section" | "subsection" | "subsubsection" => {
                 let (label, command) = if name == "label" {
                     let id = self.arg()?;
@@ -223,6 +227,7 @@ pub(super) enum Item<'a> {
     If(&'a str, &'a str),
     Island(Option<&'a str>, &'a str),
     PrintBibliography,
+    Bibtex,
 }
 
 pub(super) fn items(source: &str) -> impl Iterator<Item = (usize, usize, Item<'_>)> {

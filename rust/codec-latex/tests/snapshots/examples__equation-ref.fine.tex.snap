@@ -4,7 +4,7 @@ expression: "&latex"
 ---
 An autoref \autoref{eq:one}.
 
-A ref \autoref{eq:one}.
+A ref \ref{eq:one}.
 
 \begin{equation}
 a = b

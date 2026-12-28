@@ -7,7 +7,7 @@ use stencila_codec::{
     Codec, CodecAvailability, DecodeInfo, DecodeOptions, EncodeInfo, EncodeOptions, async_trait,
     eyre::{Result, bail},
     stencila_format::Format,
-    stencila_schema::Node,
+    stencila_schema::{Block, Node},
 };
 use stencila_codec_pandoc::{pandoc_availability, pandoc_to_format, root_to_pandoc};
 
@@ -55,31 +55,50 @@ impl Codec for LatexCodec {
         let mut options = options.unwrap_or_default();
         let format = options.format.clone().unwrap_or(Format::Latex);
 
-        if options.tool.is_none() {
-            if let Some(media) = options.extract_media.as_ref() {
-                let mut copy = node.clone();
-                let assets =
-                    extract_media_with_paths(&mut copy, options.to_path.as_deref(), media)?;
-                let (latex, mut info) = encode(&copy, options)?;
-                info.assets.extend(assets);
-                Ok((latex, info))
-            } else {
-                encode(node, options)
-            }
-        } else if matches!(options.tool.as_deref(), Some("pandoc")) {
+        if !matches!(options.tool.as_deref(), None | Some("pandoc")) {
+            bail!("Tool is not supported")
+        }
+
+        // Both writers require file paths for embedded media. Extract once
+        // before choosing a writer and report the same assets for either.
+        let mut copy;
+        let (node, assets) = if let Some(media) = &options.extract_media {
+            copy = node.clone();
+            let assets = extract_media_with_paths(&mut copy, options.to_path.as_deref(), media)?;
+            (&copy, assets)
+        } else {
+            (node, Vec::new())
+        };
+
+        let (latex, mut info) = if options.tool.is_none() {
+            encode(node, options)?
+        } else {
             options.tool_args.push("--listings".into());
             if options.standalone.unwrap_or_default() {
                 options.tool_args.push("--standalone".into());
+                // Pandoc otherwise disables section numbering in its template,
+                // leaving references to labelled headings without a number.
+                if let Node::Article(article) = node
+                    && article.content.iter().any(
+                        |block| matches!(block, Block::Heading(heading) if heading.id.is_some()),
+                    )
+                    && !options
+                        .tool_args
+                        .iter()
+                        .any(|arg| arg == "-N" || arg.starts_with("--number-sections"))
+                {
+                    options.tool_args.push("--number-sections".into());
+                }
             }
             let options = Some(options);
 
             let (pandoc, info) = root_to_pandoc(node, format, &options)?;
             let output = pandoc_to_format(&pandoc, None, "latex", &options).await?;
 
-            Ok((output, info))
-        } else {
-            bail!("Tool is not supported")
-        }
+            (output, info)
+        };
+        info.assets.extend(assets);
+        Ok((latex, info))
     }
 
     async fn to_path(
@@ -100,12 +119,12 @@ impl Codec for LatexCodec {
         }
         options.to_path = Some(path.to_path_buf());
 
-        let (md, info) = self.to_string(node, Some(options)).await?;
+        let (latex, info) = self.to_string(node, Some(options)).await?;
 
         if let Some(parent) = path.parent() {
             create_dir_all(parent).await?;
         }
-        write(&path, md).await?;
+        write(path, latex).await?;
 
         Ok(info)
     }

@@ -55,16 +55,14 @@ where
             latex.insert_str(0, "\\begin{document}\n\n");
         }
 
-        if !latex.contains("\\documentclass") {
+        let class_end = document_class_end(&latex).unwrap_or_else(|| {
             latex.insert_str(0, "\\documentclass{article}\n\n");
-        }
+            "\\documentclass{article}\n".len()
+        });
 
         let pkgs = use_packages(&latex);
         if !pkgs.trim().is_empty() {
-            // Insert any missing package definitions after document class (ensured above)
-            if let Some(pos) = latex.find("}\n") {
-                latex.insert_str(pos + 2, &["\n", &pkgs, "\n"].concat());
-            }
+            latex.insert_str(class_end, &["\n", &pkgs, "\n"].concat());
         }
     }
 
@@ -79,6 +77,27 @@ where
     };
 
     (latex, info)
+}
+
+/// Find the end of the active document class, skipping comments and other
+/// declarations that may precede it, such as \PassOptionsToPackage.
+fn document_class_end(latex: &str) -> Option<usize> {
+    let (start, command) = latex.match_indices(r"\documentclass").find(|(pos, _)| {
+        !latex[..*pos]
+            .rsplit('\n')
+            .next()
+            .is_some_and(|line| line.contains('%'))
+    })?;
+    let mut rest = latex[start + command.len()..].trim_start();
+    if let Some(options) = rest.strip_prefix('[') {
+        rest = options.split_once(']')?.1.trim_start();
+    }
+    let (_, tail) = rest.strip_prefix('{')?.split_once('}')?;
+    let tail = tail
+        .strip_prefix("\r\n")
+        .or_else(|| tail.strip_prefix('\n'))
+        .unwrap_or(tail);
+    Some(latex.len() - tail.len())
 }
 
 /// Generate `\usepackage` commands necessary for the included LaTeX
@@ -106,7 +125,9 @@ pub fn use_packages(latex: &str) -> String {
         }
     }
     // hyperref: links & urls
-    if (has(r"\href") || has(r"\url") || has(r"\autoref") || has(r"\ref")) && !has_pkg("hyperref") {
+    if (has(r"\hypersetup") || has(r"\href") || has(r"\url") || has(r"\autoref") || has(r"\ref"))
+        && !has_pkg("hyperref")
+    {
         packages.push("hyperref");
     }
     // graphicx: images

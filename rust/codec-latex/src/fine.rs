@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use stencila_codec::stencila_schema::{Block, CodeExpression, Inline, VisitorMut, WalkControl};
 
 use crate::{
-    decode::{chunk, citation, include_path, island, print_bibliography},
+    decode::{chunk, citation, include_path, island, print_bibliography, raw},
     scan::{Item, items},
 };
 
@@ -65,11 +65,25 @@ impl Extensions {
                 Item::PrintBibliography => {
                     output.push_str(&self.block(print_bibliography(&latex[start..end])))
                 }
+                // Pandoc consumes BibTeX directives without emitting blocks.
+                Item::Bibtex => output.push_str(&self.block(raw(&latex[start..end]))),
                 Item::Input(source) => output.push_str(&format!(
                     "\\begin{{include}}{}\\end{{include}}",
                     include_path(source)
                 )),
                 Item::Appendix => output.push_str(r"\begin{appendix}\end{appendix}"),
+                // Pandoc turns a leading label into a separate empty paragraph.
+                // Attach it to the same heading as the coarse reader does.
+                Item::Heading(level, title, Some(id))
+                    if latex[start..end].starts_with(r"\label") =>
+                {
+                    let command = match level {
+                        1 => "section",
+                        2 => "subsection",
+                        _ => "subsubsection",
+                    };
+                    output.push_str(&format!("\\{command}{{{title}}}\\label{{{id}}}\n\n"));
+                }
                 Item::Chunk(options, code) => output.push_str(&self.block(Block::CodeChunk(
                     chunk(options, code.trim_end_matches(['\n', '\r'])),
                 ))),

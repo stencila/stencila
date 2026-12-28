@@ -2758,7 +2758,9 @@ impl LatexCodec for Article {
         };
 
         const ENVIRON: &str = "document";
-        if context.standalone {
+        // A complete coarse document owns its preamble and title placement.
+        // Inserting generated commands before its document class is invalid.
+        if context.standalone && !has("\\begin{document}") {
             if !has("\\documentclass") {
                 context.str("\\documentclass{article}\n\n");
             }
@@ -2789,13 +2791,14 @@ impl LatexCodec for Article {
                 && let Some(authors) = &self.authors
             {
                 context.property_fn(NodeProperty::Authors, |context| {
-                    for author in authors {
-                        context
-                            .command_begin("author")
-                            .escaped_str(&author.name())
-                            .command_end()
-                            .newline();
+                    context.command_begin("author");
+                    for (index, author) in authors.iter().enumerate() {
+                        if index > 0 {
+                            context.str(r" \and ");
+                        }
+                        context.escaped_str(&author.name());
                     }
+                    context.command_end().newline();
                 });
                 context.newline();
             }
@@ -2822,6 +2825,8 @@ impl LatexCodec for Article {
             if !has("\\keywords")
                 && let Some(keywords) = &self.options.keywords
             {
+                // Standard article has no keywords command.
+                context.str("\\providecommand{\\keywords}[1]{\\hypersetup{pdfkeywords={#1}}}\n");
                 context.property_fn(NodeProperty::Keywords, |context| {
                     context
                         .command_begin("keywords")
@@ -2832,12 +2837,21 @@ impl LatexCodec for Article {
                 context.newline();
             }
 
-            if !has("\\begin{document}") {
-                context.environ_begin(ENVIRON).str("\n\n");
-            }
-
+            context.environ_begin(ENVIRON).str("\n\n");
             if self.title.is_some() && !has("\\maketitle") {
                 context.str("\\maketitle\n\n");
+            }
+            if let Some(content) = &self.r#abstract
+                && !content.is_empty()
+                && !has("\\begin{abstract}")
+            {
+                context.environ_begin("abstract").newline();
+                context.property_fn(NodeProperty::Abstract, |context| content.to_latex(context));
+                context
+                    .trim_end()
+                    .newline()
+                    .environ_end("abstract")
+                    .str("\n\n");
             }
         }
 

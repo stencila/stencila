@@ -24,7 +24,8 @@ expression: article
               }
             }
           ],
-          "target": "#tab:one"
+          "target": "#tab:one",
+          "labelOnly": false
         },
         {
           "type": "Text",
@@ -53,7 +54,8 @@ expression: article
               }
             }
           ],
-          "target": "#tab:one"
+          "target": "#tab:one",
+          "labelOnly": true
         },
         {
           "type": "Text",

@@ -269,6 +269,20 @@ fn media_from_pandoc(
 }
 
 fn link_to_pandoc(link: &Link, context: &mut PandocEncodeContext) -> pandoc::Inline {
+    // A regular Pandoc link freezes the current section number as its text.
+    // Preserve explicit references so LaTeX can resolve them after edits.
+    if matches!(context.format, Format::Latex | Format::Tex)
+        && let Some(label_only) = link.label_only
+        && let Some(id) = link.target.strip_prefix('#')
+        && !id.contains(['\\', '{', '}', '%', '#'])
+    {
+        let command = if label_only { "ref" } else { "autoref" };
+        return pandoc::Inline::RawInline(
+            pandoc::Format("latex".into()),
+            format!(r"\{command}{{{id}}}"),
+        );
+    }
+
     // For cloud doc formats (GDocx, M365Docx), convert local file paths to stencila.link URLs
     // to preserve them through round-tripping and enable GitHub permalinks
     let url = if matches!(context.format, Format::GDocx | Format::M365Docx)
@@ -290,7 +304,7 @@ fn link_to_pandoc(link: &Link, context: &mut PandocEncodeContext) -> pandoc::Inl
 }
 
 fn link_from_pandoc(
-    _attrs: Attr,
+    attrs: Attr,
     inlines: Vec<pandoc::Inline>,
     target: pandoc::Target,
     context: &mut PandocDecodeContext,
@@ -305,7 +319,19 @@ fn link_from_pandoc(
     target = target.trim_start_matches("%20").to_string();
     target = restore_internal_target_prefix(&target);
 
-    let label_only = if !target.starts_with("https://") && !target.starts_with("http://") {
+    // The LaTeX reader supplies the reference type even when Pandoc
+    // cannot resolve a number, or when both types have numeric text.
+    let label_only = if matches!(context.format, Format::Latex | Format::Tex) {
+        attrs
+            .attributes
+            .iter()
+            .find(|(key, _)| key == "reference-type")
+            .and_then(|(_, kind)| match kind.as_str() {
+                "ref" => Some(true),
+                "ref+label" | "autoref" => Some(false),
+                _ => None,
+            })
+    } else if !target.starts_with("https://") && !target.starts_with("http://") {
         // Set to true if an internal link with only a number as content
         to_text(&content)
             .trim()

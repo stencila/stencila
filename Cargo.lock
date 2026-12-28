@@ -9891,6 +9891,7 @@ dependencies = [
  "stencila-codec-pandoc",
  "stencila-document",
  "stencila-node-media",
+ "tempfile",
  "tokio",
  "which",
 ]

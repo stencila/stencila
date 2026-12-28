@@ -154,12 +154,16 @@ fn heading_to_pandoc(heading: &Heading, context: &mut PandocEncodeContext) -> pa
         inlines.insert(0, context.output_span(pandoc::Inline::Str(prefix)));
     }
 
-    pandoc::Block::Header(heading.level as i32, attrs_empty(), inlines)
+    let mut attrs = attrs_empty();
+    if matches!(context.format, Format::Latex | Format::Tex) {
+        attrs.identifier = heading.id.clone().unwrap_or_default();
+    }
+    pandoc::Block::Header(heading.level as i32, attrs, inlines)
 }
 
 fn heading_from_pandoc(
     level: i32,
-    _attrs: pandoc::Attr,
+    attrs: pandoc::Attr,
     mut inlines: Vec<pandoc::Inline>,
     context: &mut PandocDecodeContext,
 ) -> Block {
@@ -215,10 +219,11 @@ fn heading_from_pandoc(
         }
     }
 
-    Block::Heading(Heading::new(
-        level as i64,
-        inlines_from_pandoc(inlines, context),
-    ))
+    let mut heading = Heading::new(level as i64, inlines_from_pandoc(inlines, context));
+    if matches!(context.format, Format::Latex | Format::Tex) && !attrs.identifier.is_empty() {
+        heading.id = Some(attrs.identifier);
+    }
+    Block::Heading(heading)
 }
 
 fn paragraph_to_pandoc(para: &Paragraph, context: &mut PandocEncodeContext) -> pandoc::Block {
