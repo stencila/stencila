@@ -62,7 +62,6 @@ stencila-node-stabilize = { path = "../node-stabilize" }
 stencila-node-strip = { path = "../node-strip" }
 stencila-node-structuring = { path = "../node-structuring" }
 stencila-remotes = { path = "../remotes" }
-stencila-version = { path = "../version" }
 strum = { workspace = true }
 tempfile = { workspace = true }
 tokio = { workspace = true }
@@ -72,7 +71,6 @@ walkdir = { workspace = true }
 
 [dev-dependencies]
 glob = { workspace = true }
-insta = { workspace = true }
 itertools = { workspace = true }
 json_value_merge = "2.0.1"
 pretty_assertions = { workspace = true }

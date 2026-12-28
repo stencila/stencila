@@ -14,7 +14,6 @@ path = "src/main.rs"
 tokio-console = ["console-subscriber"]
 
 [dependencies]
-Inflector = { workspace = true }
 chrono = { workspace = true }
 chrono-humanize = { workspace = true }
 clap = { workspace = true }
@@ -25,7 +24,6 @@ flate2 = { workspace = true }
 glob = { workspace = true }
 indexmap = { workspace = true }
 itertools = { workspace = true }
-pathdiff = { workspace = true }
 reqwest = { workspace = true }
 self-replace = "1.3.7"
 semver = { workspace = true }
@@ -47,9 +45,7 @@ stencila-linters = { path = "../linters" }
 stencila-node-compare = { path = "../node-compare" }
 stencila-node-compare-report = { path = "../node-compare-report" }
 stencila-node-merge = { path = "../node-merge" }
-stencila-node-diagnostics = { path = "../node-diagnostics" }
 stencila-node-execute = { path = "../node-execute" }
-stencila-node-path = { path = "../node-path" }
 stencila-node-strip = { path = "../node-strip" }
 stencila-node-suggestions = { path = "../node-suggestions" }
 stencila-node-supplements = { path = "../node-supplements" }
@@ -64,12 +60,10 @@ stencila-spread = { path = "../spread" }
 stencila-themes = { path = "../themes" }
 stencila-tools = { path = "../tools" }
 stencila-version = { path = "../version" }
-stencila-web-dist = { path = "../web-dist" }
 strum = { workspace = true }
 tar = { workspace = true }
 tempfile = { workspace = true }
 tokio = { workspace = true }
-toml_edit = { workspace = true }
 tracing = { workspace = true }
 tracing-error = { workspace = true }
 tracing-subscriber = { workspace = true }

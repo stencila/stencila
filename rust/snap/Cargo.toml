@@ -8,7 +8,6 @@ repository.workspace = true
 
 [dependencies]
 clap = { workspace = true }
-base64 = { workspace = true }
 eyre = { workspace = true }
 headless_chrome = { workspace = true }
 image = { workspace = true }
@@ -23,9 +22,6 @@ tracing = { workspace = true }
 
 [target.'cfg(all(target_family = "unix", not(target_os = "linux")))'.dependencies]
 libc = "0.2"
-
-[dev-dependencies]
-test-log = { workspace = true }
 
 [lints]
 workspace = true

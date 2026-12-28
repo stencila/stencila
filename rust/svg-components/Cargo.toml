@@ -7,7 +7,6 @@ repository.workspace = true
 
 [dependencies]
 quick-xml = { workspace = true }
-thiserror = { workspace = true }
 
 [dev-dependencies]
 glob = { workspace = true }

@@ -9393,7 +9393,6 @@ dependencies = [
 name = "stencila-cli"
 version = "0.0.0"
 dependencies = [
- "Inflector",
  "chrono",
  "chrono-humanize",
  "clap",
@@ -9404,7 +9403,6 @@ dependencies = [
  "glob",
  "indexmap 2.14.0",
  "itertools 0.14.0",
- "pathdiff",
  "reqwest 0.13.3",
  "self-replace",
  "semver",
@@ -9425,10 +9423,8 @@ dependencies = [
  "stencila-linters",
  "stencila-node-compare",
  "stencila-node-compare-report",
- "stencila-node-diagnostics",
  "stencila-node-execute",
  "stencila-node-merge",
- "stencila-node-path",
  "stencila-node-strip",
  "stencila-node-suggestions",
  "stencila-node-supplements",
@@ -9443,12 +9439,10 @@ dependencies = [
  "stencila-themes",
  "stencila-tools",
  "stencila-version",
- "stencila-web-dist",
  "strum 0.28.0",
  "tar",
  "tempfile",
  "tokio",
- "toml_edit 0.25.11+spec-1.1.0",
  "tracing",
  "tracing-error",
  "tracing-subscriber",
@@ -9462,8 +9456,6 @@ name = "stencila-cli-gen"
 version = "0.1.0"
 dependencies = [
  "clap",
- "serde_json",
- "serde_yaml",
  "stencila-cli",
  "stencila-codecs",
  "stencila-schema",
@@ -9531,14 +9523,12 @@ dependencies = [
  "smart-default",
  "stencila-codec-info",
  "stencila-codec-utils",
- "stencila-config",
  "stencila-format",
  "stencila-node-strip",
  "stencila-schema",
  "strum 0.28.0",
  "tokio",
  "tracing",
- "url",
 ]
 
 [[package]]
@@ -9548,7 +9538,6 @@ dependencies = [
  "chrono",
  "insta",
  "pretty_assertions",
- "serde",
  "serde_json",
  "stencila-codec",
  "tokio",
@@ -9685,7 +9674,6 @@ dependencies = [
  "stencila-codec",
  "stencila-codec-dom-trait",
  "stencila-codec-text-trait",
- "stencila-config",
  "stencila-node-media",
  "stencila-themes",
  "stencila-web-dist",
@@ -9725,10 +9713,8 @@ dependencies = [
  "mrml",
  "serde_json",
  "stencila-codec",
- "stencila-codec-dom-trait",
  "stencila-codec-png",
  "stencila-codec-text-trait",
- "stencila-convert",
  "stencila-images",
  "stencila-themes",
  "tokio",
@@ -10021,7 +10007,6 @@ dependencies = [
  "serde_json",
  "stencila-codec",
  "stencila-codec-jats",
- "stencila-dirs",
  "stencila-node-media",
  "stencila-node-supplements",
  "tempfile",
@@ -10150,7 +10135,6 @@ dependencies = [
  "stencila-codec-text-trait",
  "stencila-codec-utils",
  "stencila-node-compare",
- "tempfile",
  "tokio",
 ]
 
@@ -10186,7 +10170,6 @@ dependencies = [
  "pretty_assertions",
  "serde",
  "serde_json",
- "serde_with",
  "stencila-codec",
  "stencila-codec-text-trait",
 ]
@@ -10233,7 +10216,6 @@ dependencies = [
  "clap",
  "futures",
  "glob",
- "insta",
  "itertools 0.14.0",
  "json_value_merge",
  "pretty_assertions",
@@ -10287,7 +10269,6 @@ dependencies = [
  "stencila-node-strip",
  "stencila-node-structuring",
  "stencila-remotes",
- "stencila-version",
  "strum 0.28.0",
  "tempfile",
  "tokio",
@@ -10319,7 +10300,6 @@ dependencies = [
  "stencila-format",
  "stencila-schema",
  "strum 0.28.0",
- "syn 2.0.117",
  "tempfile",
  "tokio",
  "toml 1.1.2+spec-1.1.0",
@@ -10339,7 +10319,6 @@ dependencies = [
  "clap",
  "eyre",
  "image",
- "insta",
  "lopdf",
  "mime_guess",
  "rcgen",
@@ -10433,12 +10412,9 @@ dependencies = [
 name = "stencila-document"
 version = "0.0.0"
 dependencies = [
- "Inflector",
  "chrono",
- "chrono-humanize",
  "clap",
  "eyre",
- "futures",
  "glob",
  "indexmap 2.14.0",
  "itertools 0.14.0",
@@ -10447,20 +10423,16 @@ dependencies = [
  "ntest",
  "pretty_assertions",
  "rand 0.10.1",
- "reqwest 0.13.3",
  "serde",
  "serde_json",
  "serde_with",
- "serde_yaml",
  "similar 3.1.0",
  "smart-default",
  "stencila-ask",
  "stencila-cli-utils",
  "stencila-codec-json",
  "stencila-codec-text",
- "stencila-codec-utils",
  "stencila-codecs",
- "stencila-config",
  "stencila-dirs",
  "stencila-format",
  "stencila-kernels",
@@ -10473,13 +10445,10 @@ dependencies = [
  "stencila-node-suggestions",
  "stencila-remotes",
  "stencila-schema",
- "stencila-site",
  "stencila-tools",
  "strum 0.28.0",
- "tempfile",
  "tokio",
  "tracing",
- "url",
 ]
 
 [[package]]
@@ -10548,7 +10517,6 @@ dependencies = [
  "base64 0.22.1",
  "eyre",
  "image",
- "itertools 0.14.0",
  "mime",
  "mime_guess",
  "regex",
@@ -10625,11 +10593,9 @@ dependencies = [
 name = "stencila-kernel-jviz"
 version = "0.0.0"
 dependencies = [
- "pretty_assertions",
  "stencila-kernel",
  "stencila-kernel-jinja",
  "stencila-version",
- "tokio",
  "tracing",
 ]
 
@@ -10977,12 +10943,10 @@ dependencies = [
  "eyre",
  "futures",
  "indexmap 2.14.0",
- "insta",
  "itertools 0.14.0",
  "regex",
  "seahash",
  "serde",
- "serde_json",
  "stencila-codec-biblio",
  "stencila-codec-cbor",
  "stencila-codec-markdown",
@@ -10991,7 +10955,6 @@ dependencies = [
  "stencila-kernels",
  "stencila-linters",
  "stencila-node-contains",
- "stencila-node-diagnostics",
  "stencila-parsers",
  "stencila-schema",
  "stencila-svg-components",
@@ -11070,8 +11033,6 @@ name = "stencila-node-merge"
 version = "0.0.0"
 dependencies = [
  "eyre",
- "insta",
- "pretty_assertions",
  "serde",
  "serde_json",
  "similar 3.1.0",
@@ -11319,7 +11280,6 @@ dependencies = [
 name = "stencila-remotes"
 version = "0.0.0"
 dependencies = [
- "chrono",
  "clap",
  "eyre",
  "indexmap 2.14.0",
@@ -11455,7 +11415,6 @@ dependencies = [
  "futures",
  "itertools 0.14.0",
  "mime_guess",
- "notify",
  "rand 0.10.1",
  "serde",
  "serde_json",
@@ -11502,12 +11461,10 @@ dependencies = [
  "stencila-codec-utils",
  "stencila-codecs",
  "stencila-config",
- "stencila-dirs",
  "stencila-format",
  "stencila-node-media",
  "stencila-node-stabilize",
  "stencila-spread",
- "stencila-web-dist",
  "tempfile",
  "tokio",
  "toml 1.1.2+spec-1.1.0",
@@ -11521,7 +11478,6 @@ dependencies = [
 name = "stencila-snap"
 version = "0.0.0"
 dependencies = [
- "base64 0.22.1",
  "clap",
  "eyre",
  "headless_chrome",
@@ -11533,7 +11489,6 @@ dependencies = [
  "stencila-cli-utils",
  "stencila-dirs",
  "stencila-format",
- "test-log",
  "tokio",
  "tracing",
 ]
@@ -11559,7 +11514,6 @@ dependencies = [
  "pretty_assertions",
  "quick-xml 0.37.5",
  "roxmltree 0.21.1",
- "thiserror 2.0.18",
 ]
 
 [[package]]

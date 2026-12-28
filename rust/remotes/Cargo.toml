@@ -6,7 +6,6 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-chrono = { workspace = true }
 clap = { workspace = true }
 eyre = { workspace = true }
 indexmap = { workspace = true }

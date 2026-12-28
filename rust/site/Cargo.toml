@@ -26,12 +26,10 @@ stencila-codec-markdown = { path = "../codec-markdown" }
 stencila-codec-text = { path = "../codec-text" }
 stencila-codec-utils = { path = "../codec-utils" }
 stencila-config = { path = "../config" }
-stencila-dirs = { path = "../dirs" }
 stencila-format = { path = "../format" }
 stencila-node-media = { path = "../node-media" }
 stencila-node-stabilize = { path = "../node-stabilize" }
 stencila-spread = { path = "../spread" }
-stencila-web-dist = { path = "../web-dist" }
 tempfile = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
