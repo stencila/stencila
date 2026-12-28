@@ -6,10 +6,18 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+base64 = { workspace = true }
+roxmltree = { workspace = true }
+serde_json = { workspace = true }
 stencila-codec = { path = "../codec" }
 stencila-codec-json = { path = "../codec-json" }
 stencila-codec-pandoc = { path = "../codec-pandoc" }
 stencila-node-reconstitute = { path = "../node-reconstitute" }
+tempfile = { workspace = true }
+zip = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
 
 [lints]
 workspace = true

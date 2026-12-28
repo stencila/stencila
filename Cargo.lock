@@ -10031,10 +10031,16 @@ dependencies = [
 name = "stencila-codec-odt"
 version = "0.0.0"
 dependencies = [
+ "base64 0.22.1",
+ "roxmltree 0.21.1",
+ "serde_json",
  "stencila-codec",
  "stencila-codec-json",
  "stencila-codec-pandoc",
  "stencila-node-reconstitute",
+ "tempfile",
+ "tokio",
+ "zip 8.6.0",
 ]
 
 [[package]]
