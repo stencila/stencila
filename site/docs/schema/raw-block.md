@@ -52,15 +52,15 @@ During property-based (a.k.a generative) testing, the properties of the `RawBloc
 
 ::: table
 
-| Property  | Complexity | Description                                                                                                                                          | Strategy                                    |
-| --------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `format`  | Min+       | Fixed as Markdown                                                                                                                                    | `String::from("markdown")`                  |
-|           | High+      | Generate a random string of up to 10 alphanumeric characters.                                                                                        | `r"[a-zA-Z0-9]{1,10}"`                      |
-|           | Max        | Generate an arbitrary string.                                                                                                                        | `String::arbitrary()`                       |
-| `content` | Min+       | Generate a simple fixed string.                                                                                                                      | `Cord::from("content")`                     |
-|           | Low+       | Generate a random string of up to 10 alphanumeric characters (exclude whitespace which <br><br>when leading or trailing causes issues for Markdown). | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)` |
-|           | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                                     | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`   |
-|           | Max        | Generate an arbitrary string.                                                                                                                        | `String::arbitrary().prop_map(Cord::from)`  |
+| Property  | Complexity | Description                                                                                                                                   | Strategy                                    |
+| --------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `format`  | Min+       | Fixed as Markdown                                                                                                                             | `String::from("markdown")`                  |
+|           | High+      | Generate a random string of up to 10 alphanumeric characters.                                                                                 | `r"[a-zA-Z0-9]{1,10}"`                      |
+|           | Max        | Generate an arbitrary string.                                                                                                                 | `String::arbitrary()`                       |
+| `content` | Min+       | Generate a simple fixed string.                                                                                                               | `Cord::from("content")`                     |
+|           | Low+       | Generate a random string of up to 10 alphanumeric characters (exclude whitespace which  when leading or trailing causes issues for Markdown). | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)` |
+|           | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                              | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`   |
+|           | Max        | Generate an arbitrary string.                                                                                                                 | `String::arbitrary().prop_map(Cord::from)`  |
 
 See the `proptest` [book](https://proptest-rs.github.io/proptest/) and Stencila Schema's [`proptest.rs`](https://github.com/stencila/stencila/blob/main/rust/schema/src/proptests.rs) module for details on proptest generation strategies listed.
 

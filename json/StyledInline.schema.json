@@ -15,7 +15,8 @@
     "derive": false
   },
   "html": {
-    "elem": "span"
+    "elem": "span",
+    "special": true
   },
   "jats": {
     "elem": "styled-content"
@@ -220,6 +221,9 @@
         "class-list",
         "class_list"
       ],
+      "html": {
+        "attr": "class"
+      },
       "type": "string"
     },
     "content": {

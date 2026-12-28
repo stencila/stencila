@@ -59,18 +59,15 @@ Defaults to `auto`.
 
 | Value | Description |
 |-------|-------------|
-| `auto` | Use Cloud signing when available, otherwise fall back to local signing. |
-| `cloud` | Use Stencila Cloud's signing service. |
+| `auto` | Use local signing. |
+| `cloud` | Retired hosted signing mode. Requests fail when signing is attempted. |
 | `local` | Use the local self-signed signing identity. |
 
 # `soft-binding`
 
 **Type:** `boolean` (optional)
 
-Whether Stencila Cloud should store the manifest and register a soft
-binding for each signed asset.
-
-Defaults to `true`. Local signing ignores this and emits a warning.
+Legacy soft-binding registration setting. Explicit requests emit a warning.
 
 
 ***

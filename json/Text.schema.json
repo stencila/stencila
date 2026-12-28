@@ -33,7 +33,8 @@
     "derive": false
   },
   "html": {
-    "elem": "span"
+    "elem": "span",
+    "special": true
   },
   "jats": {
     "derive": false

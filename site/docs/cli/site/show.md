@@ -24,6 +24,6 @@ stencila site show --path /path/to/workspace
 
 # Options
 
-| Name         | Description                                                     |
-| ------------ | --------------------------------------------------------------- |
-| `-p, --path` | Path to the workspace directory containing .stencila/site.yaml. |
+| Name         | Description                                               |
+| ------------ | --------------------------------------------------------- |
+| `-p, --path` | Path to the workspace directory containing stencila.toml. |

@@ -18,17 +18,17 @@ stencila secrets [COMMAND]
 stencila secrets
 
 # Set a secret interactively (prompts for value)
-stencila secrets set STENCILA_API_KEY
+stencila secrets set GITHUB_TOKEN
 
 # Set a secret from stdin (pipe the value)
 echo "ghp_abc123..." | stencila secrets set GITHUB_TOKEN
 
 # Delete a secret
-stencila secrets delete GHOST_ADMIN_API_KEY
+stencila secrets delete GITHUB_TOKEN
 
 # Use the add/remove aliases instead
-stencila secrets add STENCILA_API_KEY
-stencila secrets remove STENCILA_API_KEY
+stencila secrets add GITHUB_TOKEN
+stencila secrets remove GITHUB_TOKEN
 
 Security
 Secrets are stored securely using your system's keyring.

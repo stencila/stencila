@@ -814,6 +814,9 @@
       "dom": {
         "elem": "figcaption"
       },
+      "html": {
+        "slot": "figcaption"
+      },
       "jats": {
         "elem": "caption"
       },

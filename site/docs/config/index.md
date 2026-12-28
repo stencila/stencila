@@ -127,7 +127,7 @@ stencila init --yes
 
 | Section | Description |
 |---------|-------------|
-| [`[workspace]`](workspace) | Workspace configuration. |
+| [`[workspace]`](workspace) | Legacy workspace metadata. |
 | [`[remotes]`](remotes) | Remote synchronization configuration. |
 | [`[outputs]`](outputs) | Outputs configuration. |
 | [`[site]`](site) | Configuration for a site |

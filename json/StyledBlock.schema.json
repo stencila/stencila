@@ -15,7 +15,8 @@
     "derive": false
   },
   "html": {
-    "elem": "div"
+    "elem": "div",
+    "special": true
   },
   "latex": {
     "derive": false
@@ -217,6 +218,9 @@
         "class-list",
         "class_list"
       ],
+      "html": {
+        "attr": "class"
+      },
       "type": "string"
     },
     "content": {

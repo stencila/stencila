@@ -71,12 +71,12 @@ During property-based (a.k.a generative) testing, the properties of the `Paramet
 
 ::: table
 
-| Property | Complexity | Description                                                                                                                               | Strategy                          |
-| -------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| `name`   | Min+       | Generate a fixed name.                                                                                                                    | `String::from("name")`            |
-|          | Low+       | Generate a random string of up to 10 alphanumeric characters (and at most one underscore to avoid<br><br>a clash with Markdown emphasis). | Regex `[a-zA-Z_][a-zA-Z0-9]{0,9}` |
-|          | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                          | Regex `[^\p{C}]{1,100}`           |
-|          | Max        | Generate an arbitrary string.                                                                                                             | `String::arbitrary()`             |
+| Property | Complexity | Description                                                                                                                        | Strategy                          |
+| -------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| `name`   | Min+       | Generate a fixed name.                                                                                                             | `String::from("name")`            |
+|          | Low+       | Generate a random string of up to 10 alphanumeric characters (and at most one underscore to avoid a clash with Markdown emphasis). | Regex `[a-zA-Z_][a-zA-Z0-9]{0,9}` |
+|          | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                   | Regex `[^\p{C}]{1,100}`           |
+|          | Max        | Generate an arbitrary string.                                                                                                      | `String::arbitrary()`             |
 
 See the `proptest` [book](https://proptest-rs.github.io/proptest/) and Stencila Schema's [`proptest.rs`](https://github.com/stencila/stencila/blob/main/rust/schema/src/proptests.rs) module for details on proptest generation strategies listed.
 

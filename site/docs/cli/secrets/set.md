@@ -5,7 +5,7 @@ description: Set a secret used by Stencila
 
 Set a secret used by Stencila
 
-You will be prompted for the secret. Alternatively, you can echo the password into this command i.e. `echo <KEY> | stencila secrets set STENCILA_API_KEY`
+You will be prompted for the secret. Alternatively, you can echo the password into this command i.e. `echo <KEY> | stencila secrets set GITHUB_TOKEN`
 
 # Usage
 
@@ -22,12 +22,8 @@ stencila secrets set GITHUB_TOKEN
 # Set a secret from stdin
 echo "ghp_abc123..." | stencila secrets set GITHUB_TOKEN
 
-# Set API keys for different services
-stencila secrets set GHOST_ADMIN_API_KEY
-stencila secrets set STENCILA_API_KEY
-
 # Use the add alias instead
-stencila secrets add STENCILA_API_KEY
+stencila secrets add GITHUB_TOKEN
 
 Security
 When setting secrets interactively, your input will be

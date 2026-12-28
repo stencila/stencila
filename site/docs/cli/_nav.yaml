@@ -28,10 +28,6 @@ items:
       - "compare"
       - "merge"
       - "sync"
-      - "push"
-      - "pull"
-      - "watch"
-      - "unwatch"
 
   - label: "Processing"
     items:
@@ -40,15 +36,18 @@ items:
       - "execute"
       - "render"
 
-  - label: "View & Publish"
+  - label: "View & Site"
     items:
       - "open"
-      - name: "publish"
-        items:
-          - "zenodo"
-          - "ghost"
-          - "stencila"
       - "demo"
+      - name: "site"
+        items:
+          - "show"
+          - "list"
+          - "add"
+          - "remove"
+          - "render"
+          - "preview"
 
   - label: "Resources"
     items:
@@ -57,7 +56,7 @@ items:
           - "list"
           - "add"
           - "remove"
-          - "push"
+          - "build"
       - name: "kernels"
         items:
           - "list"
@@ -98,51 +97,6 @@ items:
     items:
       - "serve"
       - "snap"
-      - "lsp"
-
-  - label: "Cloud"
-    items:
-      - name: "cloud"
-        items:
-          - "status"
-          - "signin"
-          - "signout"
-          - "logs"
-      - name: "site"
-        items:
-          - "show"
-          - "list"
-          - "add"
-          - "remove"
-          - "render"
-          - "preview"
-          - "push"
-          - name: "access"
-            items:
-              - "team"
-              - "password"
-          - name: "reviews"
-            items:
-              - "on"
-              - "off"
-              - "config"
-          - name: "uploads"
-            items:
-              - "on"
-              - "off"
-              - "config"
-          - name: "domain"
-            items:
-              - "set"
-              - "status"
-              - "clear"
-          - name: "branch"
-            items:
-              - "list"
-              - "delete"
-      - "signin"
-      - "signout"
-      - "logs"
 
   - label: "Maintenance"
     items:

@@ -71,12 +71,12 @@ During property-based (a.k.a generative) testing, the properties of the `Include
 
 ::: table
 
-| Property | Complexity | Description                                                                                                                                                                                                        | Strategy                              |
-| -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------- |
-| `source` | Min+       | Generate a fixed path.                                                                                                                                                                                             | `String::from("path/to/source.file")` |
-|          | Low+       | Generate a random string with up to 30 alphanumeric characters, forward slashes,<br><br>hyphens, and dots (exclude characters in such as underscores an asterisks which<br><br>have semantic meaning in Markdown). | Regex `[a-zA-Z0-9/\-.]{1,30}`         |
-|          | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                                                                                                   | Regex `[^\p{C}]{1,100}`               |
-|          | Max        | Generate an arbitrary string.                                                                                                                                                                                      | `String::arbitrary()`                 |
+| Property | Complexity | Description                                                                                                                                                                                          | Strategy                              |
+| -------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `source` | Min+       | Generate a fixed path.                                                                                                                                                                               | `String::from("path/to/source.file")` |
+|          | Low+       | Generate a random string with up to 30 alphanumeric characters, forward slashes, hyphens, and dots (exclude characters in such as underscores an asterisks which have semantic meaning in Markdown). | Regex `[a-zA-Z0-9/\-.]{1,30}`         |
+|          | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                                                                                     | Regex `[^\p{C}]{1,100}`               |
+|          | Max        | Generate an arbitrary string.                                                                                                                                                                        | `String::arbitrary()`                 |
 
 See the `proptest` [book](https://proptest-rs.github.io/proptest/) and Stencila Schema's [`proptest.rs`](https://github.com/stencila/stencila/blob/main/rust/schema/src/proptests.rs) module for details on proptest generation strategies listed.
 

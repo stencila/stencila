@@ -88,6 +88,9 @@
       "dom": {
         "elem": "tr"
       },
+      "html": {
+        "content": true
+      },
       "proptest": {
         "min": {
           "description": "Generate a single, arbitrary, table cell.",

@@ -5,7 +5,7 @@
   "type": "object",
   "properties": {
     "workspace": {
-      "description": "Workspace configuration.\nhttps://stencila.io/docs/config/workspace",
+      "description": "Legacy workspace metadata.\nhttps://stencila.io/docs/config/workspace",
       "anyOf": [
         {
           "$ref": "#/definitions/WorkspaceConfig"
@@ -61,24 +61,22 @@
   "additionalProperties": false,
   "definitions": {
     "WorkspaceConfig": {
-      "description": "Configuration for a Stencila Cloud workspace.\nhttps://stencila.io/docs/config/workspaceconfig",
+      "description": "Legacy workspace metadata retained when reading and editing existing configuration.\nhttps://stencila.io/docs/config/workspaceconfig",
       "type": "object",
       "properties": {
         "id": {
-          "description": "The workspace public ID from Stencila Cloud.\n\nA 12-character string: \"ws\" prefix followed by 10 lowercase alphanumeric\ncharacters (e.g., \"ws3x9k2m7fab\").\n\nThis is automatically assigned when a workspace is created via\n`stencila site create` or when pushing to a site for the first time.\nThe workspace ID is derived from the GitHub repository URL.",
+          "description": "Retired Stencila Cloud workspace ID.",
           "type": [
             "string",
             "null"
-          ],
-          "pattern": "^ws[a-z0-9]{10}$"
+          ]
         },
         "watch": {
-          "description": "The workspace watch ID from Stencila Cloud.\n\nA 12-character string: \"wa\" prefix followed by 10 lowercase alphanumeric\ncharacters (e.g., \"wa7x2k9m3fab\").\n\nThis is set when `stencila watch` is run without a file path to enable\nworkspace-level watching. When enabled, `update.sh` is run on each git push.",
+          "description": "Retired Stencila Cloud workspace watch ID.",
           "type": [
             "string",
             "null"
-          ],
-          "pattern": "^wa[a-z0-9]{10}$"
+          ]
         }
       },
       "additionalProperties": false
@@ -139,12 +137,11 @@
           "format": "uri"
         },
         "watch": {
-          "description": "Watch ID from Stencila Cloud\n\nIf this remote is being watched for automatic synchronization, this\nfield contains the watch ID. Watch configuration (direction, PR mode,\ndebounce) is stored in Stencila Cloud and queried via the API.",
+          "description": "Retired Stencila Cloud watch ID retained for compatibility.",
           "type": [
             "string",
             "null"
-          ],
-          "pattern": "^wa[a-z0-9]{10}$"
+          ]
         }
       },
       "additionalProperties": false,
@@ -2790,7 +2787,7 @@
           ]
         },
         "soft-binding": {
-          "description": "Whether Stencila Cloud should store the manifest and register a soft\nbinding for each signed asset.\n\nDefaults to `true`. Local signing ignores this and emits a warning.",
+          "description": "Legacy soft-binding registration setting. Explicit requests emit a warning.",
           "type": [
             "boolean",
             "null"
@@ -2803,12 +2800,12 @@
       "description": "Content Credentials signing backend.\nhttps://stencila.io/docs/config/contentcredentialssigner",
       "oneOf": [
         {
-          "description": "Use Cloud signing when available, otherwise fall back to local signing.",
+          "description": "Use local signing.",
           "type": "string",
           "const": "auto"
         },
         {
-          "description": "Use Stencila Cloud's signing service.",
+          "description": "Retired hosted signing mode. Requests fail when signing is attempted.",
           "type": "string",
           "const": "cloud"
         },

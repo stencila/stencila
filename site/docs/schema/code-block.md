@@ -64,16 +64,16 @@ During property-based (a.k.a generative) testing, the properties of the `CodeBlo
 
 ::: table
 
-| Property              | Complexity | Description                                                                                                                    | Strategy                                      |
-| --------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
-| `code`                | Min+       | Generate a simple fixed string of code.                                                                                        | `Cord::from("code")`                          |
-|                       | Low+       | Generate a random string of up to 10 alphanumeric characters (exclude whitespace which<br><br>can be problematic in Markdown). | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)`   |
-|                       | High+      | Generate a random string of up to 100 characters (excluding control characters).                                               | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`     |
-|                       | Max        | Generate an arbitrary string.                                                                                                  | `String::arbitrary().prop_map(Cord::from)`    |
-| `programmingLanguage` | Min+       | Do not generate a programming language.                                                                                        | `None`                                        |
-|                       | Low+       | Generate one of the well known programming language short names.                                                               | `option::of(r"(cpp)\|(js)\|(py)\|(r)\|(ts)")` |
-|                       | High+      | Generate a random string of up to 10 alphanumeric characters.                                                                  | `option::of(r"[a-zA-Z0-9]{1,10}")`            |
-|                       | Max        | Generate an arbitrary string.                                                                                                  | `option::of(String::arbitrary())`             |
+| Property              | Complexity | Description                                                                                                             | Strategy                                      |
+| --------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `code`                | Min+       | Generate a simple fixed string of code.                                                                                 | `Cord::from("code")`                          |
+|                       | Low+       | Generate a random string of up to 10 alphanumeric characters (exclude whitespace which can be problematic in Markdown). | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)`   |
+|                       | High+      | Generate a random string of up to 100 characters (excluding control characters).                                        | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`     |
+|                       | Max        | Generate an arbitrary string.                                                                                           | `String::arbitrary().prop_map(Cord::from)`    |
+| `programmingLanguage` | Min+       | Do not generate a programming language.                                                                                 | `None`                                        |
+|                       | Low+       | Generate one of the well known programming language short names.                                                        | `option::of(r"(cpp)\|(js)\|(py)\|(r)\|(ts)")` |
+|                       | High+      | Generate a random string of up to 10 alphanumeric characters.                                                           | `option::of(r"[a-zA-Z0-9]{1,10}")`            |
+|                       | Max        | Generate an arbitrary string.                                                                                           | `option::of(String::arbitrary())`             |
 
 See the `proptest` [book](https://proptest-rs.github.io/proptest/) and Stencila Schema's [`proptest.rs`](https://github.com/stencila/stencila/blob/main/rust/schema/src/proptests.rs) module for details on proptest generation strategies listed.
 

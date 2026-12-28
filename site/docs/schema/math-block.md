@@ -65,18 +65,18 @@ During property-based (a.k.a generative) testing, the properties of the `MathBlo
 
 ::: table
 
-| Property       | Complexity | Description                                                                                                                                          | Strategy                                    |
-| -------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `code`         | Min+       | Generate a simple fixed string of math.                                                                                                              | `Cord::from("math")`                        |
-|                | Low+       | Generate a random string of up to 10 alphanumeric characters (exclude whitespace which <br><br>when leading or trailing causes issues for Markdown). | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)` |
-|                | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                                     | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`   |
-|                | Max        | Generate an arbitrary string.                                                                                                                        | `String::arbitrary().prop_map(Cord::from)`  |
-| `mathLanguage` | Min+       | Fixed as TeX (for testing with Markdown which uses dollars to delimit TeX by default)                                                                | `Some(String::from("tex"))`                 |
-|                | High+      | Generate a random string of up to 10 alphanumeric characters.                                                                                        | `option::of(r"[a-zA-Z0-9]{1,10}")`          |
-|                | Max        | Generate an arbitrary string.                                                                                                                        | `option::of(String::arbitrary())`           |
-| `label`        | Min+       | No label                                                                                                                                             | `None`                                      |
-|                | Low+       | Generate a simple label                                                                                                                              | `option::of(r"[a-zA-Z0-9]+")`               |
-|                | Max        | Generate an arbitrary string                                                                                                                         | `option::of(String::arbitrary())`           |
+| Property       | Complexity | Description                                                                                                                                   | Strategy                                    |
+| -------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `code`         | Min+       | Generate a simple fixed string of math.                                                                                                       | `Cord::from("math")`                        |
+|                | Low+       | Generate a random string of up to 10 alphanumeric characters (exclude whitespace which  when leading or trailing causes issues for Markdown). | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)` |
+|                | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                              | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`   |
+|                | Max        | Generate an arbitrary string.                                                                                                                 | `String::arbitrary().prop_map(Cord::from)`  |
+| `mathLanguage` | Min+       | Fixed as TeX (for testing with Markdown which uses dollars to delimit TeX by default)                                                         | `Some(String::from("tex"))`                 |
+|                | High+      | Generate a random string of up to 10 alphanumeric characters.                                                                                 | `option::of(r"[a-zA-Z0-9]{1,10}")`          |
+|                | Max        | Generate an arbitrary string.                                                                                                                 | `option::of(String::arbitrary())`           |
+| `label`        | Min+       | No label                                                                                                                                      | `None`                                      |
+|                | Low+       | Generate a simple label                                                                                                                       | `option::of(r"[a-zA-Z0-9]+")`               |
+|                | Max        | Generate an arbitrary string                                                                                                                  | `option::of(String::arbitrary())`           |
 
 See the `proptest` [book](https://proptest-rs.github.io/proptest/) and Stencila Schema's [`proptest.rs`](https://github.com/stencila/stencila/blob/main/rust/schema/src/proptests.rs) module for details on proptest generation strategies listed.
 

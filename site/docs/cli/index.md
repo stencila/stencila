@@ -52,17 +52,12 @@ stencila open document.md
 | [`compare`](compare.md)               | Compare two documents                                                |
 | [`merge`](merge.md)                   | Merge changes from another format                                    |
 | [`sync`](sync.md)                     | Synchronize a document between formats                               |
-| [`push`](push.md)                     | Push content to Stencila Cloud and remote services                   |
-| [`pull`](pull.md)                     | Pull a document from a remote service                                |
-| [`watch`](watch.md)                   | Enable automatic sync for the workspace or a document                |
-| [`unwatch`](unwatch.md)               | Disable automatic sync for the workspace or a document               |
 | [`compile`](compile.md)               | Compile a document                                                   |
 | [`lint`](lint.md)                     | Lint one or more documents                                           |
 | [`execute`](execute.md)               | Execute a document                                                   |
 | [`render`](render.md)                 | Render a document                                                    |
 | [`graph`](graph.md)                   | Build, view, and export Stencila graphs                              |
 | [`open`](open.md)                     | Open a document in the browser                                       |
-| [`publish`](publish/index.md)         | Publish one or more documents                                        |
 | [`demo`](demo.md)                     | Run a terminal demonstration from a document                         |
 | [`outputs`](outputs/index.md)         | Manage workspace outputs                                             |
 | [`kernels`](kernels/index.md)         | Manage execution kernels                                             |
@@ -74,12 +69,7 @@ stencila open document.md
 | [`credentials`](credentials/index.md) | Manage and inspect Stencila C2PA Content Credentials                 |
 | [`serve`](serve.md)                   | Run the HTTP/Websocket server                                        |
 | [`snap`](snap.md)                     | Capture screenshots and measurements of documents served by Stencila |
-| [`lsp`](lsp.md)                       | Run the Language Server Protocol server                              |
-| [`cloud`](cloud/index.md)             | Manage Stencila Cloud account                                        |
 | [`site`](site/index.md)               | Manage the workspace site                                            |
-| [`signin`](signin.md)                 | Sign in to Stencila Cloud                                            |
-| [`signout`](signout.md)               | Sign out from Stencila Cloud                                         |
-| [`logs`](logs.md)                     | Display logs from Stencila Cloud workspace sessions                  |
 | [`upgrade`](upgrade.md)               | Upgrade to the latest version                                        |
 | [`uninstall`](uninstall.md)           | Uninstall this command line tool                                     |
 

@@ -75,26 +75,26 @@ During property-based (a.k.a generative) testing, the properties of the `ForBloc
 
 ::: table
 
-| Property              | Complexity | Description                                                                                                                               | Strategy                                      |
-| --------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| `code`                | Min+       | Generate a simple fixed string of code.                                                                                                   | `Cord::from("code")`                          |
-|                       | Low+       | Generate a random string of up to 10 alphanumeric characters (excludes whitespace which<br><br>can be problematic in Markdown).           | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)`   |
-|                       | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                          | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`     |
-|                       | Max        | Generate an arbitrary string.                                                                                                             | `String::arbitrary().prop_map(Cord::from)`    |
-| `programmingLanguage` | Min+       | Generate a simple fixed string.                                                                                                           | `Some(String::from("lang"))`                  |
-|                       | Low+       | Generate one of the well known programming language short names.                                                                          | `option::of(r"(cpp)\|(js)\|(py)\|(r)\|(ts)")` |
-|                       | High+      | Generate a random string of up to 10 alphanumeric characters.                                                                             | `option::of(r"[a-zA-Z0-9]{1,10}")`            |
-|                       | Max        | Generate an arbitrary string.                                                                                                             | `option::of(String::arbitrary())`             |
-| `variable`            | Min+       | Generate a fixed variable name.                                                                                                           | `String::from("item")`                        |
-|                       | Low+       | Generate a random string of up to 10 alphanumeric characters (and at most one underscore to avoid<br><br>a clash with Markdown emphasis). | Regex `[a-zA-Z_][a-zA-Z0-9]{0,9}`             |
-|                       | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                          | Regex `[^\p{C}]{1,100}`                       |
-|                       | Max        | Generate an arbitrary string.                                                                                                             | `String::arbitrary()`                         |
-| `content`             | Min+       | A single simple paragraph.                                                                                                                | `vec![p([t("For content")])]`                 |
-|                       | Low+       | Generate up to four arbitrary, non-recursive, block nodes.                                                                                | `vec_blocks_non_recursive(4)`                 |
-|                       | Max        | Generate up to eight arbitrary, non-recursive, block nodes.                                                                               | `vec_blocks_non_recursive(8)`                 |
-| `otherwise`           | Min+       | No otherwise clause.                                                                                                                      | `None`                                        |
-|                       | Low+       | Generate up to two arbitrary, non-recursive, block nodes.                                                                                 | `option::of(vec_blocks_non_recursive(2))`     |
-|                       | Max        | Generate up to four arbitrary, non-recursive, block nodes.                                                                                | `option::of(vec_blocks_non_recursive(4))`     |
+| Property              | Complexity | Description                                                                                                                        | Strategy                                      |
+| --------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `code`                | Min+       | Generate a simple fixed string of code.                                                                                            | `Cord::from("code")`                          |
+|                       | Low+       | Generate a random string of up to 10 alphanumeric characters (excludes whitespace which can be problematic in Markdown).           | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)`   |
+|                       | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                   | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`     |
+|                       | Max        | Generate an arbitrary string.                                                                                                      | `String::arbitrary().prop_map(Cord::from)`    |
+| `programmingLanguage` | Min+       | Generate a simple fixed string.                                                                                                    | `Some(String::from("lang"))`                  |
+|                       | Low+       | Generate one of the well known programming language short names.                                                                   | `option::of(r"(cpp)\|(js)\|(py)\|(r)\|(ts)")` |
+|                       | High+      | Generate a random string of up to 10 alphanumeric characters.                                                                      | `option::of(r"[a-zA-Z0-9]{1,10}")`            |
+|                       | Max        | Generate an arbitrary string.                                                                                                      | `option::of(String::arbitrary())`             |
+| `variable`            | Min+       | Generate a fixed variable name.                                                                                                    | `String::from("item")`                        |
+|                       | Low+       | Generate a random string of up to 10 alphanumeric characters (and at most one underscore to avoid a clash with Markdown emphasis). | Regex `[a-zA-Z_][a-zA-Z0-9]{0,9}`             |
+|                       | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                   | Regex `[^\p{C}]{1,100}`                       |
+|                       | Max        | Generate an arbitrary string.                                                                                                      | `String::arbitrary()`                         |
+| `content`             | Min+       | A single simple paragraph.                                                                                                         | `vec![p([t("For content")])]`                 |
+|                       | Low+       | Generate up to four arbitrary, non-recursive, block nodes.                                                                         | `vec_blocks_non_recursive(4)`                 |
+|                       | Max        | Generate up to eight arbitrary, non-recursive, block nodes.                                                                        | `vec_blocks_non_recursive(8)`                 |
+| `otherwise`           | Min+       | No otherwise clause.                                                                                                               | `None`                                        |
+|                       | Low+       | Generate up to two arbitrary, non-recursive, block nodes.                                                                          | `option::of(vec_blocks_non_recursive(2))`     |
+|                       | Max        | Generate up to four arbitrary, non-recursive, block nodes.                                                                         | `option::of(vec_blocks_non_recursive(4))`     |
 
 See the `proptest` [book](https://proptest-rs.github.io/proptest/) and Stencila Schema's [`proptest.rs`](https://github.com/stencila/stencila/blob/main/rust/schema/src/proptests.rs) module for details on proptest generation strategies listed.
 

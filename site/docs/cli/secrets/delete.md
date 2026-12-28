@@ -17,12 +17,8 @@ stencila secrets delete <NAME>
 # Delete a specific secret
 stencila secrets delete GITHUB_TOKEN
 
-# Delete API keys
-stencila secrets delete GHOST_ADMIN_API_KEY
-stencila secrets delete STENCILA_API_KEY
-
 # Use the remove alias instead
-stencila secrets remove STENCILA_API_KEY
+stencila secrets remove GITHUB_TOKEN
 ```
 
 # Arguments

@@ -14,7 +14,7 @@ stencila status [OPTIONS] [FILES]...
 # Examples
 
 ```bash
-# Show status of all tracked documents (includes watch details by default)
+# Show status of all tracked documents
 stencila status
 
 # Show status of specific documents
@@ -22,12 +22,6 @@ stencila status document.md report.md
 
 # Output status as JSON
 stencila status --as json
-
-# Skip fetching remote status (faster)
-stencila status --no-remotes
-
-# Skip fetching watch status (faster)
-stencila status --no-watches
 ```
 
 # Arguments
@@ -38,8 +32,6 @@ stencila status --no-watches
 
 # Options
 
-| Name           | Description                                                                 |
-| -------------- | --------------------------------------------------------------------------- |
-| `-a, --as`     | Output the status as JSON or YAML. Possible values: `json`, `yaml`, `toml`. |
-| `--no-remotes` | Skip fetching remote status. Possible values: `true`, `false`.              |
-| `--no-watches` | Skip fetching watch status. Possible values: `true`, `false`.               |
+| Name       | Description                                                                 |
+| ---------- | --------------------------------------------------------------------------- |
+| `-a, --as` | Output the status as JSON or YAML. Possible values: `json`, `yaml`, `toml`. |

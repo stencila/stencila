@@ -203,6 +203,9 @@
         "class-list",
         "class_list"
       ],
+      "html": {
+        "attr": "class"
+      },
       "type": "string"
     }
   }
