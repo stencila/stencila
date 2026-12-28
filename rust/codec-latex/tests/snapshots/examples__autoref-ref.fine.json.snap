@@ -64,11 +64,10 @@ expression: article
       ]
     },
     {
-      "type": "StyledBlock",
-      "code": {
-        "string": "island"
-      },
-      "content": []
+      "type": "Island",
+      "id": "tab:one",
+      "content": [],
+      "labelType": "TableLabel"
     }
   ],
   "repository": "https://github.com/stencila/stencila",

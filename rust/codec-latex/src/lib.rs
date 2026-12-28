@@ -15,6 +15,8 @@ use crate::{decode::decode, encode::encode};
 
 mod decode;
 mod encode;
+mod fine;
+mod scan;
 
 /// A codec for LaTeX
 pub struct LatexCodec;

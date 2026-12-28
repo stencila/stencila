@@ -68,13 +68,17 @@ expression: article
       "type": "CodeChunk",
       "code": {
         "string": "x <- 3\n3 + 2"
-      }
+      },
+      "programmingLanguage": "r",
+      "isEchoed": true,
+      "isHidden": true
     },
     {
       "type": "CodeChunk",
       "code": {
-        "string": "plot(1:10)"
-      }
+        "string": "#| fig.height: 6\n#| fig.width: 12\nplot(1:10)"
+      },
+      "programmingLanguage": "r"
     }
   ],
   "repository": "https://github.com/stencila/stencila",

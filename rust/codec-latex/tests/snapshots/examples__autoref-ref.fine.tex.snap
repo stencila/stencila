@@ -5,3 +5,7 @@ expression: "&latex"
 An autoref \autoref{tab:one}.
 
 A ref \autoref{tab:one}.
+
+\begin{island}[tab:one]
+
+\end{island}

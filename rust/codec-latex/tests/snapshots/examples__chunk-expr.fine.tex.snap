@@ -12,10 +12,12 @@ No language or other options:
 
 With lang and options:
 
-\begin{chunk}
+\begin{chunk}[r]
 x <- 3
 3 + 2
 \end{chunk}
-\begin{chunk}
+\begin{chunk}[r]
+#| fig.height: 6
+#| fig.width: 12
 plot(1:10)
 \end{chunk}
