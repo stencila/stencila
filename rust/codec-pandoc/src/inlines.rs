@@ -638,8 +638,11 @@ fn code_expression_to_pandoc(
         };
     }
 
-    // If not render mode, and if these formats, then encode empty span
-    if matches!(context.format, Format::Docx | Format::Odt) {
+    if context.format == Format::Odt {
+        context.losses.add("CodeExpression");
+        return pandoc::Inline::Code(attrs_empty(), expr.code.to_string());
+    }
+    if context.format == Format::Docx {
         return pandoc::Inline::Span(attrs_empty(), Vec::new());
     }
 

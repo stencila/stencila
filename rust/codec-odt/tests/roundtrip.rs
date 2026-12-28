@@ -5,10 +5,11 @@ use stencila_codec::{
     Codec, DecodeOptions, EncodeOptions,
     eyre::{Result, bail},
     stencila_schema::{
-        Article, Block, Node, RawBlock,
-        shortcuts::{img, p, t},
+        Article, Block, CodeChunk, ImageObject, Inline, Node, RawBlock,
+        shortcuts::{cc, ce, h1, img, p, t},
     },
 };
+use stencila_codec_json::JsonCodec;
 use stencila_codec_odt::OdtCodec;
 use tempfile::tempdir;
 
@@ -148,5 +149,108 @@ async fn missing_image_is_reported() -> Result<()> {
             .iter()
             .any(|(key, count)| key == "ImageObject.contentUrl" && count == 1)
     );
+    Ok(())
+}
+
+#[tokio::test]
+async fn literal_appendix_headings_survive_roundtrip() -> Result<()> {
+    let dir = tempdir()?;
+    let path = dir.path().join("appendices.odt");
+    let headings = ["Appendix", "Appendix A", "Appendix Examples"].map(|text| h1([t(text)]));
+    OdtCodec
+        .to_path(&article(headings.to_vec()), &path, None)
+        .await?;
+    assert_eq!(decode(&path).await?.content, headings);
+    Ok(())
+}
+
+#[tokio::test]
+async fn source_mode_falls_back_to_static_code() -> Result<()> {
+    let dir = tempdir()?;
+    let path = dir.path().join("source.odt");
+    let node = article(vec![
+        p([t("Answer "), ce("6 * 7", Some("python"))]),
+        cc("print(123)", Some("python")),
+    ]);
+    let info = OdtCodec
+        .to_path(
+            &node,
+            &path,
+            Some(EncodeOptions {
+                render: Some(false),
+                ..Default::default()
+            }),
+        )
+        .await?;
+    let decoded = decode(&path).await?;
+    let [Block::Paragraph(para), Block::CodeBlock(chunk)] = decoded.content.as_slice() else {
+        bail!("Missing static code block");
+    };
+    let Some(Inline::CodeInline(expr)) = para.content.last() else {
+        bail!("Missing inline code");
+    };
+    assert_eq!(expr.code.as_str(), "6 * 7");
+    assert_eq!(chunk.code.as_str(), "print(123)");
+    for kind in ["CodeChunk", "CodeExpression"] {
+        assert!(info.losses.iter().any(|(key, _)| key == kind));
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn multiple_outputs_render_in_order_and_restore_one_chunk() -> Result<()> {
+    let dir = tempdir()?;
+    let path = dir.path().join("plots.odt");
+    let cache = dir.path().join("cache.json");
+    let first = format!("data:image/png;base64,{PNG}");
+    let last = "data:image/gif;base64,R0lGODdhCAAIAIEAAP8AAAAAAAAAAAAAACwAAAAACAAIAAAIDwABCBxIsKDBgwgTKkwYEAA7";
+    let chunk = Block::CodeChunk(CodeChunk {
+        code: "plots()".into(),
+        outputs: Some(vec![
+            Node::ImageObject(ImageObject::new(first.clone())),
+            Node::String("Result".into()),
+            Node::ImageObject(ImageObject::new(last.into())),
+        ]),
+        ..Default::default()
+    });
+    let node = article(vec![chunk.clone()]);
+    OdtCodec.to_path(&node, &path, None).await?;
+    let decoded = decode(&path).await?;
+    let [
+        Block::ImageObject(a),
+        Block::Paragraph(label),
+        Block::ImageObject(b),
+    ] = decoded.content.as_slice()
+    else {
+        bail!("Expected both plots with the label in between");
+    };
+    assert_eq!(a.content_url, first);
+    assert_eq!(label.content, [t("Result")]);
+    assert_eq!(b.content_url, last);
+
+    JsonCodec.to_path(&node, &cache, None).await?;
+    OdtCodec
+        .to_path(
+            &node,
+            &path,
+            Some(EncodeOptions {
+                reproducible: Some(true),
+                ..Default::default()
+            }),
+        )
+        .await?;
+    let (Node::Article(restored), ..) = OdtCodec
+        .from_path(
+            &path,
+            Some(DecodeOptions {
+                cache: Some(cache),
+                ..Default::default()
+            }),
+        )
+        .await?
+    else {
+        bail!("Expected an article")
+    };
+    assert_eq!(restored.content, [chunk]);
     Ok(())
 }

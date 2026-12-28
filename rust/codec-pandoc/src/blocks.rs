@@ -163,8 +163,10 @@ fn heading_from_pandoc(
     mut inlines: Vec<pandoc::Inline>,
     context: &mut PandocDecodeContext,
 ) -> Block {
-    if matches!(context.format, Format::Docx | Format::Odt) {
-        // For word processor formats, strip the appendix label that may have been
+    // ODT provides no reliable marker distinguishing a rendered label
+    // from an authored heading such as "Appendix A".
+    if context.format == Format::Docx {
+        // For DOCX, strip the appendix label that may have been
         // added during rendering. We can not rely on the custom-style=Output still
         // being on the label so we need to do this (including Strong etc if output was highlighted)...
         if let Some(pandoc::Inline::Str(first)) = inlines.first() {
@@ -815,40 +817,29 @@ fn code_chunk_to_pandoc(
             };
         };
 
-        // TODO: handle multiple outputs, this just takes first
-        let inline = if let Some(output) = outputs.first() {
-            match output {
-                Node::ImageObject(image) => {
-                    // Only use image_to_pandoc if the image has a "image/..."
-                    // media type or a content url with an image media type. For
-                    // other images (e.g. plotly, html map) use
-                    // `to_png_data_uri` to create an image object
-
-                    let has_image_media_type = image
-                        .media_type
-                        .as_ref()
-                        .is_some_and(|media_type| media_type.starts_with("image/"));
-
-                    let has_image_content_url = {
-                        let url_lower = image.content_url.to_lowercase();
-                        url_lower.contains("data:image/")
-                            || url_lower.ends_with(".png")
-                            || url_lower.ends_with(".jpg")
-                            || url_lower.ends_with(".jpeg")
-                            || url_lower.ends_with(".gif")
-                            || url_lower.ends_with(".webp")
-                            || url_lower.ends_with(".svg")
-                    };
-
-                    if has_image_media_type || has_image_content_url {
-                        image_to_pandoc(image, context)
-                    } else {
-                        node_to_pandoc_image(output, context)
-                    }
-                }
-                // Some other
-                _ => node_to_pandoc_image(output, context),
+        let inline = if context.format == Format::Odt && outputs.len() > 1 {
+            if !context.reproducible {
+                return outputs
+                    .iter()
+                    .map(|output| {
+                        let inline = chunk_output_to_pandoc(output, context);
+                        pandoc::Block::Para(vec![context.output_span(inline)])
+                    })
+                    .collect();
             }
+
+            // Reconstitution replaces one paragraph with the cached chunk.
+            // Keep all its outputs together under a single link.
+            let mut inlines = Vec::new();
+            for output in outputs {
+                if !inlines.is_empty() {
+                    inlines.push(pandoc::Inline::LineBreak);
+                }
+                inlines.push(chunk_output_to_pandoc(output, context));
+            }
+            pandoc::Inline::Span(attrs_empty(), inlines)
+        } else if let Some(output) = outputs.first() {
+            chunk_output_to_pandoc(output, context)
         } else {
             pandoc::Inline::Str("".into())
         };
@@ -862,17 +853,22 @@ fn code_chunk_to_pandoc(
         return vec![pandoc::Block::Para(vec![inline])];
     }
 
-    // If not render mode, and if these formats, then encode nothing
-    if matches!(context.format, Format::Docx | Format::Odt) {
+    if context.format == Format::Docx {
         return Vec::new();
     }
-
-    // Otherwise, render a static code block..
 
     let mut classes = chunk
         .programming_language
         .as_ref()
         .map_or(Vec::new(), |lang| vec![lang.to_string()]);
+    if context.format == Format::Odt {
+        // ODT can display the source but cannot preserve execution semantics.
+        context.losses.add("CodeChunk");
+        return vec![pandoc::Block::CodeBlock(
+            attrs_classes(classes),
+            chunk.code.to_string(),
+        )];
+    }
     classes.push("exec".into());
     if let Some(mode) = &chunk.execution_mode {
         classes.push(mode.to_string().to_lowercase())
@@ -895,6 +891,49 @@ fn code_chunk_to_pandoc(
         ..Default::default()
     };
     vec![pandoc::Block::CodeBlock(attrs, chunk.code.to_string())]
+}
+
+fn chunk_output_to_pandoc(output: &Node, context: &mut PandocEncodeContext) -> pandoc::Inline {
+    match output {
+        Node::ImageObject(image) => {
+            // Only use image_to_pandoc if the image has a "image/..."
+            // media type or a content url with an image media type. For
+            // other images (e.g. plotly, html map) use
+            // `to_png_data_uri` to create an image object
+
+            let has_image_media_type = image
+                .media_type
+                .as_ref()
+                .is_some_and(|media_type| media_type.starts_with("image/"));
+
+            let has_image_content_url = {
+                let url_lower = image.content_url.to_lowercase();
+                url_lower.contains("data:image/")
+                    || url_lower.ends_with(".png")
+                    || url_lower.ends_with(".jpg")
+                    || url_lower.ends_with(".jpeg")
+                    || url_lower.ends_with(".gif")
+                    || url_lower.ends_with(".webp")
+                    || url_lower.ends_with(".svg")
+            };
+
+            if has_image_media_type || has_image_content_url {
+                image_to_pandoc(image, context)
+            } else {
+                node_to_pandoc_image(output, context)
+            }
+        }
+        Node::String(_)
+        | Node::Integer(_)
+        | Node::UnsignedInteger(_)
+        | Node::Number(_)
+        | Node::Boolean(_)
+            if context.format == Format::Odt =>
+        {
+            pandoc::Inline::Str(to_text(output))
+        }
+        _ => node_to_pandoc_image(output, context),
+    }
 }
 
 /// Convert a Stencila node to a [`pandoc::Inline::Image`]
