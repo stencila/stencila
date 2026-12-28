@@ -106,6 +106,8 @@ pub async fn apply(
         let props_part = format!("customXml/itemProps{id}.xml");
         let rel_part = format!("customXml/_rels/item{id}.xml.rels");
 
+        // Split any literal CDATA terminator across two adjacent sections.
+        let payload = payload.replace("]]>", "]]]]><![CDATA[>");
         let data_xml = format!(
             r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <data name="{name}"><![CDATA[{payload}]]></data>"#
@@ -119,11 +121,14 @@ pub async fn apply(
         );
         parts.insert(props_part.clone(), props_xml.into_bytes());
 
-        parts.insert(rel_part, r#"<?xml version='1.0' encoding='UTF-8' standalone='yes'?>
+        let rel_xml = format!(
+            r#"<?xml version='1.0' encoding='UTF-8' standalone='yes'?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXmlProps" Target="itemProps1.xml"/>
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXmlProps" Target="itemProps{id}.xml"/>
 </Relationships>
-"#.into());
+"#
+        );
+        parts.insert(rel_part, rel_xml.into_bytes());
 
         content_types_xml = insert_override(
             &content_types_xml,

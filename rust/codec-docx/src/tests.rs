@@ -17,8 +17,15 @@ use stencila_codec::{
 };
 use stencila_version::STENCILA_VERSION;
 
-use crate::DocxCodec;
 use crate::preprocess::restore_verbatim_char_style;
+use crate::{DocxCodec, extract_properties};
+
+fn read_part(path: &std::path::Path, name: &str) -> Result<String> {
+    let mut zip = ZipArchive::new(std::fs::File::open(path)?)?;
+    let mut xml = String::new();
+    zip.by_name(name)?.read_to_string(&mut xml)?;
+    Ok(xml)
+}
 
 #[tokio::test]
 async fn roundtrip_basic() -> Result<()> {
@@ -28,14 +35,18 @@ async fn roundtrip_basic() -> Result<()> {
             // These paragraphs with code expressions in different positions are regression tests
             p([ce("0", None::<&str>)]),
             p([t("Before "), ce("1 + 2", Some("r"))]),
-            p([t("Before "), ce("3 + 4", Some("python")), t(" after.")]),
+            p([
+                t("Before ]]> & < "),
+                ce("3 + 4", Some("python")),
+                t(" after."),
+            ]),
             cc("plot(data)", Some("r")),
         ],
         options: Box::new(ArticleOptions {
             // Things that are placed in custom properties
             repository: Some("repository".into()),
             path: Some("path".into()),
-            commit: Some("commit".into()),
+            commit: Some("1234567".into()),
             extra: Some(Object(IndexMap::from([
                 (
                     "generator".into(),
@@ -45,6 +56,9 @@ async fn roundtrip_basic() -> Result<()> {
                 ("integer".into(), Primitive::Integer(123)),
                 ("number".into(), Primitive::Number(1.23)),
                 ("string".into(), Primitive::String("a string".into())),
+                ("identifier".into(), Primitive::String("123".into())),
+                ("answer".into(), Primitive::String("true".into())),
+                ("literal".into(), Primitive::String("[1, 2]".into())),
                 ("array".into(), serde_json::from_value(json!([1, 2, 3]))?),
                 (
                     "object".into(),
@@ -70,7 +84,18 @@ async fn roundtrip_basic() -> Result<()> {
         )
         .await?;
 
-    let (mut round_tripped, ..) = DocxCodec.from_path(&path, None).await?;
+    let (mut round_tripped, unedited, _) = DocxCodec.from_path(&path, None).await?;
+    assert!(unedited.is_some(), "missing unedited snapshot");
+
+    for id in [1, 2] {
+        let xml = read_part(&path, &format!("customXml/_rels/item{id}.xml.rels"))?;
+        let doc = roxmltree::Document::parse(&xml)?;
+        let target = doc
+            .root_element()
+            .first_element_child()
+            .and_then(|rel| rel.attribute("Target"));
+        assert_eq!(target, Some(format!("itemProps{id}.xml").as_str()));
+    }
 
     // Strip the encoding options inserted into extra
     if let Node::Article(Article { options, .. }) = &mut round_tripped
@@ -81,6 +106,66 @@ async fn roundtrip_basic() -> Result<()> {
 
     assert_eq!(round_tripped, article);
 
+    Ok(())
+}
+
+#[test]
+fn word_text_properties_preserve_json_literals() -> Result<()> {
+    let dir = tempdir()?;
+    let path = dir.path().join("properties.docx");
+    let mut zip = ZipWriter::new(std::fs::File::create(&path)?);
+    zip.start_file("docProps/custom.xml", SimpleFileOptions::default())?;
+    zip.write_all(br#"<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties"
+        xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
+        <property name="label"><vt:lpwstr>123</vt:lpwstr></property>
+        <property name="count"><vt:i4>123</vt:i4></property>
+    </Properties>"#)?;
+    zip.finish()?;
+
+    let (_, properties) = extract_properties(&path)?;
+    assert_eq!(properties["label"], Primitive::String("123".into()));
+    assert_eq!(properties["count"], Primitive::Integer(123));
+    Ok(())
+}
+
+#[tokio::test]
+async fn resave_uses_current_encoding_options() -> Result<()> {
+    let dir = tempdir()?;
+    let path = dir.path().join("resave.docx");
+    let options = EncodeOptions {
+        template: Some(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("templates/default.docx"),
+        ),
+        ..Default::default()
+    };
+    let article = Node::Article(Article {
+        content: vec![p([t("Example")])],
+        ..Default::default()
+    });
+    DocxCodec
+        .to_path(&article, &path, Some(options.clone()))
+        .await?;
+    let (decoded, ..) = DocxCodec.from_path(&path, None).await?;
+    DocxCodec
+        .to_path(
+            &decoded,
+            &path,
+            Some(EncodeOptions {
+                render: Some(false),
+                ..options
+            }),
+        )
+        .await?;
+
+    let (_, properties) = extract_properties(&path)?;
+    let Primitive::Object(encoding) = &properties["encoding"] else {
+        bail!("Missing encoding options");
+    };
+    assert_eq!(encoding["render"], Primitive::Boolean(false));
+    let xml = read_part(&path, "docProps/custom.xml")?;
+    for name in ["generator", "encoding"] {
+        assert_eq!(xml.matches(&format!(r#"name="{name}""#)).count(), 1);
+    }
     Ok(())
 }
 

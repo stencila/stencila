@@ -45,26 +45,39 @@ pub(super) fn data_and_properties(
 
         if is_custom_props {
             if let Ok(doc) = Document::parse(&xml) {
-                for prop in doc.descendants().filter(|node| {
+                let props = doc.root_element().children().filter(|node| {
                     node.has_tag_name((
                         "http://schemas.openxmlformats.org/officeDocument/2006/custom-properties",
                         "property",
                     ))
-                }) {
+                });
+                // Stencila stores JSON primitives in text properties. Ordinary
+                // Word documents use the value element to indicate the type.
+                let stencila = props.clone().any(|prop| {
+                    prop.attribute("name") == Some("generator")
+                        && prop
+                            .first_element_child()
+                            .and_then(|node| node.text())
+                            .is_some_and(|value| value.starts_with("Stencila "))
+                });
+                for prop in props {
                     if let Some(name) = prop.attribute("name") {
-                        // Find the first child in the vt namespace and get its text
-                        let value = prop
+                        let child = prop
                             .children()
                             .find(|child| child.tag_name().namespace() == Some(
                                 "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"
-                            ))
-                            .and_then(|child| child.text())
-                            .unwrap_or("");
-
-                        // Deserialize as a primitive node, falling back to a string
-                        let value: Primitive = match serde_json::from_str(value) {
-                            Ok(primitive) => primitive,
-                            _ => Primitive::String(value.into()),
+                            ));
+                        let text = child.and_then(|node| node.text()).unwrap_or("");
+                        let is_text = child.is_some_and(|node| {
+                            matches!(node.tag_name().name(), "lpwstr" | "lpstr" | "bstr")
+                        });
+                        let value = if matches!(name, "repository" | "path" | "commit")
+                            || (is_text && !stencila)
+                        {
+                            Primitive::String(text.into())
+                        } else {
+                            serde_json::from_str(text)
+                                .unwrap_or_else(|_| Primitive::String(text.into()))
                         };
 
                         properties.insert(name.into(), value);

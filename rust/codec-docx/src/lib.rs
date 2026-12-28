@@ -423,9 +423,22 @@ impl Codec for DocxCodec {
             if let Some(extra) = &article.options.extra {
                 for (name, value) in extra.iter() {
                     let name = name.as_str();
+                    // A decoded document can still carry the previous export's metadata.
+                    if matches!(
+                        name,
+                        "generator" | "encoding" | "repository" | "path" | "commit"
+                    ) {
+                        continue;
+                    }
+                    // Keep plain text readable in Word, but quote strings that
+                    // would otherwise be decoded as another JSON value.
                     let value = match value {
-                        Primitive::String(value) => value.to_string(),
-                        _ => serde_json::to_string(value).unwrap_or_default(),
+                        Primitive::String(text)
+                            if serde_json::from_str::<Primitive>(text).is_err() =>
+                        {
+                            text.clone()
+                        }
+                        _ => serde_json::to_string(value)?,
                     };
                     properties.push((name.into(), value));
                 }
