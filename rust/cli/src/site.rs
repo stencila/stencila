@@ -183,7 +183,7 @@ impl Show {
             );
         message!("Site root: {}", root.display());
         if let Some(domain) = config.site.and_then(|site| site.domain) {
-            message!("Canonical domain: {domain}");
+            message!("Canonical domain: {}", domain);
         }
         Ok(())
     }

@@ -33,6 +33,9 @@ pub enum DirType {
     /// Cache subdirectory for microkernel scripts
     Kernels,
 
+    /// Cache subdirectory for downloaded models
+    Models,
+
     /// Cache subdirectory for template files (e.g. for Pandoc)
     Templates,
 
@@ -54,6 +57,7 @@ pub fn get_app_dir(dir_type: DirType, ensure: bool) -> Result<PathBuf> {
             DirType::Csl => dirs.cache_dir().join("csl"),
             DirType::Fonts => dirs.cache_dir().join("fonts"),
             DirType::Kernels => dirs.cache_dir().join("kernels"),
+            DirType::Models => dirs.cache_dir().join("models"),
             DirType::Templates => dirs.cache_dir().join("templates"),
 
             DirType::Servers => dirs

@@ -1114,9 +1114,10 @@ mod tests {
     }
 
     #[test]
-    fn is_wired_into_the_top_level_command() {
-        let cli = TopLevelCli::try_parse_from(["stencila", "compare", "a.smd", "b.smd"]).unwrap();
-        assert!(matches!(cli.command, Some(crate::Command::Compare(..))));
+    fn is_wired_into_the_top_level_command() -> Result<()> {
+        let cli = TopLevelCli::try_parse_from(["stencila", "compare", "a.smd", "b.smd"])?;
+        assert!(matches!(cli.command, crate::Command::Compare(..)));
+        Ok(())
     }
 
     #[test]

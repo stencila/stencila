@@ -546,7 +546,7 @@ impl Build {
             }
         }
 
-        message!("Built {processed} output(s), skipped {skipped}.");
+        message!("Built {} output(s), skipped {}.", processed, skipped);
         Ok(())
     }
 }
@@ -627,7 +627,7 @@ fn map_source_to_output(
     // Replace * in key template with stem
     let output_path = key_template.replacen('*', &stem, 1);
 
-    Ok(())
+    Ok(output_path)
 }
 
 /// Resolve sources for an output target

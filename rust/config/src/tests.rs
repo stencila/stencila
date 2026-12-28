@@ -55,11 +55,6 @@ fn config_isolated(path: &Path) -> Result<Config> {
 
     let config: Config = figment.extract().map_err(|error| eyre!(error))?;
 
-    // Validate workspace configuration
-    if let Some(workspace) = &config.workspace {
-        workspace.validate()?;
-    }
-
     // Validate site configuration
     if let Some(site) = &config.site {
         site.validate()?;

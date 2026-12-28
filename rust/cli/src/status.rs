@@ -120,6 +120,7 @@ impl Cli {
             for (url, remote) in entry {
                 let service = RemoteService::from_url(&url);
                 let service_name = service
+                    .as_ref()
                     .map(|service| service.display_name_plural())
                     .unwrap_or(url.as_str());
 
