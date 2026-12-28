@@ -2,10 +2,10 @@
 
 use std::collections::HashMap;
 
-use stencila_codec::stencila_schema::{Block, Inline, VisitorMut, WalkControl};
+use stencila_codec::stencila_schema::{Block, CodeExpression, Inline, VisitorMut, WalkControl};
 
 use crate::{
-    decode::{chunk, include_path, island},
+    decode::{chunk, citation, include_path, island, print_bibliography},
     scan::{Item, items},
 };
 
@@ -15,7 +15,7 @@ use crate::{
 pub(super) struct Extensions {
     prefix: String,
     blocks: HashMap<String, Block>,
-    expressions: HashMap<String, String>,
+    inlines: HashMap<String, Inline>,
 }
 
 impl Extensions {
@@ -27,8 +27,20 @@ impl Extensions {
         Self {
             prefix,
             blocks: HashMap::new(),
-            expressions: HashMap::new(),
+            inlines: HashMap::new(),
         }
+    }
+
+    fn inline(&mut self, inline: Inline) -> String {
+        let marker = format!("{}inline{}", self.prefix, self.inlines.len());
+        self.inlines.insert(marker.clone(), inline);
+        format!("\\lstinline[language=exec]{{{marker}}}")
+    }
+
+    fn block(&mut self, block: Block) -> String {
+        let marker = format!("{}block{}", self.prefix, self.blocks.len());
+        self.blocks.insert(marker.clone(), block);
+        format!("\\begin{{lstlisting}}[exec]\n{marker}\n\\end{{lstlisting}}\n")
     }
 
     pub fn transform(&mut self, latex: &str, style: &Option<String>) -> String {
@@ -38,25 +50,29 @@ impl Extensions {
             output.push_str(&latex[cursor..start]);
             match item {
                 Item::Expr(code) => {
-                    let marker = format!("{}expr{}", self.prefix, self.expressions.len());
-                    output.push_str(&format!("\\lstinline[language=exec]{{{marker}}}"));
-                    self.expressions.insert(marker, code.into());
+                    output.push_str(&self.inline(Inline::CodeExpression(CodeExpression {
+                        code: code.into(),
+                        ..Default::default()
+                    })))
+                }
+                Item::Cite(name, first, second, keys) => {
+                    if let Some(cite) = citation(name, first, second, keys) {
+                        output.push_str(&self.inline(cite));
+                    } else {
+                        output.push_str(&latex[start..end]);
+                    }
+                }
+                Item::PrintBibliography => {
+                    output.push_str(&self.block(print_bibliography(&latex[start..end])))
                 }
                 Item::Input(source) => output.push_str(&format!(
                     "\\begin{{include}}{}\\end{{include}}",
                     include_path(source)
                 )),
                 Item::Appendix => output.push_str(r"\begin{appendix}\end{appendix}"),
-                Item::Chunk(options, code) => {
-                    let marker = format!("{}chunk{}", self.prefix, self.blocks.len());
-                    output.push_str(&format!(
-                        "\\begin{{lstlisting}}[exec]\n{marker}\n\\end{{lstlisting}}\n"
-                    ));
-                    self.blocks.insert(
-                        marker,
-                        Block::CodeChunk(chunk(options, code.trim_end_matches(['\n', '\r']))),
-                    );
-                }
+                Item::Chunk(options, code) => output.push_str(&self.block(Block::CodeChunk(
+                    chunk(options, code.trim_end_matches(['\n', '\r'])),
+                ))),
                 Item::For(var, code, body) => output.push_str(&format!(
                     "\\begin{{for}}{{{var}}}{{{code}}}\n{}\\end{{for}}\n",
                     self.transform(body, style)
@@ -104,9 +120,9 @@ impl VisitorMut for Extensions {
 
     fn visit_inline(&mut self, inline: &mut Inline) -> WalkControl {
         if let Inline::CodeExpression(expr) = inline
-            && let Some(code) = self.expressions.remove(expr.code.as_str())
+            && let Some(original) = self.inlines.remove(expr.code.as_str())
         {
-            expr.code = code.into();
+            *inline = original;
         }
         WalkControl::Continue
     }

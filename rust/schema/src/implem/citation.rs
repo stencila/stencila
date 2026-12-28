@@ -18,8 +18,23 @@ impl LatexCodec for Citation {
         }
         // Fall through to generate citation command as fallback
 
+        self.latex_command(context);
+        context
+            .char('{')
+            .property_str(NodeProperty::Target, &self.target)
+            .char('}')
+            .exit_node();
+    }
+}
+
+impl Citation {
+    /// Write the command and any notes shared by a citation or group.
+    pub(super) fn latex_command(&self, context: &mut LatexEncodeContext) {
         // Determine the citation command based on mode
         let command = match self.citation_mode {
+            None => "cite",
+            Some(CitationMode::Narrative) if context.biblatex => "textcite",
+            Some(CitationMode::Parenthetical) if context.biblatex => "parencite",
             Some(CitationMode::Narrative) => "citet",
             Some(CitationMode::NarrativeAuthor) => "citeauthor",
             Some(CitationMode::NarrativeYear) => "citeyear",
@@ -46,12 +61,6 @@ impl LatexCodec for Citation {
             }
             (None, None) => {}
         }
-
-        context
-            .char('{')
-            .property_str(NodeProperty::Target, &self.target)
-            .char('}')
-            .exit_node();
     }
 }
 

@@ -181,8 +181,10 @@ impl LatexCodec for CodeChunk {
     fn to_latex(&self, context: &mut LatexEncodeContext) {
         context
             .enter_node(self.node_type(), self.node_id())
-            .merge_losses(lost_options!(self, execution_mode, execution_bounds))
             .merge_losses(lost_exec_options!(self));
+        if context.render || matches!(context.format, Format::Rnw) {
+            context.merge_losses(lost_options!(self, execution_mode, execution_bounds));
+        }
 
         if context.render {
             if let Some(outputs) = &self.outputs
@@ -317,38 +319,48 @@ impl LatexCodec for CodeChunk {
             const ENVIRON: &str = r"chunk";
             context.environ_begin(ENVIRON);
 
-            if self.programming_language.is_some()
-                || self.execution_mode.is_some()
-                || self.execution_bounds.is_some()
-            {
-                context.char('[');
-
-                if let Some(lang) = &self.programming_language {
-                    context.property_str(NodeProperty::ProgrammingLanguage, lang);
+            // Start the option list on the first populated property. IDs and
+            // visibility options are also valid without a language.
+            let mut separator = '[';
+            let mut option = |prop, value: &str| {
+                context.char(separator);
+                separator = ',';
+                if prop == NodeProperty::Id {
+                    context.str("id=");
                 }
-
-                if let Some(mode) = &self.execution_mode
-                    && !matches!(mode, ExecutionMode::Need)
-                {
-                    context.char(',').property_str(
-                        NodeProperty::ExecutionMode,
-                        &mode.to_string().to_lowercase(),
-                    );
-                }
-
-                if let Some(bounds) = &self.execution_bounds
-                    && !matches!(bounds, ExecutionBounds::Main)
-                {
-                    context.char(',').property_str(
-                        NodeProperty::ExecutionBounds,
-                        &bounds.to_string().to_lowercase(),
-                    );
-                }
-
-                if let Some(id) = &self.id {
-                    context.str(",id=").property_str(NodeProperty::Id, id);
-                }
-
+                context.property_str(prop, value);
+            };
+            if let Some(lang) = &self.programming_language {
+                option(NodeProperty::ProgrammingLanguage, lang);
+            }
+            if let Some(mode) = &self.execution_mode {
+                option(
+                    NodeProperty::ExecutionMode,
+                    &mode.to_string().to_lowercase(),
+                );
+            }
+            if let Some(bounds) = &self.execution_bounds {
+                option(
+                    NodeProperty::ExecutionBounds,
+                    &bounds.to_string().to_lowercase(),
+                );
+            }
+            if let Some(id) = &self.id {
+                option(NodeProperty::Id, id);
+            }
+            if let Some(echo) = self.is_echoed {
+                option(
+                    NodeProperty::IsEchoed,
+                    if echo { "echo" } else { "echo=false" },
+                );
+            }
+            if let Some(hide) = self.is_hidden {
+                option(
+                    NodeProperty::IsHidden,
+                    if hide { "hide" } else { "hide=false" },
+                );
+            }
+            if separator == ',' {
                 context.char(']');
             }
 

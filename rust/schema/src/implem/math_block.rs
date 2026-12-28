@@ -134,7 +134,7 @@ impl LatexCodec for MathBlock {
     fn to_latex(&self, context: &mut LatexEncodeContext) {
         context
             .enter_node(self.node_type(), self.node_id())
-            .merge_losses(lost_options!(self, id, math_language))
+            .merge_losses(lost_options!(self, math_language))
             .merge_losses(lost_options!(
                 self.options,
                 compilation_digest,
@@ -143,11 +143,29 @@ impl LatexCodec for MathBlock {
             ));
 
         if is_latex_display_math_environment(&self.code) {
-            // Note: this intentionally does not escape code
-            context
-                .property_str(NodeProperty::Code, &self.code)
-                .str(if self.code.ends_with('\n') { "" } else { "\n" });
+            // Multi-row displays retain their labels at the original rows.
+            // Restore a separate block identifier just before the closing tag.
+            if let Some(id) = &self.id
+                && !self.id_automatically.unwrap_or_default()
+                && !self.code.contains(&format!(r"\label{{{id}}}"))
+                && let Some(end) = self.code.rfind(r"\end{")
+            {
+                context.property_fn(NodeProperty::Code, |context| {
+                    context
+                        .str(&self.code[..end])
+                        .str(r"\label{")
+                        .property_str(NodeProperty::Id, id)
+                        .str("}\n")
+                        .str(&self.code[end..]);
+                });
+            } else {
+                context.property_str(NodeProperty::Code, &self.code);
+            }
+            if !self.code.ends_with('\n') {
+                context.newline();
+            }
         } else {
+            context.merge_losses(lost_options!(self, id));
             context
                 .str("\\[\n")
                 // Note: this intentionally does not escape code
@@ -164,7 +182,9 @@ impl LatexCodec for MathBlock {
 }
 
 fn is_latex_display_math_environment(code: &str) -> bool {
-    const ENVS: [&str; 6] = [
+    const ENVS: [&str; 8] = [
+        r"\begin{equation}",
+        r"\begin{equation*}",
         r"\begin{align}",
         r"\begin{align*}",
         r"\begin{gather}",

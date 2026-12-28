@@ -1,7 +1,4 @@
-use std::sync::LazyLock;
-
 use itertools::Itertools;
-use regex::Regex;
 
 use stencila_codec::{
     DecodeInfo, DecodeOptions,
@@ -11,7 +8,8 @@ use stencila_codec::{
         AppendixBreak, Article, Author, Bibliography, Block, Citation, CitationGroup, CitationMode,
         CitationOptions, CodeChunk, CodeExpression, CompilationMessage, DateTime, ForBlock,
         Heading, IfBlock, IfBlockClause, IncludeBlock, Inline, InlinesBlock, Island, LabelType,
-        Link, MathBlock, MessageLevel, Node, Paragraph, RawBlock, Section, SectionType, VisitorMut,
+        Link, MathBlock, MessageLevel, Node, Paragraph, Primitive, RawBlock, Section, SectionType,
+        VisitorMut,
         shortcuts::{em, stg, t},
     },
 };
@@ -34,7 +32,7 @@ pub(super) async fn decode(
         latex
     };
     // Default to coarse decoding to avoid loss of LaTeX not recognized by Pandoc
-    if options
+    let (mut node, info) = if options
         .as_ref()
         .and_then(|opts| opts.coarse)
         .unwrap_or(true)
@@ -42,7 +40,11 @@ pub(super) async fn decode(
         coarse(latex, options)
     } else {
         fine(latex, options).await
+    }?;
+    if let Node::Article(article) = &mut node {
+        apply_bibliography(latex, article);
     }
+    Ok((node, info))
 }
 
 /// The scanner excludes literal examples and comments, including in the preamble.
@@ -100,18 +102,22 @@ fn heading_inlines(source: &str) -> Option<Vec<Inline>> {
 /// Returns the bibliography source path and any compilation messages
 fn extract_bibliography(latex: &str) -> (Option<Bibliography>, Vec<CompilationMessage>) {
     let mut messages = Vec::new();
-    let matches: Vec<_> = arguments(latex, &["bibliography", "addbibresource"]).collect();
+    let matches: Vec<_> = arguments(latex, &["bibliography", "addbibresource"])
+        .flat_map(|sources| sources.split(','))
+        .map(str::trim)
+        .filter(|source| !source.is_empty())
+        .collect();
 
     if matches.is_empty() {
         return (None, messages);
     }
 
-    // Warn if multiple bibliography commands found
+    // Warn if multiple bibliography sources found
     if matches.len() > 1 {
         messages.push(CompilationMessage::new(
             MessageLevel::Warning,
             format!(
-                "Multiple bibliography commands found ({}), using first",
+                "Multiple bibliography sources found ({}), using first",
                 matches.len()
             ),
         ));
@@ -255,17 +261,56 @@ pub(super) async fn fine(
 pub(super) fn coarse(latex: &str, options: Option<DecodeOptions>) -> Result<(Node, DecodeInfo)> {
     let options = options.unwrap_or_default();
 
-    let (bibliography, messages) = extract_bibliography(latex);
     let mut article = Article::new(latex_to_blocks(latex, &options.island_style));
     article.title = extract_title(latex).filter(|title| !title.is_empty());
     article.authors = extract_authors(latex);
     article.date_published = extract_date(latex);
     article.options.keywords = extract_keywords(latex).filter(|keywords| !keywords.is_empty());
     article.r#abstract = extract_abstract(latex);
-    article.options.bibliography = bibliography;
-    article.options.compilation_messages = (!messages.is_empty()).then_some(messages);
-
     Ok((Node::Article(article), DecodeInfo::none()))
+}
+
+fn apply_bibliography(latex: &str, article: &mut Article) {
+    let (bibliography, messages) = extract_bibliography(latex);
+    article.options.bibliography = bibliography;
+    // The schema records citation mode but not whether the document uses
+    // biblatex or natbib. Retain the package for fragments without a preamble.
+    let mut scanner = Scanner::new(latex);
+    let mut biblatex = false;
+    while let Some((_, name)) = scanner.next() {
+        match name {
+            "begin" if scanner.arg() == Some("chunk") => {
+                scanner.body("chunk");
+            }
+            "usepackage" | "RequirePackage" => {
+                scanner.option();
+                if let Some(packages) = scanner.arg()
+                    && let Some(package) = packages
+                        .split(',')
+                        .map(str::trim)
+                        .find(|p| matches!(*p, "natbib" | "biblatex"))
+                {
+                    biblatex = package == "biblatex";
+                    break;
+                }
+            }
+            "parencite" | "textcite" | "addbibresource" => biblatex = true,
+            _ => {}
+        }
+    }
+    if biblatex {
+        article.options.extra.get_or_insert_default().insert(
+            "latexCitationPackage".into(),
+            Primitive::String("biblatex".into()),
+        );
+    }
+    if !messages.is_empty() {
+        article
+            .options
+            .compilation_messages
+            .get_or_insert_default()
+            .extend(messages);
+    }
 }
 
 /// Only wrap outermost matching environments. Skip manual islands and code.
@@ -308,6 +353,56 @@ fn inline(content: Inline) -> Block {
     Block::InlinesBlock(InlinesBlock::new(vec![content]))
 }
 
+pub(super) fn citation(
+    name: &str,
+    first: Option<&str>,
+    second: Option<&str>,
+    keys: &str,
+) -> Option<Inline> {
+    let citation_mode = match name {
+        "cite" => None,
+        "citet" | "textcite" => Some(CitationMode::Narrative),
+        "citeauthor" => Some(CitationMode::NarrativeAuthor),
+        "citeyear" => Some(CitationMode::NarrativeYear),
+        _ => Some(CitationMode::Parenthetical),
+    };
+    let (prefix, suffix) = if second.is_some() {
+        (first, second)
+    } else {
+        (None, first)
+    };
+    let mut citations: Vec<Citation> = keys
+        .split(',')
+        .map(str::trim)
+        .filter(|key| !key.is_empty())
+        .map(|key| Citation {
+            target: key.to_string(),
+            citation_mode,
+            options: Box::new(CitationOptions {
+                citation_prefix: prefix.filter(|s| !s.is_empty()).map(String::from),
+                citation_suffix: suffix.filter(|s| !s.is_empty()).map(String::from),
+                ..Default::default()
+            }),
+            ..Default::default()
+        })
+        .collect();
+    match citations.len() {
+        0 => None,
+        1 => Some(Inline::Citation(citations.remove(0))),
+        _ => Some(Inline::CitationGroup(CitationGroup::new(citations))),
+    }
+}
+
+pub(super) fn print_bibliography(source: &str) -> Block {
+    // Other formats can populate the section. LaTeX needs the original
+    // directive, including any filters and custom title.
+    Block::Section(Section {
+        content: vec![raw(source)],
+        section_type: Some(SectionType::References),
+        ..Default::default()
+    })
+}
+
 fn latex_to_blocks(latex: &str, island_style: &Option<String>) -> Vec<Block> {
     let mut blocks = Vec::new();
     let mut cursor = 0;
@@ -324,37 +419,10 @@ fn latex_to_blocks(latex: &str, island_style: &Option<String>) -> Vec<Block> {
                 ..Default::default()
             })),
             Item::Cite(name, first, second, keys) => {
-                let citation_mode = Some(match name {
-                    "citet" | "textcite" => CitationMode::Narrative,
-                    "citeauthor" => CitationMode::NarrativeAuthor,
-                    "citeyear" => CitationMode::NarrativeYear,
-                    _ => CitationMode::Parenthetical,
-                });
-                let (prefix, suffix) = if second.is_some() {
-                    (first, second)
-                } else {
-                    (None, first)
+                let Some(cite) = citation(name, first, second, keys) else {
+                    continue;
                 };
-                let mut citations: Vec<Citation> = keys
-                    .split(',')
-                    .map(str::trim)
-                    .filter(|key| !key.is_empty())
-                    .map(|key| Citation {
-                        target: key.to_string(),
-                        citation_mode,
-                        options: Box::new(CitationOptions {
-                            citation_prefix: prefix.filter(|s| !s.is_empty()).map(String::from),
-                            citation_suffix: suffix.filter(|s| !s.is_empty()).map(String::from),
-                            ..Default::default()
-                        }),
-                        ..Default::default()
-                    })
-                    .collect();
-                match citations.len() {
-                    0 => continue,
-                    1 => inline(Inline::Citation(citations.remove(0))),
-                    _ => inline(Inline::CitationGroup(CitationGroup::new(citations))),
-                }
+                inline(cite)
             }
             Item::Input(path) => Block::IncludeBlock(IncludeBlock::new(include_path(path))),
             Item::Appendix => Block::AppendixBreak(AppendixBreak::new()),
@@ -370,15 +438,18 @@ fn latex_to_blocks(latex: &str, island_style: &Option<String>) -> Vec<Block> {
                 })
             }
             Item::Math(env, body) => {
-                static RE: LazyLock<Regex> =
-                    LazyLock::new(|| Regex::new(r"\\label\{([^}]+)\}").expect("invalid regex"));
-                let code_source = if env.starts_with("equation") {
-                    body
+                // Keep the outer environment (including the star) and row labels.
+                // Only a single trailing label can safely move to MathBlock.id.
+                let labels: Vec<_> = arguments(body, &["label"]).collect();
+                let id = labels.last().map(|id| id.to_string());
+                let code = if let [label] = labels.as_slice()
+                    && let Some(before) =
+                        body.trim_end().strip_suffix(&format!(r"\label{{{label}}}"))
+                {
+                    format!(r"\begin{{{env}}}{before}\end{{{env}}}")
                 } else {
-                    source
+                    source.trim_end().to_string()
                 };
-                let code = RE.replace_all(code_source, "").trim().to_string();
-                let id = arguments(code_source, &["label"]).last().map(String::from);
                 Block::MathBlock(MathBlock {
                     id,
                     code: code.into(),
@@ -403,10 +474,7 @@ fn latex_to_blocks(latex: &str, island_style: &Option<String>) -> Vec<Block> {
                 island.content = latex_to_blocks(body, island_style);
                 Block::Island(island)
             }
-            Item::PrintBibliography => Block::Section(Section {
-                section_type: Some(SectionType::References),
-                ..Default::default()
-            }),
+            Item::PrintBibliography => print_bibliography(source),
         };
         if start > cursor {
             blocks.push(raw(&latex[cursor..start]));
@@ -424,6 +492,8 @@ pub(super) fn chunk(options: Option<&str>, code: &str) -> CodeChunk {
     let mut id = None;
     let mut programming_language = None;
     let mut is_echoed = None;
+    let mut execution_mode = None;
+    let mut execution_bounds = None;
     let mut is_hidden = None;
     let mut code_options = Vec::new();
     if let Some(options) = options {
@@ -436,6 +506,10 @@ pub(super) fn chunk(options: Option<&str>, code: &str) -> CodeChunk {
                 is_hidden = Some(true);
             } else if option == "echo" {
                 is_echoed = Some(true);
+            } else if let Ok(mode) = option.parse() {
+                execution_mode = Some(mode);
+            } else if let Ok(bounds) = option.parse() {
+                execution_bounds = Some(bounds);
             } else if !option.contains("=") && programming_language.is_none() {
                 programming_language = Some(option.to_string());
             } else if let Some((name, value)) = option.split("=").map(|s| s.trim()).collect_tuple()
@@ -486,6 +560,8 @@ pub(super) fn chunk(options: Option<&str>, code: &str) -> CodeChunk {
         programming_language,
         is_hidden,
         is_echoed,
+        execution_mode,
+        execution_bounds,
         code,
         ..Default::default()
     }

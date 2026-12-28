@@ -7,7 +7,6 @@ repository.workspace = true
 
 [dependencies]
 itertools = { workspace = true }
-regex = { workspace = true }
 stencila-codec = { path = "../codec" }
 stencila-codec-latex-trait = { path = "../codec-latex-trait" }
 stencila-codec-pandoc = { path = "../codec-pandoc" }

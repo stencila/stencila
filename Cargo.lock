@@ -9886,7 +9886,6 @@ dependencies = [
  "glob",
  "insta",
  "itertools 0.14.0",
- "regex",
  "stencila-codec",
  "stencila-codec-latex-trait",
  "stencila-codec-pandoc",

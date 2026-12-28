@@ -51,7 +51,7 @@ expression: article
       "type": "MathBlock",
       "id": "eq:one",
       "code": {
-        "string": "a = b"
+        "string": "\\begin{equation}\na = b\n\\end{equation}"
       },
       "mathLanguage": "tex"
     },

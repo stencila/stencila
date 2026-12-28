@@ -98,6 +98,13 @@ pub fn use_packages(latex: &str) -> String {
             || latex.contains(&r"\usepackage[".to_string()) && latex.contains(pkg)
     };
 
+    if !has_pkg("biblatex") && !has_pkg("natbib") {
+        if has(r"\parencite") || has(r"\textcite") || has(r"\addbibresource") {
+            packages.push("biblatex");
+        } else if has(r"\citep") || has(r"\citet") || has(r"\citeauthor") || has(r"\citeyear") {
+            packages.push("natbib");
+        }
+    }
     // hyperref: links & urls
     if (has(r"\href") || has(r"\url") || has(r"\autoref") || has(r"\ref")) && !has_pkg("hyperref") {
         packages.push("hyperref");
@@ -107,7 +114,11 @@ pub fn use_packages(latex: &str) -> String {
         packages.push("graphicx");
     }
     // amsmath: display‐math environments
-    if (has(r"\begin{align}") || has(r"\begin{equation}") || has(r"\[") || has(r"\]"))
+    if (["align", "equation", "gather", "multline"]
+        .iter()
+        .any(|env| has(&format!(r"\begin{{{env}}}")) || has(&format!(r"\begin{{{env}*}}")))
+        || has(r"\[")
+        || has(r"\]"))
         && !has_pkg("amsmath")
     {
         packages.push("amsmath");
@@ -458,6 +469,9 @@ pub struct LatexEncodeContext {
     /// Used to determine whether newlines are needed between blocks.
     pub coarse: bool,
 
+    /// Emit biblatex commands for parenthetical and narrative citations.
+    pub biblatex: bool,
+
     /// The format to use for island images when encoding via Pandoc (e.g., for DOCX).
     /// Defaults to PNG for DOCX/ODT (better compatibility and can be resized), SVG otherwise.
     pub island_image_format: Format,
@@ -511,6 +525,7 @@ impl LatexEncodeContext {
             reproducible,
             temp_dir,
             coarse: false,
+            biblatex: false,
             island_image_format,
             content,
             paragraph_content: None,

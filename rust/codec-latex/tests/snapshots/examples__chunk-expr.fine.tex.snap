@@ -12,7 +12,7 @@ No language or other options:
 
 With lang and options:
 
-\begin{chunk}[r]
+\begin{chunk}[r,echo,hide]
 x <- 3
 3 + 2
 \end{chunk}

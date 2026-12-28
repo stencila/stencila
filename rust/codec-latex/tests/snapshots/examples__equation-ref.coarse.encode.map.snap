@@ -17,9 +17,10 @@ start     end        offsets   node_type+property                   authorship
     79     91         (0, 0)   InlinesBlock
     91     94        (12, 3)   RawBlock.content
     91     93        (0, -1)   RawBlock
-    97    102         (6, 9)   MathBlock.code
-    94    106        (-3, 4)   MathBlock
-   107    123       (13, 17)   RawBlock.content
-   107    123         (0, 0)   RawBlock
-     0    123      (-107, 0)   Article.content
-     0    123         (0, 0)   Article
+   124    130       (33, 37)   MathBlock.id
+    94    146      (-30, 16)   MathBlock.code
+    94    147         (0, 1)   MathBlock
+   148    164       (54, 17)   RawBlock.content
+   148    164         (0, 0)   RawBlock
+     0    164      (-148, 0)   Article.content
+     0    164         (0, 0)   Article

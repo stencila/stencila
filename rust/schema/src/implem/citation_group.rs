@@ -1,6 +1,6 @@
 use stencila_codec_info::lost_options;
 
-use crate::{CitationGroup, CitationMode, prelude::*};
+use crate::{CitationGroup, prelude::*};
 
 impl LatexCodec for CitationGroup {
     fn to_latex(&self, context: &mut LatexEncodeContext) {
@@ -18,25 +18,17 @@ impl LatexCodec for CitationGroup {
         }
         // Fall through to generate citation commands as fallback
 
-        // Check if all citations in the group have the same mode
-        // If so, use a single command with multiple keys
-        let first_mode = self.items.first().and_then(|c| c.citation_mode);
-        let all_same_mode = self.items.iter().all(|c| {
-            c.citation_mode == first_mode
-                && c.options.citation_prefix.is_none()
-                && c.options.citation_suffix.is_none()
-        });
-
-        if all_same_mode && !self.items.is_empty() {
-            // All citations have same mode and no prefix/suffix, use single command
-            let command = match first_mode {
-                Some(CitationMode::Narrative) => "citet",
-                Some(CitationMode::NarrativeAuthor) => "citeauthor",
-                Some(CitationMode::NarrativeYear) => "citeyear",
-                _ => "citep",
-            };
-
-            context.char('\\').str(command).char('{');
+        // A single LaTeX command applies its pre- and postnotes to
+        // the whole group, even when it contains several citation keys.
+        if let Some(first) = self.items.first()
+            && self.items.iter().all(|item| {
+                item.citation_mode == first.citation_mode
+                    && item.options.citation_prefix == first.options.citation_prefix
+                    && item.options.citation_suffix == first.options.citation_suffix
+            })
+        {
+            first.latex_command(context);
+            context.char('{');
 
             for (index, citation) in self.items.iter().enumerate() {
                 if index > 0 {
@@ -47,7 +39,7 @@ impl LatexCodec for CitationGroup {
 
             context.char('}');
         } else {
-            // Mixed modes or prefix/suffix - encode each citation separately
+            // Mixed modes or different notes require separate commands.
             for citation in &self.items {
                 citation.to_latex(context);
             }

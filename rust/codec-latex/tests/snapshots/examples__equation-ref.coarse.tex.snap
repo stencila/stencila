@@ -10,9 +10,10 @@ An autoref \autoref{eq:one}.
 
 A ref \ref{eq:one}.
 
-\[
+\begin{equation}
 a = b
-\]
+\label{eq:one}
+\end{equation}
 
 
 \end{document}

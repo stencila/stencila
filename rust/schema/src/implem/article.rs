@@ -2742,6 +2742,11 @@ impl LatexCodec for Article {
     fn to_latex(&self, context: &mut LatexEncodeContext) {
         context.enter_node(self.node_type(), self.node_id());
 
+        context.biblatex = matches!(
+            self.options.extra.as_ref().and_then(|extra| extra.get("latexCitationPackage")),
+            Some(Primitive::String(package)) if package == "biblatex"
+        );
+
         // Scan any raw latex blocks to check if command is already present
         let has = |what: &str| -> bool {
             self.content.iter().any(|block| match block {
@@ -2756,6 +2761,17 @@ impl LatexCodec for Article {
         if context.standalone {
             if !has("\\documentclass") {
                 context.str("\\documentclass{article}\n\n");
+            }
+
+            if context.biblatex
+                && !has("\\addbibresource")
+                && let Some(bibliography) = &self.options.bibliography
+            {
+                context
+                    .command_begin("addbibresource")
+                    .str(&bibliography.source)
+                    .command_end()
+                    .newline();
             }
 
             if !has("\\title")

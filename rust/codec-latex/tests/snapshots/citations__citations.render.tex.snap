@@ -69,5 +69,6 @@ Alternative style: (Smith \& Doe, 2020).
 % citealp - like citealt
 Another alternative: (Jones, 2021).
 
+\printbibliography
 
 \end{document}

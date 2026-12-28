@@ -16,14 +16,16 @@ start     end        offsets   node_type+property                   authorship
    188    213       (32, 26)   RawBlock.content
    188    212        (0, -1)   RawBlock
    227    228       (39, 16)   CodeChunk.programmingLanguage
-   230    243        (3, 15)   CodeChunk.code
-   213    254      (-17, 11)   CodeChunk
-   255    256        (42, 2)   RawBlock.content
-   255    255        (0, -1)   RawBlock
-   270    271       (15, 16)   CodeChunk.programmingLanguage
-   273    318        (3, 47)   CodeChunk.code
-   256    329      (-17, 11)   CodeChunk
-   330    346       (74, 17)   RawBlock.content
-   330    346         (0, 0)   RawBlock
-     0    346      (-330, 0)   Article.content
-     0    346         (0, 0)   Article
+   229    233         (2, 5)   CodeChunk.isEchoed
+   234    238         (5, 5)   CodeChunk.isHidden
+   240    253        (6, 15)   CodeChunk.code
+   213    264      (-27, 11)   CodeChunk
+   265    266        (52, 2)   RawBlock.content
+   265    265        (0, -1)   RawBlock
+   280    281       (15, 16)   CodeChunk.programmingLanguage
+   283    328        (3, 47)   CodeChunk.code
+   266    339      (-17, 11)   CodeChunk
+   340    356       (74, 17)   RawBlock.content
+   340    356         (0, 0)   RawBlock
+     0    356      (-340, 0)   Article.content
+     0    356         (0, 0)   Article
