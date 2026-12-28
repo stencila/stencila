@@ -10037,6 +10037,7 @@ dependencies = [
  "stencila-codec",
  "stencila-codec-json",
  "stencila-codec-pandoc",
+ "stencila-codec-text-trait",
  "stencila-node-reconstitute",
  "tempfile",
  "tokio",

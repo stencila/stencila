@@ -5,8 +5,9 @@ use stencila_codec::{
     Codec, DecodeOptions, EncodeOptions,
     eyre::{Result, bail},
     stencila_schema::{
-        Article, Block, CodeChunk, ImageObject, Inline, Node, RawBlock,
-        shortcuts::{cc, ce, h1, img, p, t},
+        Article, Author, Block, Citation, CitationGroup, CodeChunk, ImageObject, Inline, Node,
+        RawBlock, Reference, Section, SectionType,
+        shortcuts::{cc, ce, ct, ctg, em, h1, img, p, t},
     },
 };
 use stencila_codec_json::JsonCodec;
@@ -252,5 +253,175 @@ async fn multiple_outputs_render_in_order_and_restore_one_chunk() -> Result<()> 
         bail!("Expected an article")
     };
     assert_eq!(restored.content, [chunk]);
+    Ok(())
+}
+
+#[tokio::test]
+async fn citations_keep_their_rendering_or_show_their_targets() -> Result<()> {
+    let dir = tempdir()?;
+    let path = dir.path().join("citations.odt");
+    let mut citation = Citation::new("smith".into());
+    citation.options.content = Some(vec![em([t("Smith")])]);
+    let mut group = CitationGroup::new(vec![citation.clone(), Citation::new("jones".into())]);
+    group.content = Some(vec![t("(Smith and Jones)")]);
+    let mut page = Citation::new("jones".into());
+    page.options.citation_prefix = Some("see ".into());
+    page.options.citation_suffix = Some(", p. 5".into());
+    let node = article(vec![
+        p([
+            Inline::Citation(citation),
+            t(" and "),
+            Inline::CitationGroup(group),
+        ]),
+        p([ct("smith"), t(" and "), ctg(["smith", "jones"])]),
+        p([Inline::Citation(page)]),
+    ]);
+    let info = OdtCodec.to_path(&node, &path, None).await?;
+    assert_eq!(
+        decode(&path).await?.content,
+        [
+            p([em([t("Smith")]), t(" and (Smith and Jones)")]),
+            p([t("[smith] and [smith; jones]")]),
+            p([t("[see jones, p. 5]")]),
+        ]
+    );
+    for kind in ["Citation", "CitationGroup"] {
+        assert!(info.losses.iter().any(|(key, _)| key == kind));
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn references_render_once_at_the_requested_position() -> Result<()> {
+    let dir = tempdir()?;
+    let path = dir.path().join("references.odt");
+    let mut rendered = Reference::default();
+    rendered.options.content = Some(vec![em([t("Rendered entry")])]);
+    let references = vec![
+        Reference {
+            id: Some("ref1".into()),
+            title: Some(vec![t("Sample publication")]),
+            ..Default::default()
+        },
+        rendered,
+    ];
+    let body = || p([t("Body")]);
+    let heading = || h1([t("References")]);
+    let manual = || p([t("Manual entry")]);
+    let formatted = || p([em([t("Rendered entry")])]);
+    let fallback = || p([t("[ref1] Sample publication.")]);
+    let section = |content| {
+        Block::Section(Section {
+            section_type: Some(SectionType::References),
+            content,
+            ..Default::default()
+        })
+    };
+    for (content, expected) in [
+        (
+            vec![body()],
+            vec![body(), heading(), fallback(), formatted()],
+        ),
+        (
+            vec![section(vec![]), body()],
+            vec![heading(), fallback(), formatted(), body()],
+        ),
+        (
+            vec![section(vec![heading(), manual(), formatted()])],
+            vec![heading(), manual(), formatted(), fallback()],
+        ),
+    ] {
+        let node = Node::Article(Article {
+            content,
+            references: Some(references.clone()),
+            ..Default::default()
+        });
+        let info = OdtCodec.to_path(&node, &path, None).await?;
+        assert_eq!(decode(&path).await?.content, expected);
+        assert!(
+            info.losses
+                .iter()
+                .any(|(key, _)| key == "Article.references")
+        );
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn front_matter_survives_resave_without_duplicating_body_text() -> Result<()> {
+    let dir = tempdir()?;
+    let path = dir.path().join("metadata.odt");
+    let mut original = Article {
+        title: Some(vec![t("An "), em([t("important")]), t(" study")]),
+        authors: Some(vec!["Jane Doe".parse()?, "Sam White".parse()?]),
+        date_published: Some("2025-04-07".parse()?),
+        r#abstract: Some(vec![
+            p([t("First paragraph")]),
+            p([em([t("Second paragraph")])]),
+        ]),
+        content: vec![p([t("Jane Doe")]), p([t("Body")])],
+        ..Default::default()
+    };
+    original.options.keywords = Some(vec!["one".into(), "two".into()]);
+    let mut node = Node::Article(original.clone());
+    for _ in 0..2 {
+        OdtCodec.to_path(&node, &path, None).await?;
+        let decoded = decode(&path).await?;
+        assert_eq!(decoded.title, original.title);
+        assert_eq!(
+            decoded
+                .authors
+                .iter()
+                .flatten()
+                .map(Author::name)
+                .collect::<Vec<_>>(),
+            ["Jane Doe", "Sam White"]
+        );
+        assert_eq!(decoded.date_published, original.date_published);
+        assert_eq!(decoded.options.keywords, original.options.keywords);
+        assert_eq!(decoded.r#abstract, original.r#abstract);
+        assert_eq!(decoded.content, original.content);
+        node = Node::Article(decoded);
+    }
+    Ok(())
+}
+
+#[tokio::test]
+async fn document_properties_fill_blank_front_matter() -> Result<()> {
+    let dir = tempdir()?;
+    let path = dir.path().join("properties.odt");
+    let template = dir.path().join("custom.opendocument");
+    fs::write(
+        &template,
+        r#"<office:document-content
+        xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"
+        xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0">
+        <office:body><office:text>
+            <text:p text:style-name="Title"/>
+            $body$
+        </office:text></office:body>
+    </office:document-content>"#,
+    )?;
+    let original = Article {
+        title: Some(vec![t("Example")]),
+        authors: Some(vec!["Jane Doe".parse()?, "Sam White".parse()?]),
+        content: vec![p([t("Example")])],
+        ..Default::default()
+    };
+    OdtCodec
+        .to_path(
+            &Node::Article(original.clone()),
+            &path,
+            Some(EncodeOptions {
+                tool_args: vec![format!("--template={}", template.display())],
+                ..Default::default()
+            }),
+        )
+        .await?;
+    let decoded = decode(&path).await?;
+    assert_eq!(decoded.title, original.title);
+    assert_eq!(decoded.authors, original.authors);
+    assert_eq!(decoded.content, original.content);
+    assert!(decoded.date_published.is_none());
     Ok(())
 }

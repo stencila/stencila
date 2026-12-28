@@ -16,7 +16,7 @@ use crate::{
         inlines_from_meta_inlines, inlines_to_meta_inlines, string_from_meta_value,
         string_to_meta_value,
     },
-    shared::{PandocDecodeContext, PandocEncodeContext},
+    shared::{PandocDecodeContext, PandocEncodeContext, attrs_empty},
 };
 
 pub fn root_to_pandoc(
@@ -91,6 +91,22 @@ fn article_to_pandoc(
         );
     }
 
+    if context.format == Format::Odt
+        && let Some(authors) = &article.authors
+    {
+        let names = authors
+            .iter()
+            .map(|author| {
+                let name = author.name();
+                if name.parse::<Author>().as_ref().ok() != Some(author) {
+                    context.losses.add("Article.authors");
+                }
+                string_to_meta_value(&name)
+            })
+            .collect();
+        meta.insert("author".into(), pandoc::MetaValue::MetaList(names));
+    }
+
     if let Some(date) = &article.date_published {
         meta.insert("date".into(), string_to_meta_value(&date.value.to_string()));
     }
@@ -98,7 +114,12 @@ fn article_to_pandoc(
     if let Some(keywords) = &article.options.keywords {
         let mut keywords_meta = Vec::new();
         for keyword in keywords {
-            keywords_meta.push(string_to_meta_value(keyword));
+            keywords_meta.push(if context.format == Format::Odt {
+                // Pandoc only extracts ODT keywords from inline values.
+                pandoc::MetaValue::MetaInlines(vec![pandoc::Inline::Str(keyword.clone())])
+            } else {
+                string_to_meta_value(keyword)
+            });
         }
         meta.insert(
             "keywords".into(),
@@ -106,7 +127,8 @@ fn article_to_pandoc(
         );
     }
 
-    if let Some(r#abstract) = &article.r#abstract
+    if context.format != Format::Odt
+        && let Some(r#abstract) = &article.r#abstract
         && let Some(Block::Paragraph(paragraph)) = &r#abstract.first()
     {
         meta.insert(
@@ -117,7 +139,23 @@ fn article_to_pandoc(
 
     prepare_comments_for_pandoc(article, context);
 
-    let blocks = blocks_to_pandoc(NodeProperty::Content, &article.content, context);
+    let mut blocks = blocks_to_pandoc(NodeProperty::Content, &article.content, context);
+
+    // The default OpenDocument template writes abstract text outside
+    // paragraphs. Use a named section to retain all blocks and formatting.
+    if context.format == Format::Odt
+        && let Some(content) = &article.r#abstract
+        && !content.is_empty()
+    {
+        let section = pandoc::Block::Div(
+            pandoc::Attr {
+                identifier: "abstract".into(),
+                ..attrs_empty()
+            },
+            blocks_to_pandoc(NodeProperty::Abstract, content, context),
+        );
+        blocks.insert(0, section);
+    }
 
     Ok(pandoc::Pandoc { meta, blocks })
 }

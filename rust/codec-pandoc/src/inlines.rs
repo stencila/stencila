@@ -105,8 +105,18 @@ pub(super) fn inline_to_pandoc(
         Inline::MediaObject(media) => media_to_pandoc(media, context),
         Inline::VideoObject(video) => video_to_pandoc(video, context),
         Inline::Link(link) => link_to_pandoc(link, context),
-        Inline::Citation(citation) => citation_to_pandoc(citation, context),
-        Inline::CitationGroup(citation_group) => citation_group_to_pandoc(citation_group, context),
+        Inline::Citation(cite) => citations_to_pandoc(
+            std::slice::from_ref(cite),
+            cite.options.content.as_deref(),
+            NodeType::Citation,
+            context,
+        ),
+        Inline::CitationGroup(group) => citations_to_pandoc(
+            &group.items,
+            group.content.as_deref(),
+            NodeType::CitationGroup,
+            context,
+        ),
 
         // Code and math
         Inline::CodeExpression(code) => code_expression_to_pandoc(code, context),
@@ -315,22 +325,42 @@ fn link_from_pandoc(
     })
 }
 
-fn citation_to_pandoc(cite: &Citation, _context: &mut PandocEncodeContext) -> pandoc::Inline {
-    pandoc::Inline::Cite(vec![cite_to_pandoc_citation(cite)], Vec::new())
-}
-
-fn citation_group_to_pandoc(
-    cite_group: &CitationGroup,
-    _context: &mut PandocEncodeContext,
+fn citations_to_pandoc(
+    items: &[Citation],
+    content: Option<&[Inline]>,
+    kind: NodeType,
+    context: &mut PandocEncodeContext,
 ) -> pandoc::Inline {
-    pandoc::Inline::Cite(
-        cite_group
-            .items
-            .iter()
-            .map(cite_to_pandoc_citation)
-            .collect(),
-        Vec::new(),
-    )
+    // Without citeproc the ODT writer only emits the display inlines.
+    let mut display = Vec::new();
+    if context.format == Format::Odt {
+        context.losses.add(kind.to_string());
+        if let Some(content) = content.filter(|content| !content.is_empty()) {
+            display = inlines_to_pandoc(NodeProperty::Content, content, context);
+        } else {
+            let labels = items
+                .iter()
+                .map(|item| {
+                    if item
+                        .options
+                        .content
+                        .as_ref()
+                        .is_some_and(|content| !content.is_empty())
+                    {
+                        return to_text(item);
+                    }
+                    [
+                        item.options.citation_prefix.as_deref().unwrap_or_default(),
+                        &item.target,
+                        item.options.citation_suffix.as_deref().unwrap_or_default(),
+                    ]
+                    .concat()
+                })
+                .join("; ");
+            display.push(pandoc::Inline::Str(format!("[{labels}]")));
+        }
+    }
+    pandoc::Inline::Cite(items.iter().map(cite_to_pandoc_citation).collect(), display)
 }
 
 fn cite_to_pandoc_citation(cite: &Citation) -> pandoc::Citation {

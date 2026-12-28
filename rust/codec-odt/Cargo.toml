@@ -12,6 +12,7 @@ serde_json = { workspace = true }
 stencila-codec = { path = "../codec" }
 stencila-codec-json = { path = "../codec-json" }
 stencila-codec-pandoc = { path = "../codec-pandoc" }
+stencila-codec-text-trait = { path = "../codec-text-trait" }
 stencila-node-reconstitute = { path = "../node-reconstitute" }
 tempfile = { workspace = true }
 zip = { workspace = true }
