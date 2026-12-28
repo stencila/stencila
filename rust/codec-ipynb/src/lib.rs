@@ -16,7 +16,7 @@ use stencila_codec::{
     stencila_format::Format,
     stencila_schema::{
         Article, Author, Block, CodeChunk, CodeChunkOptions, ExecutionMessage, ImageObject,
-        LabelType, Node, Object, Person, RawBlock,
+        LabelType, MessageLevel, Node, Object, Person, RawBlock,
     },
 };
 use stencila_codec_dom::to_dom;
@@ -303,10 +303,9 @@ fn code_chunk_from_code_cell(
         .get("stencila")
         .and_then(|value| value.as_object())
     {
-        programming_language = meta
-            .get("programmingLanguage")
-            .and_then(|value| value.as_str())
-            .map(String::from);
+        if let Some(language) = meta.get("programmingLanguage").and_then(Value::as_str) {
+            programming_language = Some(language.to_owned());
+        }
         label_type = meta
             .get("labelType")
             .and_then(|value| value.as_str())
@@ -327,15 +326,13 @@ fn code_chunk_from_code_cell(
         .additional
         .get("vscode")
         .and_then(|value| value.as_object())
+        && let Some(language) = meta.get("languageId").and_then(Value::as_str)
     {
-        programming_language = meta
-            .get("languageId")
-            .and_then(|value| value.as_str())
-            .map(String::from);
+        programming_language = Some(language.to_owned());
     }
 
     Block::CodeChunk(CodeChunk {
-        code: source.join("\n").into(),
+        code: source.concat().into(),
         programming_language,
         label_type,
         label_automatically: label.is_some().then_some(false),
@@ -394,20 +391,29 @@ fn code_chunk_to_code_cell(code_chunk: &CodeChunk) -> Result<Cell> {
     let execution_count = code_chunk
         .options
         .execution_count
-        .unwrap_or_default()
-        .min(1) as usize;
+        .map(i32::try_from)
+        .transpose()?;
+    let result_count = usize::try_from(execution_count.unwrap_or_default())?;
 
     let outputs = code_chunk
         .outputs
         .iter()
         .flatten()
-        .map(|output| node_to_output(output, execution_count))
+        .map(|output| node_to_output(output, result_count))
+        .chain(
+            code_chunk
+                .options
+                .execution_messages
+                .iter()
+                .flatten()
+                .map(output_from_message),
+        )
         .collect();
 
     Ok(Cell::Code {
         id: node_id_to_cell_id(code_chunk.node_id())?,
         metadata,
-        execution_count: code_chunk.options.execution_count.map(|count| count as i32),
+        execution_count,
         source: vec![code_chunk.code.to_string()],
         outputs,
     })
@@ -678,6 +684,7 @@ fn node_from_multiline_string(text: MultilineString) -> Node {
 /// Convert a Jupyter code cell stream output to a Stencila [`ExecutionMessage`]
 fn execution_message_from_stream(text: MultilineString) -> ExecutionMessage {
     ExecutionMessage {
+        level: MessageLevel::Warning,
         message: text.0,
         ..Default::default()
     }
@@ -686,6 +693,7 @@ fn execution_message_from_stream(text: MultilineString) -> ExecutionMessage {
 /// Convert a Jupyter code cell [`ErrorOutput`] to a Stencila [`ExecutionMessage`]
 fn execution_message_from_error_output(error: ErrorOutput) -> ExecutionMessage {
     ExecutionMessage {
+        level: MessageLevel::Exception,
         message: error.evalue,
         error_type: (!error.ename.is_empty()).then_some(error.ename),
         stack_trace: (!error.traceback.is_empty()).then(|| error.traceback.join("\n")),
@@ -693,10 +701,28 @@ fn execution_message_from_error_output(error: ErrorOutput) -> ExecutionMessage {
     }
 }
 
+fn output_from_message(message: &ExecutionMessage) -> Output {
+    match message.level {
+        MessageLevel::Error | MessageLevel::Exception => Output::Error(ErrorOutput {
+            ename: message.error_type.clone().unwrap_or_default(),
+            evalue: message.message.clone(),
+            traceback: message
+                .stack_trace
+                .as_deref()
+                .map(|trace| trace.split('\n').map(String::from).collect())
+                .unwrap_or_default(),
+        }),
+        _ => Output::Stream {
+            name: "stderr".into(),
+            text: MultilineString(message.message.clone()),
+        },
+    }
+}
+
 /// Convert a Jupyter raw block to a Stencila [`RawBlock`]
 fn raw_block_from_raw_cell(source: Vec<String>, metadata: CellMetadata) -> Block {
     Block::RawBlock(RawBlock {
-        content: source.join("\n").into(),
+        content: source.concat().into(),
         format: metadata.format.unwrap_or_default(),
         ..Default::default()
     })
@@ -733,5 +759,53 @@ fn cell_metadata_default() -> CellMetadata {
         jupyter: None,
         execution: None,
         additional: HashMap::new(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn decode_cells(cells: Value) -> Result<(Node, Losses)> {
+        let notebook = json!({
+            "nbformat": 4, "nbformat_minor": 5,
+            "metadata": {"kernelspec": {"name":"python3", "display_name":"Python", "language":"python"}},
+            "cells": cells,
+        });
+        node_from_notebook(parse_notebook(&notebook.to_string())?)
+    }
+
+    fn encode_cells(node: &Node) -> Result<Value> {
+        let (notebook, _) = node_to_notebook(node)?;
+        let mut value: Value = serde_json::from_str(&serialize_notebook(&notebook)?)?;
+        Ok(value["cells"].take())
+    }
+
+    #[test]
+    fn source_and_execution_details() -> Result<()> {
+        let (node, _) = decode_cells(json!([
+            {"cell_type":"code", "metadata":{"stencila":{"label":"A"}, "vscode":{}},
+             "source":["x = '''a\n","b'''"], "execution_count":7, "outputs":[
+                 {"output_type":"execute_result","execution_count":7,"metadata":{},"data":{"text/plain":"42"}},
+                 {"output_type":"stream","name":"stderr","text":"warning"},
+                 {"output_type":"error","ename":"ValueError","evalue":"bad","traceback":["a","b"]}
+             ]},
+            {"cell_type":"raw","metadata":{},"source":["a\n","b","c"]}
+        ]))?;
+        let decoded = serde_json::to_value(&node)?;
+        let messages = &decoded["content"][0]["executionMessages"];
+        assert_eq!(messages[0]["level"], "Warning");
+        assert_eq!(messages[1]["level"], "Exception");
+        let cells = encode_cells(&node)?;
+        assert_eq!(cells[0]["source"][0], "x = '''a\nb'''");
+        assert_eq!(cells[1]["source"][0], "a\nbc");
+        assert_eq!(cells[0]["metadata"]["vscode"]["languageId"], "python");
+        let outputs = &cells[0]["outputs"];
+        assert_eq!(outputs[0]["execution_count"], 7);
+        assert_eq!(outputs[1]["name"], "stderr");
+        assert_eq!(outputs[1]["text"], json!(["warning"]));
+        assert_eq!(outputs[2]["ename"], "ValueError");
+        assert_eq!(outputs[2]["traceback"], json!(["a", "b"]));
+        Ok(())
     }
 }
