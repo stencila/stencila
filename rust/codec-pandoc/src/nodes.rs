@@ -31,6 +31,19 @@ pub fn root_to_pandoc(
         options.highlight.unwrap_or_default(),
         options.reproducible.unwrap_or_default(),
     );
+    // Cloud document links can embed an entire parent (e.g. an if block).
+    // Remove hidden outputs before encoding either a chunk or its ancestors.
+    let mut copy;
+    let root = if context.render
+        && context.reproducible
+        && matches!(context.format, Format::GDocx | Format::M365Docx)
+    {
+        copy = root.clone();
+        RemoveHiddenOutputs.walk(&mut copy);
+        &copy
+    } else {
+        root
+    };
     let pandoc = node_to_pandoc(root, &mut context)?;
 
     Ok((
@@ -40,6 +53,19 @@ pub fn root_to_pandoc(
             ..Default::default()
         },
     ))
+}
+
+struct RemoveHiddenOutputs;
+
+impl VisitorMut for RemoveHiddenOutputs {
+    fn visit_block(&mut self, block: &mut Block) -> WalkControl {
+        if let Block::CodeChunk(chunk) = block
+            && chunk.is_hidden == Some(true)
+        {
+            chunk.outputs = None;
+        }
+        WalkControl::Continue
+    }
 }
 
 pub fn root_from_pandoc(

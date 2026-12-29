@@ -798,64 +798,62 @@ fn code_block_from_pandoc(
     })
 }
 
+fn render_code_chunk(chunk: &CodeChunk, context: &mut PandocEncodeContext) -> Vec<pandoc::Block> {
+    let outputs = chunk
+        .outputs
+        .as_deref()
+        .filter(|_| chunk.is_hidden != Some(true))
+        .unwrap_or_default();
+    let echoed = chunk.is_echoed == Some(true);
+    let source_attrs = || attrs_classes(chunk.programming_language.iter().cloned().collect());
+
+    if !context.reproducible {
+        let mut blocks = Vec::new();
+        if echoed {
+            blocks.push(pandoc::Block::CodeBlock(
+                source_attrs(),
+                chunk.code.to_string(),
+            ));
+        }
+        blocks.extend(outputs.iter().map(|output| {
+            let inline = chunk_output_to_pandoc(output, context);
+            pandoc::Block::Para(vec![context.output_span(inline)])
+        }));
+        return blocks;
+    }
+
+    // Reconstitution replaces a single paragraph with the cached chunk.
+    // Keep the echoed source and all visible outputs inside the same link.
+    let mut inlines = Vec::new();
+    if echoed {
+        for line in chunk.code.split('\n') {
+            if !inlines.is_empty() {
+                inlines.push(pandoc::Inline::LineBreak);
+            }
+            inlines.push(pandoc::Inline::Code(source_attrs(), line.into()));
+        }
+    }
+    for output in outputs {
+        if !inlines.is_empty() {
+            inlines.push(pandoc::Inline::LineBreak);
+        }
+        inlines.push(chunk_output_to_pandoc(output, context));
+    }
+    let content = match inlines.len() {
+        0 => pandoc::Inline::Str("[Code Chunk]".into()),
+        1 => inlines.swap_remove(0),
+        _ => pandoc::Inline::Span(attrs_empty(), inlines),
+    };
+    let link = context.reproducible_link(NodeType::CodeChunk, chunk, None, content);
+    vec![pandoc::Block::Para(vec![link])]
+}
+
 fn code_chunk_to_pandoc(
     chunk: &CodeChunk,
     context: &mut PandocEncodeContext,
 ) -> Vec<pandoc::Block> {
     if context.render {
-        let Some(outputs) = &chunk.outputs else {
-            return if context.reproducible {
-                // If no outputs and reproducible then just a repro-link
-                let link = context.reproducible_link(
-                    NodeType::CodeChunk,
-                    chunk,
-                    None,
-                    // Previously, this was labelled "[Code Chunk: no outputs]" but this is confusing when,
-                    // for instance, the chunk is within the the content of the for loop
-                    // and has no content, simply because it has not been executed.
-                    pandoc::Inline::Str("[Code Chunk]".into()),
-                );
-                vec![pandoc::Block::Para(vec![link])]
-            } else {
-                // If no outputs and not reproducible then nothing
-                Vec::new()
-            };
-        };
-
-        let inline = if context.format == Format::Odt && outputs.len() > 1 {
-            if !context.reproducible {
-                return outputs
-                    .iter()
-                    .map(|output| {
-                        let inline = chunk_output_to_pandoc(output, context);
-                        pandoc::Block::Para(vec![context.output_span(inline)])
-                    })
-                    .collect();
-            }
-
-            // Reconstitution replaces one paragraph with the cached chunk.
-            // Keep all its outputs together under a single link.
-            let mut inlines = Vec::new();
-            for output in outputs {
-                if !inlines.is_empty() {
-                    inlines.push(pandoc::Inline::LineBreak);
-                }
-                inlines.push(chunk_output_to_pandoc(output, context));
-            }
-            pandoc::Inline::Span(attrs_empty(), inlines)
-        } else if let Some(output) = outputs.first() {
-            chunk_output_to_pandoc(output, context)
-        } else {
-            pandoc::Inline::Str("".into())
-        };
-
-        let inline = if context.reproducible {
-            context.reproducible_link(NodeType::CodeChunk, chunk, None, inline)
-        } else {
-            context.output_span(inline)
-        };
-
-        return vec![pandoc::Block::Para(vec![inline])];
+        return render_code_chunk(chunk, context);
     }
 
     if context.format == Format::Docx {
@@ -879,7 +877,17 @@ fn code_chunk_to_pandoc(
         classes.push(mode.to_string().to_lowercase())
     }
 
+    if let Some(bounds) = chunk.execution_bounds {
+        classes.push(bounds.to_string().to_lowercase());
+    }
+
     let mut attributes = Vec::new();
+    if let Some(echo) = chunk.is_echoed {
+        attributes.push(("echo".into(), echo.to_string()));
+    }
+    if let Some(hide) = chunk.is_hidden {
+        attributes.push(("hide".into(), hide.to_string()));
+    }
     if let Some(label_type) = &chunk.label_type {
         attributes.push(("label-type".into(), label_type.to_string()));
     }
