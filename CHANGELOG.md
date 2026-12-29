@@ -1,3 +1,20 @@
+# [3.0.0-alpha.2](https://github.com/stencila/stencila/compare/v3.0.0-alpha.1...v3.0.0-alpha.2) (2026-12-29)
+
+This alpha improves how much of a document survives conversion and editing, especially when you save it back to its original format.
+
+### Bug fixes
+
+* **Jupyter notebooks** — Preserve cell source, execution counts, error tracebacks, images and JSON output types. Keep attachments with their original cells and report more conversion losses.
+
+* **Word and OpenDocument** — Retain DOCX styles, embedded data, custom property types and header and footer content when saving again. Preserve ODT images, citations, references and article metadata, and keep code outputs in order.
+
+* **LaTeX** — Parse nested commands without changing comments or verbatim text. Preserve equation labels, citations, bibliography settings, executable code and images, along with authors and abstracts in standalone documents.
+
+* **Pandoc** — Respect separate settings for showing code and its output. Retain appendices, table spans, author lists and abstracts, and keep LaTeX cross-references pointing to the correct labels.
+
+* **JATS** — Preserve contributor names, collaboration members, correspondence notes and reference identifiers. Keep explicit list labels, recognize tables supplied as images and leave MathML intact when formatting XML.
+
+
 # [3.0.0-alpha.1](https://github.com/stencila/stencila/compare/v2.19.0...v3.0.0-alpha.1) (2026-12-28)
 
 This first 3.0 alpha focuses on document conversion, execution and collaboration. If your documents contain AI nodes or rely on the integrations listed below, test the upgrade on copies of your files.
