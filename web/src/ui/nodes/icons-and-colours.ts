@@ -148,22 +148,6 @@ export const nodeBorderColour = (nodeType: NodeType) =>
 
 // ---------------------------------------------------------
 
-// Provenance Opacity ----------------------------
-
-const provenanceOpacity = {
-  0: '1',
-  1: '0.95',
-  2: '0.9',
-  3: '0.85',
-  4: '0.8',
-  5: '0.75',
-}
-
-export type ProvenanceOpacityLevel = keyof typeof provenanceOpacity
-
-export const getProvenanceOpacity = (level: ProvenanceOpacityLevel) => {
-  return provenanceOpacity[level]
-}
 
 // ---------------------------------------------------------
 

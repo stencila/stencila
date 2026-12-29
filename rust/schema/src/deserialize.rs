@@ -187,3 +187,17 @@ where
         Ok(Some(obj))
     }
 }
+
+/// Accept both plain strings and the former object representation, discarding run metadata.
+pub fn editable_string<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
+    #[derive(Deserialize)]
+    struct LegacyText {
+        string: String,
+    }
+    Ok(
+        match StringOrObject::<LegacyText>::deserialize(deserializer)? {
+            StringOrObject::String(value) => value,
+            StringOrObject::Object(value) => value.string,
+        },
+    )
+}

@@ -42,8 +42,7 @@ A caption for the data
           - type: Paragraph
             content:
               - type: Text
-                value:
-                  string: A caption for the data
+                value: A caption for the data
         columns:
           - type: DatatableColumn
             name: A

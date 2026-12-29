@@ -17,9 +17,7 @@ export abstract class DocumentView extends LitElement {
   @provide({ context: documentContext })
   @state()
   protected context: DocumentContext = {
-    showAllAuthorshipHighlight: false,
     nodeMarkerState: 'hover-only',
-    showAuthorProvenance: false,
   }
 
   menu: HTMLElement
@@ -48,20 +46,6 @@ export abstract class DocumentView extends LitElement {
    */
   protected override createRenderRoot() {
     // event listeners for preview context `CustomEvent`s
-
-    this.addEventListener('toggle-authorship-highlight', () => {
-      this.context = {
-        ...this.context,
-        showAllAuthorshipHighlight: !this.context.showAllAuthorshipHighlight,
-      }
-    })
-
-    this.addEventListener('toggle-author-provenance', () => {
-      this.context = {
-        ...this.context,
-        showAuthorProvenance: !this.context.showAuthorProvenance,
-      }
-    })
 
     this.addEventListener(
       'update-nodemarker-state',

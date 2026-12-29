@@ -216,7 +216,7 @@ impl MarkdownCodec for Link {
         // (it is better to encode the content and get a mapping entry for that than the target property)
         if let (1, Some(Inline::Text(content)), None) =
             (self.content.len(), self.content.first(), &self.title)
-            && content.value.string == self.target
+            && content.value == self.target
             && (self.target.starts_with("http://") || self.target.starts_with("https://"))
         {
             context

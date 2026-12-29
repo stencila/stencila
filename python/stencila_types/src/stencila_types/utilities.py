@@ -98,14 +98,22 @@ def from_value(value) -> T.Node | list[T.Node]:  # pragma: no cover
         if cls is None:
             raise ValueError(f"`{typ}` is not a valid Stencila Type")
 
+    # Read legacy editable text without preserving character-level metadata.
+    if typ is not None:
+        value.pop("provenance", None)
+        key = {"Text": "value", "RawBlock": "content"}.get(typ, "code")
+        legacy = value.get(key)
+        if isinstance(legacy, dict) and isinstance(legacy.get("string"), str):
+            value[key] = legacy["string"]
+
     # Resolve the attributes
     # 1. Convert camelCase to snake_case a Stencila can store in different
     #    conventions.
-    # 2. Remove any $schema attributes.
+    # 2. Remove JSON Schema and JSON-LD headers.
     kwargs = {
         camel_to_snake(nm): from_value(v)
         for (nm, v) in value.items()
-        if nm != "$schema"
+        if nm not in ("$schema", "@context")
     }
 
     # value is a dictionary of attributes

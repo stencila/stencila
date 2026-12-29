@@ -8,7 +8,7 @@
   ],
   "category": "works",
   "description": "A creative work.",
-  "$comment": "This is an implementation of schema.org\n[`CreativeWork`](https://schema.org/CreativeWork), extended in Stencila Schema\nas the main base type for document-like works and publishable artifacts.\n\nIn addition to broad schema.org creative-work metadata, Stencila adds support\nfor structured authorship, provenance summaries, comments, richer date fields,\ngrants, references, and document-oriented relationships between works. Many of\nthe schema's concrete publishable node types inherit from this type.\n\nKey Stencila Schema properties include `workType`, `provenance`,\n`dateAccepted`, and `fundedBy`. Many other metadata properties are inherited\ndirectly from schema.org.\n",
+  "$comment": "This is an implementation of schema.org\n[`CreativeWork`](https://schema.org/CreativeWork), extended in Stencila Schema\nas the main base type for document-like works and publishable artifacts.\n\nIn addition to broad schema.org creative-work metadata, Stencila adds support\nfor structured authorship, comments, richer date fields,\ngrants, references, and document-oriented relationships between works. Many of\nthe schema's concrete publishable node types inherit from this type.\n\nKey Stencila Schema properties include `workType`,\n`dateAccepted`, and `fundedBy`. Many other metadata properties are inherited\ndirectly from schema.org.\n",
   "analogues": [
     {
       "id": "schema:CreativeWork",
@@ -208,20 +208,6 @@
       "type": "array",
       "items": {
         "$ref": "Author.schema.json"
-      }
-    },
-    "provenance": {
-      "@id": "stencila:provenance",
-      "description": "A summary of the provenance of the content within the work.",
-      "strip": [
-        "provenance"
-      ],
-      "dom": {
-        "elem": "div"
-      },
-      "type": "array",
-      "items": {
-        "$ref": "ProvenanceCount.schema.json"
       }
     },
     "contributors": {

@@ -3,132 +3,106 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A simple if block
+    value: A simple if block
 - type: IfBlock
   clauses:
   - type: IfBlockClause
-    code:
-      string: 'true'
+    code: 'true'
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: This paragraph should be shown
+        value: This paragraph should be shown
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: An if block with programming language specified
+    value: An if block with programming language specified
 - type: IfBlock
   clauses:
   - type: IfBlockClause
-    code:
-      string: 'True'
+    code: 'True'
     programmingLanguage: python
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: This paragraph should be shown
+        value: This paragraph should be shown
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: With an else clause
+    value: With an else clause
 - type: IfBlock
   clauses:
   - type: IfBlockClause
-    code:
-      string: 'false'
+    code: 'false'
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: This paragraph should NOT be shown
+        value: This paragraph should NOT be shown
   - type: IfBlockClause
-    code:
-      string: ''
+    code: ''
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: This paragraph should be shown
+        value: This paragraph should be shown
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: With multiple clauses
+    value: With multiple clauses
 - type: IfBlock
   clauses:
   - type: IfBlockClause
-    code:
-      string: 'false'
+    code: 'false'
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: This first paragraph should NOT be shown
+        value: This first paragraph should NOT be shown
   - type: IfBlockClause
-    code:
-      string: 'false'
+    code: 'false'
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: This second paragraph should NOT be shown
+        value: This second paragraph should NOT be shown
   - type: IfBlockClause
-    code:
-      string: 'true'
+    code: 'true'
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: This third paragraph should be shown
+        value: This third paragraph should be shown
   - type: IfBlockClause
-    code:
-      string: 'true'
+    code: 'true'
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: This fourth paragraph should NOT be shown because above clause is
+        value: This fourth paragraph should NOT be shown because above clause is
   - type: IfBlockClause
-    code:
-      string: ''
+    code: ''
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: This final paragraph should NOT be shown because above clause is
+        value: This final paragraph should NOT be shown because above clause is
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: Nested if blocks
+    value: Nested if blocks
 - type: IfBlock
   clauses:
   - type: IfBlockClause
-    code:
-      string: 'true'
+    code: 'true'
     content:
     - type: IfBlock
       clauses:
       - type: IfBlockClause
-        code:
-          string: 'true'
+        code: 'true'
         content:
         - type: Paragraph
           content:
           - type: Text
-            value:
-              string: This paragraph should be shown
+            value: This paragraph should be shown

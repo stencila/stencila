@@ -8,7 +8,7 @@ macro_rules! html_attrs {
 
         $context.losses.merge(lost_options!($object, work_type, doi, media_type));
         $context.losses.merge(super::utils::html_metadata_losses!(
-            $type_name, $object, authors, provenance, bitrate, content_size, embed_url, $($extra),+
+            $type_name, $object, authors, bitrate, content_size, embed_url, $($extra),+
         ));
 
         let mut attrs = vec![attr("src", $object.content_url.as_str())];
@@ -53,7 +53,6 @@ macro_rules! jats_media_losses {
                 url,
                 about,
                 authors,
-                provenance,
                 contributors,
                 editors,
                 maintainers,

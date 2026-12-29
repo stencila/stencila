@@ -8,7 +8,7 @@ $comment: |
   This is an abstract base type used in Stencila Schema for mathematical content.
 
   It exists to provide a shared representation for inline and block math,
-  including source math code, math language, authorship, provenance, and
+  including source math code, math language, authorship, and
   compilation-related metadata such as MathML and diagnostics. This keeps
   mathematical content aligned across authoring, rendering, and interchange
   workflows.
@@ -26,31 +26,31 @@ required:
 core:
   - mathLanguage
   - authors
-  - provenance
 properties:
   code:
     '@id': stencila:code
     description: The code of the equation in the `mathLanguage`.
-    $ref: Cord
+    type: string
+    editable: true
     strip: [code]
     patch:
       formats: [md, smd, myst, ipynb, qmd, latex, tiptap]
     proptest:
       min:
         description: Generate a simple fixed string of math.
-        value: Cord::from("math")
+        value: String::from("math")
       low:
         description: |
           Generate a random string of up to 10 alphanumeric characters (exclude whitespace which 
           when leading or trailing causes issues for Markdown).
-        strategy: r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)
+        strategy: r"[a-zA-Z0-9]{1,10}"
       high:
         description: |
           Generate a random string of up to 100 characters (excluding control characters).
-        strategy: r"[^\p{C}]{1,100}".prop_map(Cord::from)
+        strategy: r"[^\p{C}]{1,100}"
       max:
         description: Generate an arbitrary string.
-        strategy: String::arbitrary().prop_map(Cord::from)
+        strategy: String::arbitrary()
   mathLanguage:
     '@id': stencila:mathLanguage
     description: The language used for the equation e.g tex, mathml, asciimath.
@@ -80,15 +80,6 @@ properties:
       deserializeWith: option_one_or_many_string_or_object
     dom:
       # Need to use <span> here to allow for both `MathBlock` and `MathInline`
-      elem: span
-  provenance:
-    '@id': stencila:provenance
-    description: A summary of the provenance of the math.
-    type: array
-    items:
-      $ref: ProvenanceCount
-    strip: [provenance]
-    dom:
       elem: span
   compilationDigest:
     '@id': stencila:compilationDigest

@@ -1,8 +1,13 @@
+compilation_messages: null
 content:
-- id: null
+- compilation_messages: null
+  id: null
   type: Text
   value: Example
 id: null
+jats_ext_link_type: null
+jats_ref_type: null
+label_only: null
 rel: null
 target: https://example.com
 title: null

@@ -27,9 +27,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Modern Algorithms for Big Data"
-          }
+          "value": "Modern Algorithms for Big Data"
         }
       ],
       "isPartOf": {
@@ -38,9 +36,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "IEEE Transactions on Computing"
-            }
+            "value": "IEEE Transactions on Computing"
           }
         ],
         "volumeNumber": 45,
@@ -80,9 +76,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Computational Statistics"
-          }
+          "value": "Computational Statistics"
         }
       ],
       "publisher": {
@@ -112,9 +106,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Optimization Techniques in Machine Learning"
-          }
+          "value": "Optimization Techniques in Machine Learning"
         }
       ],
       "isPartOf": {
@@ -123,9 +115,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Machine Intelligence"
-            }
+            "value": "Nature Machine Intelligence"
           }
         ],
         "volumeNumber": 3
@@ -141,9 +131,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -152,9 +140,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Article with a \"citations\" section with references as numbered paragraphs."
-          }
+          "value": "Article with a \"citations\" section with references as numbered paragraphs."
         }
       ]
     }

@@ -3,8 +3,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: Regular table
+    value: Regular table
 - type: Table
   rows:
   - type: TableRow
@@ -15,24 +14,21 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: A
+          value: A
     - type: TableCell
       cellType: HeaderCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: B
+          value: B
     - type: TableCell
       cellType: HeaderCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: C
+          value: C
     rowType: HeaderRow
   - type: TableRow
     cells:
@@ -41,22 +37,19 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: '1'
+          value: '1'
     - type: TableCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: '2'
+          value: '2'
     - type: TableCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: '3'
+          value: '3'
   - type: TableRow
     cells:
     - type: TableCell
@@ -64,27 +57,23 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: '4'
+          value: '4'
     - type: TableCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: '5'
+          value: '5'
     - type: TableCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: '6'
+          value: '6'
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: Table with empty cells
+    value: Table with empty cells
 - type: Table
   rows:
   - type: TableRow
@@ -95,16 +84,14 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: D
+          value: D
     - type: TableCell
       cellType: HeaderCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: E
+          value: E
     rowType: HeaderRow
   - type: TableRow
     cells:
@@ -113,8 +100,7 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: '1'
+          value: '1'
     - type: TableCell
       content: []
   - type: TableRow
@@ -126,13 +112,11 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: '2'
+          value: '2'
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: Table with label, caption & notes
+    value: Table with label, caption & notes
 - type: Table
   label: '3'
   labelAutomatically: false
@@ -140,8 +124,7 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: The caption.
+      value: The caption.
   rows:
   - type: TableRow
     cells:
@@ -151,16 +134,14 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: A
+          value: A
     - type: TableCell
       cellType: HeaderCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: B
+          value: B
     rowType: HeaderRow
   - type: TableRow
     cells:
@@ -169,18 +150,15 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: '1'
+          value: '1'
     - type: TableCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: '2'
+          value: '2'
   notes:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Some notes.
+      value: Some notes.

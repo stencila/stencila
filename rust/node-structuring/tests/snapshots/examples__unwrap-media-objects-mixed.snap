@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document tests unwrapping different media types."
-          }
+          "value": "This document tests unwrapping different media types."
         }
       ]
     },
@@ -22,9 +20,7 @@ expression: node
       "caption": [
         {
           "type": "Text",
-          "value": {
-            "string": "Image only"
-          }
+          "value": "Image only"
         }
       ]
     },
@@ -33,9 +29,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Some text between media."
-          }
+          "value": "Some text between media."
         }
       ]
     },
@@ -45,9 +39,7 @@ expression: node
       "caption": [
         {
           "type": "Text",
-          "value": {
-            "string": "Audio only"
-          }
+          "value": "Audio only"
         }
       ]
     },
@@ -56,9 +48,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "More text content."
-          }
+          "value": "More text content."
         }
       ]
     },
@@ -68,9 +58,7 @@ expression: node
       "caption": [
         {
           "type": "Text",
-          "value": {
-            "string": "Video only"
-          }
+          "value": "Video only"
         }
       ]
     },
@@ -79,9 +67,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This paragraph has "
-          }
+          "value": "This paragraph has "
         },
         {
           "type": "ImageObject",
@@ -89,17 +75,13 @@ expression: node
           "caption": [
             {
               "type": "Text",
-              "value": {
-                "string": "embedded image"
-              }
+              "value": "embedded image"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " with text so it should not be unwrapped."
-          }
+          "value": " with text so it should not be unwrapped."
         }
       ]
     },
@@ -109,9 +91,7 @@ expression: node
       "caption": [
         {
           "type": "Text",
-          "value": {
-            "string": "Image"
-          }
+          "value": "Image"
         }
       ]
     },
@@ -121,9 +101,7 @@ expression: node
       "caption": [
         {
           "type": "Text",
-          "value": {
-            "string": "Audio"
-          }
+          "value": "Audio"
         }
       ]
     },
@@ -133,9 +111,7 @@ expression: node
       "caption": [
         {
           "type": "Text",
-          "value": {
-            "string": "Video"
-          }
+          "value": "Video"
         }
       ]
     },
@@ -144,9 +120,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Final paragraph with text."
-          }
+          "value": "Final paragraph with text."
         }
       ]
     }

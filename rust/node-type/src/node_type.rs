@@ -110,7 +110,6 @@ pub enum NodeType {
     Product,
     PropertyValue,
     Protocol,
-    ProvenanceCount,
     PublicationIssue,
     PublicationVolume,
     Question,
@@ -154,7 +153,6 @@ pub enum NodeType {
     VideoObject,
     Walkthrough,
     WalkthroughStep,
-    Cord,
     Object,
 
     /// Special node type for configuration structs
@@ -228,7 +226,6 @@ impl TryFrom<&NodeId> for NodeType {
             "con" => ContactPoint,
             "cim" => ContainerImage,
             "cva" => ConvertAction,
-            "cor" => Cord,
             "cta" => CreateAction,
             "cre" => CreativeWork,
             "dtb" => Datatable,
@@ -296,7 +293,6 @@ impl TryFrom<&NodeId> for NodeType {
             "prd" => Product,
             "prv" => PropertyValue,
             "ptc" => Protocol,
-            "prc" => ProvenanceCount,
             "pbi" => PublicationIssue,
             "pbv" => PublicationVolume,
             "qsn" => Question,

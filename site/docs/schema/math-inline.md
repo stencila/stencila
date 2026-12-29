@@ -28,10 +28,9 @@ The `MathInline` type has these properties:
 
 | Name                  | Description                                                         | Type                                              | Inherited from          |
 | --------------------- | ------------------------------------------------------------------- | ------------------------------------------------- | ----------------------- |
-| `code`                | The code of the equation in the `mathLanguage`.                     | [`Cord`](./cord.md)                               | [`Math`](./math.md)     |
+| `code`                | The code of the equation in the `mathLanguage`.                     | [`String`](./string.md)                           | [`Math`](./math.md)     |
 | `mathLanguage`        | The language used for the equation e.g tex, mathml, asciimath.      | [`String`](./string.md)                           | [`Math`](./math.md)     |
 | `authors`             | The authors of the math.                                            | [`Author`](./author.md)*                          | [`Math`](./math.md)     |
-| `provenance`          | A summary of the provenance of the math.                            | [`ProvenanceCount`](./provenance-count.md)*       | [`Math`](./math.md)     |
 | `compilationDigest`   | A digest of the `code` and `mathLanguage`.                          | [`CompilationDigest`](./compilation-digest.md)    | [`Math`](./math.md)     |
 | `compilationMessages` | Messages generated while parsing and compiling the math expression. | [`CompilationMessage`](./compilation-message.md)* | [`Math`](./math.md)     |
 | `mathml`              | The MathML transpiled from the `code`.                              | [`String`](./string.md)                           | [`Math`](./math.md)     |
@@ -61,15 +60,15 @@ During property-based (a.k.a generative) testing, the properties of the `MathInl
 
 ::: table
 
-| Property       | Complexity | Description                                                                                                                                   | Strategy                                    |
-| -------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `code`         | Min+       | Generate a simple fixed string of math.                                                                                                       | `Cord::from("math")`                        |
-|                | Low+       | Generate a random string of up to 10 alphanumeric characters (exclude whitespace which  when leading or trailing causes issues for Markdown). | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)` |
-|                | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                              | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`   |
-|                | Max        | Generate an arbitrary string.                                                                                                                 | `String::arbitrary().prop_map(Cord::from)`  |
-| `mathLanguage` | Min+       | Fixed as TeX (for testing with Markdown which uses dollars to delimit TeX by default)                                                         | `Some(String::from("tex"))`                 |
-|                | High+      | Generate a random string of up to 10 alphanumeric characters.                                                                                 | `option::of(r"[a-zA-Z0-9]{1,10}")`          |
-|                | Max        | Generate an arbitrary string.                                                                                                                 | `option::of(String::arbitrary())`           |
+| Property       | Complexity | Description                                                                                                                                   | Strategy                           |
+| -------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `code`         | Min+       | Generate a simple fixed string of math.                                                                                                       | `String::from("math")`             |
+|                | Low+       | Generate a random string of up to 10 alphanumeric characters (exclude whitespace which  when leading or trailing causes issues for Markdown). | `r"[a-zA-Z0-9]{1,10}"`             |
+|                | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                              | `r"[^\p{C}]{1,100}"`               |
+|                | Max        | Generate an arbitrary string.                                                                                                                 | `String::arbitrary()`              |
+| `mathLanguage` | Min+       | Fixed as TeX (for testing with Markdown which uses dollars to delimit TeX by default)                                                         | `Some(String::from("tex"))`        |
+|                | High+      | Generate a random string of up to 10 alphanumeric characters.                                                                                 | `option::of(r"[a-zA-Z0-9]{1,10}")` |
+|                | Max        | Generate an arbitrary string.                                                                                                                 | `option::of(String::arbitrary())`  |
 
 See the `proptest` [book](https://proptest-rs.github.io/proptest/) and Stencila Schema's [`proptest.rs`](https://github.com/stencila/stencila/blob/main/rust/schema/src/proptests.rs) module for details on proptest generation strategies listed.
 

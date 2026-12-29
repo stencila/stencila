@@ -3,13 +3,10 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'An inline quote '
+    value: 'An inline quote '
   - type: QuoteInline
     content:
     - type: Text
-      value:
-        string: Never memorize something that you can look up
+      value: Never memorize something that you can look up
   - type: Text
-    value:
-      string: .
+    value: .

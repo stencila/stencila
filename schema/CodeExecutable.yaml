@@ -9,7 +9,7 @@ $comment: |
 
   It extends [`Executable`](./executable.md) with the shared properties needed
   for runnable code, such as source text, programming language, execution
-  bounds, and code-specific provenance. This provides a common foundation for
+  bounds, and code authorship. This provides a common foundation for
   executable code blocks and expressions.
 
   Key properties include `code`, `programmingLanguage`, `executionBounds`, and
@@ -20,12 +20,12 @@ core:
   - programmingLanguage
   - executionBounds
   - authors
-  - provenance
 properties:
   code:
     "@id": stencila:code
     description: The code.
-    $ref: Cord
+    type: string
+    editable: true
     strip: [code]
     patch:
       formats: [md, smd, myst, ipynb, qmd, latex]
@@ -34,19 +34,19 @@ properties:
     proptest:
       min:
         description: Generate a simple fixed string of code.
-        value: Cord::from("code")
+        value: String::from("code")
       low:
         description: |
           Generate a random string of up to 10 alphanumeric characters (excludes whitespace which
           can be problematic in Markdown).
-        strategy: r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)
+        strategy: r"[a-zA-Z0-9]{1,10}"
       high:
         description: |
           Generate a random string of up to 100 characters (excluding control characters).
-        strategy: r"[^\p{C}]{1,100}".prop_map(Cord::from)
+        strategy: r"[^\p{C}]{1,100}"
       max:
         description: Generate an arbitrary string.
-        strategy: String::arbitrary().prop_map(Cord::from)
+        strategy: String::arbitrary()
   programmingLanguage:
     "@id": schema:programmingLanguage
     description: The programming language of the code.
@@ -93,14 +93,5 @@ properties:
     strip: [authors]
     serde:
       deserializeWith: option_one_or_many_string_or_object
-    dom:
-      elem: span
-  provenance:
-    '@id': stencila:provenance
-    description: A summary of the provenance of the code.
-    type: array
-    items:
-      $ref: ProvenanceCount
-    strip: [provenance]
     dom:
       elem: span

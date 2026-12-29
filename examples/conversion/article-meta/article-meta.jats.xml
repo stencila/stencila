@@ -11,6 +11,7 @@
           <name>
             <surname>Anderson</surname>
             <given-names>Anne</given-names>
+            <prefix>Dr.</prefix>
           </name>
         </contrib>
         <contrib contrib-type="author">
@@ -40,11 +41,7 @@
       </kwd-group>
       <funding-group>
         <award-group>
-          <funding-source>
-            <institution-wrap>
-              <institution>Example Inc</institution>
-            </institution-wrap>
-          </funding-source>
+          <funding-source><institution-wrap><institution>Example Inc</institution></institution-wrap></funding-source>
         </award-group>
       </funding-group>
     </article-meta>

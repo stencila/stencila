@@ -16,8 +16,6 @@
 //! - `uid` is ignored, and the `type` discriminator is represented structurally as the
 //!   [`NodeType`] of an occurrence rather than as a duplicate scalar property (both
 //!   because the introspection seam does not report them as properties);
-//! - a `Cord` projects to its string only, and its authorship is ignored entirely,
-//!   matching the custom `PartialEq` implementation for `Cord`;
 //! - dynamic object entries are canonically ordered by key, so insertion order affects
 //!   neither comparison nor serialization;
 //! - in `authors`, consecutive roles with no format or timestamp, wrapping a person
@@ -485,8 +483,6 @@ impl Projection {
             ScalarRef::UnsignedInteger(value) => ScalarValue::UnsignedInteger { value },
             ScalarRef::Number(value) => ScalarValue::number(value),
             ScalarRef::String(value) => ScalarValue::string(value),
-            // The intrinsic `Cord` adapter: string only, authorship ignored
-            ScalarRef::Cord(cord) => ScalarValue::string(cord.string.as_str()),
             ScalarRef::Enum {
                 schema_type,
                 variant,

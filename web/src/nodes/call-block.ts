@@ -8,7 +8,6 @@ import '../ui/nodes/cards/block-on-demand'
 import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/execution-details'
 import '../ui/nodes/properties/execution-messages'
-import '../ui/nodes/properties/provenance'
 
 import { IncludeBlock } from './include-block'
 
@@ -62,9 +61,6 @@ export class CallBlock extends IncludeBlock {
           </stencila-ui-node-execution-details>
 
           <stencila-ui-node-authors type="CallBlock">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
 

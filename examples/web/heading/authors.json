@@ -28,14 +28,6 @@
       }
     }
   ],
-  "provenance": [
-    {
-      "type": "ProvenanceCount",
-      "provenanceCategory": "Hw",
-      "characterCount": 22,
-      "characterPercent": 100
-    }
-  ],
   "content": [
     {
       "type": "Heading",
@@ -43,17 +35,7 @@
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Heading with an author",
-            "authorship": [
-              [
-                1,
-                0,
-                0,
-                22
-              ]
-            ]
-          }
+          "value": "Heading with an author"
         }
       ],
       "authors": [
@@ -80,14 +62,6 @@
             "value": 1729478822332,
             "timeUnit": "Millisecond"
           }
-        }
-      ],
-      "provenance": [
-        {
-          "type": "ProvenanceCount",
-          "provenanceCategory": "Hw",
-          "characterCount": 22,
-          "characterPercent": 100
         }
       ]
     }

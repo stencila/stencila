@@ -1,4 +1,4 @@
-use crate::{Cord, Text, prelude::*};
+use crate::{Text, prelude::*};
 
 impl Text {
     pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
@@ -30,17 +30,14 @@ where
     S: AsRef<str>,
 {
     fn from(value: S) -> Self {
-        Self::new(Cord::from(value))
+        Self::new(value.as_ref().to_owned())
     }
 }
 
 impl DomCodec for Text {
     fn to_dom(&self, context: &mut DomEncodeContext) {
         context.enter_node(self.node_type(), self.node_id());
-        // This intentionally uses `Cord::to_dom`, rather than `context.push_text` so that
-        // authorship information is encoded if available. `Cord::to_dom` calls `context.push_text`
-        // in both cases
-        self.value.to_dom(context);
+        context.push_text(&self.value);
         context.exit_node();
     }
 }
@@ -64,17 +61,7 @@ impl MarkdownCodec for Text {
             .push_prop_fn(NodeProperty::Value, |context| {
                 if self.value.contains('\n') {
                     // Preserve hard breaks in prose without escaping newlines in code.
-                    let mut value = self.value.clone();
-                    let mut chars = value.string.chars();
-                    for run in &mut value.authorship {
-                        let breaks = chars
-                            .by_ref()
-                            .take(run.length as usize)
-                            .filter(|&c| c == '\n')
-                            .count();
-                        run.length += breaks as u32;
-                    }
-                    value.string = value.string.replace('\n', "\\\n");
+                    let value = self.value.replace('\n', "\\\n");
                     value.to_markdown(context);
                 } else {
                     self.value.to_markdown(context);

@@ -6,21 +6,21 @@
       content: [
         {
           type: "Text",
-          value: { string: "A link " }
+          value: "A link "
         },
         {
           type: "Link",
           content: [
             {
               type: "Text",
-              value: { string: "example.org" }
+              value: "example.org"
             }
           ],
           target: "https://example.org"
         },
         {
           type: "Text",
-          value: { string: "." }
+          value: "."
         }
       ]
     },
@@ -29,7 +29,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "With a title and styled content " }
+          value: "With a title and styled content "
         },
         {
           type: "Link",
@@ -39,7 +39,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "example.org" }
+                  value: "example.org"
                 }
               ]
             }
@@ -49,7 +49,7 @@
         },
         {
           type: "Text",
-          value: { string: "." }
+          value: "."
         }
       ]
     }

@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This should NOT be an abstract because there is no abstract heading."
-          }
+          "value": "This should NOT be an abstract because there is no abstract heading."
         }
       ]
     }

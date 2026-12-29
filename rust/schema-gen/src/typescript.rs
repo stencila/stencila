@@ -28,7 +28,6 @@ const GENERATED_COMMENT: &str = "// Generated file; do not edit. See https://git
 const NO_GENERATE_MODULE: &[&str] = &[
     "Array",
     "Boolean",
-    "Cord",
     "Integer",
     "Null",
     "Number",
@@ -45,7 +44,6 @@ const PRIMITIVES: &[&str] = &[
     "unsignedinteger",
     "number",
     "string",
-    "cord",
     "array",
     "object",
 ];
@@ -223,50 +221,6 @@ export const {name}TypeList = [
         content.replace_range(start.saturating_add(CASES_START.len())..stop, &cases);
 
         fs::write(hydrate, content).await?;
-
-        // Generate a description map of provenance categories
-        if let Some(categories) = self
-            .schemas
-            .get("ProvenanceCategory")
-            .and_then(|schema| schema.any_of.as_ref())
-        {
-            let categories = categories
-                .iter()
-                .map(|schema| {
-                    format!(
-                        r#"  "{}": "{}""#,
-                        schema
-                            .r#const
-                            .as_ref()
-                            .map(|value| value.to_string())
-                            .unwrap_or_default(),
-                        schema
-                            .description
-                            .as_ref()
-                            .map(|value| value.to_string())
-                            .unwrap_or_default()
-                    )
-                })
-                .join(",\n");
-
-            write(
-                dest.join("provenanceCategories.ts"),
-                format!(
-                    r#"{GENERATED_COMMENT}
-
-import {{ ProvenanceCategory }} from "./types/ProvenanceCategory.js";
-
-/**
- * Description of provenance categories
- */
-export const provenanceCategories: {{ [Property in ProvenanceCategory]: string }} = {{
-{categories}
-}};
-"#
-                ),
-            )
-            .await?;
-        }
 
         Ok(())
     }

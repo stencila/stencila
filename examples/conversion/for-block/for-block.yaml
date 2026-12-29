@@ -3,88 +3,70 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A simple for loop
+    value: A simple for loop
 - type: ForBlock
-  code:
-    string: '[1,2,3]'
+  code: '[1,2,3]'
   variable: item
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: 'This paragraph will be repeated with a different value for '
+      value: 'This paragraph will be repeated with a different value for '
     - type: CodeExpression
-      code:
-        string: item
+      code: item
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: With a programming language specified
+    value: With a programming language specified
 - type: ForBlock
-  code:
-    string: '[1,2,3]'
+  code: '[1,2,3]'
   programmingLanguage: python
   variable: item
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: This content is repeated
+      value: This content is repeated
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: Nested for loops
+    value: Nested for loops
 - type: ForBlock
-  code:
-    string: '[[''a'', ''b''], [''c'', ''d'']]'
+  code: '[[''a'', ''b''], [''c'', ''d'']]'
   variable: outer
   content:
   - type: ForBlock
-    code:
-      string: outer
+    code: outer
     variable: inner
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: 'This paragraph will be repeated for each inner item '
+        value: 'This paragraph will be repeated for each inner item '
       - type: CodeExpression
-        code:
-          string: inner
+        code: inner
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: With an else clause
+    value: With an else clause
 - type: ForBlock
-  code:
-    string: '[]'
+  code: '[]'
   variable: item
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: This content is never shown
+      value: This content is never shown
   otherwise:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: There are no items
+      value: There are no items
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: With no content in 'content' or 'otherwise'
+    value: With no content in 'content' or 'otherwise'
 - type: ForBlock
-  code:
-    string: '[]'
+  code: '[]'
   variable: item
   content: []

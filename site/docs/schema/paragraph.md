@@ -6,11 +6,10 @@ description: A paragraph.
 This is a type used in Stencila Schema for paragraph content.
 
 It exists to represent one of the main units of prose within the document
-model while also supporting authorship and provenance metadata not usually
+model while also supporting authorship metadata not usually
 available on plain text paragraphs in simpler formats.
 
-Key properties include the inline `content`, together with optional `authors`
-and `provenance` metadata.
+Key properties include the inline `content`, together with optional `authors`.
 
 
 # Analogues
@@ -26,12 +25,11 @@ The following external types, elements, or nodes are similar to a `Paragraph`:
 
 The `Paragraph` type has these properties:
 
-| Name         | Description                                                  | Type                                        | Inherited from          |
-| ------------ | ------------------------------------------------------------ | ------------------------------------------- | ----------------------- |
-| `content`    | The contents of the paragraph.                               | [`Inline`](./inline.md)*                    | -                       |
-| `authors`    | The authors of the paragraph.                                | [`Author`](./author.md)*                    | -                       |
-| `provenance` | A summary of the provenance of content within the paragraph. | [`ProvenanceCount`](./provenance-count.md)* | -                       |
-| `id`         | The identifier for this item.                                | [`String`](./string.md)                     | [`Entity`](./entity.md) |
+| Name      | Description                    | Type                     | Inherited from          |
+| --------- | ------------------------------ | ------------------------ | ----------------------- |
+| `content` | The contents of the paragraph. | [`Inline`](./inline.md)* | -                       |
+| `authors` | The authors of the paragraph.  | [`Author`](./author.md)* | -                       |
+| `id`      | The identifier for this item.  | [`String`](./string.md)  | [`Entity`](./entity.md) |
 
 # Related
 

@@ -6,7 +6,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "A paragraph before an inserted block." }
+          value: "A paragraph before an inserted block."
         }
       ]
     },
@@ -19,7 +19,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A suggested inserted paragraph." }
+              value: "A suggested inserted paragraph."
             }
           ]
         }
@@ -30,7 +30,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "A paragraph before a deleted block." }
+          value: "A paragraph before a deleted block."
         }
       ]
     },
@@ -43,7 +43,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A suggested deleted paragraph." }
+              value: "A suggested deleted paragraph."
             }
           ]
         }
@@ -54,7 +54,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "A paragraph before a replaced block." }
+          value: "A paragraph before a replaced block."
         }
       ]
     },
@@ -67,7 +67,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Replacement paragraph." }
+              value: "Replacement paragraph."
             }
           ]
         }
@@ -78,7 +78,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Original paragraph." }
+              value: "Original paragraph."
             }
           ]
         }
@@ -89,7 +89,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "A paragraph before an inserted block with metadata." }
+          value: "A paragraph before an inserted block with metadata."
         }
       ]
     },
@@ -113,7 +113,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A suggested inserted paragraph with metadata." }
+              value: "A suggested inserted paragraph with metadata."
             }
           ]
         }

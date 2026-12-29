@@ -3,54 +3,43 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A '
+    value: 'A '
   - type: SuggestionInline
     suggestionType: Insert
     content:
     - type: Text
-      value:
-        string: suggested insertion
+      value: suggested insertion
   - type: Text
-    value:
-      string: ' in a paragraph.'
+    value: ' in a paragraph.'
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A '
+    value: 'A '
   - type: SuggestionInline
     suggestionType: Delete
     content:
     - type: Text
-      value:
-        string: 'suggested deletion in a '
+      value: 'suggested deletion in a '
   - type: Text
-    value:
-      string: paragraph.
+    value: paragraph.
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A '
+    value: 'A '
   - type: SuggestionInline
     suggestionType: Replace
     content:
     - type: Text
-      value:
-        string: actual replacement
+      value: actual replacement
     original:
     - type: Text
-      value:
-        string: suggested replacement
+      value: suggested replacement
   - type: Text
-    value:
-      string: ' in a paragraph.'
+    value: ' in a paragraph.'
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A '
+    value: 'A '
   - type: SuggestionInline
     suggestionType: Insert
     authors:
@@ -64,8 +53,6 @@ content:
       value: 2024-04-17T10:14:00Z
     content:
     - type: Text
-      value:
-        string: suggested insertion with metadata
+      value: suggested insertion with metadata
   - type: Text
-    value:
-      string: ' in a paragraph.'
+    value: ' in a paragraph.'

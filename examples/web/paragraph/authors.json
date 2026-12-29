@@ -28,31 +28,13 @@
       }
     }
   ],
-  "provenance": [
-    {
-      "type": "ProvenanceCount",
-      "provenanceCategory": "Hw",
-      "characterCount": 27,
-      "characterPercent": 100
-    }
-  ],
   "content": [
     {
       "type": "Paragraph",
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "A paragraph with an author.",
-            "authorship": [
-              [
-                1,
-                0,
-                0,
-                27
-              ]
-            ]
-          }
+          "value": "A paragraph with an author."
         }
       ],
       "authors": [
@@ -79,14 +61,6 @@
             "value": 1729486045431,
             "timeUnit": "Millisecond"
           }
-        }
-      ],
-      "provenance": [
-        {
-          "type": "ProvenanceCount",
-          "provenanceCategory": "Hw",
-          "characterCount": 27,
-          "characterPercent": 100
         }
       ]
     }

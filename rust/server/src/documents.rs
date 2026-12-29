@@ -224,11 +224,7 @@ pub async fn serve_path(
             };
 
             let node_description = match node {
-                Node::Article(article) => article
-                    .options
-                    .description
-                    .as_ref()
-                    .map(|cord| cord.to_string()),
+                Node::Article(article) => article.options.description.clone(),
                 _ => None,
             };
 

@@ -6,7 +6,6 @@ use super::author::Author;
 use super::boolean::Boolean;
 use super::compilation_digest::CompilationDigest;
 use super::compilation_message::CompilationMessage;
-use super::cord::Cord;
 use super::duration::Duration;
 use super::execution_bounds::ExecutionBounds;
 use super::execution_message::ExecutionMessage;
@@ -15,13 +14,11 @@ use super::execution_required::ExecutionRequired;
 use super::execution_status::ExecutionStatus;
 use super::execution_tag::ExecutionTag;
 use super::integer::Integer;
-use super::provenance_count::ProvenanceCount;
 use super::string::String;
 use super::timestamp::Timestamp;
 
 /// An interactive button.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[derive(derive_more::Display)]
@@ -46,10 +43,12 @@ pub struct Button {
     pub execution_mode: Option<ExecutionMode>,
 
     /// The code.
+    #[editable]
+    #[serde(deserialize_with = "editable_string")]
     #[strip(code)]
     #[patch(format = "md", format = "smd", format = "myst", format = "ipynb", format = "qmd", format = "latex")]
     #[jats(content)]
-    pub code: Cord,
+    pub code: String,
 
     /// The programming language of the code.
     #[serde(alias = "programming-language", alias = "programming_language")]
@@ -71,12 +70,6 @@ pub struct Button {
     #[dom(elem = "span")]
     pub authors: Option<Vec<Author>>,
 
-    /// A summary of the provenance of the code.
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(provenance)]
-    #[dom(elem = "span")]
-    pub provenance: Option<Vec<ProvenanceCount>>,
-
     /// The name of the variable associated with the button.
     pub name: String,
 
@@ -95,7 +88,6 @@ pub struct Button {
 }
 
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 pub struct ButtonOptions {
@@ -185,7 +177,7 @@ impl Button {
         NodeId::new(&Self::NICK, &self.uid)
     }
     
-    pub fn new(code: Cord, name: String) -> Self {
+    pub fn new(code: String, name: String) -> Self {
         Self {
             code,
             name,

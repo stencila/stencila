@@ -29,7 +29,7 @@ The `Text` type has these properties:
 
 | Name                  | Description                                  | Type                                              | Inherited from          |
 | --------------------- | -------------------------------------------- | ------------------------------------------------- | ----------------------- |
-| `value`               | The value of the text content                | [`Cord`](./cord.md)                               | -                       |
+| `value`               | The value of the text content                | [`String`](./string.md)                           | -                       |
 | `compilationMessages` | Messages generated while compiling the text. | [`CompilationMessage`](./compilation-message.md)* | -                       |
 | `id`                  | The identifier for this item.                | [`String`](./string.md)                           | [`Entity`](./entity.md) |
 
@@ -56,12 +56,12 @@ During property-based (a.k.a generative) testing, the properties of the `Text` t
 
 ::: table
 
-| Property | Complexity | Description                                                                                                                    | Strategy                                                        |
-| -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
-| `value`  | Min+       | Generate a fixed string of text.                                                                                               | `Cord::from("text")`                                            |
-|          | Low+       | Generate a random string of up to 10 alphanumeric characters.                                                                  | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)`                     |
-|          | High+      | Generate a random string of up to 100 alphanumeric characters, some special characters commonly used in prose, and whitespace. | `r"[a-zA-Z0-9 \t\-_.!?*+-/()'<>=]{1,100}".prop_map(Cord::from)` |
-|          | Max        | Generate an arbitrary string.                                                                                                  | `String::arbitrary().prop_map(Cord::from)`                      |
+| Property | Complexity | Description                                                                                                                    | Strategy                                   |
+| -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| `value`  | Min+       | Generate a fixed string of text.                                                                                               | `String::from("text")`                     |
+|          | Low+       | Generate a random string of up to 10 alphanumeric characters.                                                                  | `r"[a-zA-Z0-9]{1,10}"`                     |
+|          | High+      | Generate a random string of up to 100 alphanumeric characters, some special characters commonly used in prose, and whitespace. | `r"[a-zA-Z0-9 \t\-_.!?*+-/()'<>=]{1,100}"` |
+|          | Max        | Generate an arbitrary string.                                                                                                  | `String::arbitrary()`                      |
 
 See the `proptest` [book](https://proptest-rs.github.io/proptest/) and Stencila Schema's [`proptest.rs`](https://github.com/stencila/stencila/blob/main/rust/schema/src/proptests.rs) module for details on proptest generation strategies listed.
 

@@ -9,7 +9,6 @@ import { Entity } from './entity'
 import '../ui/nodes/cards/block-on-demand'
 import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/code/code'
-import '../ui/nodes/properties/provenance'
 
 @customElement('stencila-raw-block')
 @withTwind()
@@ -19,9 +18,6 @@ export class RawBlock extends Entity {
 
   @property()
   content: string
-
-  @property({ attribute: 'content-authorship' })
-  contentAuthorship?: string
 
   private resetContentCss(e: Event) {
     const slotted = (e.target as HTMLSlotElement).assignedElements()[0]
@@ -54,9 +50,6 @@ export class RawBlock extends Entity {
       >
         <div slot="body">
           <stencila-ui-node-authors type="RawBlock">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
 
@@ -65,7 +58,6 @@ export class RawBlock extends Entity {
             node-id=${this.id}
             node-property="content"
             code=${this.content}
-            .code-authorship=${this.contentAuthorship}
             language=${this.format}
             ?read-only=${!this.hasRoot()}
           >

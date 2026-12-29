@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "A single citation followed by a comma and then a citation group"
-          }
+          "value": "A single citation followed by a comma and then a citation group"
         },
         {
           "type": "CitationGroup",
@@ -23,9 +21,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "1"
-                  }
+                  "value": "1"
                 }
               ]
             },
@@ -35,9 +31,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "2"
-                  }
+                  "value": "2"
                 }
               ]
             },
@@ -47,9 +41,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "3"
-                  }
+                  "value": "3"
                 }
               ]
             }
@@ -57,9 +49,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": ", a single citation followed by a dash and then a citation group"
-          }
+          "value": ", a single citation followed by a dash and then a citation group"
         },
         {
           "type": "CitationGroup",
@@ -70,9 +60,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "5"
-                  }
+                  "value": "5"
                 }
               ]
             },
@@ -82,9 +70,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "6"
-                  }
+                  "value": "6"
                 }
               ]
             },
@@ -94,9 +80,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "7"
-                  }
+                  "value": "7"
                 }
               ]
             },
@@ -106,9 +90,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "8"
-                  }
+                  "value": "8"
                 }
               ]
             }
@@ -116,9 +98,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": ", and a single citation followed directly by a citation group with no separator"
-          }
+          "value": ", and a single citation followed directly by a citation group with no separator"
         },
         {
           "type": "CitationGroup",
@@ -129,9 +109,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "10"
-                  }
+                  "value": "10"
                 }
               ]
             },
@@ -141,9 +119,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "11"
-                  }
+                  "value": "11"
                 }
               ]
             },
@@ -153,9 +129,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "12"
-                  }
+                  "value": "12"
                 }
               ]
             }

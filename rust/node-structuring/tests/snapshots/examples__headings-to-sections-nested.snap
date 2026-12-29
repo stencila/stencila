@@ -16,9 +16,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Introduction"
-              }
+              "value": "Introduction"
             }
           ]
         },
@@ -27,9 +25,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This content should be wrapped in a section with the Introduction heading."
-              }
+              "value": "This content should be wrapped in a section with the Introduction heading."
             }
           ]
         }
@@ -45,9 +41,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Methods"
-              }
+              "value": "Methods"
             }
           ]
         },
@@ -56,9 +50,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This content should be in a top-level methods section despite the heading being level 2 because the Methods section is a primary section."
-              }
+              "value": "This content should be in a top-level methods section despite the heading being level 2 because the Methods section is a primary section."
             }
           ]
         },
@@ -71,9 +63,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Data Collection"
-                  }
+                  "value": "Data Collection"
                 }
               ]
             },
@@ -82,9 +72,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "This sub-subsection should be nested within the Methods section."
-                  }
+                  "value": "This sub-subsection should be nested within the Methods section."
                 }
               ]
             }
@@ -102,9 +90,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Results"
-              }
+              "value": "Results"
             }
           ]
         },
@@ -113,9 +99,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This content should be in a separate top-level section."
-              }
+              "value": "This content should be in a separate top-level section."
             }
           ]
         }

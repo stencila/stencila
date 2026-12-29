@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This should be the abstract and this and the above heading should be removed from the content."
-          }
+          "value": "This should be the abstract and this and the above heading should be removed from the content."
         }
       ]
     }
@@ -24,9 +22,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -35,9 +31,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This and the above heading should remain in the heading."
-          }
+          "value": "This and the above heading should remain in the heading."
         }
       ]
     }

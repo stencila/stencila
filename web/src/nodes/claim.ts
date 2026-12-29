@@ -5,7 +5,6 @@ import { withTwind } from '../twind'
 
 import '../ui/nodes/cards/block-on-demand'
 import '../ui/nodes/properties/authors'
-import '../ui/nodes/properties/provenance'
 
 import { Entity } from './entity'
 
@@ -39,9 +38,6 @@ export class Claim extends Entity {
       >
         <div slot="body">
           <stencila-ui-node-authors type="Claim">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
         </div>

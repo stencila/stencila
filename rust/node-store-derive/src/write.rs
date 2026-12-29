@@ -30,7 +30,13 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
             .map(|ident| ident.to_string())
             .unwrap_or_default();
 
-        let field = if field_name == "r#type" {
+        let field = if field
+            .attrs
+            .iter()
+            .any(|attr| attr.path().is_ident("editable"))
+        {
+            quote! { crate::editable::write(&self.#field_ident,store,obj_id,stringify!(#field_ident))?; }
+        } else if field_name == "r#type" {
             // Always put the `type` to the Automerge map
             quote! {
                 store.put::<_,_,&str>(obj_id, "type", stringify!(#struct_name))?;
@@ -77,7 +83,13 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
             .map(|ident| ident.to_string())
             .unwrap_or_default();
 
-        let field = if field_name == "r#type" {
+        let field = if field
+            .attrs
+            .iter()
+            .any(|attr| attr.path().is_ident("editable"))
+        {
+            quote! { crate::editable::write(&self.#field_ident,store,obj_id,stringify!(#field_ident))?; }
+        } else if field_name == "r#type" {
             // Always put the `type` to the Automerge map
             quote! {
                 store.put::<_,_,&str>(&obj_id, "type", stringify!(#struct_name))?;

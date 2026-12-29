@@ -12,7 +12,6 @@ import '../ui/nodes/cards/block-on-demand'
 import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/execution-details'
 import '../ui/nodes/properties/execution-messages'
-import '../ui/nodes/properties/provenance'
 import '../ui/nodes/properties/content-placeholder'
 
 import { Executable } from './executable'
@@ -150,9 +149,6 @@ export class IncludeBlock extends Executable {
           </stencila-ui-node-execution-messages>
 
           <stencila-ui-node-authors type="IncludeBlock">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
 

@@ -2,7 +2,6 @@
 
 import { Block } from "./Block.js";
 import { CodeExecutable } from "./CodeExecutable.js";
-import { Cord } from "./Cord.js";
 
 /**
  * A block that repeats content for each item in an array.
@@ -31,7 +30,7 @@ export class ForBlock extends CodeExecutable {
    */
   iterations?: Block[];
 
-  constructor(code: Cord, variable: string, content: Block[], options?: Partial<ForBlock>) {
+  constructor(code: string, variable: string, content: Block[], options?: Partial<ForBlock>) {
     super(code);
     this.type = "ForBlock";
     if (options) Object.assign(this, options);
@@ -44,6 +43,6 @@ export class ForBlock extends CodeExecutable {
 /**
 * Create a new `ForBlock`
 */
-export function forBlock(code: Cord, variable: string, content: Block[], options?: Partial<ForBlock>): ForBlock {
+export function forBlock(code: string, variable: string, content: Block[], options?: Partial<ForBlock>): ForBlock {
   return new ForBlock(code, variable, content, options);
 }

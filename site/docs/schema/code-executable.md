@@ -7,7 +7,7 @@ This is an abstract base type used in Stencila Schema for executable code nodes.
 
 It extends [`Executable`](./executable.md) with the shared properties needed
 for runnable code, such as source text, programming language, execution
-bounds, and code-specific provenance. This provides a common foundation for
+bounds, and code authorship. This provides a common foundation for
 executable code blocks and expressions.
 
 Key properties include `code`, `programmingLanguage`, `executionBounds`, and
@@ -20,12 +20,11 @@ The `CodeExecutable` type has these properties:
 
 | Name                  | Description                                                      | Type                                              | Inherited from                  |
 | --------------------- | ---------------------------------------------------------------- | ------------------------------------------------- | ------------------------------- |
-| `code`                | The code.                                                        | [`Cord`](./cord.md)                               | -                               |
+| `code`                | The code.                                                        | [`String`](./string.md)                           | -                               |
 | `programmingLanguage` | The programming language of the code.                            | [`String`](./string.md)                           | -                               |
 | `executionBounds`     | The environment in which code should be executed.                | [`ExecutionBounds`](./execution-bounds.md)        | -                               |
 | `executionBounded`    | The execution bounds, if any, on the last execution.             | [`ExecutionBounds`](./execution-bounds.md)        | -                               |
 | `authors`             | The authors of the executable code.                              | [`Author`](./author.md)*                          | -                               |
-| `provenance`          | A summary of the provenance of the code.                         | [`ProvenanceCount`](./provenance-count.md)*       | -                               |
 | `executionMode`       | Under which circumstances the node should be executed.           | [`ExecutionMode`](./execution-mode.md)            | [`Executable`](./executable.md) |
 | `compilationDigest`   | A digest of the content, semantics and dependencies of the node. | [`CompilationDigest`](./compilation-digest.md)    | [`Executable`](./executable.md) |
 | `compilationMessages` | Messages generated while compiling the code.                     | [`CompilationMessage`](./compilation-message.md)* | [`Executable`](./executable.md) |

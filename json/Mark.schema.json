@@ -9,7 +9,7 @@
   "category": "prose",
   "abstract": true,
   "description": "An abstract base type for marked inline content.",
-  "$comment": "This is an abstract base type used in Stencila Schema for inline marked content.\n\nIt exists to group inline nodes that wrap other inline content with semantic\nmarkup such as emphasis, quotes, annotations, or editorial marks. This allows\nshared handling of nested inline content and common metadata while keeping\nspecific mark semantics in derived types.\n\nKey properties usually include wrapped `content`, together with inherited\nmetadata and provenance features from [`Entity`](./entity.md).\n",
+  "$comment": "This is an abstract base type used in Stencila Schema for inline marked content.\n\nIt exists to group inline nodes that wrap other inline content with semantic\nmarkup such as emphasis, quotes, annotations, or editorial marks. This allows\nshared handling of nested inline content and common metadata while keeping\nspecific mark semantics in derived types.\n\nKey properties usually include wrapped `content`, together with inherited\nmetadata from [`Entity`](./entity.md).\n",
   "analogues": [
     {
       "name": "HTML phrasing elements",

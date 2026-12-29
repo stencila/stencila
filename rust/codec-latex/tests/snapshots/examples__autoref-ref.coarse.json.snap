@@ -8,9 +8,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\\documentclass{article}\n\n\\begin{document}\n\nAn autoref "
-      }
+      "content": "\\documentclass{article}\n\n\\begin{document}\n\nAn autoref "
     },
     {
       "type": "InlinesBlock",
@@ -25,9 +23,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": ".\n\nA ref "
-      }
+      "content": ".\n\nA ref "
     },
     {
       "type": "InlinesBlock",
@@ -43,9 +39,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": ".\n\n"
-      }
+      "content": ".\n\n"
     },
     {
       "type": "Island",
@@ -56,9 +50,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\n\\end{document}\n"
-      }
+      "content": "\n\\end{document}\n"
     }
   ],
   "repository": "https://github.com/stencila/stencila",

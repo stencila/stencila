@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0     17        (0, 17)   Text.value
      0     17         (0, 0)   Text
     17     17        (17, 0)   Boundary

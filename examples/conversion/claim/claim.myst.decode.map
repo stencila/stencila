@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
-     0     80        (0, 80)   Claim
-    82    205      (82, 125)   Claim
-     0    206       (-82, 1)   Article
+start     end        offsets   node_type+property
+     0     32        (0, 32)   Claim
+    34    109       (34, 77)   Claim
+     0    110       (-34, 1)   Article

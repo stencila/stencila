@@ -13,9 +13,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This paragraph contains multiple sentences. "
-              }
+              "value": "This paragraph contains multiple sentences. "
             }
           ]
         },
@@ -24,9 +22,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Each sentence should be split into separate sentence elements. "
-              }
+              "value": "Each sentence should be split into separate sentence elements. "
             }
           ]
         },
@@ -35,9 +31,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The first sentence ends here. "
-              }
+              "value": "The first sentence ends here. "
             }
           ]
         },
@@ -46,9 +40,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The second sentence ends here. "
-              }
+              "value": "The second sentence ends here. "
             }
           ]
         },
@@ -57,9 +49,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The third sentence ends here."
-              }
+              "value": "The third sentence ends here."
             }
           ]
         }
@@ -73,9 +63,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This second paragraph also contains sentences! "
-              }
+              "value": "This second paragraph also contains sentences! "
             }
           ]
         },
@@ -84,9 +72,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "It has an exclamation. "
-              }
+              "value": "It has an exclamation. "
             }
           ]
         },
@@ -95,9 +81,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Does it have a question? "
-              }
+              "value": "Does it have a question? "
             }
           ]
         },
@@ -106,9 +90,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Yes it does."
-              }
+              "value": "Yes it does."
             }
           ]
         }

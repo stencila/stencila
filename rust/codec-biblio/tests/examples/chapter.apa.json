@@ -4,26 +4,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Carroll, L. (1865). Down the Rabbit-Hole. In L. Carroll, "
-        }
+        "value": "Carroll, L. (1865). Down the Rabbit-Hole. In L. Carroll, "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Alice's Adventures in Wonderland"
-            }
+            "value": "Alice's Adventures in Wonderland"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": " (No. 1; p. 1–8). Macmillan."
-        }
+        "value": " (No. 1; p. 1–8). Macmillan."
       }
     ]
   },
@@ -32,26 +26,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Eddy, S. R. (2001). Hidden Markov Models in Computational Biology. In P. Baldi & S. Brunak (Eds.), "
-        }
+        "value": "Eddy, S. R. (2001). Hidden Markov Models in Computational Biology. In P. Baldi & S. Brunak (Eds.), "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Bioinformatics: The Machine Learning Approach"
-            }
+            "value": "Bioinformatics: The Machine Learning Approach"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": " (No. 4; 2, p. 83–106). MIT Press."
-        }
+        "value": " (No. 4; 2, p. 83–106). MIT Press."
       }
     ]
   },
@@ -60,26 +48,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Melville, H. (1851). Call me Ishmael. In H. Melville, "
-        }
+        "value": "Melville, H. (1851). Call me Ishmael. In H. Melville, "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Moby-Dick; or, The Whale"
-            }
+            "value": "Moby-Dick; or, The Whale"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": " (No. 1; p. 1–7). Harper & Brothers."
-        }
+        "value": " (No. 1; p. 1–7). Harper & Brothers."
       }
     ]
   },
@@ -88,26 +70,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Milne, A. A. (1926). In Which We Are Introduced to Winnie-the-Pooh and Some Bees, and the Stories Begin. In A. A. Milne, "
-        }
+        "value": "Milne, A. A. (1926). In Which We Are Introduced to Winnie-the-Pooh and Some Bees, and the Stories Begin. In A. A. Milne, "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Winnie-the-Pooh"
-            }
+            "value": "Winnie-the-Pooh"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": " (No. 1; p. 3–17). Methuen & Co."
-        }
+        "value": " (No. 1; p. 3–17). Methuen & Co."
       }
     ]
   },
@@ -116,35 +92,27 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Ramey, C. (2011). Bash. In A. Brown & G. Wilson (Eds.), "
-        }
+        "value": "Ramey, C. (2011). Bash. In A. Brown & G. Wilson (Eds.), "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "The Architecture of Open Source Applications"
-            }
+            "value": "The Architecture of Open Source Applications"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": " (No. 2; p. 29–47). Lulu.com. "
-        }
+        "value": " (No. 2; p. 29–47). Lulu.com. "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "http://aosabook.org/en/index.html"
-            }
+            "value": "http://aosabook.org/en/index.html"
           }
         ],
         "target": "http://aosabook.org/en/index.html"

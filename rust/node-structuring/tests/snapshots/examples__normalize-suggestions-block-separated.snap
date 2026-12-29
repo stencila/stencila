@@ -14,9 +14,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "old"
-              }
+              "value": "old"
             }
           ]
         }
@@ -27,9 +25,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "gap"
-          }
+          "value": "gap"
         }
       ]
     },
@@ -42,9 +38,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "new"
-              }
+              "value": "new"
             }
           ]
         }

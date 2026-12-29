@@ -6,7 +6,6 @@ use super::author::Author;
 use super::block::Block;
 use super::date_time::DateTime;
 use super::duration::Duration;
-use super::provenance_count::ProvenanceCount;
 use super::string::String;
 use super::suggestion_status::SuggestionStatus;
 use super::suggestion_type::SuggestionType;
@@ -14,7 +13,6 @@ use super::timestamp::Timestamp;
 
 /// Abstract base type for nodes that indicate a suggested change to block content.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[derive(derive_more::Display)]
@@ -50,12 +48,6 @@ pub struct SuggestionBlock {
     #[dom(elem = "span")]
     pub authors: Option<Vec<Author>>,
 
-    /// A summary of the provenance of the content within the suggestion.
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(provenance)]
-    #[dom(elem = "span")]
-    pub provenance: Option<Vec<ProvenanceCount>>,
-
     /// Date of the suggestion was created.
     #[serde(alias = "date", alias = "date-published", alias = "date_published")]
     #[serde(default, deserialize_with = "option_string_or_object")]
@@ -67,13 +59,13 @@ pub struct SuggestionBlock {
     #[serde(alias = "execution-duration", alias = "execution_duration")]
     #[strip(execution)]
     #[dom(with = "Duration::to_dom_attr")]
-    pub execution_duration: Option<Duration>,
+    pub execution_duration: Option<Box<Duration>>,
 
     /// The timestamp when the generation ended.
     #[serde(alias = "execution-ended", alias = "execution_ended")]
     #[strip(execution, timestamps)]
     #[dom(with = "Timestamp::to_dom_attr")]
-    pub execution_ended: Option<Timestamp>,
+    pub execution_ended: Option<Box<Timestamp>>,
 
     /// Feedback on the suggestion
     #[patch(format = "md", format = "smd", format = "myst", format = "ipynb", format = "qmd")]

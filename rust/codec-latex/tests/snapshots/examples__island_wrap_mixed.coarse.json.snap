@@ -1,6 +1,5 @@
 ---
 source: rust/codec-latex/tests/examples.rs
-assertion_line: 98
 expression: article
 ---
 {
@@ -9,9 +8,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "Before.\n\n"
-      }
+      "content": "Before.\n\n"
     },
     {
       "type": "Island",
@@ -20,9 +17,7 @@ expression: article
         {
           "type": "RawBlock",
           "format": "latex",
-          "content": {
-            "string": "\\begin{figure}\n\\caption{Manual figure}\n\\label{fig:manual}\n\\end{figure}\n"
-          }
+          "content": "\\begin{figure}\n\\caption{Manual figure}\n\\label{fig:manual}\n\\end{figure}\n"
         }
       ],
       "labelType": "FigureLabel",
@@ -33,9 +28,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\nBetween.\n\n"
-      }
+      "content": "\nBetween.\n\n"
     },
     {
       "type": "Island",
@@ -44,9 +37,7 @@ expression: article
         {
           "type": "RawBlock",
           "format": "latex",
-          "content": {
-            "string": "\\begin{figure}\n\\caption{Auto-wrapped figure}\n\\label{fig:auto}\n\\end{figure}"
-          }
+          "content": "\\begin{figure}\n\\caption{Auto-wrapped figure}\n\\label{fig:auto}\n\\end{figure}"
         }
       ],
       "isAutomatic": true,
@@ -58,9 +49,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\nAfter.\n"
-      }
+      "content": "\nAfter.\n"
     }
   ],
   "repository": "https://github.com/stencila/stencila",

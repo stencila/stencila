@@ -23,7 +23,6 @@ mod code_location;
 mod collection;
 mod comment;
 mod compilation_message;
-mod cord;
 mod creative_work_type;
 mod datatable;
 mod datatable_column;
@@ -65,8 +64,6 @@ mod person;
 mod person_or_organization;
 mod primitive;
 mod property_value_or_string;
-mod provenance_category;
-mod provenance_count;
 mod quote_block;
 mod raw_block;
 mod reference;
@@ -96,6 +93,5 @@ mod walkthrough;
 
 mod utils;
 
-pub use author::AuthorType;
 pub use research_object::{ResearchObjectFieldsMut, ResearchObjectMut, ResearchObjectRef};
 pub use research_object_relation_kind::research_relation_targets;

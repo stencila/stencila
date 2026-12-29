@@ -7,7 +7,7 @@ $comment: |
   This is a type used in Stencila Schema for document headings.
 
   It exists to represent heading content and hierarchy explicitly, with
-  additional support for document labeling, authorship, and provenance. This
+  additional support for document labeling and authorship. This
   makes headings more than presentational text and allows them to participate in
   sectioning, appendix numbering, and document navigation workflows.
 
@@ -18,7 +18,7 @@ analogues:
   - id: jats:title
     notes: Closest JATS analogue for section and container titles, though JATS heading semantics are tied to parent structures rather than a standalone heading node with explicit level.
   - id: pandoc:Header
-    notes: Close block analogue with an explicit level; Stencila also supports labeling, authorship, and provenance metadata on headings.
+    notes: Close block analogue with an explicit level; Stencila also supports labeling and authorship metadata on headings.
   - id: mdast:Heading
     notes: Closest MDAST block analogue for headings.
 dom:
@@ -39,7 +39,6 @@ core:
   - labelType
   - label
   - authors
-  - provenance
 properties:
   labelType:
     "@id": stencila:labelType
@@ -107,14 +106,5 @@ properties:
     strip: [authors]
     serde:
       deserializeWith: option_one_or_many_string_or_object
-    dom:
-      elem: span
-  provenance:
-    '@id': stencila:provenance
-    description: A summary of the provenance of the content within the heading.
-    type: array
-    items:
-      $ref: ProvenanceCount
-    strip: [provenance]
     dom:
       elem: span

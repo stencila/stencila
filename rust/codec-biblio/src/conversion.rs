@@ -10,7 +10,7 @@ use reqwest::Url;
 use stencila_codec::{
     eyre::Result,
     stencila_schema::{
-        Author, Cord, CreativeWorkType, Date, Inline, IntegerOrString, Organization, Person,
+        Author, CreativeWorkType, Date, Inline, IntegerOrString, Organization, Person,
         PersonOrOrganization, PostalAddressOrString, Primitive, PropertyValue,
         PropertyValueOrString, Reference, ReferenceOptions, StringOrNumber, Text,
     },
@@ -34,7 +34,7 @@ pub fn entry_to_reference(entry: &Entry) -> Result<Reference> {
     // Extract title
     let title = entry.title().map(|title| {
         vec![Inline::Text(Text {
-            value: Cord::from(title.to_string()),
+            value: title.to_string(),
             ..Default::default()
         })]
     });
@@ -141,7 +141,7 @@ pub fn entry_to_reference(entry: &Entry) -> Result<Reference> {
                 work_type: parent_work_type,
                 id: Some(format!("{}_parent", entry.key())), // Generate a unique ID for the parent
                 title: Some(vec![Inline::Text(Text {
-                    value: Cord::from(parent_title.to_string()),
+                    value: parent_title.to_string(),
                     ..Default::default()
                 })]),
                 authors: parent_authors,

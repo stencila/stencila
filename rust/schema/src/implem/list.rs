@@ -5,9 +5,7 @@ use crate::{List, ListOrder, prelude::*};
 
 impl List {
     pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
-        context
-            .losses
-            .merge(lost_options!(self, authors, provenance));
+        context.losses.merge(lost_options!(self, authors));
         let mut attrs = Vec::new();
         if let Some(id) = &self.id {
             attrs.push(attr("id", id));
@@ -84,7 +82,7 @@ impl MarkdownCodec for List {
     fn to_markdown(&self, context: &mut MarkdownEncodeContext) {
         context
             .enter_node(self.node_type(), self.node_id())
-            .merge_losses(lost_options!(self, id, authors, provenance));
+            .merge_losses(lost_options!(self, id, authors));
 
         let ordered = matches!(self.order, ListOrder::Ascending);
 

@@ -11,11 +11,6 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 51
-      characterPercent: 100
   content:
     - type: Section
       content:
@@ -23,13 +18,7 @@ old:
           level: 1
           content:
             - type: Text
-              value:
-                string: Header 1
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 8
+              value: Header 1
           authors:
             - type: AuthorRole
               author:
@@ -37,21 +26,10 @@ old:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 8
-              characterPercent: 100
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Text.
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 5
+              value: Text.
           authors:
             - type: AuthorRole
               author:
@@ -59,24 +37,13 @@ old:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 5
-              characterPercent: 100
         - type: Section
           content:
             - type: Heading
               level: 2
               content:
                 - type: Text
-                  value:
-                    string: Sub section
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 11
+                  value: Sub section
               authors:
                 - type: AuthorRole
                   author:
@@ -84,21 +51,10 @@ old:
                     givenNames:
                       - Alice
                   roleName: Importer
-              provenance:
-                - type: ProvenanceCount
-                  provenanceCategory: Hw
-                  characterCount: 11
-                  characterPercent: 100
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: This is in the sub section.
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 27
+                  value: This is in the sub section.
               authors:
                 - type: AuthorRole
                   author:
@@ -106,11 +62,6 @@ old:
                     givenNames:
                       - Alice
                   roleName: Importer
-              provenance:
-                - type: ProvenanceCount
-                  provenanceCategory: Hw
-                  characterCount: 27
-                  characterPercent: 100
           authors:
             - type: AuthorRole
               author:
@@ -118,11 +69,6 @@ old:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 38
-              characterPercent: 100
       authors:
         - type: AuthorRole
           author:
@@ -130,11 +76,6 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 51
-          characterPercent: 100
 new:
   type: Article
   content:
@@ -144,36 +85,30 @@ new:
           level: 1
           content:
             - type: Text
-              value:
-                string: Header 1
+              value: Header 1
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Text.
+              value: Text.
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: More text.
+              value: More text.
         - type: Section
           content:
             - type: Heading
               level: 2
               content:
                 - type: Text
-                  value:
-                    string: Sub section
+                  value: Sub section
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: This is in the sub section.
+                  value: This is in the sub section.
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: End text.
+              value: End text.
 merged:
   type: Article
   authors:
@@ -189,11 +124,6 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 70
-      characterPercent: 100
   content:
     - type: Section
       content:
@@ -201,13 +131,7 @@ merged:
           level: 1
           content:
             - type: Text
-              value:
-                string: Header 1
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 8
+              value: Header 1
           authors:
             - type: AuthorRole
               author:
@@ -215,21 +139,10 @@ merged:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 8
-              characterPercent: 100
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Text.
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 5
+              value: Text.
           authors:
             - type: AuthorRole
               author:
@@ -237,21 +150,10 @@ merged:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 5
-              characterPercent: 100
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: More text.
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 10
+              value: More text.
           authors:
             - type: AuthorRole
               author:
@@ -259,24 +161,13 @@ merged:
                 givenNames:
                   - Bob
               roleName: Writer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 10
-              characterPercent: 100
         - type: Section
           content:
             - type: Heading
               level: 2
               content:
                 - type: Text
-                  value:
-                    string: Sub section
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 11
+                  value: Sub section
               authors:
                 - type: AuthorRole
                   author:
@@ -284,21 +175,10 @@ merged:
                     givenNames:
                       - Alice
                   roleName: Importer
-              provenance:
-                - type: ProvenanceCount
-                  provenanceCategory: Hw
-                  characterCount: 11
-                  characterPercent: 100
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: This is in the sub section.
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 27
+                  value: This is in the sub section.
               authors:
                 - type: AuthorRole
                   author:
@@ -306,11 +186,6 @@ merged:
                     givenNames:
                       - Alice
                   roleName: Importer
-              provenance:
-                - type: ProvenanceCount
-                  provenanceCategory: Hw
-                  characterCount: 27
-                  characterPercent: 100
           authors:
             - type: AuthorRole
               author:
@@ -318,21 +193,10 @@ merged:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 38
-              characterPercent: 100
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: End text.
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 9
+              value: End text.
           authors:
             - type: AuthorRole
               author:
@@ -340,11 +204,6 @@ merged:
                 givenNames:
                   - Bob
               roleName: Writer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 9
-              characterPercent: 100
       authors:
         - type: AuthorRole
           author:
@@ -358,11 +217,6 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 70
-          characterPercent: 100
 ops:
   - - - content
       - 0
@@ -372,11 +226,9 @@ ops:
           - type: Paragraph
             content:
               - type: Text
-                value:
-                  string: More text.
+                value: More text.
         - - 4
           - type: Paragraph
             content:
               - type: Text
-                value:
-                  string: End text.
+                value: End text.

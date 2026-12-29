@@ -9,7 +9,7 @@
   ],
   "category": "prose",
   "description": "A paragraph.",
-  "$comment": "This is a type used in Stencila Schema for paragraph content.\n\nIt exists to represent one of the main units of prose within the document\nmodel while also supporting authorship and provenance metadata not usually\navailable on plain text paragraphs in simpler formats.\n\nKey properties include the inline `content`, together with optional `authors`\nand `provenance` metadata.\n",
+  "$comment": "This is a type used in Stencila Schema for paragraph content.\n\nIt exists to represent one of the main units of prose within the document\nmodel while also supporting authorship metadata not usually\navailable on plain text paragraphs in simpler formats.\n\nKey properties include the inline `content`, together with optional `authors`.\n",
   "analogues": [
     {
       "id": "html:p"
@@ -43,8 +43,7 @@
   ],
   "core": [
     "id",
-    "authors",
-    "provenance"
+    "authors"
   ],
   "properties": {
     "type": {
@@ -124,20 +123,6 @@
       "type": "array",
       "items": {
         "$ref": "Author.schema.json"
-      }
-    },
-    "provenance": {
-      "@id": "stencila:provenance",
-      "description": "A summary of the provenance of content within the paragraph.",
-      "strip": [
-        "provenance"
-      ],
-      "dom": {
-        "elem": "div"
-      },
-      "type": "array",
-      "items": {
-        "$ref": "ProvenanceCount.schema.json"
       }
     }
   }

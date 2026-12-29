@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      8     20        (8, 20)   Emphasis
     34     57       (26, 37)   Strong
     71     88       (37, 31)   Underline

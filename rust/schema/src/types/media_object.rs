@@ -17,7 +17,6 @@ use super::number::Number;
 use super::person::Person;
 use super::person_or_organization::PersonOrOrganization;
 use super::property_value_or_string::PropertyValueOrString;
-use super::provenance_count::ProvenanceCount;
 use super::reference::Reference;
 use super::string::String;
 use super::string_or_number::StringOrNumber;
@@ -27,7 +26,6 @@ use super::worktree_status::WorktreeStatus;
 
 /// A media object.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, LatexCodec, MarkdownCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[derive(derive_more::Display)]
@@ -71,7 +69,6 @@ pub struct MediaObject {
 }
 
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, LatexCodec, MarkdownCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 pub struct MediaObjectOptions {
@@ -124,12 +121,6 @@ pub struct MediaObjectOptions {
     #[strip(authors)]
     #[dom(elem = "section")]
     pub authors: Option<Vec<Author>>,
-
-    /// A summary of the provenance of the content within the work.
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(provenance)]
-    #[dom(elem = "div")]
-    pub provenance: Option<Vec<ProvenanceCount>>,
 
     /// A secondary contributor to the `CreativeWork`.
     #[serde(alias = "contributor")]

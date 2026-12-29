@@ -110,6 +110,7 @@ fn role_names(mut names: Vec<ScalarValue>) -> ProjectedProperty {
     names.dedup();
     ProjectedProperty {
         decl: PropertyDecl {
+            editable: false,
             property: NodeProperty::RoleName,
             required: false,
             repeated: true,

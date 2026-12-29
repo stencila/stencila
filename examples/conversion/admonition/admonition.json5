@@ -10,7 +10,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A note" }
+              value: "A note"
             }
           ]
         }
@@ -22,7 +22,7 @@
       title: [
         {
           type: "Text",
-          value: { string: "With a title" }
+          value: "With a title"
         }
       ],
       content: [
@@ -31,7 +31,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A warning" }
+              value: "A warning"
             }
           ]
         }
@@ -47,7 +47,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Foldable, but unfolded" }
+              value: "Foldable, but unfolded"
             }
           ]
         }
@@ -59,7 +59,7 @@
       title: [
         {
           type: "Text",
-          value: { string: "Folded with a title" }
+          value: "Folded with a title"
         }
       ],
       isFolded: true,
@@ -69,7 +69,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Foldable" }
+              value: "Foldable"
             }
           ]
         }
@@ -81,7 +81,7 @@
       title: [
         {
           type: "Text",
-          value: { string: "Nested admonitions" }
+          value: "Nested admonitions"
         }
       ],
       content: [
@@ -98,7 +98,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "This is the first inner-inner admonition" }
+                      value: "This is the first inner-inner admonition"
                     }
                   ]
                 }
@@ -113,7 +113,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "This is the second inner-inner admonition" }
+                      value: "This is the second inner-inner admonition"
                     }
                   ]
                 }

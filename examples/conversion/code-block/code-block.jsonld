@@ -10,17 +10,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A code block"
-          }
+          "value": "A code block"
         }
       ]
     },
     {
       "@type": "stencila:CodeBlock",
-      "stencila:code": {
-        "string": "# Some python code\na = 3"
-      },
+      "stencila:code": "# Some python code\na = 3",
       "programmingLanguage": "python"
     },
     {
@@ -28,51 +24,39 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A code block with no language"
-          }
+          "value": "A code block with no language"
         }
       ]
     },
     {
       "@type": "stencila:CodeBlock",
-      "stencila:code": {
-        "string": "No language"
-      }
+      "stencila:code": "No language"
     },
     {
       "@type": "stencila:Paragraph",
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "An empty code block"
-          }
+          "value": "An empty code block"
         }
       ]
     },
     {
       "@type": "stencila:CodeBlock",
-      "stencila:code": {
-        "string": ""
-      }
+      "stencila:code": ""
     },
     {
       "@type": "stencila:Paragraph",
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A code block with only whitespace"
-          }
+          "value": "A code block with only whitespace"
         }
       ]
     },
     {
       "@type": "stencila:CodeBlock",
-      "stencila:code": {
-        "string": " \t\n "
-      }
+      "stencila:code": " \t\n "
     }
   ]
 }

@@ -27,7 +27,6 @@ core:
   - compilationMessages
   - css
   - authors
-  - provenance
 properties:
   format:
     '@id': stencila:format
@@ -48,23 +47,24 @@ properties:
   content:
     '@id': stencila:content
     description: The raw content.
-    $ref: Cord
+    type: string
+    editable: true
     proptest:
       min:
         description: Generate a simple fixed string.
-        value: Cord::from("content")
+        value: String::from("content")
       low:
         description: |
           Generate a random string of up to 10 alphanumeric characters (exclude whitespace which 
           when leading or trailing causes issues for Markdown).
-        strategy: r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)
+        strategy: r"[a-zA-Z0-9]{1,10}"
       high:
         description: |
           Generate a random string of up to 100 characters (excluding control characters).
-        strategy: r"[^\p{C}]{1,100}".prop_map(Cord::from)
+        strategy: r"[^\p{C}]{1,100}"
       max:
         description: Generate an arbitrary string.
-        strategy: String::arbitrary().prop_map(Cord::from)
+        strategy: String::arbitrary()
   compilationDigest:
     '@id': stencila:compilationDigest
     description: A digest of the `format` and `content` properties.
@@ -96,14 +96,5 @@ properties:
     strip: [authors]
     serde:
       deserializeWith: option_one_or_many_string_or_object
-    dom:
-      elem: span
-  provenance:
-    '@id': stencila:provenance
-    description: A summary of the provenance of the content.
-    type: array
-    items:
-      $ref: ProvenanceCount
-    strip: [provenance]
     dom:
       elem: span

@@ -9,7 +9,7 @@ $comment: |
 
   It exists to represent extended quotations as structured block content,
   distinct from both inline quotation and untyped paragraphs. This helps
-  preserve attribution, provenance, and format mappings for quoted material.
+  preserve attribution and format mappings for quoted material.
 
   Key properties include the quoted `content` and any citation or source
   metadata associated with the quotation.
@@ -33,7 +33,6 @@ required:
 core:
   - source
   - authors
-  - provenance
 properties:
   source:
     '@id': stencila:source
@@ -71,14 +70,5 @@ properties:
     strip: [authors]
     serde:
       deserializeWith: option_one_or_many_string_or_object
-    dom:
-      elem: div
-  provenance:
-    '@id': stencila:provenance
-    description: A summary of the provenance of the content within the section.
-    type: array
-    items:
-      $ref: ProvenanceCount
-    strip: [provenance]
     dom:
       elem: div

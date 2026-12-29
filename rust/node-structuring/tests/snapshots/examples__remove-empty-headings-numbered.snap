@@ -11,9 +11,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Valid Heading"
-          }
+          "value": "Valid Heading"
         }
       ]
     },
@@ -22,9 +20,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This empty heading above should be removed because it has no content after the numbering prefix."
-          }
+          "value": "This empty heading above should be removed because it has no content after the numbering prefix."
         }
       ]
     },
@@ -34,9 +30,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Another Valid Heading"
-          }
+          "value": "Another Valid Heading"
         }
       ]
     }

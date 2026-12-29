@@ -10,57 +10,39 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "An example of an article with automatic numbering (setting the "
-          }
+          "value": "An example of an article with automatic numbering (setting the "
         },
         {
           "@type": "stencila:CodeInline",
-          "stencila:code": {
-            "string": "label"
-          }
+          "stencila:code": "label"
         },
         {
           "@type": "Text",
-          "value": {
-            "string": " property) for "
-          }
+          "value": " property) for "
         },
         {
           "@type": "stencila:CodeInline",
-          "stencila:code": {
-            "string": "Table"
-          }
+          "stencila:code": "Table"
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "@type": "stencila:CodeInline",
-          "stencila:code": {
-            "string": "Figure"
-          }
+          "stencila:code": "Figure"
         },
         {
           "@type": "Text",
-          "value": {
-            "string": " and "
-          }
+          "value": " and "
         },
         {
           "@type": "stencila:CodeInline",
-          "stencila:code": {
-            "string": "CodeChunk"
-          }
+          "stencila:code": "CodeChunk"
         },
         {
           "@type": "Text",
-          "value": {
-            "string": " nodes."
-          }
+          "value": " nodes."
         }
       ]
     },
@@ -69,9 +51,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A figure, it should be labelled as Figure one."
-          }
+          "value": "A figure, it should be labelled as Figure one."
         }
       ]
     },
@@ -83,9 +63,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Some white text on orange an background."
-              }
+              "value": "Some white text on orange an background."
             }
           ]
         }
@@ -102,17 +80,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Another figure that is actually a code chunk that produces a plot:"
-          }
+          "value": "Another figure that is actually a code chunk that produces a plot:"
         }
       ]
     },
     {
       "@type": "stencila:CodeChunk",
-      "stencila:code": {
-        "string": "plot(1:10)"
-      },
+      "stencila:code": "plot(1:10)",
       "programmingLanguage": "r",
       "stencila:labelType": "FigureLabel",
       "caption": [
@@ -121,9 +95,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A plot."
-              }
+              "value": "A plot."
             }
           ]
         }
@@ -134,9 +106,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A table:"
-          }
+          "value": "A table:"
         }
       ]
     },
@@ -148,9 +118,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A little table about fish."
-              }
+              "value": "A little table about fish."
             }
           ]
         },
@@ -159,9 +127,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "This caption has two paragraphs."
-              }
+              "value": "This caption has two paragraphs."
             }
           ]
         }
@@ -179,9 +145,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "Species"
-                      }
+                      "value": "Species"
                     }
                   ]
                 }
@@ -196,9 +160,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "Average Length (cm)"
-                      }
+                      "value": "Average Length (cm)"
                     }
                   ]
                 }
@@ -213,9 +175,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "Average Weight (kg)"
-                      }
+                      "value": "Average Weight (kg)"
                     }
                   ]
                 }
@@ -235,9 +195,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "Goldfish"
-                      }
+                      "value": "Goldfish"
                     }
                   ]
                 }
@@ -251,9 +209,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "20.0"
-                      }
+                      "value": "20.0"
                     }
                   ]
                 }
@@ -267,9 +223,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "0.45"
-                      }
+                      "value": "0.45"
                     }
                   ]
                 }
@@ -288,9 +242,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "Clownfish"
-                      }
+                      "value": "Clownfish"
                     }
                   ]
                 }
@@ -304,9 +256,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "10.0"
-                      }
+                      "value": "10.0"
                     }
                   ]
                 }
@@ -320,9 +270,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "0.25"
-                      }
+                      "value": "0.25"
                     }
                   ]
                 }
@@ -341,9 +289,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "Trout"
-                      }
+                      "value": "Trout"
                     }
                   ]
                 }
@@ -357,9 +303,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "40.0"
-                      }
+                      "value": "40.0"
                     }
                   ]
                 }
@@ -373,9 +317,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "1.50"
-                      }
+                      "value": "1.50"
                     }
                   ]
                 }
@@ -390,17 +332,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Another table with a caption generated by code:"
-          }
+          "value": "Another table with a caption generated by code:"
         }
       ]
     },
     {
       "@type": "stencila:CodeChunk",
-      "stencila:code": {
-        "string": "head(mtcars)"
-      },
+      "stencila:code": "head(mtcars)",
       "programmingLanguage": "r",
       "stencila:labelType": "TableLabel",
       "caption": [
@@ -409,9 +347,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Some cars"
-              }
+              "value": "Some cars"
             }
           ]
         }

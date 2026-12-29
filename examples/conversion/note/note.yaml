@@ -3,91 +3,74 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'This paragraph has a simple notes: '
+    value: 'This paragraph has a simple notes: '
   - type: Note
     noteType: Footnote
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A footnote
+        value: A footnote
   - type: Text
-    value:
-      string: ', a '
+    value: ', a '
   - type: Note
     noteType: Endnote
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: An endnote
+        value: An endnote
   - type: Text
-    value:
-      string: ', a '
+    value: ', a '
   - type: Note
     noteType: Sidenote
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A side note
+        value: A side note
   - type: Text
-    value:
-      string: .
+    value: .
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'This paragraph has a more complex notes: '
+    value: 'This paragraph has a more complex notes: '
   - type: Note
     noteType: Footnote
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A footnote with...
+        value: A footnote with...
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Another paragraph
+        value: Another paragraph
   - type: Text
-    value:
-      string: ', a '
+    value: ', a '
   - type: Note
     noteType: Endnote
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: An endnote with...
+        value: An endnote with...
     - type: CodeBlock
-      code:
-        string: A code block
+      code: A code block
   - type: Text
-    value:
-      string: ', a '
+    value: ', a '
   - type: Note
     noteType: Sidenote
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A sidenote with...
+        value: A sidenote with...
     - type: QuoteBlock
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: A quote block
+          value: A quote block
   - type: Text
-    value:
-      string: .
+    value: .

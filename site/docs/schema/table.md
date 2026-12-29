@@ -7,7 +7,7 @@ This is an implementation of schema.org [`Table`](https://schema.org/Table),
 extended in Stencila Schema for document-oriented table content.
 
 In addition to the schema.org model, this type supports structured rows,
-notes, captions, authorship, provenance, and labeling behavior needed for
+notes, captions, authorship, and labeling behavior needed for
 authoring and publishing documents. It is focused on presentational and
 narrative tables, in contrast to [`Datatable`](./datatable.md), which is
 optimized for typed data.
@@ -40,7 +40,6 @@ The `Table` type has these properties:
 | `about`              | The subject matter of the content.                                                                                      | [`ThingVariant`](./thing-variant.md)*                                             | [`CreativeWork`](./creative-work.md) |
 | `abstract`           | A short description that summarizes a `CreativeWork`.                                                                   | [`Block`](./block.md)*                                                            | [`CreativeWork`](./creative-work.md) |
 | `authors`            | The authors of the `CreativeWork`.                                                                                      | [`Author`](./author.md)*                                                          | [`CreativeWork`](./creative-work.md) |
-| `provenance`         | A summary of the provenance of the content within the work.                                                             | [`ProvenanceCount`](./provenance-count.md)*                                       | [`CreativeWork`](./creative-work.md) |
 | `contributors`       | A secondary contributor to the `CreativeWork`.                                                                          | [`Author`](./author.md)*                                                          | [`CreativeWork`](./creative-work.md) |
 | `editors`            | People who edited the `CreativeWork`.                                                                                   | [`Person`](./person.md)*                                                          | [`CreativeWork`](./creative-work.md) |
 | `maintainers`        | The maintainers of the `CreativeWork`.                                                                                  | ([`Person`](./person.md) \| [`Organization`](./organization.md))*                 | [`CreativeWork`](./creative-work.md) |

@@ -32,7 +32,6 @@ else:
 
 # Primitive types
 UnsignedInteger = int
-Cord = str
 Array = list
 Primitive = Union[
     None,
@@ -70,13 +69,12 @@ class _Base:
 "#;
 
 // This is for error checking. These are the primitives we currently expect in the schema and deal with manually above.
-const EXPECTED_PRIMITIVES: [&str; 9] = [
+const EXPECTED_PRIMITIVES: [&str; 8] = [
     "Boolean",
     "UnsignedInteger",
     "Number",
     "Array",
     "Null",
-    "Cord",
     "Object",
     "String",
     "Integer",

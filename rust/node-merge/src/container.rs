@@ -9,7 +9,7 @@
 //! The answer comes from the schema rather than from a hand-maintained list of types:
 //! [`stencila_schema::inspect_declared_properties`] reports, for every property, the
 //! name of the schema type filling its slot. That is also what separates content from
-//! metadata: a slot of `Cord` is text a person typed and a format round-trips as
+//! metadata: an editable string is text a person typed and a format round-trips as
 //! content, and everything else the schema declares as a scalar is metadata about it.
 
 use stencila_node_path::{NodePath, NodeSlot};
@@ -49,11 +49,6 @@ pub(crate) fn declaration_of(node_type: NodeType, property: NodeProperty) -> Opt
         .find(|declaration| declaration.property == property)
 }
 
-/// The kind of value a property of a node type holds
-pub(crate) fn slot_of(node_type: NodeType, property: NodeProperty) -> Option<&'static str> {
-    declaration_of(node_type, property).map(|declaration| declaration.slot)
-}
-
 /// What the container at a path holds
 ///
 /// `owner` is the node type of the occurrence that owns the container, and the path
@@ -82,17 +77,8 @@ pub(crate) fn container_kind(owner: NodeType, container: &NodePath) -> Container
 }
 
 /// Whether a property holds text that a suggestion can replace
-///
-/// True exactly for a `Cord`, which is the schema's type for text a person typed:
-/// `Text.value`, `CodeBlock.code`, `MathInline.code`. Every other scalar the schema
-/// declares — a string identifier, a heading level, an enum, a date — describes the
-/// content rather than being it.
-///
-/// This cannot be decided from the compared value: the comparison projects a `Cord`
-/// down to its string, so by the time a difference exists the distinction is gone and
-/// has to be recovered from the schema.
 pub(crate) fn is_content_value(node_type: NodeType, property: NodeProperty) -> bool {
-    slot_of(node_type, property) == Some("Cord")
+    declaration_of(node_type, property).is_some_and(|decl| decl.editable)
 }
 
 /// The nearest ancestor-or-self that sits in a block or inline container

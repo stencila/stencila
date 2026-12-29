@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
     12     13       (12, 13)   Figure.layout
     44     83       (32, 70)   ImageObject.contentUrl
     40     85        (-4, 2)   ImageObject

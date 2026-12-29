@@ -78,7 +78,7 @@ fn consecutive_panel_targets() -> Result<()> {
                 );
             }
             assert!(
-                matches!(figure.caption.as_deref(), Some([Block::Paragraph(p)]) if matches!(p.content.as_slice(), [Inline::Text(t)] if t.value.string == "Caption"))
+                matches!(figure.caption.as_deref(), Some([Block::Paragraph(p)]) if matches!(p.content.as_slice(), [Inline::Text(t)] if t.value == "Caption"))
             );
             Ok(())
         },
@@ -96,7 +96,7 @@ fn literal_fences_inside_directives() -> Result<()> {
         let [Block::CodeBlock(code)] = note.content.as_slice() else {
             bail!("expected a literal code block");
         };
-        assert_eq!(code.code.string, ":::{tip}\n:class: dropdown\n```\n:::");
+        assert_eq!(code.code, ":::{tip}\n:class: dropdown\n```\n:::");
         Ok(())
     })
 }

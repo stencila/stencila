@@ -8,7 +8,7 @@
   ],
   "category": "prose",
   "description": "A heading.",
-  "$comment": "This is a type used in Stencila Schema for document headings.\n\nIt exists to represent heading content and hierarchy explicitly, with\nadditional support for document labeling, authorship, and provenance. This\nmakes headings more than presentational text and allows them to participate in\nsectioning, appendix numbering, and document navigation workflows.\n\nKey properties include `level`, `content`, `labelType`, and `label`.\n",
+  "$comment": "This is a type used in Stencila Schema for document headings.\n\nIt exists to represent heading content and hierarchy explicitly, with\nadditional support for document labeling and authorship. This\nmakes headings more than presentational text and allows them to participate in\nsectioning, appendix numbering, and document navigation workflows.\n\nKey properties include `level`, `content`, `labelType`, and `label`.\n",
   "analogues": [
     {
       "id": "html:h1",
@@ -20,7 +20,7 @@
     },
     {
       "id": "pandoc:Header",
-      "notes": "Close block analogue with an explicit level; Stencila also supports labeling, authorship, and provenance metadata on headings."
+      "notes": "Close block analogue with an explicit level; Stencila also supports labeling and authorship metadata on headings."
     },
     {
       "id": "mdast:Heading",
@@ -52,8 +52,7 @@
     "id",
     "labelType",
     "label",
-    "authors",
-    "provenance"
+    "authors"
   ],
   "properties": {
     "type": {
@@ -195,20 +194,6 @@
       "type": "array",
       "items": {
         "$ref": "Author.schema.json"
-      }
-    },
-    "provenance": {
-      "@id": "stencila:provenance",
-      "description": "A summary of the provenance of the content within the heading.",
-      "strip": [
-        "provenance"
-      ],
-      "dom": {
-        "elem": "span"
-      },
-      "type": "array",
-      "items": {
-        "$ref": "ProvenanceCount.schema.json"
       }
     }
   }

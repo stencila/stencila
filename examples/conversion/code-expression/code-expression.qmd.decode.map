@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
     21     37       (21, 37)   CodeExpression
      0     38       (-21, 1)   Paragraph
     61     82       (61, 44)   CodeExpression

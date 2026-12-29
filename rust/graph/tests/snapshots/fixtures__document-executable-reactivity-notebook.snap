@@ -66,24 +66,21 @@ nodes:
     node:
       type: CodeChunk
       id: analysis
-      code:
-        string: "adjusted = samples[\"count\"] * scale\nprint(adjusted.mean())"
+      code: "adjusted = samples[\"count\"] * scale\nprint(adjusted.mean())"
       programmingLanguage: python
   - type: GraphNode
     id: "node:docs/notebook.json#cdc_setup"
     node:
       type: CodeChunk
       id: setup
-      code:
-        string: "import pandas as pd\nscale = 2\nsamples = pd.read_csv(\"../data/samples.dat\")"
+      code: "import pandas as pd\nscale = 2\nsamples = pd.read_csv(\"../data/samples.dat\")"
       programmingLanguage: python
   - type: GraphNode
     id: "node:docs/notebook.json#cde_content-3-content-1"
     node:
       type: CodeExpression
       id: total
-      code:
-        string: adjusted.sum()
+      code: adjusted.sum()
       programmingLanguage: python
   - type: GraphNode
     id: "output:docs/notebook.json#cdc_analysis:0"

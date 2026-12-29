@@ -101,7 +101,7 @@ $$
         let [Block::CodeChunk(chunk), Block::Heading(_)] = article.content.as_slice() else {
             bail!("expected chunk and heading")
         };
-        assert_eq!(chunk.code.string, body);
+        assert_eq!(chunk.code, body);
         assert!(article.options.comments.is_none());
     }
     Ok(())
@@ -121,7 +121,7 @@ fn myst_literal_fence() -> Result<()> {
         bail!("expected article")
     };
     assert!(
-        matches!(article.content.as_slice(), [Block::CodeBlock(code)] if code.code.string == ":::{note}")
+        matches!(article.content.as_slice(), [Block::CodeBlock(code)] if code.code == ":::{note}")
     );
     Ok(())
 }
@@ -138,7 +138,7 @@ fn html_closes_before_markdown() -> Result<()> {
             bail!("expected article")
         };
         assert!(
-            matches!(article.content.as_slice(), [Block::RawBlock(raw), Block::Heading(_)] if raw.content.string == html)
+            matches!(article.content.as_slice(), [Block::RawBlock(raw), Block::Heading(_)] if raw.content == html)
         );
     }
     Ok(())

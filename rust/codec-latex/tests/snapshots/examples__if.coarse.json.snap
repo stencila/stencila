@@ -10,16 +10,12 @@ expression: article
       "clauses": [
         {
           "type": "IfBlockClause",
-          "code": {
-            "string": "true"
-          },
+          "code": "true",
           "content": [
             {
               "type": "RawBlock",
               "format": "latex",
-              "content": {
-                "string": "\\p Conditional content.\n"
-              }
+              "content": "\\p Conditional content.\n"
             }
           ]
         }

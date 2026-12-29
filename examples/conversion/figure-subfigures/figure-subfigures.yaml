@@ -5,16 +5,14 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A figure with four subfigures showing colored placeholders.
+      value: A figure with four subfigures showing colored placeholders.
   content:
   - type: Figure
     caption:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A red placeholder image.
+        value: A red placeholder image.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/400x300/e74c3c/fff
@@ -23,8 +21,7 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A green placeholder image.
+        value: A green placeholder image.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/400x300/2ecc71/fff
@@ -33,8 +30,7 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A blue placeholder image.
+        value: A blue placeholder image.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/400x300/3498db/fff
@@ -43,8 +39,7 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: An orange placeholder image.
+        value: An orange placeholder image.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/400x300/f39c12/fff
@@ -54,91 +49,81 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A two-panel figure combining a real image with an executable plot.
+      value: A two-panel figure combining a real image with an executable plot.
   content:
   - type: Figure
     caption:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: First subfigure.
+        value: First subfigure.
     content:
     - type: ImageObject
       contentUrl: example.com/cat.jpg
   - type: CodeChunk
-    code:
-      string: |-
-        {
-          "data": [
-            {
-              "type": "bar",
-              "x": ["Capture", "Draft", "Review", "Publish"],
-              "y": [6, 10, 14, 9]
-            }
-          ]
-        }
+    code: |-
+      {
+        "data": [
+          {
+            "type": "bar",
+            "x": ["Capture", "Draft", "Review", "Publish"],
+            "y": [6, 10, 14, 9]
+          }
+        ]
+      }
     programmingLanguage: plotly
     labelType: FigureLabel
     caption:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Second subfigure.
+        value: Second subfigure.
   layout: '2'
 - type: Figure
   caption:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A figure with two code chunk subfigures and a transcluded subfigure.
+      value: A figure with two code chunk subfigures and a transcluded subfigure.
   content:
   - type: CodeChunk
-    code:
-      string: hist(rnorm(1000), col = "lightblue", main = "")
+    code: hist(rnorm(1000), col = "lightblue", main = "")
     programmingLanguage: r
     labelType: FigureLabel
     caption:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A light blue histogram of random normal values generated in R.
+        value: A light blue histogram of random normal values generated in R.
   - type: CodeChunk
-    code:
-      string: |-
-        {
-          "data": [
-            {
-              "type": "bar",
-              "x": ["A", "B", "C", "D", "E"],
-              "y": [4, 7, 2, 9, 5],
-              "marker": {"color": "pink"}
-            }
-          ],
-          "layout": {
-            "xaxis": {"title": {"text": "Category"}},
-            "yaxis": {"title": {"text": "Value"}}
+    code: |-
+      {
+        "data": [
+          {
+            "type": "bar",
+            "x": ["A", "B", "C", "D", "E"],
+            "y": [4, 7, 2, 9, 5],
+            "marker": {"color": "pink"}
           }
+        ],
+        "layout": {
+          "xaxis": {"title": {"text": "Category"}},
+          "yaxis": {"title": {"text": "Value"}}
         }
+      }
     programmingLanguage: plotly
     labelType: FigureLabel
     caption:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A pink bar chart generated using Plotly.
+        value: A pink bar chart generated using Plotly.
   - type: Figure
     caption:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A line graph included from subfigure.ipynb
+        value: A line graph included from subfigure.ipynb
     content:
     - type: IncludeBlock
       source: subfigure.ipynb
@@ -148,16 +133,14 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A figure using the row preset to place three subfigures side by side.
+      value: A figure using the row preset to place three subfigures side by side.
   content:
   - type: Figure
     caption:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Left panel.
+        value: Left panel.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/300x220/c0392b/fff
@@ -166,8 +149,7 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Middle panel.
+        value: Middle panel.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/300x220/16a085/fff
@@ -176,8 +158,7 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Right panel.
+        value: Right panel.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/300x220/2980b9/fff
@@ -187,16 +168,14 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A figure using an explicit layout map with a vertically spanning left panel.
+      value: A figure using an explicit layout map with a vertically spanning left panel.
   content:
   - type: Figure
     caption:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Spans both rows.
+        value: Spans both rows.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/420x520/8e44ad/fff
@@ -205,8 +184,7 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Top right panel.
+        value: Top right panel.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/420x250/27ae60/fff
@@ -215,8 +193,7 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Bottom right panel.
+        value: Bottom right panel.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/420x250/f39c12/fff
@@ -226,16 +203,14 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A figure using explicit gap tracks between two equal-width columns.
+      value: A figure using explicit gap tracks between two equal-width columns.
   content:
   - type: Figure
     caption:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Left panel with gap.
+        value: Left panel with gap.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/420x260/e67e22/fff
@@ -244,8 +219,7 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Right panel with gap.
+        value: Right panel with gap.
     content:
     - type: ImageObject
       contentUrl: https://placehold.co/420x260/2c3e50/fff

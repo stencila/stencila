@@ -3,9 +3,7 @@
 import { Author } from "./Author.js";
 import { CompilationDigest } from "./CompilationDigest.js";
 import { CompilationMessage } from "./CompilationMessage.js";
-import { Cord } from "./Cord.js";
 import { Entity } from "./Entity.js";
-import { ProvenanceCount } from "./ProvenanceCount.js";
 
 /**
  * An abstract base type for styled content.
@@ -17,7 +15,7 @@ export class Styled extends Entity {
   /**
    * The code of the equation in the `styleLanguage`.
    */
-  code: Cord;
+  code: string;
 
   /**
    * The language used for the style specification e.g. css, tw
@@ -28,11 +26,6 @@ export class Styled extends Entity {
    * The authors of the code and content in the styled node.
    */
   authors?: Author[];
-
-  /**
-   * A summary of the provenance of the code and content in the styed node.
-   */
-  provenance?: ProvenanceCount[];
 
   /**
    * A digest of the `code` and `styleLanguage`.
@@ -54,7 +47,7 @@ export class Styled extends Entity {
    */
   classList?: string;
 
-  constructor(code: Cord, options?: Partial<Styled>) {
+  constructor(code: string, options?: Partial<Styled>) {
     super();
     this.type = "Styled";
     if (options) Object.assign(this, options);
@@ -65,6 +58,6 @@ export class Styled extends Entity {
 /**
 * Create a new `Styled`
 */
-export function styled(code: Cord, options?: Partial<Styled>): Styled {
+export function styled(code: string, options?: Partial<Styled>): Styled {
   return new Styled(code, options);
 }

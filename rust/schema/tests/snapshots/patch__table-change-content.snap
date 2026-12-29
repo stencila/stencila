@@ -11,11 +11,6 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 57
-      characterPercent: 100
   content:
     - type: Table
       authors:
@@ -25,11 +20,6 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 57
-          characterPercent: 100
       rows:
         - type: TableRow
           cells:
@@ -39,54 +29,21 @@ old:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Country
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 7
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 7
-                      characterPercent: 100
+                      value: Country
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Capital
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 7
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 7
-                      characterPercent: 100
+                      value: Capital
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Population (millions)
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 21
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 21
-                      characterPercent: 100
+                      value: Population (millions)
           rowType: HeaderRow
         - type: TableRow
           cells:
@@ -95,52 +52,19 @@ old:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: USA
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 3
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 3
-                      characterPercent: 100
+                      value: USA
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: DC
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 2
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 2
-                      characterPercent: 100
+                      value: DC
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "328"
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 3
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 3
-                      characterPercent: 100
+                      value: "328"
         - type: TableRow
           cells:
             - type: TableCell
@@ -148,52 +72,19 @@ old:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Canada
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 6
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 6
-                      characterPercent: 100
+                      value: Canada
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Ottawa
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 6
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 6
-                      characterPercent: 100
+                      value: Ottawa
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "38"
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 2
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 2
-                      characterPercent: 100
+                      value: "38"
 new:
   type: Article
   content:
@@ -207,24 +98,21 @@ new:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Country
+                      value: Country
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Capital
+                      value: Capital
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Population (millions)
+                      value: Population (millions)
           rowType: HeaderRow
         - type: TableRow
           cells:
@@ -233,22 +121,19 @@ new:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: USA
+                      value: USA
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: DC
+                      value: DC
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "329"
+                      value: "329"
         - type: TableRow
           cells:
             - type: TableCell
@@ -256,22 +141,19 @@ new:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Canada
+                      value: Canada
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Ottawa
+                      value: Ottawa
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "38"
+                      value: "38"
 merged:
   type: Article
   authors:
@@ -287,15 +169,6 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 56
-      characterPercent: 98
-    - type: ProvenanceCount
-      provenanceCategory: HwHe
-      characterCount: 1
-      characterPercent: 2
   content:
     - type: Table
       authors:
@@ -311,15 +184,6 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 56
-          characterPercent: 98
-        - type: ProvenanceCount
-          provenanceCategory: HwHe
-          characterCount: 1
-          characterPercent: 2
       rows:
         - type: TableRow
           cells:
@@ -329,54 +193,21 @@ merged:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Country
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 7
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 7
-                      characterPercent: 100
+                      value: Country
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Capital
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 7
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 7
-                      characterPercent: 100
+                      value: Capital
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Population (millions)
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 21
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 21
-                      characterPercent: 100
+                      value: Population (millions)
           rowType: HeaderRow
         - type: TableRow
           cells:
@@ -385,60 +216,19 @@ merged:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: USA
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 3
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 3
-                      characterPercent: 100
+                      value: USA
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: DC
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 2
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 2
-                      characterPercent: 100
+                      value: DC
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "329"
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 2
-                          - - 2
-                            - 1
-                            - 2
-                            - 1
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 2
-                      characterPercent: 67
-                    - type: ProvenanceCount
-                      provenanceCategory: HwHe
-                      characterCount: 1
-                      characterPercent: 33
+                      value: "329"
         - type: TableRow
           cells:
             - type: TableCell
@@ -446,52 +236,19 @@ merged:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Canada
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 6
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 6
-                      characterPercent: 100
+                      value: Canada
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Ottawa
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 6
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 6
-                      characterPercent: 100
+                      value: Ottawa
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "38"
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 2
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 2
-                      characterPercent: 100
+                      value: "38"
 ops:
   - - - content
       - 0

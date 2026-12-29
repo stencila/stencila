@@ -50,9 +50,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Understanding Molecular Mechanisms of Cell Division in Yeast"
-      }
+      "value": "Understanding Molecular Mechanisms of Cell Division in Yeast"
     }
   ],
   "frontmatter": "type: Article\ntitle: Understanding Molecular Mechanisms of Cell Division in Yeast\ndoi: 10.1038/s41467-025-12345-6\nauthors:\n- type: Person\n  givenNames:\n  - Elena\n  familyNames:\n  - Rodriguez\n  orcid: 0000-0001-2345-6789\n  email: elena.rodriguez@example.org\n  affiliations:\n  - type: Organization\n    name: Department of Molecular Biology, University of Barcelona\n    ror: 03yjgw361\n- type: Person\n  givenNames:\n  - Marcus\n  familyNames:\n  - Chen\n  orcid: 0000-0002-3456-7890\n  email: marcus.chen@example.org\n  affiliations:\n  - type: Organization\n    name: Institute for Cell Biology Research\n    ror: 04xfq0f34",
@@ -63,9 +61,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -74,9 +70,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Cell division is a fundamental process in all living organisms. This paper explores the molecular mechanisms underlying mitosis in Saccharomyces cerevisiae."
-          }
+          "value": "Cell division is a fundamental process in all living organisms. This paper explores the molecular mechanisms underlying mitosis in Saccharomyces cerevisiae."
         }
       ]
     },
@@ -86,9 +80,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Methods"
-          }
+          "value": "Methods"
         }
       ]
     },
@@ -97,9 +89,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "We used fluorescence microscopy to observe cell division in real time."
-          }
+          "value": "We used fluorescence microscopy to observe cell division in real time."
         }
       ]
     }

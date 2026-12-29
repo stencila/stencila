@@ -1,6 +1,5 @@
 ---
 source: rust/codec-meca/tests/examples.rs
-assertion_line: 38
 expression: article
 ---
 {
@@ -12,179 +11,137 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "CRISPR/Cas9 genome editing has become an important and routine method in "
-          }
+          "value": "CRISPR/Cas9 genome editing has become an important and routine method in "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "C. elegans"
-              }
+              "value": "C. elegans"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " research to generate new mutants and endogenously tag genes. One complication of CRISPR experiments is that the efficiency of single-guide RNA sequences can vary dramatically. One solution to this problem is to create an intermediate entry strain using the efficient and well-characterised "
-          }
+          "value": " research to generate new mutants and endogenously tag genes. One complication of CRISPR experiments is that the efficiency of single-guide RNA sequences can vary dramatically. One solution to this problem is to create an intermediate entry strain using the efficient and well-characterised "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "dpy-10"
-              }
+              "value": "dpy-10"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " guide RNA sequence. This “d10 entry strain” can then be used to generate your knock-in of interest. However, the "
-          }
+          "value": " guide RNA sequence. This “d10 entry strain” can then be used to generate your knock-in of interest. However, the "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "dpy-10"
-              }
+              "value": "dpy-10"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " sequence is not always suitable when creating an entry strain. For example, if your gene of interest is closely linked to "
-          }
+          "value": " sequence is not always suitable when creating an entry strain. For example, if your gene of interest is closely linked to "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "dpy-10"
-              }
+              "value": "dpy-10"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " on LGII or if you want to use the "
-          }
+          "value": " on LGII or if you want to use the "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "dpy-10"
-              }
+              "value": "dpy-10"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " as a co-CRISPR marker for the creation of the entry strain then you can not use the "
-          }
+          "value": " as a co-CRISPR marker for the creation of the entry strain then you can not use the "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "dpy-10"
-              }
+              "value": "dpy-10"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " sequence. This publication reports a synthetic guide sequence, GCTATCAACTATCCATATCG, that is not present in the "
-          }
+          "value": " sequence. This publication reports a synthetic guide sequence, GCTATCAACTATCCATATCG, that is not present in the "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "C. elegans"
-              }
+              "value": "C. elegans"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " genome and can be used to create entry strains. This guide sequence is demonstrated to be relatively robust with a knock-in efficiency that varies from 1-11%. While this is lower than the efficiency observed with "
-          }
+          "value": " genome and can be used to create entry strains. This guide sequence is demonstrated to be relatively robust with a knock-in efficiency that varies from 1-11%. While this is lower than the efficiency observed with "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "d10"
-              }
+              "value": "d10"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " entry strains, it is still sufficient for most applications. This guide sequence can be added to the "
-          }
+          "value": " entry strains, it is still sufficient for most applications. This guide sequence can be added to the "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "C. elegans"
-              }
+              "value": "C. elegans"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " CRISPR toolkit and is particularly useful for generating entry strains where the standard "
-          }
+          "value": " CRISPR toolkit and is particularly useful for generating entry strains where the standard "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "dpy-10"
-              }
+              "value": "dpy-10"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " guide sequence is not suitable."
-          }
+          "value": " guide sequence is not suitable."
         }
       ]
     }
@@ -297,9 +254,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Efficient marker-free recovery of custom genetic modifications with CRISPR/Cas9 in Caenorhabditis elegans"
-          }
+          "value": "Efficient marker-free recovery of custom genetic modifications with CRISPR/Cas9 in Caenorhabditis elegans"
         }
       ],
       "isPartOf": {
@@ -308,9 +263,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Genetics"
-            }
+            "value": "Genetics"
           }
         ],
         "volumeNumber": 198,
@@ -341,9 +294,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The genetics of Caenorhabditis elegans"
-          }
+          "value": "The genetics of Caenorhabditis elegans"
         }
       ],
       "isPartOf": {
@@ -352,9 +303,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Genetics"
-            }
+            "value": "Genetics"
           }
         ],
         "volumeNumber": 77,
@@ -489,9 +438,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The double-stranded DNA-binding proteins TEBP-1 and TEBP-2 form a telomeric complex with POT-1"
-          }
+          "value": "The double-stranded DNA-binding proteins TEBP-1 and TEBP-2 form a telomeric complex with POT-1"
         }
       ],
       "isPartOf": {
@@ -500,9 +447,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Communications"
-            }
+            "value": "Nature Communications"
           }
         ],
         "volumeNumber": 12,
@@ -619,9 +564,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Rational design of highly active sgRNAs for CRISPR-Cas9-mediated gene inactivation"
-          }
+          "value": "Rational design of highly active sgRNAs for CRISPR-Cas9-mediated gene inactivation"
         }
       ],
       "isPartOf": {
@@ -630,9 +573,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Biotechnology"
-            }
+            "value": "Nature Biotechnology"
           }
         ],
         "volumeNumber": 32,
@@ -718,9 +659,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Reliable CRISPR/Cas9 Genome Engineering in Caenorhabditis elegans Using a Single Efficient sgRNA and an Easily Recognizable Phenotype"
-          }
+          "value": "Reliable CRISPR/Cas9 Genome Engineering in Caenorhabditis elegans Using a Single Efficient sgRNA and an Easily Recognizable Phenotype"
         }
       ],
       "isPartOf": {
@@ -729,9 +668,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "G3"
-            }
+            "value": "G3"
           }
         ],
         "volumeNumber": 7,
@@ -842,9 +779,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Nucleosomes impede Cas9 access to DNA in vivo and in vitro"
-          }
+          "value": "Nucleosomes impede Cas9 access to DNA in vivo and in vitro"
         }
       ],
       "isPartOf": {
@@ -853,9 +788,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "eLife"
-            }
+            "value": "eLife"
           }
         ],
         "volumeNumber": 5
@@ -931,9 +864,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The Bright Fluorescent Protein mNeonGreen Facilitates Protein Expression Analysis In Vivo"
-          }
+          "value": "The Bright Fluorescent Protein mNeonGreen Facilitates Protein Expression Analysis In Vivo"
         }
       ],
       "isPartOf": {
@@ -942,9 +873,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "G3"
-            }
+            "value": "G3"
           }
         ],
         "volumeNumber": 7,
@@ -1025,9 +954,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Nucleosome breathing and remodeling constrain CRISPR-Cas9 function"
-          }
+          "value": "Nucleosome breathing and remodeling constrain CRISPR-Cas9 function"
         }
       ],
       "isPartOf": {
@@ -1036,9 +963,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "eLife"
-            }
+            "value": "eLife"
           }
         ],
         "volumeNumber": 5
@@ -1085,9 +1010,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "A decade of CRISPR-Cas genome editing in C"
-          }
+          "value": "A decade of CRISPR-Cas genome editing in C"
         }
       ],
       "isPartOf": {
@@ -1096,9 +1019,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "elegans. International Journal of Molecular Sciences"
-            }
+            "value": "elegans. International Journal of Molecular Sciences"
           }
         ],
         "volumeNumber": 23,
@@ -1157,9 +1078,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Interpreting the pathogenicity of Joubert Syndrome missense variants in Caenorhabditis elegans"
-          }
+          "value": "Interpreting the pathogenicity of Joubert Syndrome missense variants in Caenorhabditis elegans"
         }
       ],
       "isPartOf": {
@@ -1168,9 +1087,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Disease Models & Mechanisms"
-            }
+            "value": "Disease Models & Mechanisms"
           }
         ]
       }
@@ -1236,9 +1153,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Notch-dependent DNA cis-regulatory elements and their dose-dependent control of C. elegans stem cell self-renewal"
-          }
+          "value": "Notch-dependent DNA cis-regulatory elements and their dose-dependent control of C. elegans stem cell self-renewal"
         }
       ],
       "isPartOf": {
@@ -1247,9 +1162,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Development (Cambridge, England)"
-            }
+            "value": "Development (Cambridge, England)"
           }
         ],
         "volumeNumber": 149,
@@ -1307,9 +1220,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "High Efficiency, Homology-Directed Genome Editing in Caenorhabditis elegans Using CRISPR-Cas9 Ribonucleoprotein Complexes"
-          }
+          "value": "High Efficiency, Homology-Directed Genome Editing in Caenorhabditis elegans Using CRISPR-Cas9 Ribonucleoprotein Complexes"
         }
       ],
       "isPartOf": {
@@ -1318,9 +1229,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Genetics"
-            }
+            "value": "Genetics"
           }
         ],
         "volumeNumber": 201,
@@ -1418,9 +1327,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Intrinsically disordered protein PID-2 modulates Z granules and is required for heritable piRNA-induced silencing in the Caenorhabditis elegans embryo"
-          }
+          "value": "Intrinsically disordered protein PID-2 modulates Z granules and is required for heritable piRNA-induced silencing in the Caenorhabditis elegans embryo"
         }
       ],
       "isPartOf": {
@@ -1429,9 +1336,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "The EMBO Journal"
-            }
+            "value": "The EMBO Journal"
           }
         ],
         "volumeNumber": 40,
@@ -1587,9 +1492,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Membrane-associated cytoplasmic granules carrying the Argonaute protein WAGO-3 enable paternal epigenetic inheritance in Caenorhabditis elegans"
-          }
+          "value": "Membrane-associated cytoplasmic granules carrying the Argonaute protein WAGO-3 enable paternal epigenetic inheritance in Caenorhabditis elegans"
         }
       ],
       "isPartOf": {
@@ -1598,9 +1501,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Cell Biology"
-            }
+            "value": "Nature Cell Biology"
           }
         ],
         "volumeNumber": 24,
@@ -1739,9 +1640,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "A bright monomeric green fluorescent protein derived from Branchiostoma lanceolatum"
-          }
+          "value": "A bright monomeric green fluorescent protein derived from Branchiostoma lanceolatum"
         }
       ],
       "isPartOf": {
@@ -1750,9 +1649,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Methods"
-            }
+            "value": "Nature Methods"
           }
         ],
         "volumeNumber": 10,
@@ -1832,9 +1729,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Single-copy knock-in loci for defined gene expression in Caenorhabditis elegans"
-          }
+          "value": "Single-copy knock-in loci for defined gene expression in Caenorhabditis elegans"
         }
       ],
       "isPartOf": {
@@ -1843,9 +1738,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "G3 (Bethesda, Md"
-            }
+            "value": "G3 (Bethesda, Md"
           }
         ],
         "volumeNumber": 9,
@@ -1876,9 +1769,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Maintenance of C. elegans"
-          }
+          "value": "Maintenance of C. elegans"
         }
       ],
       "isPartOf": {
@@ -1887,9 +1778,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "WormBook: The Online Review of C. Elegans Biology"
-            }
+            "value": "WormBook: The Online Review of C. Elegans Biology"
           }
         ]
       },
@@ -2018,9 +1907,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "A single-nucleotide change underlies the genetic assimilation of a plastic trait"
-          }
+          "value": "A single-nucleotide change underlies the genetic assimilation of a plastic trait"
         }
       ],
       "isPartOf": {
@@ -2029,9 +1916,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Science Advances"
-            }
+            "value": "Science Advances"
           }
         ],
         "volumeNumber": 7,
@@ -2080,9 +1965,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "WU-CRISPR: characteristics of functional guide RNAs for the CRISPR/Cas9 system"
-          }
+          "value": "WU-CRISPR: characteristics of functional guide RNAs for the CRISPR/Cas9 system"
         }
       ],
       "isPartOf": {
@@ -2091,9 +1974,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Genome Biology"
-            }
+            "value": "Genome Biology"
           }
         ],
         "volumeNumber": 16,
@@ -2105,18 +1986,14 @@ expression: article
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Synthetic guide sequence to generate CRISPR-Cas9 entry strains in "
-      }
+      "value": "Synthetic guide sequence to generate CRISPR-Cas9 entry strains in "
     },
     {
       "type": "Emphasis",
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "C. elegans"
-          }
+          "value": "C. elegans"
         }
       ]
     }
@@ -2132,9 +2009,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Description"
-              }
+              "value": "Description"
             }
           ]
         },
@@ -2143,26 +2018,20 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Over the last decade, CRISPR/Cas9 genome editing has become an important and routine method in "
-              }
+              "value": "Over the last decade, CRISPR/Cas9 genome editing has become an important and routine method in "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "C. elegans"
-                  }
+                  "value": "C. elegans"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " research ("
-              }
+              "value": " research ("
             },
             {
               "type": "Citation",
@@ -2170,34 +2039,26 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Kim et al., 2022"
-                  }
+                  "value": "Kim et al., 2022"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). There are many applications for genome editing including engineering specific mutations and endogenously tagging genes. In "
-              }
+              "value": "). There are many applications for genome editing including engineering specific mutations and endogenously tagging genes. In "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "C. elegans"
-                  }
+                  "value": "C. elegans"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": ", a co-CRISPR strategy using dominant phenotypic markers ("
-              }
+              "value": ", a co-CRISPR strategy using dominant phenotypic markers ("
             },
             {
               "type": "Citation",
@@ -2205,68 +2066,52 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Arribere et al., 2014"
-                  }
+                  "value": "Arribere et al., 2014"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": ") has been a very successful method to facilitate reproducible and reliable genome editing. The most widely used co-CRISPR gene is "
-              }
+              "value": ") has been a very successful method to facilitate reproducible and reliable genome editing. The most widely used co-CRISPR gene is "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "dpy-10;"
-                  }
+                  "value": "dpy-10;"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " a specific "
-              }
+              "value": " a specific "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "dpy-10"
-                  }
+                  "value": "dpy-10"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " missense mutation, Arg92Cys, exhibits a dominant roller (Rol) phenotype while imprecise edits cause a recessive dumpy (Dpy) phenotype. Cas9 cutting of the "
-              }
+              "value": " missense mutation, Arg92Cys, exhibits a dominant roller (Rol) phenotype while imprecise edits cause a recessive dumpy (Dpy) phenotype. Cas9 cutting of the "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "dpy-10"
-                  }
+                  "value": "dpy-10"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " guide sequence is very efficient with homozygous Dpy or DpyRol worms frequently observed in the F1 generation of CRISPR edited worms ("
-              }
+              "value": " guide sequence is very efficient with homozygous Dpy or DpyRol worms frequently observed in the F1 generation of CRISPR edited worms ("
             },
             {
               "type": "Citation",
@@ -2274,51 +2119,39 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Arribere et al., 2014"
-                  }
+                  "value": "Arribere et al., 2014"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). One difficulty in designing new CRISPR experiments is that there is no method to accurately predict the efficiency of a guide RNA "
-              }
+              "value": "). One difficulty in designing new CRISPR experiments is that there is no method to accurately predict the efficiency of a guide RNA "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "a priori"
-                  }
+                  "value": "a priori"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": ". It has previously been described that you can take advantage of the efficient "
-              }
+              "value": ". It has previously been described that you can take advantage of the efficient "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "dpy-10"
-                  }
+                  "value": "dpy-10"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " guide sequence to create an entry strain for your gene of interest to facilitate genome editing with a single efficient guide RNA ("
-              }
+              "value": " guide sequence to create an entry strain for your gene of interest to facilitate genome editing with a single efficient guide RNA ("
             },
             {
               "type": "Citation",
@@ -2326,34 +2159,26 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "El Mouridi et al., 2017"
-                  }
+                  "value": "El Mouridi et al., 2017"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). You can create a “d10 entry” strain by inserting "
-              }
+              "value": "). You can create a “d10 entry” strain by inserting "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "dpy-10"
-                  }
+                  "value": "dpy-10"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " guide sequence at your region of interest and then use this strain in a second round of CRISPR genome editing to reliably introduce your desired edits ("
-              }
+              "value": " guide sequence at your region of interest and then use this strain in a second round of CRISPR genome editing to reliably introduce your desired edits ("
             },
             {
               "type": "Citation",
@@ -2361,17 +2186,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "El Mouridi et al., 2017"
-                  }
+                  "value": "El Mouridi et al., 2017"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). There are many advantages to this d10 entry strain approach including increasing the reliability of low efficiency knock-in edits, easily editing the same gene multiple times, and the ability to engineer scarless edits. This method has proven to be effective as evidenced by the many publications that cite this strategy ("
-              }
+              "value": "). There are many advantages to this d10 entry strain approach including increasing the reliability of low efficiency knock-in edits, easily editing the same gene multiple times, and the ability to engineer scarless edits. This method has proven to be effective as evidenced by the many publications that cite this strategy ("
             },
             {
               "type": "Citation",
@@ -2379,17 +2200,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Dietz et al., 2021"
-                  }
+                  "value": "Dietz et al., 2021"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "; "
-              }
+              "value": "; "
             },
             {
               "type": "Citation",
@@ -2397,17 +2214,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Lynch et al., 2022"
-                  }
+                  "value": "Lynch et al., 2022"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "; "
-              }
+              "value": "; "
             },
             {
               "type": "Citation",
@@ -2415,17 +2228,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Placentino et al., 2021"
-                  }
+                  "value": "Placentino et al., 2021"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "; "
-              }
+              "value": "; "
             },
             {
               "type": "Citation",
@@ -2433,17 +2242,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Schreier et al., 2022"
-                  }
+                  "value": "Schreier et al., 2022"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "; "
-              }
+              "value": "; "
             },
             {
               "type": "Citation",
@@ -2451,17 +2256,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Silva-García et al., 2019"
-                  }
+                  "value": "Silva-García et al., 2019"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "; "
-              }
+              "value": "; "
             },
             {
               "type": "Citation",
@@ -2469,51 +2270,39 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Vigne et al., 2021"
-                  }
+                  "value": "Vigne et al., 2021"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). There are several situations where a d10 entry strain is not possible such as if your gene of interest is closely linked to "
-              }
+              "value": "). There are several situations where a d10 entry strain is not possible such as if your gene of interest is closely linked to "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "dpy-10"
-                  }
+                  "value": "dpy-10"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " on chromosome II or if you want to use the efficient "
-              }
+              "value": " on chromosome II or if you want to use the efficient "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "dpy-10"
-                  }
+                  "value": "dpy-10"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " co-CRISPR marker when you generate the entry strain. This publication reports an alternative guide sequence that can be used to generate reliable entry strains."
-              }
+              "value": " co-CRISPR marker when you generate the entry strain. This publication reports an alternative guide sequence that can be used to generate reliable entry strains."
             }
           ]
         },
@@ -2522,26 +2311,20 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "I wanted to knock-in mNeonGreen(mNG) at the N-terminus of "
-              }
+              "value": "I wanted to knock-in mNeonGreen(mNG) at the N-terminus of "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "cep-290"
-                  }
+                  "value": "cep-290"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " and the closest adjacent PAM was 25 nucleotides from the start codon. After screening 4520 co-CRISPR positive F1 and not isolating the desired knock-in, I decided to attempt the “d10 entry” strain approach ("
-              }
+              "value": " and the closest adjacent PAM was 25 nucleotides from the start codon. After screening 4520 co-CRISPR positive F1 and not isolating the desired knock-in, I decided to attempt the “d10 entry” strain approach ("
             },
             {
               "type": "Citation",
@@ -2549,26 +2332,20 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "El Mouridi et al., 2017"
-                  }
+                  "value": "El Mouridi et al., 2017"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). I designed an ssODN repair template that included a 25bp deletion and insertion of the d10 guide sequence on the antisense strand directly after the start codon ("
-              }
+              "value": "). I designed an ssODN repair template that included a 25bp deletion and insertion of the d10 guide sequence on the antisense strand directly after the start codon ("
             },
             {
               "type": "Link",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Figure 1A"
-                  }
+                  "value": "Figure 1A"
                 }
               ],
               "target": "#fig1",
@@ -2576,69 +2353,53 @@ expression: article
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). The repair template also included a mutation in a nearby EcoRI cut site to facilitate detection of the edit. I screened 124 "
-              }
+              "value": "). The repair template also included a mutation in a nearby EcoRI cut site to facilitate detection of the edit. I screened 124 "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "unc-58"
-                  }
+                  "value": "unc-58"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " co-CRISPR positive F1 for the loss of the EcoRI site and identified one potential edit. This allele w as isolated named "
-              }
+              "value": " co-CRISPR positive F1 for the loss of the EcoRI site and identified one potential edit. This allele w as isolated named "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "cep-290(oq120)"
-                  }
+                  "value": "cep-290(oq120)"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": ". It was sequenced revealing that "
-              }
+              "value": ". It was sequenced revealing that "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "cep-290(oq120)"
-                  }
+                  "value": "cep-290(oq120)"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " differed significantly from the original repair template; the d10 sequence was partially inserted and there was no adjacent PAM ("
-              }
+              "value": " differed significantly from the original repair template; the d10 sequence was partially inserted and there was no adjacent PAM ("
             },
             {
               "type": "Link",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Figure 1A"
-                  }
+                  "value": "Figure 1A"
                 }
               ],
               "target": "#fig1",
@@ -2646,60 +2407,46 @@ expression: article
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). I observed that a novel PAM site was unexpectedly generated in the "
-              }
+              "value": "). I observed that a novel PAM site was unexpectedly generated in the "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "cep-290(oq120)"
-                  }
+                  "value": "cep-290(oq120)"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " allele so it could potentially function as an entry strain. This new PAM has a guide sequence, GCTATCAACTATCCATATCG, that is a hybrid of the "
-              }
+              "value": " allele so it could potentially function as an entry strain. This new PAM has a guide sequence, GCTATCAACTATCCATATCG, that is a hybrid of the "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "cep-290"
-                  }
+                  "value": "cep-290"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " and the "
-              }
+              "value": " and the "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "dpy-10"
-                  }
+                  "value": "dpy-10"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " sequences so I refer to it as a “synthetic guide”. I reasoned that this sequence may have high on-target efficiency because it exhibits some of the qualities that have been previously reported in efficient Cas9 guide sequences including a high GC content (40%), multiple CA or AC dinucleotides, and a G in the 20 position ("
-              }
+              "value": " sequences so I refer to it as a “synthetic guide”. I reasoned that this sequence may have high on-target efficiency because it exhibits some of the qualities that have been previously reported in efficient Cas9 guide sequences including a high GC content (40%), multiple CA or AC dinucleotides, and a G in the 20 position ("
             },
             {
               "type": "Citation",
@@ -2707,17 +2454,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Doench et al., 2014"
-                  }
+                  "value": "Doench et al., 2014"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "; "
-              }
+              "value": "; "
             },
             {
               "type": "Citation",
@@ -2725,43 +2468,33 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Wong et al., 2015"
-                  }
+                  "value": "Wong et al., 2015"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). To check for off target sites in the "
-              }
+              "value": "). To check for off target sites in the "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "C. elegans"
-                  }
+                  "value": "C. elegans"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " genome, I employed the CRISPR-Cas9 guide RNA design checker that is available on the Integrated DNA Technologies website. All identified off targets have at least 4 mismatches ("
-              }
+              "value": " genome, I employed the CRISPR-Cas9 guide RNA design checker that is available on the Integrated DNA Technologies website. All identified off targets have at least 4 mismatches ("
             },
             {
               "type": "Link",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Figure 1B"
-                  }
+                  "value": "Figure 1B"
                 }
               ],
               "target": "#fig1",
@@ -2769,43 +2502,33 @@ expression: article
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). By targeting the synthetic guide sequence in the "
-              }
+              "value": "). By targeting the synthetic guide sequence in the "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "cep-290(oq120)"
-                  }
+                  "value": "cep-290(oq120)"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " entry strain I was able to efficiently generate the mNG::"
-              }
+              "value": " entry strain I was able to efficiently generate the mNG::"
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "cep-290"
-                  }
+                  "value": "cep-290"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " strain by screening only 184 co-CRISPR positive F1s and isolating two knock-in lines."
-              }
+              "value": " strain by screening only 184 co-CRISPR positive F1s and isolating two knock-in lines."
             }
           ]
         },
@@ -2823,26 +2546,20 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Synthetic guide sequence generated when attempting to generate a d10 entry strain at the 5’ end of "
-                      }
+                      "value": "Synthetic guide sequence generated when attempting to generate a d10 entry strain at the 5’ end of "
                     },
                     {
                       "type": "Emphasis",
                       "content": [
                         {
                           "type": "Text",
-                          "value": {
-                            "string": "cep-290"
-                          }
+                          "value": "cep-290"
                         }
                       ]
                     },
                     {
                       "type": "Text",
-                      "value": {
-                        "string": ". "
-                      }
+                      "value": ". "
                     }
                   ]
                 },
@@ -2851,85 +2568,65 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "A)"
-                      }
+                      "value": "A)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " DNA sequences of wild-type "
-                  }
+                  "value": " DNA sequences of wild-type "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "cep-290"
-                      }
+                      "value": "cep-290"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": ", the repair template for the designed “d10 entry” allele, and the actual allele isolated. The repair template (ssODN) was designed to introduce a 25 bp deletion and insertion of the d10 guide sequence directly after the start codon. The "
-                  }
+                  "value": ", the repair template for the designed “d10 entry” allele, and the actual allele isolated. The repair template (ssODN) was designed to introduce a 25 bp deletion and insertion of the d10 guide sequence directly after the start codon. The "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "cep-290(oq120)"
-                      }
+                      "value": "cep-290(oq120)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " allele (chromatogram shown) was detected and isolated due to the missense mutation that disrupts an EroRI site (red), however the sequence was not consistent with the engineered entry strain. A new guide with PAM (highlighted in purple) was generated in this allele. This sequence has partial homology with "
-                  }
+                  "value": " allele (chromatogram shown) was detected and isolated due to the missense mutation that disrupts an EroRI site (red), however the sequence was not consistent with the engineered entry strain. A new guide with PAM (highlighted in purple) was generated in this allele. This sequence has partial homology with "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "cep-290"
-                      }
+                      "value": "cep-290"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " and "
-                  }
+                  "value": " and "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "dpy-10"
-                      }
+                      "value": "dpy-10"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " and we have termed it a synthetic guide sequence. Relevant guide sequences are bolded and PAMs are underlined."
-                  }
+                  "value": " and we have termed it a synthetic guide sequence. Relevant guide sequences are bolded and PAMs are underlined."
                 }
               ]
             },
@@ -2941,17 +2638,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "B)"
-                      }
+                      "value": "B)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " Predicted off target effects of the synthetic guide sequence identified with the CRISPR-Cas9 guide RNA design checker available on the Integrated DNA Technologies website. All identified off targets have at least 4 mismatches. Mismatches are red. Insertions are highlighted in yellow."
-                  }
+                  "value": " Predicted off target effects of the synthetic guide sequence identified with the CRISPR-Cas9 guide RNA design checker available on the Integrated DNA Technologies website. All identified off targets have at least 4 mismatches. Mismatches are red. Insertions are highlighted in yellow."
                 }
               ]
             },
@@ -2963,17 +2656,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "C)"
-                      }
+                      "value": "C)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " Insertion of the synthetic guide sequence can be detected efficiently by a 2 primer PCR reaction where one primer is gene specific and the other binds to the synthetic guide sequence. A product will only be amplified if the synthetic guide sequence has been inserted in the genome. A sample gel is shown."
-                  }
+                  "value": " Insertion of the synthetic guide sequence can be detected efficiently by a 2 primer PCR reaction where one primer is gene specific and the other binds to the synthetic guide sequence. A product will only be amplified if the synthetic guide sequence has been inserted in the genome. A sample gel is shown."
                 }
               ]
             },
@@ -2985,34 +2674,26 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "D)"
-                      }
+                      "value": "D)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " Knock-in efficiency using this synthetic guide sequence at various loci in the "
-                  }
+                  "value": " Knock-in efficiency using this synthetic guide sequence at various loci in the "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "C. elegans"
-                      }
+                      "value": "C. elegans"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " genome ranges from approximately 1-11%. Efficiency was calculated by taking the number of PCR positive F1 pools and dividing it by the total number of F1 that were screened."
-                  }
+                  "value": " genome ranges from approximately 1-11%. Efficiency was calculated by taking the number of PCR positive F1 pools and dividing it by the total number of F1 that were screened."
                 }
               ]
             }
@@ -3030,18 +2711,14 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "I have since used this synthetic guide sequence to make multiple entry strains and found it to be reliable and efficient. Insertion of the entry strain can be easily detected in F1 progeny using a 2 primer PCR reaction with one gene specific primer and one primer that is complementary to the synthetic guide sequence ("
-              }
+              "value": "I have since used this synthetic guide sequence to make multiple entry strains and found it to be reliable and efficient. Insertion of the entry strain can be easily detected in F1 progeny using a 2 primer PCR reaction with one gene specific primer and one primer that is complementary to the synthetic guide sequence ("
             },
             {
               "type": "Link",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Figure 1C"
-                  }
+                  "value": "Figure 1C"
                 }
               ],
               "target": "#fig1",
@@ -3049,18 +2726,14 @@ expression: article
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). The efficiency of knock-in strains generated with this guide has ranged from 1% to 10% ("
-              }
+              "value": "). The efficiency of knock-in strains generated with this guide has ranged from 1% to 10% ("
             },
             {
               "type": "Link",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Figure 1D"
-                  }
+                  "value": "Figure 1D"
                 }
               ],
               "target": "#fig1",
@@ -3068,9 +2741,7 @@ expression: article
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). This is lower than the reported efficiency of d10 entry strains which ranged from 3-19% ("
-              }
+              "value": "). This is lower than the reported efficiency of d10 entry strains which ranged from 3-19% ("
             },
             {
               "type": "Citation",
@@ -3078,17 +2749,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "El Mouridi et al., 2017"
-                  }
+                  "value": "El Mouridi et al., 2017"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": ") but is still sufficient for use in generating entry strains. Interestingly, both of these guide sequences exhibited a wide range of efficiencies when inserted at different genomic loci; this observation highlights how CRISPR efficiency can be affected by non-sequence specific factors such as chromatin state ("
-              }
+              "value": ") but is still sufficient for use in generating entry strains. Interestingly, both of these guide sequences exhibited a wide range of efficiencies when inserted at different genomic loci; this observation highlights how CRISPR efficiency can be affected by non-sequence specific factors such as chromatin state ("
             },
             {
               "type": "Citation",
@@ -3096,17 +2763,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Horlbeck et al., 2016"
-                  }
+                  "value": "Horlbeck et al., 2016"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "; "
-              }
+              "value": "; "
             },
             {
               "type": "Citation",
@@ -3114,17 +2777,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Isaac et al., 2016"
-                  }
+                  "value": "Isaac et al., 2016"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": ")."
-              }
+              "value": ")."
             }
           ]
         },
@@ -3133,77 +2792,59 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The synthetic guide sequence reported here can be used in any "
-              }
+              "value": "The synthetic guide sequence reported here can be used in any "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "C. elegans"
-                  }
+                  "value": "C. elegans"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " CRISPR application where you might use an entry strain. I have found it to be particularly useful in situations where the d10 guide sequence is not suitable, such as if the gene of interest is linked to "
-              }
+              "value": " CRISPR application where you might use an entry strain. I have found it to be particularly useful in situations where the d10 guide sequence is not suitable, such as if the gene of interest is linked to "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "dpy-10"
-                  }
+                  "value": "dpy-10"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " on chromosome II or when you want to use "
-              }
+              "value": " on chromosome II or when you want to use "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "dpy-10"
-                  }
+                  "value": "dpy-10"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " as the co-CRISPR marker while generating the entry strain. The synthetic guide sequence described here was generated by accident and not designed. It may be possible to rationally design a more efficient synthetic guide sequence, but since the sequence described here is functional it may not be worth the time and resources that would be required to attempt to improve it. In conclusion, this sequence is another useful option that can be added to the "
-              }
+              "value": " as the co-CRISPR marker while generating the entry strain. The synthetic guide sequence described here was generated by accident and not designed. It may be possible to rationally design a more efficient synthetic guide sequence, but since the sequence described here is functional it may not be worth the time and resources that would be required to attempt to improve it. In conclusion, this sequence is another useful option that can be added to the "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "C. elegans"
-                  }
+                  "value": "C. elegans"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " CRISPR tool kit."
-              }
+              "value": " CRISPR tool kit."
             }
           ]
         }
@@ -3220,9 +2861,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Methods"
-              }
+              "value": "Methods"
             }
           ]
         },
@@ -3236,9 +2875,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Nematode strains"
-                  }
+                  "value": "Nematode strains"
                 }
               ]
             },
@@ -3250,34 +2887,26 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Caenorhabditis elegans"
-                      }
+                      "value": "Caenorhabditis elegans"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " strains were maintained at 20°C on NGM agar plates seeded with "
-                  }
+                  "value": " strains were maintained at 20°C on NGM agar plates seeded with "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "E. coli"
-                      }
+                      "value": "E. coli"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " (OP50) using standard worm maintenance techniques ("
-                  }
+                  "value": " (OP50) using standard worm maintenance techniques ("
                 },
                 {
                   "type": "Citation",
@@ -3285,17 +2914,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Brenner, 1974"
-                      }
+                      "value": "Brenner, 1974"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "; "
-                  }
+                  "value": "; "
                 },
                 {
                   "type": "Citation",
@@ -3303,17 +2928,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Stiernagle, 2006"
-                      }
+                      "value": "Stiernagle, 2006"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": ")."
-                  }
+                  "value": ")."
                 }
               ]
             },
@@ -3322,43 +2943,33 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "The following worm strains were used or generated in this study: N2 wild-type, OEB931 "
-                  }
+                  "value": "The following worm strains were used or generated in this study: N2 wild-type, OEB931 "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "cep-290(oq120[entry strain]) I"
-                      }
+                      "value": "cep-290(oq120[entry strain]) I"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": ", and OEB932 "
-                  }
+                  "value": ", and OEB932 "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "cep-290(oq121[mNeonGreen::cep-290]) I"
-                      }
+                      "value": "cep-290(oq121[mNeonGreen::cep-290]) I"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "."
-                  }
+                  "value": "."
                 }
               ]
             }
@@ -3374,26 +2985,20 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "PCR to generate "
-                  }
+                  "value": "PCR to generate "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "mNG::cep-290"
-                      }
+                      "value": "mNG::cep-290"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " repair template"
-                  }
+                  "value": " repair template"
                 }
               ]
             },
@@ -3402,9 +3007,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mNeonGreen(mNG) is licensed by Allele Biotechnology and Pharmaceuticals ("
-                  }
+                  "value": "mNeonGreen(mNG) is licensed by Allele Biotechnology and Pharmaceuticals ("
                 },
                 {
                   "type": "Citation",
@@ -3412,34 +3015,26 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Shaner et al., 2013"
-                      }
+                      "value": "Shaner et al., 2013"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "). "
-                  }
+                  "value": "). "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "C. elegans"
-                      }
+                      "value": "C. elegans"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " codon optimised mNeonGreen ("
-                  }
+                  "value": " codon optimised mNeonGreen ("
                 },
                 {
                   "type": "Citation",
@@ -3447,17 +3042,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Hostettler et al., 2017"
-                      }
+                      "value": "Hostettler et al., 2017"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": ") was amplified from a plasmid, dg353 (a gift from D. Glauser), and a 12 amino acid flexible linker (GTGGGGSGGGGS) was added to the 3’ end of the mNG sequence as previously described ("
-                  }
+                  "value": ") was amplified from a plasmid, dg353 (a gift from D. Glauser), and a 12 amino acid flexible linker (GTGGGGSGGGGS) was added to the 3’ end of the mNG sequence as previously described ("
                 },
                 {
                   "type": "Citation",
@@ -3465,17 +3056,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Lange et al., 2021"
-                      }
+                      "value": "Lange et al., 2021"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "). 35 base pair homology arms were added to the mNG sequence with two rounds of high-fidelity PCR as per manufacturer’s instructions (Velocity, BIO-21098, Meridian BioScience)."
-                  }
+                  "value": "). 35 base pair homology arms were added to the mNG sequence with two rounds of high-fidelity PCR as per manufacturer’s instructions (Velocity, BIO-21098, Meridian BioScience)."
                 }
               ]
             }
@@ -3491,26 +3078,20 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Generation of entry strains "
-                  }
+                  "value": "Generation of entry strains "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "and mNG::cep-290"
-                      }
+                      "value": "and mNG::cep-290"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " with CRISPR"
-                  }
+                  "value": " with CRISPR"
                 }
               ]
             },
@@ -3519,9 +3100,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "CRISPR experiments were performed by microinjection of the Cas9 ribonucleoprotein complex ("
-                  }
+                  "value": "CRISPR experiments were performed by microinjection of the Cas9 ribonucleoprotein complex ("
                 },
                 {
                   "type": "Citation",
@@ -3529,17 +3108,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Paix et al., 2015"
-                      }
+                      "value": "Paix et al., 2015"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "). CRISPR reagents were purchased from IDT: Alt-R Cas9 Nuclease V3 (IDT, #1081058), Alt-R tracrRNA (IDT, #1072533), and custom synthesised gene specific Alt-R crRNA. All RNA for CRISPR experiments was reconstituted with 5 mM Tris (pH 7.5) and stored at −75°C. Single-stranded oligonucleotides (ssODN) repair templates were ordered from Sigma-Merck and reconstituted with 1 M Tris pH 7.4 and kept at −20°C. CRISPR mixes were prepared as previously described ("
-                  }
+                  "value": "). CRISPR reagents were purchased from IDT: Alt-R Cas9 Nuclease V3 (IDT, #1081058), Alt-R tracrRNA (IDT, #1072533), and custom synthesised gene specific Alt-R crRNA. All RNA for CRISPR experiments was reconstituted with 5 mM Tris (pH 7.5) and stored at −75°C. Single-stranded oligonucleotides (ssODN) repair templates were ordered from Sigma-Merck and reconstituted with 1 M Tris pH 7.4 and kept at −20°C. CRISPR mixes were prepared as previously described ("
                 },
                 {
                   "type": "Citation",
@@ -3547,51 +3122,39 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Lange et al., 2021"
-                      }
+                      "value": "Lange et al., 2021"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": ") and incubated at 37°C for 15 min prior to microinjection into the gonads of young adult hermaphrodites. A co-CRISPR approach with "
-                  }
+                  "value": ") and incubated at 37°C for 15 min prior to microinjection into the gonads of young adult hermaphrodites. A co-CRISPR approach with "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "dpy-10"
-                      }
+                      "value": "dpy-10"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " or "
-                  }
+                  "value": " or "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "unc-58"
-                      }
+                      "value": "unc-58"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " was used ("
-                  }
+                  "value": " was used ("
                 },
                 {
                   "type": "Citation",
@@ -3599,34 +3162,26 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Arribere et al., 2014"
-                      }
+                      "value": "Arribere et al., 2014"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "); F1 progeny with the co-CRISPR marker phenotype were pooled in groups of 3-8 worms and edits were detected by PCR. The "
-                  }
+                  "value": "); F1 progeny with the co-CRISPR marker phenotype were pooled in groups of 3-8 worms and edits were detected by PCR. The "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "d10::cep-290"
-                      }
+                      "value": "d10::cep-290"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " entry allele was identified by loss of an EcoRI cut site; restriction digests were performed with EcoRI-HF (R3101S, NEB) as per the manufacturer’s instructions. Subsequent entry strains were identified by using a primer that was complementary to the synthetic guide sequence. Sanger sequencing by Eurofins Genomics was used to determine the sequence of all CRISPR alleles generated."
-                  }
+                  "value": " entry allele was identified by loss of an EcoRI cut site; restriction digests were performed with EcoRI-HF (R3101S, NEB) as per the manufacturer’s instructions. Subsequent entry strains were identified by using a primer that was complementary to the synthetic guide sequence. Sanger sequencing by Eurofins Genomics was used to determine the sequence of all CRISPR alleles generated."
                 }
               ]
             }
@@ -3642,9 +3197,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Calculating efficiency of the synthetic guide RNA sequence"
-                  }
+                  "value": "Calculating efficiency of the synthetic guide RNA sequence"
                 }
               ]
             },
@@ -3653,9 +3206,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Knock-in efficiency was calculated by dividing the number of PCR positive F1 pools by the total number of co-CRISPR positive F1 that were screened."
-                  }
+                  "value": "Knock-in efficiency was calculated by dividing the number of PCR positive F1 pools by the total number of co-CRISPR positive F1 that were screened."
                 }
               ]
             }
@@ -3673,9 +3224,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Reagents"
-              }
+              "value": "Reagents"
             }
           ]
         },
@@ -3689,9 +3238,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "crRNA*"
-                  }
+                  "value": "crRNA*"
                 }
               ]
             },
@@ -3703,17 +3250,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "cep-290:"
-                      }
+                      "value": "cep-290:"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " TGCAAGAATTCTTCAAGTTG"
-                  }
+                  "value": " TGCAAGAATTCTTCAAGTTG"
                 }
               ]
             },
@@ -3722,9 +3265,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Synthetic guide: GCTATCAACTATCCATATCG"
-                  }
+                  "value": "Synthetic guide: GCTATCAACTATCCATATCG"
                 }
               ]
             },
@@ -3736,17 +3277,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "dpy-10:"
-                      }
+                      "value": "dpy-10:"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " GCTACCATAGGCACCACGAG"
-                  }
+                  "value": " GCTACCATAGGCACCACGAG"
                 }
               ]
             },
@@ -3758,17 +3295,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "unc-58:"
-                      }
+                      "value": "unc-58:"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " ATCCACGCACATGGTCACTA"
-                  }
+                  "value": " ATCCACGCACATGGTCACTA"
                 }
               ]
             },
@@ -3777,9 +3310,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "*For convenience crRNA sequences are shown as their corresponding DNA sequences."
-                  }
+                  "value": "*For convenience crRNA sequences are shown as their corresponding DNA sequences."
                 }
               ]
             }
@@ -3795,9 +3326,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "ssODN repair templates"
-                  }
+                  "value": "ssODN repair templates"
                 }
               ]
             },
@@ -3809,17 +3338,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "d10::cep-290"
-                      }
+                      "value": "d10::cep-290"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " ssODN: GCACCTTTTTACTAGCACAAATGTACTGAGACATGCCGCTCGTGGTGCCTATGGTAGCAC TTGAAGAGTTCTTGCAAAATGATGGTCCTACCGAGGAAGAAGT"
-                  }
+                  "value": " ssODN: GCACCTTTTTACTAGCACAAATGTACTGAGACATGCCGCTCGTGGTGCCTATGGTAGCAC TTGAAGAGTTCTTGCAAAATGATGGTCCTACCGAGGAAGAAGT"
                 }
               ]
             },
@@ -3831,17 +3356,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "dpy-10"
-                      }
+                      "value": "dpy-10"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " ssODN: CACTTGAACTTCAATACGGCAAGATGAGAATGACTGGAAACCGTACCGCATGCGGTGCC TATGGTAGCGGAGCTTCACATGGCTTCAGACCAACAGCCTAT"
-                  }
+                  "value": " ssODN: CACTTGAACTTCAATACGGCAAGATGAGAATGACTGGAAACCGTACCGCATGCGGTGCC TATGGTAGCGGAGCTTCACATGGCTTCAGACCAACAGCCTAT"
                 }
               ]
             },
@@ -3853,17 +3374,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "unc-58"
-                      }
+                      "value": "unc-58"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " ssODN: GTGGTATAAAATAGCCGAGTTAGGAAACAAATTTTTCTTTCAGGTTTTTCTGTCGTTACCAT GTGCGTGGATCTTGCGTCCACACATCTCAAGGCGTACTT"
-                  }
+                  "value": " ssODN: GTGGTATAAAATAGCCGAGTTAGGAAACAAATTTTTCTTTCAGGTTTTTCTGTCGTTACCAT GTGCGTGGATCTTGCGTCCACACATCTCAAGGCGTACTT"
                 }
               ]
             }
@@ -3879,26 +3396,20 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Primers to generate "
-                  }
+                  "value": "Primers to generate "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "mNG::cep-290"
-                      }
+                      "value": "mNG::cep-290"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " repair template"
-                  }
+                  "value": " repair template"
                 }
               ]
             },
@@ -3907,9 +3418,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "For: GCACCTTTTTACTAGCACAAATGTACTGAGACATGGTGTCGAAGGGAGAAGAGG Rev: TCTTCCTCGGTAGGACCATCATTTTGCAAGAACTCTTCAAGTTGTGGATAGTTGAT AGCAGCTAACTGAGATCCGCCACCTCCAG"
-                  }
+                  "value": "For: GCACCTTTTTACTAGCACAAATGTACTGAGACATGGTGTCGAAGGGAGAAGAGG Rev: TCTTCCTCGGTAGGACCATCATTTTGCAAGAACTCTTCAAGTTGTGGATAGTTGAT AGCAGCTAACTGAGATCCGCCACCTCCAG"
                 }
               ]
             },
@@ -3918,9 +3427,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Nested For: GCACCTTTTTACTAGCACAAATG Nested Rev: TCTTCCTCGGTAGGACCATC"
-                  }
+                  "value": "Nested For: GCACCTTTTTACTAGCACAAATG Nested Rev: TCTTCCTCGGTAGGACCATC"
                 }
               ]
             }
@@ -3936,18 +3443,14 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Genotyping and sequencing primers for "
-                  }
+                  "value": "Genotyping and sequencing primers for "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "cep-290(oq121)"
-                      }
+                      "value": "cep-290(oq121)"
                     }
                   ]
                 }
@@ -3958,9 +3461,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mNG Rev: AGGCTCCATCCTCGAATTGC For: CTGTCAGTTTCTCATGGTGC"
-                  }
+                  "value": "mNG Rev: AGGCTCCATCCTCGAATTGC For: CTGTCAGTTTCTCATGGTGC"
                 }
               ]
             },
@@ -3969,9 +3470,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Rev: ATCCTCTGCCTCCTTGGAC Seq: TCCACCCTCCTACACACTC"
-                  }
+                  "value": "Rev: ATCCTCTGCCTCCTTGGAC Seq: TCCACCCTCCTACACACTC"
                 }
               ]
             }
@@ -3987,9 +3486,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Synthetic guide specific primer"
-                  }
+                  "value": "Synthetic guide specific primer"
                 }
               ]
             },
@@ -3998,9 +3495,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Rev: CGATATGGATAGTTGATAGC"
-                  }
+                  "value": "Rev: CGATATGGATAGTTGATAGC"
                 }
               ]
             }
@@ -4018,9 +3513,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Competing Interest Statement"
-              }
+              "value": "Competing Interest Statement"
             }
           ]
         },
@@ -4029,9 +3522,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The authors have declared no competing interest."
-              }
+              "value": "The authors have declared no competing interest."
             }
           ]
         }
@@ -4047,9 +3538,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Acknowledgements"
-              }
+              "value": "Acknowledgements"
             }
           ]
         },
@@ -4058,26 +3547,20 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "I would like to acknowledge Oliver Blacque for supporting this project which began when was a postdoctoral researcher in his group. The "
-              }
+              "value": "I would like to acknowledge Oliver Blacque for supporting this project which began when was a postdoctoral researcher in his group. The "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "C. elegans"
-                  }
+                  "value": "C. elegans"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " optimised mNeonGreen plasmid was a gift from Dominique Glauser (University of Fribourg, Switzerland). Some worms were provided by the Caenorhabditis Genetics Center, which is funded by NIH Office of Research Infrastructure Programs (P40 OD010440)."
-              }
+              "value": " optimised mNeonGreen plasmid was a gift from Dominique Glauser (University of Fribourg, Switzerland). Some worms were provided by the Caenorhabditis Genetics Center, which is funded by NIH Office of Research Infrastructure Programs (P40 OD010440)."
             }
           ]
         }
@@ -4094,9 +3577,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Funding"
-              }
+              "value": "Funding"
             }
           ]
         },
@@ -4105,9 +3586,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "KIL is supported by a Research Ireland grant (22/PATH-3/10738)."
-              }
+              "value": "KIL is supported by a Research Ireland grant (22/PATH-3/10738)."
             }
           ]
         }
@@ -4124,9 +3603,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Author Contributions"
-              }
+              "value": "Author Contributions"
             }
           ]
         },
@@ -4135,9 +3612,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "KIL was responsible for conceptualization, investigation, validation, visualisation, writing, and editing."
-              }
+              "value": "KIL was responsible for conceptualization, investigation, validation, visualisation, writing, and editing."
             }
           ]
         }
@@ -4253,5 +3728,13 @@ expression: article
   ],
   "copyrightStatement": "© 2025, Posted by Cold Spring Harbor Laboratory",
   "copyrightYear": "2025",
-  "licenseText": "This pre-print is available under a Creative Commons License (Attribution-NonCommercial 4.0 International), CC BY-NC 4.0, as described at http://creativecommons.org/licenses/by-nc/4.0/"
+  "licenseText": "This pre-print is available under a Creative Commons License (Attribution-NonCommercial 4.0 International), CC BY-NC 4.0, as described at http://creativecommons.org/licenses/by-nc/4.0/",
+  "authorNotes": [
+    {
+      "element": "corresp",
+      "id": "cor1",
+      "label": "*",
+      "text": "Corresponding author; email: karen.lange@ucd.ie"
+    }
+  ]
 }

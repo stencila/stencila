@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Simple lists"
-          }
+          "value": "Simple lists"
         }
       ]
     },
@@ -27,9 +25,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "apple"
-                  }
+                  "value": "apple"
                 }
               ]
             }
@@ -43,9 +39,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "pear"
-                  }
+                  "value": "pear"
                 }
               ]
             }
@@ -59,9 +53,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "orange"
-                  }
+                  "value": "orange"
                 }
               ]
             }
@@ -81,9 +73,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "first"
-                  }
+                  "value": "first"
                 }
               ]
             }
@@ -97,9 +87,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "second"
-                  }
+                  "value": "second"
                 }
               ]
             }
@@ -113,9 +101,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "third"
-                  }
+                  "value": "third"
                 }
               ]
             }
@@ -129,9 +115,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Nested lists"
-          }
+          "value": "Nested lists"
         }
       ]
     },
@@ -146,9 +130,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "1"
-                  }
+                  "value": "1"
                 }
               ]
             },
@@ -163,9 +145,7 @@
                       "stencila:content": [
                         {
                           "@type": "Text",
-                          "value": {
-                            "string": "2a"
-                          }
+                          "value": "2a"
                         }
                       ]
                     },
@@ -180,9 +160,7 @@
                               "stencila:content": [
                                 {
                                   "@type": "Text",
-                                  "value": {
-                                    "string": "3a"
-                                  }
+                                  "value": "3a"
                                 }
                               ]
                             }
@@ -201,9 +179,7 @@
                       "stencila:content": [
                         {
                           "@type": "Text",
-                          "value": {
-                            "string": "2b"
-                          }
+                          "value": "2b"
                         }
                       ]
                     }
@@ -217,9 +193,7 @@
                       "stencila:content": [
                         {
                           "@type": "Text",
-                          "value": {
-                            "string": "2c"
-                          }
+                          "value": "2c"
                         }
                       ]
                     },
@@ -234,9 +208,7 @@
                               "stencila:content": [
                                 {
                                   "@type": "Text",
-                                  "value": {
-                                    "string": "3b"
-                                  }
+                                  "value": "3b"
                                 }
                               ]
                             },
@@ -251,9 +223,7 @@
                                       "stencila:content": [
                                         {
                                           "@type": "Text",
-                                          "value": {
-                                            "string": "4a"
-                                          }
+                                          "value": "4a"
                                         }
                                       ]
                                     }
@@ -282,9 +252,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Lists with check boxes"
-          }
+          "value": "Lists with check boxes"
         }
       ]
     },
@@ -299,9 +267,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "first"
-                  }
+                  "value": "first"
                 }
               ]
             }
@@ -316,9 +282,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "second"
-                  }
+                  "value": "second"
                 }
               ]
             }
@@ -333,9 +297,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "third"
-                  }
+                  "value": "third"
                 }
               ]
             }
@@ -356,9 +318,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "done"
-                  }
+                  "value": "done"
                 }
               ]
             }
@@ -373,9 +333,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "todo"
-                  }
+                  "value": "todo"
                 }
               ]
             }
@@ -390,9 +348,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "still todo"
-                  }
+                  "value": "still todo"
                 }
               ]
             }
@@ -407,9 +363,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A paragraph to keep the previous and following lists separate (otherwise they get merged)."
-          }
+          "value": "A paragraph to keep the previous and following lists separate (otherwise they get merged)."
         }
       ]
     },
@@ -424,9 +378,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "an item with an image "
-                  }
+                  "value": "an item with an image "
                 },
                 {
                   "@type": "ImageObject",
@@ -434,9 +386,7 @@
                 },
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": ", see!"
-                  }
+                  "value": ", see!"
                 }
               ]
             }
@@ -450,18 +400,14 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "an item with "
-                  }
+                  "value": "an item with "
                 },
                 {
                   "@type": "stencila:Emphasis",
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "emphasis"
-                      }
+                      "value": "emphasis"
                     }
                   ]
                 }
@@ -477,18 +423,14 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "an item with HTML "
-                  }
+                  "value": "an item with HTML "
                 },
                 {
                   "@type": "stencila:Underline",
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "underlined"
-                      }
+                      "value": "underlined"
                     }
                   ]
                 }
@@ -504,9 +446,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A list with multiple paragraphs in each item"
-          }
+          "value": "A list with multiple paragraphs in each item"
         }
       ]
     },
@@ -521,9 +461,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "para 1a"
-                  }
+                  "value": "para 1a"
                 }
               ]
             },
@@ -532,9 +470,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "para 1b"
-                  }
+                  "value": "para 1b"
                 }
               ]
             },
@@ -543,9 +479,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "para 1c"
-                  }
+                  "value": "para 1c"
                 }
               ]
             }
@@ -559,9 +493,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "para 2a"
-                  }
+                  "value": "para 2a"
                 }
               ]
             },
@@ -570,9 +502,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "para 2b"
-                  }
+                  "value": "para 2b"
                 }
               ]
             }
@@ -586,9 +516,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "para 3"
-                  }
+                  "value": "para 3"
                 }
               ]
             }

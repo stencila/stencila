@@ -27,6 +27,25 @@ export function hydrate(value: types.Node): types.Node {
     return value;
   }
 
+  // Older documents wrapped editable text in an object with optional author runs.
+  const record = value as unknown as Record<string, unknown>;
+  const key =
+    value.type === "Text"
+      ? "value"
+      : value.type === "RawBlock"
+        ? "content"
+        : "code";
+  const legacy = record[key];
+  if (
+    legacy &&
+    typeof legacy === "object" &&
+    "string" in legacy &&
+    typeof legacy.string === "string"
+  ) {
+    record[key] = legacy.string;
+  }
+  delete record.provenance;
+
   for (const prop in value) {
     // @ts-expect-error because hydrate returns any node type
     value[prop] = hydrate(value[prop]);
@@ -239,8 +258,6 @@ export function hydrate(value: types.Node): types.Node {
       return Object.setPrototypeOf(value, types.PropertyValue.prototype);
     case "Protocol":
       return Object.setPrototypeOf(value, types.Protocol.prototype);
-    case "ProvenanceCount":
-      return Object.setPrototypeOf(value, types.ProvenanceCount.prototype);
     case "PublicationIssue":
       return Object.setPrototypeOf(value, types.PublicationIssue.prototype);
     case "PublicationVolume":

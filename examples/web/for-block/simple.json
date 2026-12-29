@@ -19,28 +19,10 @@
       }
     }
   ],
-  "provenance": [
-    {
-      "type": "ProvenanceCount",
-      "provenanceCategory": "Hw",
-      "characterCount": 121,
-      "characterPercent": 100
-    }
-  ],
   "content": [
     {
       "type": "ForBlock",
-      "code": {
-        "string": "['1st', '2nd', '3rd']",
-        "authorship": [
-          [
-            1,
-            0,
-            0,
-            21
-          ]
-        ]
-      },
+      "code": "['1st', '2nd', '3rd']",
       "authors": [
         {
           "type": "AuthorRole",
@@ -58,14 +40,6 @@
           }
         }
       ],
-      "provenance": [
-        {
-          "type": "ProvenanceCount",
-          "provenanceCategory": "Hw",
-          "characterCount": 121,
-          "characterPercent": 100
-        }
-      ],
       "variable": "ord",
       "content": [
         {
@@ -73,31 +47,11 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "this is the ",
-                "authorship": [
-                  [
-                    1,
-                    0,
-                    0,
-                    12
-                  ]
-                ]
-              }
+              "value": "this is the "
             },
             {
               "type": "CodeExpression",
-              "code": {
-                "string": "ord",
-                "authorship": [
-                  [
-                    1,
-                    0,
-                    0,
-                    3
-                  ]
-                ]
-              },
+              "code": "ord",
               "authors": [
                 {
                   "type": "AuthorRole",
@@ -114,29 +68,11 @@
                     "timeUnit": "Millisecond"
                   }
                 }
-              ],
-              "provenance": [
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Hw",
-                  "characterCount": 3,
-                  "characterPercent": 100
-                }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " iteration",
-                "authorship": [
-                  [
-                    1,
-                    0,
-                    0,
-                    10
-                  ]
-                ]
-              }
+              "value": " iteration"
             }
           ],
           "authors": [
@@ -155,14 +91,6 @@
                 "timeUnit": "Millisecond"
               }
             }
-          ],
-          "provenance": [
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Hw",
-              "characterCount": 25,
-              "characterPercent": 100
-            }
           ]
         }
       ],
@@ -175,31 +103,11 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "this is the ",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        12
-                      ]
-                    ]
-                  }
+                  "value": "this is the "
                 },
                 {
                   "type": "CodeExpression",
-                  "code": {
-                    "string": "ord",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        3
-                      ]
-                    ]
-                  },
+                  "code": "ord",
                   "authors": [
                     {
                       "type": "AuthorRole",
@@ -232,14 +140,6 @@
                       }
                     }
                   ],
-                  "provenance": [
-                    {
-                      "type": "ProvenanceCount",
-                      "provenanceCategory": "Hw",
-                      "characterCount": 3,
-                      "characterPercent": 100
-                    }
-                  ],
                   "output": "1st",
                   "compilationDigest": {
                     "type": "CompilationDigest",
@@ -261,17 +161,7 @@
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " iteration",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        10
-                      ]
-                    ]
-                  }
+                  "value": " iteration"
                 }
               ],
               "authors": [
@@ -290,26 +180,10 @@
                     "timeUnit": "Millisecond"
                   }
                 }
-              ],
-              "provenance": [
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Hw",
-                  "characterCount": 25,
-                  "characterPercent": 100
-                }
               ]
             }
           ],
-          "sectionType": "Iteration",
-          "provenance": [
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Hw",
-              "characterCount": 25,
-              "characterPercent": 100
-            }
-          ]
+          "sectionType": "Iteration"
         },
         {
           "type": "Section",
@@ -319,31 +193,11 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "this is the ",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        12
-                      ]
-                    ]
-                  }
+                  "value": "this is the "
                 },
                 {
                   "type": "CodeExpression",
-                  "code": {
-                    "string": "ord",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        3
-                      ]
-                    ]
-                  },
+                  "code": "ord",
                   "authors": [
                     {
                       "type": "AuthorRole",
@@ -376,14 +230,6 @@
                       }
                     }
                   ],
-                  "provenance": [
-                    {
-                      "type": "ProvenanceCount",
-                      "provenanceCategory": "Hw",
-                      "characterCount": 3,
-                      "characterPercent": 100
-                    }
-                  ],
                   "output": "2nd",
                   "compilationDigest": {
                     "type": "CompilationDigest",
@@ -405,17 +251,7 @@
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " iteration",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        10
-                      ]
-                    ]
-                  }
+                  "value": " iteration"
                 }
               ],
               "authors": [
@@ -434,26 +270,10 @@
                     "timeUnit": "Millisecond"
                   }
                 }
-              ],
-              "provenance": [
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Hw",
-                  "characterCount": 25,
-                  "characterPercent": 100
-                }
               ]
             }
           ],
-          "sectionType": "Iteration",
-          "provenance": [
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Hw",
-              "characterCount": 25,
-              "characterPercent": 100
-            }
-          ]
+          "sectionType": "Iteration"
         },
         {
           "type": "Section",
@@ -463,31 +283,11 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "this is the ",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        12
-                      ]
-                    ]
-                  }
+                  "value": "this is the "
                 },
                 {
                   "type": "CodeExpression",
-                  "code": {
-                    "string": "ord",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        3
-                      ]
-                    ]
-                  },
+                  "code": "ord",
                   "authors": [
                     {
                       "type": "AuthorRole",
@@ -520,14 +320,6 @@
                       }
                     }
                   ],
-                  "provenance": [
-                    {
-                      "type": "ProvenanceCount",
-                      "provenanceCategory": "Hw",
-                      "characterCount": 3,
-                      "characterPercent": 100
-                    }
-                  ],
                   "output": "3rd",
                   "compilationDigest": {
                     "type": "CompilationDigest",
@@ -549,17 +341,7 @@
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " iteration",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        10
-                      ]
-                    ]
-                  }
+                  "value": " iteration"
                 }
               ],
               "authors": [
@@ -578,26 +360,10 @@
                     "timeUnit": "Millisecond"
                   }
                 }
-              ],
-              "provenance": [
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Hw",
-                  "characterCount": 25,
-                  "characterPercent": 100
-                }
               ]
             }
           ],
-          "sectionType": "Iteration",
-          "provenance": [
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Hw",
-              "characterCount": 25,
-              "characterPercent": 100
-            }
-          ]
+          "sectionType": "Iteration"
         }
       ],
       "compilationDigest": {

@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0     40        (0, 40)   Paragraph
     42     45        (42, 5)   ThematicBreak
     47     86        (5, 41)   Paragraph

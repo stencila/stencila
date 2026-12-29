@@ -6,31 +6,31 @@
       content: [
         {
           type: "Text",
-          value: { string: "A styled inlines containing other compound inline nodes: " }
+          value: "A styled inlines containing other compound inline nodes: "
         },
         {
           type: "StyledInline",
-          code: { string: "text-blue-600" },
+          code: "text-blue-600",
           content: [
             {
               type: "Emphasis",
               content: [
                 {
                   type: "Text",
-                  value: { string: "emphasis" }
+                  value: "emphasis"
                 }
               ]
             },
             {
               type: "Text",
-              value: { string: ", " }
+              value: ", "
             },
             {
               type: "Link",
               content: [
                 {
                   type: "Text",
-                  value: { string: "link" }
+                  value: "link"
                 }
               ],
               target: "https://example.org"

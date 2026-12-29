@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A paragraph before an inserted block."
-          }
+          "value": "A paragraph before an inserted block."
         }
       ]
     },
@@ -25,9 +23,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A suggested inserted paragraph."
-              }
+              "value": "A suggested inserted paragraph."
             }
           ]
         }
@@ -38,9 +34,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A paragraph before a deleted block."
-          }
+          "value": "A paragraph before a deleted block."
         }
       ]
     },
@@ -53,9 +47,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A suggested deleted paragraph."
-              }
+              "value": "A suggested deleted paragraph."
             }
           ]
         }
@@ -66,9 +58,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A paragraph before a replaced block."
-          }
+          "value": "A paragraph before a replaced block."
         }
       ]
     },
@@ -81,9 +71,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Replacement paragraph."
-              }
+              "value": "Replacement paragraph."
             }
           ]
         }
@@ -94,9 +82,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Original paragraph."
-              }
+              "value": "Original paragraph."
             }
           ]
         }
@@ -107,9 +93,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A paragraph before an inserted block with metadata."
-          }
+          "value": "A paragraph before an inserted block with metadata."
         }
       ]
     },
@@ -137,9 +121,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A suggested inserted paragraph with metadata."
-              }
+              "value": "A suggested inserted paragraph with metadata."
             }
           ]
         }

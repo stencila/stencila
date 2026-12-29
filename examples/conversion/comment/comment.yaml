@@ -3,48 +3,39 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A paragraph with '
+    value: 'A paragraph with '
   - type: Boundary
     id: comment-c1-start
   - type: Text
-    value:
-      string: a comment on some content
+    value: a comment on some content
   - type: Boundary
     id: comment-c1-end
   - type: Text
-    value:
-      string: ' and '
+    value: ' and '
   - type: Boundary
     id: comment-c2-start
   - type: Text
-    value:
-      string: an overlapping comment in it.
+    value: an overlapping comment in it.
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A paragraph that is '
+    value: 'A paragraph that is '
   - type: Boundary
     id: comment-c3-start
   - type: Text
-    value:
-      string: within the overlapping comment
+    value: within the overlapping comment
   - type: Boundary
     id: comment-c2-end
   - type: Text
-    value:
-      string: .
+    value: .
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A paragraph with a point comment
+    value: A paragraph with a point comment
   - type: Boundary
     id: comment-c3-end
   - type: Text
-    value:
-      string: .
+    value: .
 comments:
 - type: Comment
   id: c1
@@ -52,8 +43,7 @@ comments:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: This is the first comment.
+      value: This is the first comment.
   comments:
   - type: Comment
     id: r1
@@ -61,8 +51,7 @@ comments:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A reply to the first comment.
+        value: A reply to the first comment.
     parentItem: c1
   startLocation: '#comment-c1-start'
   endLocation: '#comment-c1-end'
@@ -72,13 +61,11 @@ comments:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: This is the second comment, spanning multiple paragraphs.
+      value: This is the second comment, spanning multiple paragraphs.
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: It has multiple paragraphs.
+      value: It has multiple paragraphs.
   startLocation: '#comment-c2-start'
   endLocation: '#comment-c2-end'
 - type: Comment
@@ -93,7 +80,6 @@ comments:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A third comment.
+      value: A third comment.
   startLocation: '#comment-c3-start'
   endLocation: '#comment-c3-end'

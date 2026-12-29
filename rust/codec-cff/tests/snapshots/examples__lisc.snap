@@ -24,9 +24,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "LISC: A Python Package for Scientific Literature Collection and Analysis"
-      }
+      "value": "LISC: A Python Package for Scientific Literature Collection and Analysis"
     }
   ],
   "content": [],

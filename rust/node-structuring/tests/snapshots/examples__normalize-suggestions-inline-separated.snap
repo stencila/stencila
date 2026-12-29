@@ -14,17 +14,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "new1"
-              }
+              "value": "new1"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " gap "
-          }
+          "value": " gap "
         },
         {
           "type": "SuggestionInline",
@@ -32,9 +28,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "old"
-              }
+              "value": "old"
             }
           ]
         }

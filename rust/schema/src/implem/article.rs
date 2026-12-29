@@ -1912,12 +1912,7 @@ fn add_article_losses(
     context: &mut JatsEncodeContext,
 ) {
     context
-        .merge_losses(lost_options!(
-            article,
-            provenance,
-            execution_mode,
-            frontmatter
-        ))
+        .merge_losses(lost_options!(article, execution_mode, frontmatter))
         .merge_losses(lost_options_of!(
             "Article",
             article.options,

@@ -10,17 +10,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Figure-labeled code chunk with overlay:"
-          }
+          "value": "Figure-labeled code chunk with overlay:"
         }
       ]
     },
     {
       "@type": "stencila:CodeChunk",
-      "stencila:code": {
-        "string": "plot(data)"
-      },
+      "stencila:code": "plot(data)",
       "programmingLanguage": "python",
       "stencila:label": "1",
       "stencila:labelAutomatically": false,
@@ -31,9 +27,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A code-generated figure with an annotation overlay."
-              }
+              "value": "A code-generated figure with an annotation overlay."
             }
           ]
         }
@@ -45,17 +39,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Plain SVG code block in caption should not become overlay:"
-          }
+          "value": "Plain SVG code block in caption should not become overlay:"
         }
       ]
     },
     {
       "@type": "stencila:CodeChunk",
-      "stencila:code": {
-        "string": "plot(other_data)"
-      },
+      "stencila:code": "plot(other_data)",
       "programmingLanguage": "python",
       "stencila:label": "2",
       "stencila:labelAutomatically": false,
@@ -63,9 +53,7 @@
       "caption": [
         {
           "@type": "stencila:CodeBlock",
-          "stencila:code": {
-            "string": "<svg viewBox=\"0 0 10 10\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"5\" cy=\"5\" r=\"4\" />\n</svg>"
-          },
+          "stencila:code": "<svg viewBox=\"0 0 10 10\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"5\" cy=\"5\" r=\"4\" />\n</svg>",
           "programmingLanguage": "svg"
         },
         {
@@ -73,9 +61,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A figure whose caption includes an SVG example, not an overlay."
-              }
+              "value": "A figure whose caption includes an SVG example, not an overlay."
             }
           ]
         }

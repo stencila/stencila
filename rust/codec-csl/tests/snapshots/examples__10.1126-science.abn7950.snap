@@ -11,9 +11,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Climate tipping points occur when change in a part of the climate system becomes self-perpetuating beyond a warming threshold, leading to substantial Earth system impacts. Synthesizing paleoclimate, observational, and model-based studies, we provide a revised shortlist of global “core” tipping elements and regional “impact” tipping elements and their temperature thresholds. Current global warming of ~1.1°C above preindustrial temperatures already lies within the lower end of some tipping point uncertainty ranges. Several tipping points may be triggered in the Paris Agreement range of 1.5 to &lt;2°C global warming, with many more likely at the 2 to 3°C of warming expected on current policy trajectories. This strengthens the evidence base for urgent action to mitigate climate change and to develop improved tipping point risk assessment, early warning capability, and adaptation strategies."
-          }
+          "value": "Climate tipping points occur when change in a part of the climate system becomes self-perpetuating beyond a warming threshold, leading to substantial Earth system impacts. Synthesizing paleoclimate, observational, and model-based studies, we provide a revised shortlist of global “core” tipping elements and regional “impact” tipping elements and their temperature thresholds. Current global warming of ~1.1°C above preindustrial temperatures already lies within the lower end of some tipping point uncertainty ranges. Several tipping points may be triggered in the Paris Agreement range of 1.5 to &lt;2°C global warming, with many more likely at the 2 to 3°C of warming expected on current policy trajectories. This strengthens the evidence base for urgent action to mitigate climate change and to develop improved tipping point risk assessment, early warning capability, and adaptation strategies."
         }
       ]
     }
@@ -381,9 +379,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Mass balance of the Greenland Ice Sheet from 1992 to 2018"
-          }
+          "value": "Mass balance of the Greenland Ice Sheet from 1992 to 2018"
         }
       ],
       "isPartOf": {
@@ -392,9 +388,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature"
-            }
+            "value": "Nature"
           }
         ],
         "volumeNumber": 579
@@ -972,9 +966,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Exceptional warming over the Barents area"
-          }
+          "value": "Exceptional warming over the Barents area"
         }
       ],
       "isPartOf": {
@@ -983,9 +975,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Sci. Rep."
-            }
+            "value": "Sci. Rep."
           }
         ],
         "volumeNumber": 12
@@ -1547,9 +1537,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Exceeding 1.5°C global warming could trigger multiple climate tipping points"
-      }
+      "value": "Exceeding 1.5°C global warming could trigger multiple climate tipping points"
     }
   ],
   "content": [],

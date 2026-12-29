@@ -6,7 +6,6 @@ import { withTwind } from '../twind'
 import '../ui/nodes/cards/block-on-demand'
 import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/code/code'
-import '../ui/nodes/properties/provenance'
 
 import { Math } from './math'
 
@@ -36,9 +35,6 @@ export class MathBlock extends Math {
       >
         <div slot="body">
           <stencila-ui-node-authors type="MathBlock">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
 
@@ -46,7 +42,6 @@ export class MathBlock extends Math {
             type="MathBlock"
             code=${this.code}
             node-id=${this.id}
-            .code-authorship=${this.codeAuthorship}
             language=${this.mathLanguage ?? 'tex'}
             ?read-only=${!hasRoot}
           >

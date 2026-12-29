@@ -200,8 +200,6 @@ pub enum ScalarValue {
 
     /// A string
     ///
-    /// A `Cord` projects to a string: only its `string` is compared, and its
-    /// authorship is ignored entirely, matching the custom `PartialEq` for `Cord`.
     String { value: String },
 
     /// A variant of a schema enum

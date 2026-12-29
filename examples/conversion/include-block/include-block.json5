@@ -6,7 +6,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "An include of a sibling example:" }
+          value: "An include of a sibling example:"
         }
       ]
     },
@@ -19,7 +19,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "An include of a remote document:" }
+          value: "An include of a remote document:"
         }
       ]
     },
@@ -32,7 +32,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "With options:" }
+          value: "With options:"
         }
       ]
     },

@@ -209,8 +209,7 @@ fn node_to_notebook(node: &Node) -> Result<(Notebook, Losses)> {
         doi,
         frontmatter,
         execution_mode,
-        work_type,
-        provenance
+        work_type
     );
     if article.r#abstract.is_some() {
         losses.add("Article.abstract");
@@ -242,8 +241,7 @@ fn node_to_notebook(node: &Node) -> Result<(Notebook, Losses)> {
                             compilation_digest,
                             compilation_messages,
                             css,
-                            authors,
-                            provenance
+                            authors
                         ));
                         raw_block_to_raw_cell(raw_block)?
                     }
@@ -514,7 +512,6 @@ fn code_chunk_to_code_cell(code_chunk: &CodeChunk, losses: &mut Losses) -> Resul
         is_echoed,
         is_hidden,
         authors,
-        provenance,
         overlay,
         id_automatically
     ));

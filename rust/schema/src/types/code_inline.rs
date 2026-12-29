@@ -3,13 +3,10 @@
 use crate::prelude::*;
 
 use super::author::Author;
-use super::cord::Cord;
-use super::provenance_count::ProvenanceCount;
 use super::string::String;
 
 /// Inline code.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, JatsCodec, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -32,14 +29,16 @@ pub struct CodeInline {
     pub id: Option<String>,
 
     /// The code.
+    #[editable]
+    #[serde(deserialize_with = "editable_string")]
     #[patch(format = "md", format = "smd", format = "myst", format = "ipynb", format = "qmd", format = "latex", format = "lexical", format = "koenig", format = "tiptap")]
-    #[cfg_attr(feature = "proptest-min", proptest(value = r#"Cord::from("code")"#))]
-    #[cfg_attr(feature = "proptest-low", proptest(strategy = r#"r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)"#))]
-    #[cfg_attr(feature = "proptest-high", proptest(strategy = r#"r"[^\p{C}]{1,100}".prop_map(Cord::from)"#))]
-    #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"String::arbitrary().prop_map(Cord::from)"#))]
+    #[cfg_attr(feature = "proptest-min", proptest(value = r#"String::from("code")"#))]
+    #[cfg_attr(feature = "proptest-low", proptest(strategy = r#"r"[a-zA-Z0-9]{1,10}""#))]
+    #[cfg_attr(feature = "proptest-high", proptest(strategy = r#"r"[^\p{C}]{1,100}""#))]
+    #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"String::arbitrary()"#))]
     #[html(content)]
     #[jats(content)]
-    pub code: Cord,
+    pub code: String,
 
     /// The programming language of the code.
     #[serde(alias = "programming-language", alias = "programming_language")]
@@ -58,12 +57,6 @@ pub struct CodeInline {
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
     pub authors: Option<Vec<Author>>,
 
-    /// A summary of the provenance of the code.
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(provenance)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    pub provenance: Option<Vec<ProvenanceCount>>,
-
     /// A unique identifier for a node within a document
     #[serde(skip)]
     #[cfg_attr(feature = "proptest", proptest(value = "Default::default()"))]
@@ -81,7 +74,7 @@ impl CodeInline {
         NodeId::new(&Self::NICK, &self.uid)
     }
     
-    pub fn new(code: Cord) -> Self {
+    pub fn new(code: String) -> Self {
         Self {
             code,
             ..Default::default()

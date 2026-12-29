@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "According to "
-          }
+          "value": "According to "
         },
         {
           "type": "Citation",
@@ -21,17 +19,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "1"
-              }
+              "value": "1"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": ", the study found significant results. Studies "
-          }
+          "value": ", the study found significant results. Studies "
         },
         {
           "type": "CitationGroup",
@@ -42,9 +36,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "1"
-                  }
+                  "value": "1"
                 }
               ]
             },
@@ -54,9 +46,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "2"
-                  }
+                  "value": "2"
                 }
               ]
             },
@@ -66,9 +56,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "3"
-                  }
+                  "value": "3"
                 }
               ]
             }
@@ -76,9 +64,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": " and other work "
-          }
+          "value": " and other work "
         },
         {
           "type": "CitationGroup",
@@ -89,9 +75,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "5"
-                  }
+                  "value": "5"
                 }
               ]
             },
@@ -101,9 +85,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "7"
-                  }
+                  "value": "7"
                 }
               ]
             },
@@ -113,9 +95,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "8"
-                  }
+                  "value": "8"
                 }
               ]
             },
@@ -125,9 +105,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "9"
-                  }
+                  "value": "9"
                 }
               ]
             }
@@ -135,9 +113,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": " support this conclusion."
-          }
+          "value": " support this conclusion."
         }
       ]
     }

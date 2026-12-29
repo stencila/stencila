@@ -8,9 +8,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\\documentclass{article}\n\n\\begin{document}\nHello, world!\n\\end{document}\n"
-      }
+      "content": "\\documentclass{article}\n\n\\begin{document}\nHello, world!\n\\end{document}\n"
     }
   ],
   "repository": "https://github.com/stencila/stencila",

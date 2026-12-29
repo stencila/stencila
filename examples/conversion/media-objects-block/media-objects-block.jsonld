@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Test of media objects as blocks"
-          }
+          "value": "Test of media objects as blocks"
         }
       ]
     },

@@ -48,9 +48,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Kinetics and luminescence of the excitations of a nonequilibrium polariton condensate"
-          }
+          "value": "Kinetics and luminescence of the excitations of a nonequilibrium polariton condensate"
         }
       ],
       "isPartOf": {
@@ -60,9 +58,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Physical Review B"
-            }
+            "value": "Physical Review B"
           }
         ],
         "publisher": {
@@ -153,9 +149,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Teaching medicine with the help of \"Dr. House\""
-          }
+          "value": "Teaching medicine with the help of \"Dr. House\""
         }
       ],
       "isPartOf": {
@@ -165,9 +159,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "PLoS ONE"
-            }
+            "value": "PLoS ONE"
           }
         ],
         "volumeNumber": 13,
@@ -208,9 +200,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Quantum Computing: Progress and Prospects"
-          }
+          "value": "Quantum Computing: Progress and Prospects"
         }
       ],
       "isPartOf": {
@@ -220,9 +210,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Physics"
-            }
+            "value": "Nature Physics"
           }
         ],
         "publisher": {
@@ -294,9 +282,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Defining the Really Habitable Zone"
-          }
+          "value": "Defining the Really Habitable Zone"
         }
       ],
       "isPartOf": {
@@ -306,9 +292,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "arXiv"
-            }
+            "value": "arXiv"
           }
         ]
       },
@@ -355,9 +339,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "ZygOS: Achieving Low Tail Latency for Microsecond-Scale Networked Tasks"
-          }
+          "value": "ZygOS: Achieving Low Tail Latency for Microsecond-Scale Networked Tasks"
         }
       ],
       "isPartOf": {
@@ -367,9 +349,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Proceedings of the 26th Symposium on Operating Systems Principles"
-            }
+            "value": "Proceedings of the 26th Symposium on Operating Systems Principles"
           }
         ],
         "publisher": {

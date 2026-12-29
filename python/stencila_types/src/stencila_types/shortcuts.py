@@ -22,7 +22,7 @@ def flatten(args):
 
 
 @beartype
-def convert_to_inlines(args: ConvertibleToInline):
+def convert_to_inlines(args: ConvertibleToInline | tuple[ConvertibleToInline, ...]):
     return [T.Text(value=arg) if isinstance(arg, str) else arg for arg in flatten(args)]
 
 

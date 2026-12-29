@@ -7,84 +7,72 @@ content:
     level: 1
     content:
     - type: Text
-      value:
-        string: Introduction
+      value: Introduction
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Sections will usually start with a header.
+      value: Sections will usually start with a header.
 - type: Section
   content:
   - type: Heading
     level: 1
     content:
     - type: Text
-      value:
-        string: Nested sections
+      value: Nested sections
   - type: Section
     content:
     - type: Heading
       level: 2
       content:
       - type: Text
-        value:
-          string: Inner section
+        value: Inner section
     - type: Section
       content:
       - type: Heading
         level: 3
         content:
         - type: Text
-          value:
-            string: First inner-inner section
+          value: First inner-inner section
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: This is the first inner-inner section
+          value: This is the first inner-inner section
     - type: Section
       content:
       - type: Heading
         level: 3
         content:
         - type: Text
-          value:
-            string: Second inner-inner section
+          value: Second inner-inner section
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: This is the second inner-inner section
+          value: This is the second inner-inner section
 - type: Section
   sectionType: Header
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: This is the header
+      value: This is the header
 - type: Section
   sectionType: Introduction
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: This is the introduction
+      value: This is the introduction
 - type: Section
   sectionType: Discussion
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: This is the discussion
+      value: This is the discussion
 - type: Section
   sectionType: Footer
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: This is the footer
+      value: This is the footer

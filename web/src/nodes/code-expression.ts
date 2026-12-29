@@ -10,7 +10,6 @@ import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/code/code'
 import '../ui/nodes/properties/execution-details'
 import '../ui/nodes/properties/execution-messages'
-import '../ui/nodes/properties/provenance'
 
 import { CodeExecutable } from './code-executable'
 
@@ -58,9 +57,6 @@ export class CodeExpression extends CodeExecutable {
         </stencila-ui-node-execution-details>
 
         <stencila-ui-node-authors type="CodeExpression">
-          <stencila-ui-node-provenance slot="provenance">
-            <slot name="provenance"></slot>
-          </stencila-ui-node-provenance>
           <slot name="authors"></slot>
         </stencila-ui-node-authors>
 
@@ -68,7 +64,6 @@ export class CodeExpression extends CodeExecutable {
           type="CodeExpression"
           code=${this.code}
           node-id=${this.id}
-          .code-authorship=${this.codeAuthorship}
           language=${this.programmingLanguage}
           execution-required=${this.executionRequired}
           read-only

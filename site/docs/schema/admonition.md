@@ -26,15 +26,14 @@ The following external types, elements, or nodes are similar to a `Admonition`:
 
 The `Admonition` type has these properties:
 
-| Name             | Description                                                       | Type                                        | Inherited from          |
-| ---------------- | ----------------------------------------------------------------- | ------------------------------------------- | ----------------------- |
-| `admonitionType` | The type of admonition.                                           | [`AdmonitionType`](./admonition-type.md)    | -                       |
-| `title`          | The title of the admonition.                                      | [`Inline`](./inline.md)*                    | -                       |
-| `isFolded`       | Whether the admonition is folded.                                 | [`Boolean`](./boolean.md)                   | -                       |
-| `content`        | The content within the section.                                   | [`Block`](./block.md)*                      | -                       |
-| `authors`        | The authors of the admonition.                                    | [`Author`](./author.md)*                    | -                       |
-| `provenance`     | A summary of the provenance of the content within the admonition. | [`ProvenanceCount`](./provenance-count.md)* | -                       |
-| `id`             | The identifier for this item.                                     | [`String`](./string.md)                     | [`Entity`](./entity.md) |
+| Name             | Description                       | Type                                     | Inherited from          |
+| ---------------- | --------------------------------- | ---------------------------------------- | ----------------------- |
+| `admonitionType` | The type of admonition.           | [`AdmonitionType`](./admonition-type.md) | -                       |
+| `title`          | The title of the admonition.      | [`Inline`](./inline.md)*                 | -                       |
+| `isFolded`       | Whether the admonition is folded. | [`Boolean`](./boolean.md)                | -                       |
+| `content`        | The content within the section.   | [`Block`](./block.md)*                   | -                       |
+| `authors`        | The authors of the admonition.    | [`Author`](./author.md)*                 | -                       |
+| `id`             | The identifier for this item.     | [`String`](./string.md)                  | [`Entity`](./entity.md) |
 
 # Related
 

@@ -306,13 +306,7 @@ impl JatsCodec for Figure {
 
         context
             .exit_elem()
-            .merge_losses(lost_options!(
-                self,
-                work_type,
-                authors,
-                provenance,
-                id_automatically
-            ))
+            .merge_losses(lost_options!(self, work_type, authors, id_automatically))
             .merge_losses(lost_options_of!(
                 "Figure",
                 self.options,
@@ -402,10 +396,6 @@ impl DomCodec for Figure {
 
         if let Some(authors) = &self.authors {
             context.push_slot_fn("div", "authors", |context| authors.to_dom(context));
-        }
-
-        if let Some(provenance) = &self.provenance {
-            context.push_slot_fn("div", "provenance", |context| provenance.to_dom(context));
         }
 
         if let Some(id) = &self.id {
@@ -540,7 +530,7 @@ impl MarkdownCodec for Figure {
     fn to_markdown(&self, context: &mut MarkdownEncodeContext) {
         context
             .enter_node(self.node_type(), self.node_id())
-            .merge_losses(lost_options!(self, authors, provenance));
+            .merge_losses(lost_options!(self, authors));
 
         if matches!(context.mode, MarkdownEncodeMode::Render) {
             context.push_prop_fn(NodeProperty::Content, |context| {
@@ -740,7 +730,6 @@ fn myst_composite_images(content: &[Block]) -> Option<Vec<(&Figure, &ImageObject
                 || figure.work_type.is_some()
                 || figure.doi.is_some()
                 || figure.authors.is_some()
-                || figure.provenance.is_some()
                 || figure.id_automatically.is_some()
                 || figure.options.as_ref() != &FigureOptions::default()
                 || figure

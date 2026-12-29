@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This content before any headings should remain outside of sections."
-          }
+          "value": "This content before any headings should remain outside of sections."
         }
       ]
     },
@@ -25,9 +23,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Subsection Without Parent"
-              }
+              "value": "Subsection Without Parent"
             }
           ]
         },
@@ -36,9 +32,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This subsection has no parent h1 heading and should create its own section."
-              }
+              "value": "This subsection has no parent h1 heading and should create its own section."
             }
           ]
         }
@@ -53,9 +47,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Main Section"
-              }
+              "value": "Main Section"
             }
           ]
         },
@@ -64,9 +56,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This content should be wrapped in a section with the Main Section heading."
-              }
+              "value": "This content should be wrapped in a section with the Main Section heading."
             }
           ]
         },
@@ -79,9 +69,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Nested Subsection"
-                  }
+                  "value": "Nested Subsection"
                 }
               ]
             },
@@ -90,9 +78,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "This should be nested within the Main Section."
-                  }
+                  "value": "This should be nested within the Main Section."
                 }
               ]
             }

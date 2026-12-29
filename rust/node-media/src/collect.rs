@@ -13,8 +13,8 @@ use seahash::SeaHasher;
 
 use stencila_codec_info::EncodedAsset;
 use stencila_schema::{
-    AudioObject, Block, CodeChunk, Cord, CreativeWorkVariant, Figure, ImageObject, Inline, Node,
-    NodeId, NodeType, RawBlock, VideoObject, VisitorMut, WalkControl, WalkNode,
+    AudioObject, Block, CodeChunk, CreativeWorkVariant, Figure, ImageObject, Inline, Node, NodeId,
+    NodeType, RawBlock, VideoObject, VisitorMut, WalkControl, WalkNode,
 };
 
 use crate::naming::MediaNamer;
@@ -403,7 +403,7 @@ impl Collector {
 
         // Update the raw block content if any changes were made
         if modified_html != html {
-            raw_block.content = Cord::from(modified_html);
+            raw_block.content = modified_html;
         }
     }
 }
@@ -565,7 +565,7 @@ mod tests {
     use eyre::{OptionExt, Result, bail};
     use tempfile::tempdir;
 
-    use stencila_schema::{CodeChunk, Cord, Figure, Inline, LabelType, Paragraph, Text};
+    use stencila_schema::{CodeChunk, Figure, Inline, LabelType, Paragraph, Text};
 
     use crate::naming::hash_bytes;
 
@@ -581,7 +581,7 @@ mod tests {
         write(dir.path().join("plot-one.png"), [0u8])?;
         write(dir.path().join("plot-two.png"), [1u8])?;
 
-        let mut chunk = CodeChunk::new(Cord::from("plot()"));
+        let mut chunk = CodeChunk::new(String::from("plot()"));
         chunk.id = Some("fig-1a".to_string());
         chunk.label_type = Some(LabelType::FigureLabel);
         chunk.label = Some("1a".to_string());

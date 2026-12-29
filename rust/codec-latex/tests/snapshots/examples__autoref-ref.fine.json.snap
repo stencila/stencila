@@ -10,18 +10,14 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "An autoref "
-          }
+          "value": "An autoref "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "[tab:one]"
-              }
+              "value": "[tab:one]"
             }
           ],
           "target": "#tab:one",
@@ -29,9 +25,7 @@ expression: article
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -40,18 +34,14 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "A ref "
-          }
+          "value": "A ref "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "[tab:one]"
-              }
+              "value": "[tab:one]"
             }
           ],
           "target": "#tab:one",
@@ -59,9 +49,7 @@ expression: article
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },

@@ -11,22 +11,11 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 65
-      characterPercent: 100
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: Some okay text.
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 15
+          value: Some okay text.
       authors:
         - type: AuthorRole
           author:
@@ -34,21 +23,10 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 15
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: A rather long winded paragraph.
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 31
+          value: A rather long winded paragraph.
       authors:
         - type: AuthorRole
           author:
@@ -56,21 +34,10 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 31
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: A great conclusion.
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 19
+          value: A great conclusion.
       authors:
         - type: AuthorRole
           author:
@@ -78,32 +45,24 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 19
-          characterPercent: 100
 new:
   type: Article
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: Some okay text.
+          value: Some okay text.
     - type: SuggestionBlock
       feedback: more succinct
       content:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: A rather long winded paragraph.
+              value: A rather long winded paragraph.
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: A great conclusion.
+          value: A great conclusion.
 merged:
   type: Article
   authors:
@@ -119,22 +78,11 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 65
-      characterPercent: 100
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: Some okay text.
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 15
+          value: Some okay text.
       authors:
         - type: AuthorRole
           author:
@@ -142,11 +90,6 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 15
-          characterPercent: 100
     - type: SuggestionBlock
       authors:
         - type: AuthorRole
@@ -155,23 +98,12 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 31
-          characterPercent: 100
       feedback: more succinct
       content:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: A rather long winded paragraph.
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 31
+              value: A rather long winded paragraph.
           authors:
             - type: AuthorRole
               author:
@@ -179,21 +111,10 @@ merged:
                 givenNames:
                   - Bob
               roleName: Writer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 31
-              characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: A great conclusion.
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 19
+          value: A great conclusion.
       authors:
         - type: AuthorRole
           author:
@@ -201,11 +122,6 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 19
-          characterPercent: 100
 ops:
   - - - content
     - Replace:
@@ -216,5 +132,4 @@ ops:
               - type: Paragraph
                 content:
                   - type: Text
-                    value:
-                      string: A rather long winded paragraph.
+                    value: A rather long winded paragraph.

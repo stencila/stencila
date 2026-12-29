@@ -41,7 +41,6 @@ required:
 core:
   - title
   - authors
-  - provenance
   - datePublished
   - abstract
   - references

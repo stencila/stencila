@@ -137,9 +137,7 @@ expression: article
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Author Correction: From coarse to fine: the absolute Escherichia coli proteome under diverse growth conditions"
-      }
+      "value": "Author Correction: From coarse to fine: the absolute Escherichia coli proteome under diverse growth conditions"
     }
   ],
   "content": [
@@ -148,9 +146,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Author statement: Figure 4: In Figure 4, the labelling of Panel 4D and Panel 4E (A-sector and Ssector) has been mistakenly inverted, as well as the indication of regulations. Additionally, in Figure 4I and 4J, the indication of regulation has been inverted (while here, the sector name is correct)."
-          }
+          "value": "Author statement: Figure 4: In Figure 4, the labelling of Panel 4D and Panel 4E (A-sector and Ssector) has been mistakenly inverted, as well as the indication of regulations. Additionally, in Figure 4I and 4J, the indication of regulation has been inverted (while here, the sector name is correct)."
         }
       ]
     },
@@ -163,9 +159,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Datasets:"
-              }
+              "value": "Datasets:"
             }
           ]
         },
@@ -174,9 +168,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "It was brought to our attention that the protein molecular weights reported in Dataset EV6 appeared incorrect. We found that these were mistakenly inflated by about 20% due to a bioinformatic error. We corrected the molecular weights and recalculated the protein mass fractions in datasets EV6, EV7, EV8 and EV9, as well as the slopes in dataset EV11. The maximum change in the protein mass fractions compared to the ones reported in the retracted datasets is less than 1%, and the classification of proteins into protein sectors is not affected. Thus, this error does not affect in any way the conclusions of the original paper."
-              }
+              "value": "It was brought to our attention that the protein molecular weights reported in Dataset EV6 appeared incorrect. We found that these were mistakenly inflated by about 20% due to a bioinformatic error. We corrected the molecular weights and recalculated the protein mass fractions in datasets EV6, EV7, EV8 and EV9, as well as the slopes in dataset EV11. The maximum change in the protein mass fractions compared to the ones reported in the retracted datasets is less than 1%, and the classification of proteins into protein sectors is not affected. Thus, this error does not affect in any way the conclusions of the original paper."
             }
           ]
         },
@@ -185,9 +177,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "All authors agree to this correction and apologize to the readers for this error."
-              }
+              "value": "All authors agree to this correction and apologize to the readers for this error."
             }
           ]
         },
@@ -196,27 +186,21 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Expanded view data, supplementary information, appendices are available for this paper at "
-              }
+              "value": "Expanded view data, supplementary information, appendices are available for this paper at "
             },
             {
               "type": "Link",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "https://doi.org/10.1038/s44320-024-00062-5"
-                  }
+                  "value": "https://doi.org/10.1038/s44320-024-00062-5"
                 }
               ],
               "target": "https://doi.org/10.1038/s44320-024-00062-5"
             },
             {
               "type": "Text",
-              "value": {
-                "string": "."
-              }
+              "value": "."
             }
           ]
         }
@@ -231,9 +215,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Figure panels 4D, 4E, 4I and 4J are withdrawn and replaced. Datasets EV6, EV7, EV8, EV9 and EV11 are corrected."
-              }
+              "value": "Figure panels 4D, 4E, 4I and 4J are withdrawn and replaced. Datasets EV6, EV7, EV8, EV9 and EV11 are corrected."
             }
           ]
         }
@@ -249,9 +231,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Figure 4. Original."
-              }
+              "value": "Figure 4. Original."
             }
           ]
         }
@@ -269,9 +249,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Corrected."
-              }
+              "value": "Corrected."
             }
           ]
         }
@@ -291,9 +269,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "1234567890();,: © The Author(s) Molecular Systems Biology Volume 20 | Issue 11 | November 2024 | 1257 -1259"
-                  }
+                  "value": "1234567890();,: © The Author(s) Molecular Systems Biology Volume 20 | Issue 11 | November 2024 | 1257 -1259"
                 }
               ]
             }
@@ -314,9 +290,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Molecular Systems BiologyVolume 20 | Issue 11 | November 2024 | 1257 -1259 © The Author(s)"
-                  }
+                  "value": "Molecular Systems BiologyVolume 20 | Issue 11 | November 2024 | 1257 -1259 © The Author(s)"
                 }
               ]
             }
@@ -337,9 +311,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "© The Author(s)Molecular Systems Biology Volume 20 | Issue 11 | November 2024 | 1257 -1259"
-                  }
+                  "value": "© The Author(s)Molecular Systems Biology Volume 20 | Issue 11 | November 2024 | 1257 -1259"
                 }
               ]
             }

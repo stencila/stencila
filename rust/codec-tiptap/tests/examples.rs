@@ -1096,32 +1096,32 @@ fn research_objects_are_native_editable_wrappers_with_preserved_metadata() -> Re
                 "id": "claim-1",
                 "label": "Claim 1",
                 "claimType": "Hypothesis",
-                "title": [{"type": "Text", "value": {"string": "Main claim"}}],
+                "title": [{"type": "Text", "value": "Main claim"}],
                 "relations": [
                     {"type": "ResearchObjectRelation", "kind": "SupportedBy", "target": "#evidence-1"}
                 ],
                 "content": [
-                    {"type": "Paragraph", "content": [{"type": "Text", "value": {"string": "A claim"}}]}
+                    {"type": "Paragraph", "content": [{"type": "Text", "value": "A claim"}]}
                 ]
             },
             {
                 "type": "Evidence",
                 "id": "evidence-1",
                 "label": "Evidence 1",
-                "title": [{"type": "Text", "value": {"string": "Trial result"}}],
+                "title": [{"type": "Text", "value": "Trial result"}],
                 "source": "randomized trial",
                 "content": [
-                    {"type": "Paragraph", "content": [{"type": "Text", "value": {"string": "Evidence"}}]}
+                    {"type": "Paragraph", "content": [{"type": "Text", "value": "Evidence"}]}
                 ]
             },
             {
                 "type": "Question",
                 "content": [
-                    {"type": "Paragraph", "content": [{"type": "Text", "value": {"string": "Question"}}]},
+                    {"type": "Paragraph", "content": [{"type": "Text", "value": "Question"}]},
                     {
                         "type": "Claim",
                         "content": [
-                            {"type": "Paragraph", "content": [{"type": "Text", "value": {"string": "Nested claim"}}]}
+                            {"type": "Paragraph", "content": [{"type": "Text", "value": "Nested claim"}]}
                         ]
                     }
                 ]
@@ -1129,14 +1129,14 @@ fn research_objects_are_native_editable_wrappers_with_preserved_metadata() -> Re
             {
                 "type": "Protocol",
                 "content": [
-                    {"type": "Paragraph", "content": [{"type": "Text", "value": {"string": "Protocol"}}]}
+                    {"type": "Paragraph", "content": [{"type": "Text", "value": "Protocol"}]}
                 ]
             },
             {
                 "type": "Request",
                 "priority": 2,
                 "content": [
-                    {"type": "Paragraph", "content": [{"type": "Text", "value": {"string": "Request"}}]}
+                    {"type": "Paragraph", "content": [{"type": "Text", "value": "Request"}]}
                 ]
             }
         ]
@@ -1179,11 +1179,11 @@ fn research_objects_are_native_editable_wrappers_with_preserved_metadata() -> Re
         json!("OpposedBy")
     );
     assert_eq!(
-        decoded["content"][0]["content"][0]["content"][0]["value"]["string"],
+        decoded["content"][0]["content"][0]["content"][0]["value"],
         json!("Edited claim")
     );
     assert_eq!(
-        decoded["content"][0]["title"][0]["value"]["string"],
+        decoded["content"][0]["title"][0]["value"],
         json!("Main claim")
     );
     assert_eq!(decoded["content"][0]["claimType"], json!("Hypothesis"));

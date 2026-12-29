@@ -15,9 +15,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "The intervention improves recovery."
-              }
+              "value": "The intervention improves recovery."
             }
           ]
         }
@@ -33,9 +31,7 @@
       "headline": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Main claim"
-          }
+          "value": "Main claim"
         }
       ]
     },
@@ -49,9 +45,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Participants recovered two days sooner."
-              }
+              "value": "Participants recovered two days sooner."
             }
           ]
         }
@@ -66,9 +60,7 @@
       "headline": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Trial result"
-          }
+          "value": "Trial result"
         }
       ]
     },
@@ -82,9 +74,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Does the intervention shorten recovery?"
-              }
+              "value": "Does the intervention shorten recovery?"
             }
           ]
         }
@@ -99,9 +89,7 @@
       "headline": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Research question"
-          }
+          "value": "Research question"
         }
       ]
     },
@@ -115,9 +103,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Randomize participants and measure recovery daily."
-              }
+              "value": "Randomize participants and measure recovery daily."
             }
           ]
         }
@@ -125,9 +111,7 @@
       "headline": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Trial protocol"
-          }
+          "value": "Trial protocol"
         }
       ]
     },
@@ -141,9 +125,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Replicate the trial in a larger cohort."
-              }
+              "value": "Replicate the trial in a larger cohort."
             }
           ]
         }
@@ -158,9 +140,7 @@
       "headline": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Replication request"
-          }
+          "value": "Replication request"
         }
       ]
     }

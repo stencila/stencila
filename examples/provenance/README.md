@@ -1,4 +1,6 @@
-# Examples of Stencila documents with provenance data
+# Legacy character provenance example
+
+This fixture documents the former text format. Current readers keep the text and node authors. Saving the document discards character attribution and provenance counts.
 
 # `simple-1.json`
 

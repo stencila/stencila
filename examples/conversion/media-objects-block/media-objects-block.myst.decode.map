@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0     31        (0, 31)   Paragraph
     33     65       (33, 34)   ImageObject
     33     65         (0, 0)   ImageObject

@@ -9,7 +9,7 @@
   "category": "edits",
   "abstract": true,
   "description": "Abstract base type for nodes that indicate a suggested change to content.",
-  "$comment": "This is an abstract base type used in Stencila Schema for suggested document changes.\n\nIt exists to represent proposed edits as first-class nodes that can carry\nstatus, feedback, provenance, and original or replacement content. This\nsupports review and model-assisted editing workflows that need suggestions to\npersist within the document model.\n\nKey properties include the suggestion `suggestionType`, `status`, and any\nassociated feedback or authorship metadata.\n",
+  "$comment": "This is an abstract base type used in Stencila Schema for suggested document changes.\n\nIt exists to represent proposed edits as first-class nodes that can carry\nstatus, feedback, and original or replacement content. This\nsupports review and model-assisted editing workflows that need suggestions to\npersist within the document model.\n\nKey properties include the suggestion `suggestionType`, `status`, and any\nassociated feedback or authorship metadata.\n",
   "analogues": [
     {
       "name": "word processor tracked change",
@@ -25,7 +25,6 @@
     "suggestionType",
     "suggestionStatus",
     "authors",
-    "provenance",
     "datePublished",
     "executionDuration",
     "executionEnded",
@@ -122,20 +121,6 @@
       "type": "array",
       "items": {
         "$ref": "Author.schema.json"
-      }
-    },
-    "provenance": {
-      "@id": "stencila:provenance",
-      "description": "A summary of the provenance of the content within the suggestion.",
-      "strip": [
-        "provenance"
-      ],
-      "dom": {
-        "elem": "span"
-      },
-      "type": "array",
-      "items": {
-        "$ref": "ProvenanceCount.schema.json"
       }
     },
     "datePublished": {

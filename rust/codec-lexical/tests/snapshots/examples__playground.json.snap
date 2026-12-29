@@ -11,9 +11,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Welcome to the playground"
-          }
+          "value": "Welcome to the playground"
         }
       ]
     },
@@ -25,9 +23,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "In case you were wondering what the black box at the bottom is – it's the debug view, showing the current state of the editor. You can disable it by pressing on the settings control in the bottom-left of your screen and toggling the debug view setting."
-              }
+              "value": "In case you were wondering what the black box at the bottom is – it's the debug view, showing the current state of the editor. You can disable it by pressing on the settings control in the bottom-left of your screen and toggling the debug view setting."
             }
           ]
         }
@@ -38,55 +34,41 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The playground is a demo environment built with "
-          }
+          "value": "The playground is a demo environment built with "
         },
         {
           "type": "CodeInline",
-          "code": {
-            "string": "@lexical/react"
-          }
+          "code": "@lexical/react"
         },
         {
           "type": "Text",
-          "value": {
-            "string": ". Try typing in "
-          }
+          "value": ". Try typing in "
         },
         {
           "type": "Strong",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "some text"
-              }
+              "value": "some text"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " with "
-          }
+          "value": " with "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "different"
-              }
+              "value": "different"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " formats."
-          }
+          "value": " formats."
         }
       ]
     },
@@ -95,21 +77,15 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Make sure to check out the various plugins in the toolbar. You can also use "
-          }
+          "value": "Make sure to check out the various plugins in the toolbar. You can also use "
         },
         {
           "type": "Text",
-          "value": {
-            "string": "LOST HashTag"
-          }
+          "value": "LOST HashTag"
         },
         {
           "type": "Text",
-          "value": {
-            "string": " or @-mentions too!"
-          }
+          "value": " or @-mentions too!"
         }
       ]
     },
@@ -118,9 +94,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "If you'd like to find out more about Lexical, you can:"
-          }
+          "value": "If you'd like to find out more about Lexical, you can:"
         }
       ]
     },
@@ -135,9 +109,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Visit the "
-                  }
+                  "value": "Visit the "
                 }
               ]
             },
@@ -149,9 +121,7 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Lexical website"
-                      }
+                      "value": "Lexical website"
                     }
                   ],
                   "target": "https://lexical.dev/"
@@ -163,9 +133,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " for documentation and more information."
-                  }
+                  "value": " for documentation and more information."
                 }
               ]
             }
@@ -179,9 +147,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Check out the code on our "
-                  }
+                  "value": "Check out the code on our "
                 }
               ]
             },
@@ -193,9 +159,7 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "GitHub repository"
-                      }
+                      "value": "GitHub repository"
                     }
                   ],
                   "target": "https://github.com/facebook/lexical"
@@ -207,9 +171,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "."
-                  }
+                  "value": "."
                 }
               ]
             }
@@ -223,9 +185,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Playground code can be found "
-                  }
+                  "value": "Playground code can be found "
                 }
               ]
             },
@@ -237,9 +197,7 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "here"
-                      }
+                      "value": "here"
                     }
                   ],
                   "target": "https://github.com/facebook/lexical/tree/main/packages/lexical-playground"
@@ -251,9 +209,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "."
-                  }
+                  "value": "."
                 }
               ]
             }
@@ -267,9 +223,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Join our "
-                  }
+                  "value": "Join our "
                 }
               ]
             },
@@ -281,9 +235,7 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Discord Server"
-                      }
+                      "value": "Discord Server"
                     }
                   ],
                   "target": "https://discord.com/invite/KmG4wQnnD9"
@@ -295,9 +247,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " and chat with the team."
-                  }
+                  "value": " and chat with the team."
                 }
               ]
             }
@@ -311,9 +261,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Lastly, we're constantly adding cool new features to this playground. So make sure you check back here when you next get a chance 🙂."
-          }
+          "value": "Lastly, we're constantly adding cool new features to this playground. So make sure you check back here when you next get a chance 🙂."
         }
       ]
     }

@@ -17,7 +17,6 @@ use super::object::Object;
 use super::person::Person;
 use super::person_or_organization::PersonOrOrganization;
 use super::property_value_or_string::PropertyValueOrString;
-use super::provenance_count::ProvenanceCount;
 use super::reference::Reference;
 use super::research_object_relation::ResearchObjectRelation;
 use super::string::String;
@@ -28,7 +27,6 @@ use super::worktree_status::WorktreeStatus;
 
 /// A question or research prompt.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -64,13 +62,6 @@ pub struct Question {
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
     #[dom(elem = "section")]
     pub authors: Option<Vec<Author>>,
-
-    /// A summary of the provenance of the content within the work.
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(provenance)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[dom(elem = "div")]
-    pub provenance: Option<Vec<ProvenanceCount>>,
 
     /// A short label for the research object.
     #[patch(format = "md", format = "smd", format = "myst", format = "ipynb", format = "qmd")]
@@ -110,7 +101,6 @@ pub struct Question {
 }
 
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]

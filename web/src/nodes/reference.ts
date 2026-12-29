@@ -206,7 +206,7 @@ function partOf(ref: ReferenceType): string {
       if (typeof inline === 'boolean') return inline.toString()
       if (inline && typeof inline === 'object' && 'type' in inline) {
         if (inline.type === 'Text') {
-          return (inline as Text).value.string || ''
+          return (inline as Text).value || ''
         } else if ('content' in inline) {
           (inline.content as Inline[]).map((inline) => inlineToString(inline)).join('')
         }

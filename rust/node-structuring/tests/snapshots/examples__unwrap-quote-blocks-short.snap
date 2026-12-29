@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document tests quote blocks that should NOT be unwrapped."
-          }
+          "value": "This document tests quote blocks that should NOT be unwrapped."
         }
       ]
     },
@@ -24,9 +22,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This is a single paragraph quote block. Since it has only one block, it should remain as a quote block."
-              }
+              "value": "This is a single paragraph quote block. Since it has only one block, it should remain as a quote block."
             }
           ]
         }
@@ -37,9 +33,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Regular paragraph between quotes."
-          }
+          "value": "Regular paragraph between quotes."
         }
       ]
     },
@@ -51,9 +45,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "First paragraph of a two-block quote."
-              }
+              "value": "First paragraph of a two-block quote."
             }
           ]
         },
@@ -62,9 +54,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Second paragraph of a two-block quote. This should also remain as a quote block since it has exactly two blocks, not more than two."
-              }
+              "value": "Second paragraph of a two-block quote. This should also remain as a quote block since it has exactly two blocks, not more than two."
             }
           ]
         }
@@ -75,9 +65,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Another regular paragraph."
-          }
+          "value": "Another regular paragraph."
         }
       ]
     },
@@ -89,9 +77,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Final single-paragraph quote that should remain wrapped."
-              }
+              "value": "Final single-paragraph quote that should remain wrapped."
             }
           ]
         }
@@ -102,9 +88,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "End of document."
-          }
+          "value": "End of document."
         }
       ]
     }

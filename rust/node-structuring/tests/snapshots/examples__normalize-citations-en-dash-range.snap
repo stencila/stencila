@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "References "
-          }
+          "value": "References "
         },
         {
           "type": "CitationGroup",
@@ -23,9 +21,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "1"
-                  }
+                  "value": "1"
                 }
               ]
             },
@@ -35,9 +31,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "2"
-                  }
+                  "value": "2"
                 }
               ]
             },
@@ -47,9 +41,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "3"
-                  }
+                  "value": "3"
                 }
               ]
             },
@@ -59,9 +51,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "4"
-                  }
+                  "value": "4"
                 }
               ]
             }
@@ -69,9 +59,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": " show this."
-          }
+          "value": " show this."
         }
       ]
     }

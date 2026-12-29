@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document has empty lists that should be removed."
-          }
+          "value": "This document has empty lists that should be removed."
         }
       ]
     },
@@ -21,9 +19,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The empty unordered and ordered list items above should be removed along with their parent lists."
-          }
+          "value": "The empty unordered and ordered list items above should be removed along with their parent lists."
         }
       ]
     }

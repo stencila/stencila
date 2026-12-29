@@ -36,7 +36,7 @@ use stencila_codec::{
     Codec,
     eyre::{OptionExt, Result},
     stencila_schema::{
-        Block, CodeChunk, Cord, ForBlock, Node, Section,
+        Block, CodeChunk, ForBlock, Node, Section,
         shortcuts::{art, ibc, ifb, li, mb, p, t, tbl, td, th, tr, ul},
     },
 };
@@ -98,7 +98,7 @@ async fn snapshot_list() -> Result<()> {
 #[tokio::test]
 async fn snapshot_for_block() -> Result<()> {
     let block = Block::ForBlock(ForBlock {
-        code: Cord::from("collection"),
+        code: String::from("collection"),
         variable: "x".into(),
         content: vec![p([t("Has items")])],
         otherwise: Some(vec![p([t("No items")])]),
@@ -161,7 +161,7 @@ async fn snapshot_table() -> Result<()> {
 #[tokio::test]
 async fn snapshot_code_chunk() -> Result<()> {
     let block = Block::CodeChunk(CodeChunk {
-        code: Cord::from("print('hello')"),
+        code: String::from("print('hello')"),
         programming_language: Some("python".into()),
         caption: Some(vec![p([t("A code example")])]),
         outputs: Some(vec![Node::Integer(2)]),

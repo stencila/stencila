@@ -13,7 +13,7 @@ pub fn aud<S: Into<String>>(url: S) -> Inline {
 }
 
 /// Create an [`Inline::Button`] node
-pub fn btn<C: Into<Cord>, S: Into<String>>(name: S, code: C) -> Inline {
+pub fn btn<C: Into<String>, S: Into<String>>(name: S, code: C) -> Inline {
     Inline::Button(Button::new(code.into(), name.into()))
 }
 
@@ -37,7 +37,7 @@ where
 }
 
 /// Create a [`Inline::CodeExpression`] node
-pub fn ce<C: Into<Cord>, S: Into<String>>(code: C, lang: Option<S>) -> Inline {
+pub fn ce<C: Into<String>, S: Into<String>>(code: C, lang: Option<S>) -> Inline {
     Inline::CodeExpression(CodeExpression {
         code: code.into(),
         programming_language: lang.map(|lang| lang.into()),
@@ -46,7 +46,7 @@ pub fn ce<C: Into<Cord>, S: Into<String>>(code: C, lang: Option<S>) -> Inline {
 }
 
 /// Create an [`Inline::CodeInline`] node
-pub fn ci<C: Into<Cord>>(code: C) -> Inline {
+pub fn ci<C: Into<String>>(code: C) -> Inline {
     Inline::CodeInline(CodeInline::new(code.into()))
 }
 
@@ -66,7 +66,7 @@ pub fn lnk<I: Into<Vec<Inline>>, S: Into<String>>(content: I, target: S) -> Inli
 }
 
 /// Create an [`Inline::MathInline`] node
-pub fn mi<C: Into<Cord>, S: Into<String>>(code: C, lang: Option<S>) -> Inline {
+pub fn mi<C: Into<String>, S: Into<String>>(code: C, lang: Option<S>) -> Inline {
     Inline::MathInline(MathInline {
         code: code.into(),
         math_language: lang.map(|lang| lang.into()),
@@ -95,7 +95,7 @@ pub fn sen<I: Into<Vec<Inline>>>(content: I) -> Inline {
 }
 
 /// Create an [`Inline::StyledInline`] node
-pub fn sti<C: Into<Cord>, I: Into<Vec<Inline>>>(code: C, content: I) -> Inline {
+pub fn sti<C: Into<String>, I: Into<Vec<Inline>>>(code: C, content: I) -> Inline {
     Inline::StyledInline(StyledInline::new(code.into(), content.into()))
 }
 
@@ -120,7 +120,7 @@ pub fn sup<I: Into<Vec<Inline>>>(content: I) -> Inline {
 }
 
 /// Create an [`Inline::Text`] node
-pub fn t<C: Into<Cord>>(value: C) -> Inline {
+pub fn t<C: Into<String>>(value: C) -> Inline {
     Inline::Text(Text::new(value.into()))
 }
 
@@ -137,7 +137,7 @@ pub fn vid<S: Into<String>>(url: S) -> Inline {
 // Block nodes (in alphabetic order of node type)
 
 /// Create a [`Block::Call`] node
-pub fn adm<C: Into<Cord>, B: Into<Vec<Block>>>(
+pub fn adm<C: Into<String>, B: Into<Vec<Block>>>(
     admonition_type: AdmonitionType,
     title: Option<C>,
     content: B,
@@ -156,7 +156,7 @@ pub fn clb<S: Into<String>, A: Into<Vec<CallArgument>>>(source: S, args: A) -> B
 }
 
 /// Create an [`CallArgument`] node
-pub fn arg<S: Into<String>, C: Into<Cord>>(name: S, code: C) -> CallArgument {
+pub fn arg<S: Into<String>, C: Into<String>>(name: S, code: C) -> CallArgument {
     CallArgument {
         name: name.into(),
         code: code.into(),
@@ -172,7 +172,7 @@ pub fn clm<B: Into<Vec<Block>>>(claim_type: ClaimType, content: B) -> Block {
 }
 
 /// Create an [`Block::CodeBlock`] node
-pub fn cb<C: Into<Cord>, S: Into<String>>(code: C, lang: Option<S>) -> Block {
+pub fn cb<C: Into<String>, S: Into<String>>(code: C, lang: Option<S>) -> Block {
     Block::CodeBlock(CodeBlock {
         code: code.into(),
         programming_language: lang.map(|lang| lang.into()),
@@ -181,7 +181,7 @@ pub fn cb<C: Into<Cord>, S: Into<String>>(code: C, lang: Option<S>) -> Block {
 }
 
 /// Create a [`Block::CodeChunk`] node
-pub fn cc<C: Into<Cord>, S: Into<String>>(code: C, lang: Option<S>) -> Block {
+pub fn cc<C: Into<String>, S: Into<String>>(code: C, lang: Option<S>) -> Block {
     Block::CodeChunk(CodeChunk {
         code: code.into(),
         programming_language: lang.map(|lang| lang.into()),
@@ -195,7 +195,7 @@ pub fn fig<B: Into<Vec<Block>>>(content: B) -> Block {
 }
 
 /// Create a [`Block::For`] node
-pub fn frb<S: Into<String>, C: Into<Cord>, B: Into<Vec<Block>>>(
+pub fn frb<S: Into<String>, C: Into<String>, B: Into<Vec<Block>>>(
     symbol: S,
     code: C,
     content: B,
@@ -244,7 +244,7 @@ pub fn ifb<C: Into<Vec<IfBlockClause>>>(clauses: C) -> Block {
 }
 
 /// Create an [`IfClause`] node
-pub fn ibc<C: Into<Cord>, S: Into<String>, B: Into<Vec<Block>>>(
+pub fn ibc<C: Into<String>, S: Into<String>, B: Into<Vec<Block>>>(
     code: C,
     lang: Option<S>,
     content: B,
@@ -281,7 +281,7 @@ pub fn li<I: Into<Vec<Inline>>>(content: I) -> ListItem {
 }
 
 /// Create an [`Block::MathBlock`] node
-pub fn mb<C: Into<Cord>, S: Into<String>>(code: C, lang: Option<S>) -> Block {
+pub fn mb<C: Into<String>, S: Into<String>>(code: C, lang: Option<S>) -> Block {
     Block::MathBlock(MathBlock {
         code: code.into(),
         math_language: lang.map(|lang| lang.into()),
@@ -305,7 +305,7 @@ pub fn sec<B: Into<Vec<Block>>>(content: B) -> Block {
 }
 
 /// Create a [`Block::StyledBlock`] node
-pub fn stb<C: Into<Cord>, B: Into<Vec<Block>>>(style: C, content: B) -> Block {
+pub fn stb<C: Into<String>, B: Into<Vec<Block>>>(style: C, content: B) -> Block {
     Block::StyledBlock(StyledBlock::new(style.into(), content.into()))
 }
 

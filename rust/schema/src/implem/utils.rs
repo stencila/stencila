@@ -208,10 +208,6 @@ pub(super) fn caption_to_dom(
                 context.push_slot_fn("div", "authors", |context| authors.to_dom(context));
             }
 
-            if let Some(provenance) = &paragraph.provenance {
-                context.push_slot_fn("div", "provenance", |context| provenance.to_dom(context));
-            }
-
             context
                 .enter_elem_attrs("p", [("slot", "content")])
                 .enter_elem_attrs("span", [("class", class)]);

@@ -6,9 +6,7 @@
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "A paragraph with "
-          }
+          "value": "A paragraph with "
         },
         {
           "type": "Boundary",
@@ -16,9 +14,7 @@
         },
         {
           "type": "Text",
-          "value": {
-            "string": "a comment on some content"
-          }
+          "value": "a comment on some content"
         },
         {
           "type": "Boundary",
@@ -26,9 +22,7 @@
         },
         {
           "type": "Text",
-          "value": {
-            "string": " and "
-          }
+          "value": " and "
         },
         {
           "type": "Boundary",
@@ -36,9 +30,7 @@
         },
         {
           "type": "Text",
-          "value": {
-            "string": "an overlapping comment in it."
-          }
+          "value": "an overlapping comment in it."
         }
       ]
     },
@@ -47,9 +39,7 @@
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "A paragraph that is "
-          }
+          "value": "A paragraph that is "
         },
         {
           "type": "Boundary",
@@ -57,9 +47,7 @@
         },
         {
           "type": "Text",
-          "value": {
-            "string": "within the overlapping comment"
-          }
+          "value": "within the overlapping comment"
         },
         {
           "type": "Boundary",
@@ -67,9 +55,7 @@
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -78,9 +64,7 @@
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "A paragraph with a point comment"
-          }
+          "value": "A paragraph with a point comment"
         },
         {
           "type": "Boundary",
@@ -88,9 +72,7 @@
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }
@@ -105,9 +87,7 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This is the first comment."
-              }
+              "value": "This is the first comment."
             }
           ]
         }
@@ -122,9 +102,7 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "A reply to the first comment."
-                  }
+                  "value": "A reply to the first comment."
                 }
               ]
             }
@@ -144,9 +122,7 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This is the second comment, spanning multiple paragraphs."
-              }
+              "value": "This is the second comment, spanning multiple paragraphs."
             }
           ]
         },
@@ -155,9 +131,7 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "It has multiple paragraphs."
-              }
+              "value": "It has multiple paragraphs."
             }
           ]
         }
@@ -184,9 +158,7 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "A third comment."
-              }
+              "value": "A third comment."
             }
           ]
         }

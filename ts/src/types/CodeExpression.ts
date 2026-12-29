@@ -1,7 +1,6 @@
 // Generated file; do not edit. See https://github.com/stencila/stencila/tree/main/rust/schema-gen
 
 import { CodeExecutable } from "./CodeExecutable.js";
-import { Cord } from "./Cord.js";
 import { ExecutionMode } from "./ExecutionMode.js";
 import { Node } from "./Node.js";
 
@@ -27,7 +26,7 @@ export class CodeExpression extends CodeExecutable {
    */
   output?: Node;
 
-  constructor(code: Cord, options?: Partial<CodeExpression>) {
+  constructor(code: string, options?: Partial<CodeExpression>) {
     super(code);
     this.type = "CodeExpression";
     if (options) Object.assign(this, options);
@@ -38,6 +37,6 @@ export class CodeExpression extends CodeExecutable {
 /**
 * Create a new `CodeExpression`
 */
-export function codeExpression(code: Cord, options?: Partial<CodeExpression>): CodeExpression {
+export function codeExpression(code: string, options?: Partial<CodeExpression>): CodeExpression {
   return new CodeExpression(code, options);
 }

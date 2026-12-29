@@ -6,15 +6,15 @@
       content: [
         {
           type: "Text",
-          value: { string: "A code fragment: " }
+          value: "A code fragment: "
         },
         {
           type: "CodeInline",
-          code: { string: "2 * pi * r^2" }
+          code: "2 * pi * r^2"
         },
         {
           type: "Text",
-          value: { string: "." }
+          value: "."
         }
       ]
     },
@@ -23,16 +23,16 @@
       content: [
         {
           type: "Text",
-          value: { string: "With language: " }
+          value: "With language: "
         },
         {
           type: "CodeInline",
-          code: { string: "6 * 7" },
+          code: "6 * 7",
           programmingLanguage: "python"
         },
         {
           type: "Text",
-          value: { string: "." }
+          value: "."
         }
       ]
     }

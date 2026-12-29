@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A table in Markdown with cell contents other than just text"
-          }
+          "value": "A table in Markdown with cell contents other than just text"
         }
       ]
     },
@@ -34,9 +32,7 @@
                       "stencila:content": [
                         {
                           "@type": "Text",
-                          "value": {
-                            "string": "Emphasized header"
-                          }
+                          "value": "Emphasized header"
                         }
                       ]
                     }
@@ -53,9 +49,7 @@
                   "stencila:content": [
                     {
                       "@type": "stencila:CodeInline",
-                      "stencila:code": {
-                        "string": "Code header"
-                      }
+                      "stencila:code": "Code header"
                     }
                   ]
                 }
@@ -75,9 +69,7 @@
                   "stencila:content": [
                     {
                       "@type": "stencila:CodeInline",
-                      "stencila:code": {
-                        "string": "Code inline"
-                      }
+                      "stencila:code": "Code inline"
                     }
                   ]
                 }
@@ -94,9 +86,7 @@
                       "stencila:content": [
                         {
                           "@type": "Text",
-                          "value": {
-                            "string": "Strong cell"
-                          }
+                          "value": "Strong cell"
                         }
                       ]
                     }
@@ -117,9 +107,7 @@
                   "stencila:content": [
                     {
                       "@type": "stencila:CodeExpression",
-                      "stencila:code": {
-                        "string": "Code expression"
-                      }
+                      "stencila:code": "Code expression"
                     }
                   ]
                 }
@@ -133,9 +121,7 @@
                   "stencila:content": [
                     {
                       "@type": "stencila:CodeExpression",
-                      "stencila:code": {
-                        "string": " 2 * 2 "
-                      },
+                      "stencila:code": " 2 * 2 ",
                       "programmingLanguage": "jinja"
                     }
                   ]
@@ -155,9 +141,7 @@
                   "stencila:content": [
                     {
                       "@type": "stencila:MathInline",
-                      "stencila:code": {
-                        "string": "E = mc^2"
-                      },
+                      "stencila:code": "E = mc^2",
                       "stencila:mathLanguage": "tex"
                     }
                   ]
@@ -172,26 +156,20 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "H"
-                      }
+                      "value": "H"
                     },
                     {
                       "@type": "stencila:Subscript",
                       "stencila:content": [
                         {
                           "@type": "Text",
-                          "value": {
-                            "string": "2"
-                          }
+                          "value": "2"
                         }
                       ]
                     },
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "0"
-                      }
+                      "value": "0"
                     }
                   ]
                 }
@@ -206,9 +184,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A table in Markdown with horizontal alignment specified for columns"
-          }
+          "value": "A table in Markdown with horizontal alignment specified for columns"
         }
       ]
     },
@@ -227,9 +203,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "Left"
-                      }
+                      "value": "Left"
                     }
                   ]
                 }
@@ -245,9 +219,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "Center"
-                      }
+                      "value": "Center"
                     }
                   ]
                 }
@@ -263,9 +235,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "Right"
-                      }
+                      "value": "Right"
                     }
                   ]
                 }
@@ -286,9 +256,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "L1"
-                      }
+                      "value": "L1"
                     }
                   ]
                 }
@@ -303,9 +271,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "C1"
-                      }
+                      "value": "C1"
                     }
                   ]
                 }
@@ -320,9 +286,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "R1"
-                      }
+                      "value": "R1"
                     }
                   ]
                 }
@@ -342,9 +306,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "L2"
-                      }
+                      "value": "L2"
                     }
                   ]
                 }
@@ -359,9 +321,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "C2"
-                      }
+                      "value": "C2"
                     }
                   ]
                 }
@@ -376,9 +336,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "R2"
-                      }
+                      "value": "R2"
                     }
                   ]
                 }

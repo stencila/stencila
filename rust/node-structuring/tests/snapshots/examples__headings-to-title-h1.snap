@@ -7,9 +7,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "This heading should become the title"
-      }
+      "value": "This heading should become the title"
     }
   ],
   "content": [
@@ -19,9 +17,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This heading should remain a heading"
-          }
+          "value": "This heading should remain a heading"
         }
       ]
     }

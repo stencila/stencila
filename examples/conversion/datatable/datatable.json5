@@ -13,7 +13,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A caption for the data" }
+              value: "A caption for the data"
             }
           ]
         }
@@ -50,7 +50,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Some notes." }
+              value: "Some notes."
             }
           ]
         }

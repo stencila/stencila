@@ -7,7 +7,6 @@ import { booleanConverter } from '../utilities/booleanConverter'
 
 import '../ui/nodes/cards/block-on-demand'
 import '../ui/nodes/properties/authors'
-import '../ui/nodes/properties/provenance'
 
 import { Entity } from './entity'
 
@@ -49,9 +48,6 @@ export class Admonition extends Entity {
       >
         <div slot="body">
           <stencila-ui-node-authors type="Admonition">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
         </div>

@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document has figure captions after the image."
-          }
+          "value": "This document has figure captions after the image."
         }
       ]
     },
@@ -27,9 +25,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Results from the experiment showing significant improvement."
-              }
+              "value": "Results from the experiment showing significant improvement."
             }
           ]
         }
@@ -41,9 +37,7 @@ expression: node
           "caption": [
             {
               "type": "Text",
-              "value": {
-                "string": "Example image"
-              }
+              "value": "Example image"
             }
           ]
         }
@@ -54,9 +48,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This content should remain separate from the figure above."
-          }
+          "value": "This content should remain separate from the figure above."
         }
       ]
     },
@@ -71,9 +63,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Additional visualization from supplementary materials."
-              }
+              "value": "Additional visualization from supplementary materials."
             }
           ]
         }
@@ -85,9 +75,7 @@ expression: node
           "caption": [
             {
               "type": "Text",
-              "value": {
-                "string": "Supplementary data"
-              }
+              "value": "Supplementary data"
             }
           ]
         }
@@ -104,9 +92,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Supporting information figure with colon separator."
-              }
+              "value": "Supporting information figure with colon separator."
             }
           ]
         }
@@ -118,9 +104,7 @@ expression: node
           "caption": [
             {
               "type": "Text",
-              "value": {
-                "string": "SI data"
-              }
+              "value": "SI data"
             }
           ]
         }
@@ -137,9 +121,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Common pattern in scientific publications."
-              }
+              "value": "Common pattern in scientific publications."
             }
           ]
         }
@@ -151,9 +133,7 @@ expression: node
           "caption": [
             {
               "type": "Text",
-              "value": {
-                "string": "Extended data visualization"
-              }
+              "value": "Extended data visualization"
             }
           ]
         }

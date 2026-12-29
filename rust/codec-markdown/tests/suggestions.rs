@@ -29,21 +29,17 @@ fn replacement_inline() -> Result<()> {
 
     assert_yaml_snapshot!(inlines, @r#"
     - type: Text
-      value:
-        string: "Before "
+      value: "Before "
     - type: SuggestionInline
       suggestionType: Replace
       content:
         - type: Text
-          value:
-            string: new text
+          value: new text
       original:
         - type: Text
-          value:
-            string: old text
+          value: old text
     - type: Text
-      value:
-        string: " after"
+      value: " after"
     "#);
 
     Ok(())
@@ -87,14 +83,12 @@ New paragraph.
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: New paragraph.
+              value: New paragraph.
       original:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Old paragraph.
+              value: Old paragraph.
     "#);
 
     Ok(())
@@ -120,8 +114,7 @@ Inserted paragraph.
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Inserted paragraph.
+              value: Inserted paragraph.
     "#);
 
     Ok(())
@@ -147,8 +140,7 @@ Removed paragraph.
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Removed paragraph.
+              value: Removed paragraph.
     "#);
 
     Ok(())
@@ -165,14 +157,12 @@ fn replacement_block_folds_single_paragraph_sides() -> Result<()> {
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: New
+              value: New
       original:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Old
+              value: Old
     "#);
 
     Ok(())

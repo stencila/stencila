@@ -27,9 +27,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Machine Learning Fundamentals"
-          }
+          "value": "Machine Learning Fundamentals"
         }
       ],
       "publisher": {
@@ -68,9 +66,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Data Analysis Methods"
-          }
+          "value": "Data Analysis Methods"
         }
       ],
       "publisher": {
@@ -86,9 +82,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -97,9 +91,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Article with references (as paragraphs) followed by other content that should not be treated as references."
-          }
+          "value": "Article with references (as paragraphs) followed by other content that should not be treated as references."
         }
       ]
     },
@@ -118,9 +110,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Column 1"
-                      }
+                      "value": "Column 1"
                     }
                   ]
                 }
@@ -135,9 +125,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Column 2"
-                      }
+                      "value": "Column 2"
                     }
                   ]
                 }
@@ -157,9 +145,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Data"
-                      }
+                      "value": "Data"
                     }
                   ]
                 }
@@ -173,9 +159,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Values"
-                      }
+                      "value": "Values"
                     }
                   ]
                 }
@@ -190,9 +174,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This paragraph should NOT be treated as a reference because it comes after a table."
-          }
+          "value": "This paragraph should NOT be treated as a reference because it comes after a table."
         }
       ]
     }

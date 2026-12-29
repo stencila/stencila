@@ -11,9 +11,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -22,9 +20,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The above heading should NOT be made the title because it is a recognized section type."
-          }
+          "value": "The above heading should NOT be made the title because it is a recognized section type."
         }
       ]
     }

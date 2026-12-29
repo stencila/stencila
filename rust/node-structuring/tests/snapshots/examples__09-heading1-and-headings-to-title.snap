@@ -7,9 +7,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "The title"
-      }
+      "value": "The title"
     }
   ],
   "frontmatter": "structuring:\n  - heading1-to-title\n  - headings-to-title",
@@ -19,9 +17,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The above level 1 heading is the first content block, so Heading1ToTitle should extract it as title first."
-          }
+          "value": "The above level 1 heading is the first content block, so Heading1ToTitle should extract it as title first."
         }
       ]
     },
@@ -31,9 +27,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Overview"
-          }
+          "value": "Overview"
         }
       ]
     },
@@ -42,9 +36,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This level 2 heading should remain because Heading1ToTitle already extracted the title."
-          }
+          "value": "This level 2 heading should remain because Heading1ToTitle already extracted the title."
         }
       ]
     },
@@ -54,9 +46,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Methodology"
-          }
+          "value": "Methodology"
         }
       ]
     },
@@ -65,9 +55,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This second level 1 heading should remain because Heading1ToTitle only processes the very first block, and HeadingsToTitle should not extract it since a title was already set."
-          }
+          "value": "This second level 1 heading should remain because Heading1ToTitle only processes the very first block, and HeadingsToTitle should not extract it since a title was already set."
         }
       ]
     }

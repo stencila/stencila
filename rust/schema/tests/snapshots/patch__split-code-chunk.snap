@@ -11,20 +11,9 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 7
-      characterPercent: 100
   content:
     - type: CodeChunk
-      code:
-        string: "1\n2\n3\n4"
-        authorship:
-          - - 1
-            - 0
-            - 0
-            - 7
+      code: "1\n2\n3\n4"
       programmingLanguage: python
       authors:
         - type: AuthorRole
@@ -33,26 +22,18 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 7
-          characterPercent: 100
 new:
   type: Article
   content:
     - type: CodeChunk
-      code:
-        string: "1\n2\n3"
+      code: "1\n2\n3"
       programmingLanguage: python
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para
+          value: para
     - type: CodeChunk
-      code:
-        string: "4"
+      code: "4"
       programmingLanguage: python
 merged:
   type: Article
@@ -69,20 +50,9 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 10
-      characterPercent: 100
   content:
     - type: CodeChunk
-      code:
-        string: "1\n2\n3"
-        authorship:
-          - - 1
-            - 0
-            - 0
-            - 5
+      code: "1\n2\n3"
       programmingLanguage: python
       authors:
         - type: AuthorRole
@@ -97,21 +67,10 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 4
+          value: para
       authors:
         - type: AuthorRole
           author:
@@ -119,19 +78,8 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 4
-          characterPercent: 100
     - type: CodeChunk
-      code:
-        string: "4"
-        authorship:
-          - - 1
-            - 0
-            - 0
-            - 1
+      code: "4"
       programmingLanguage: python
       authors:
         - type: AuthorRole
@@ -140,22 +88,15 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 1
-          characterPercent: 100
 ops:
   - - - content
     - Append:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: para
+              value: para
         - type: CodeChunk
-          code:
-            string: "4"
+          code: "4"
           programmingLanguage: python
   - - - content
       - 0

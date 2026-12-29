@@ -9,7 +9,6 @@ import { CodeStatic } from './code-static'
 import '../ui/nodes/cards/block-on-demand'
 import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/code/code'
-import '../ui/nodes/properties/provenance'
 import { booleanConverter } from '../utilities/booleanConverter'
 
 @customElement('stencila-code-block')
@@ -47,9 +46,6 @@ export class CodeBlock extends CodeStatic {
       >
         <div slot="body">
           <stencila-ui-node-authors type="CodeBlock">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
         </div>
@@ -66,7 +62,6 @@ export class CodeBlock extends CodeStatic {
           type="CodeBlock"
           code=${this.code}
           node-id=${this.id}
-          .code-authorship=${this.codeAuthorship}
           language=${this.programmingLanguage}
           read-only
           no-gutters

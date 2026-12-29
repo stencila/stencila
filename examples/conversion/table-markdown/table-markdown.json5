@@ -6,7 +6,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "A table in Markdown with cell contents other than just text" }
+          value: "A table in Markdown with cell contents other than just text"
         }
       ]
     },
@@ -28,7 +28,7 @@
                       content: [
                         {
                           type: "Text",
-                          value: { string: "Emphasized header" }
+                          value: "Emphasized header"
                         }
                       ]
                     }
@@ -45,7 +45,7 @@
                   content: [
                     {
                       type: "CodeInline",
-                      code: { string: "Code header" }
+                      code: "Code header"
                     }
                   ]
                 }
@@ -65,7 +65,7 @@
                   content: [
                     {
                       type: "CodeInline",
-                      code: { string: "Code inline" }
+                      code: "Code inline"
                     }
                   ]
                 }
@@ -82,7 +82,7 @@
                       content: [
                         {
                           type: "Text",
-                          value: { string: "Strong cell" }
+                          value: "Strong cell"
                         }
                       ]
                     }
@@ -103,7 +103,7 @@
                   content: [
                     {
                       type: "CodeExpression",
-                      code: { string: "Code expression" }
+                      code: "Code expression"
                     }
                   ]
                 }
@@ -117,7 +117,7 @@
                   content: [
                     {
                       type: "CodeExpression",
-                      code: { string: " 2 * 2 " },
+                      code: " 2 * 2 ",
                       programmingLanguage: "jinja"
                     }
                   ]
@@ -137,7 +137,7 @@
                   content: [
                     {
                       type: "MathInline",
-                      code: { string: "E = mc^2" },
+                      code: "E = mc^2",
                       mathLanguage: "tex"
                     }
                   ]
@@ -152,20 +152,20 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "H" }
+                      value: "H"
                     },
                     {
                       type: "Subscript",
                       content: [
                         {
                           type: "Text",
-                          value: { string: "2" }
+                          value: "2"
                         }
                       ]
                     },
                     {
                       type: "Text",
-                      value: { string: "0" }
+                      value: "0"
                     }
                   ]
                 }
@@ -180,7 +180,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "A table in Markdown with horizontal alignment specified for columns" }
+          value: "A table in Markdown with horizontal alignment specified for columns"
         }
       ]
     },
@@ -199,7 +199,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "Left" }
+                      value: "Left"
                     }
                   ]
                 }
@@ -215,7 +215,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "Center" }
+                      value: "Center"
                     }
                   ]
                 }
@@ -231,7 +231,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "Right" }
+                      value: "Right"
                     }
                   ]
                 }
@@ -252,7 +252,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "L1" }
+                      value: "L1"
                     }
                   ]
                 }
@@ -267,7 +267,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "C1" }
+                      value: "C1"
                     }
                   ]
                 }
@@ -282,7 +282,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "R1" }
+                      value: "R1"
                     }
                   ]
                 }
@@ -302,7 +302,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "L2" }
+                      value: "L2"
                     }
                   ]
                 }
@@ -317,7 +317,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "C2" }
+                      value: "C2"
                     }
                   ]
                 }
@@ -332,7 +332,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "R2" }
+                      value: "R2"
                     }
                   ]
                 }

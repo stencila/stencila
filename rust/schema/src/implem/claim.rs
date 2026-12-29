@@ -10,7 +10,7 @@ impl MarkdownCodec for Claim {
     fn to_markdown(&self, context: &mut MarkdownEncodeContext) {
         context
             .enter_node(self.node_type(), self.node_id())
-            .merge_losses(lost_options!(self, authors, provenance));
+            .merge_losses(lost_options!(self, authors));
 
         let claim_type = self
             .claim_type

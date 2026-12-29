@@ -35,7 +35,6 @@ import { type ConstantValidator } from "./ConstantValidator.js";
 import { type ContactPoint } from "./ContactPoint.js";
 import { type ContainerImage } from "./ContainerImage.js";
 import { type ConvertAction } from "./ConvertAction.js";
-import { type Cord } from "./Cord.js";
 import { type CreateAction } from "./CreateAction.js";
 import { type CreativeWork } from "./CreativeWork.js";
 import { type Datatable } from "./Datatable.js";
@@ -101,7 +100,6 @@ import { type PostalAddress } from "./PostalAddress.js";
 import { type Product } from "./Product.js";
 import { type PropertyValue } from "./PropertyValue.js";
 import { type Protocol } from "./Protocol.js";
-import { type ProvenanceCount } from "./ProvenanceCount.js";
 import { type PublicationIssue } from "./PublicationIssue.js";
 import { type PublicationVolume } from "./PublicationVolume.js";
 import { type Question } from "./Question.js";
@@ -253,7 +251,6 @@ export type Node =
   Product |
   PropertyValue |
   Protocol |
-  ProvenanceCount |
   PublicationIssue |
   PublicationVolume |
   Question |
@@ -297,7 +294,6 @@ export type Node =
   VideoObject |
   Walkthrough |
   WalkthroughStep |
-  Cord |
   Object;
 
 /**
@@ -403,7 +399,6 @@ export function node(other: Node): Node {
     case "Product":
     case "PropertyValue":
     case "Protocol":
-    case "ProvenanceCount":
     case "PublicationIssue":
     case "PublicationVolume":
     case "Question":

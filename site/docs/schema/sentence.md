@@ -10,8 +10,7 @@ that granularity matters for provenance, annotation, review, or
 natural-language tooling. This is more precise than inferring sentences from
 plain text after the fact.
 
-Key properties include the sentence `content` and any associated authorship or
-provenance metadata.
+The content consists of inline nodes.
 
 
 # Analogues

@@ -126,6 +126,13 @@
         "null"
       ]
     },
+    "editable": {
+      "description": "Whether this string supports collaborative editing and character patches",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
     "serde": {
       "description": "Options for serializing the type or property using Serde",
       "anyOf": [
@@ -495,7 +502,6 @@
       "type": "string",
       "enum": [
         "authors",
-        "provenance",
         "metadata",
         "content",
         "archive",

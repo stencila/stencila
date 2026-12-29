@@ -255,7 +255,7 @@ macro_rules! impl_research_block {
     ($node:ident, $name:literal) => {
         impl MarkdownCodec for $node {
             fn to_markdown(&self, context: &mut MarkdownEncodeContext) {
-                context.merge_losses(lost_options!(self, authors, provenance));
+                context.merge_losses(lost_options!(self, authors));
                 to_markdown(
                     ResearchBlockMarkdown {
                         name: $name,

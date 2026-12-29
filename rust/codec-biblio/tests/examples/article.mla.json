@@ -4,44 +4,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Doan, T. D., et al. “Kinetics and Luminescence of the Excitations of a Nonequilibrium Polariton Condensate.” "
-        }
+        "value": "Doan, T. D., et al. “Kinetics and Luminescence of the Excitations of a Nonequilibrium Polariton Condensate.” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Physical Review B"
-            }
+            "value": "Physical Review B"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", vol. 102, no. 16, Oct. 2020, p. 165126–165139, https://doi.org/"
-        }
+        "value": ", vol. 102, no. 16, Oct. 2020, p. 165126–165139, https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1103/PhysRevB.102.165126"
-            }
+            "value": "10.1103/PhysRevB.102.165126"
           }
         ],
         "target": "https://doi.org/10.1103/PhysRevB.102.165126"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -50,44 +40,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Jerrentrup, Andreas, et al. “Teaching Medicine with the Help of \"Dr. House\".” "
-        }
+        "value": "Jerrentrup, Andreas, et al. “Teaching Medicine with the Help of \"Dr. House\".” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Plos ONE"
-            }
+            "value": "Plos ONE"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", vol. 13, no. 3, Mar. 2018, https://doi.org/"
-        }
+        "value": ", vol. 13, no. 3, Mar. 2018, https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1371/journal.pone.0193972"
-            }
+            "value": "10.1371/journal.pone.0193972"
           }
         ],
         "target": "https://doi.org/10.1371/journal.pone.0193972"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -96,44 +76,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Nielsen, Michael A., and Isaac L. Chuang. “Quantum Computing: Progress and Prospects.” "
-        }
+        "value": "Nielsen, Michael A., and Isaac L. Chuang. “Quantum Computing: Progress and Prospects.” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Physics"
-            }
+            "value": "Nature Physics"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", vol. 18, no. 3, Mar. 2022, p. 234–245, https://doi.org/"
-        }
+        "value": ", vol. 18, no. 3, Mar. 2022, p. 234–245, https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1038/s41567-022-01234-5"
-            }
+            "value": "10.1038/s41567-022-01234-5"
           }
         ],
         "target": "https://doi.org/10.1038/s41567-022-01234-5"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -142,44 +112,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Pedbost, Marven F., et al. “Defining the Really Habitable Zone.” 2020. "
-        }
+        "value": "Pedbost, Marven F., et al. “Defining the Really Habitable Zone.” 2020. "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "arXiv"
-            }
+            "value": "arXiv"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", "
-        }
+        "value": ", "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://arxiv.org/abs/2003.13722"
-            }
+            "value": "https://arxiv.org/abs/2003.13722"
           }
         ],
         "target": "https://arxiv.org/abs/2003.13722"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -188,61 +148,47 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Prekas, George, et al. “Zygos: Achieving Low Tail Latency for Microsecond-Scale Networked Tasks.” "
-        }
+        "value": "Prekas, George, et al. “Zygos: Achieving Low Tail Latency for Microsecond-Scale Networked Tasks.” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Proceedings of the 26th Symposium on Operating Systems Principles"
-            }
+            "value": "Proceedings of the 26th Symposium on Operating Systems Principles"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", special issue of "
-        }
+        "value": ", special issue of "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Proceedings of the 26th Symposium on Operating Systems Principles"
-            }
+            "value": "Proceedings of the 26th Symposium on Operating Systems Principles"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", 2017, p. 325–341, https://doi.org/"
-        }
+        "value": ", 2017, p. 325–341, https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1145/3132747.3132780"
-            }
+            "value": "10.1145/3132747.3132780"
           }
         ],
         "target": "https://doi.org/10.1145/3132747.3132780"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   }

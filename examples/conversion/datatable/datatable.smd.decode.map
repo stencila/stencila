@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
     30     52       (30, 52)   Paragraph
     54     60        (24, 8)   TableCell
     60     67         (6, 7)   TableCell

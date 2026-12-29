@@ -3,8 +3,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A table in Markdown with cell contents other than just text
+    value: A table in Markdown with cell contents other than just text
 - type: Table
   rows:
   - type: TableRow
@@ -17,16 +16,14 @@ content:
         - type: Emphasis
           content:
           - type: Text
-            value:
-              string: Emphasized header
+            value: Emphasized header
     - type: TableCell
       cellType: HeaderCell
       content:
       - type: Paragraph
         content:
         - type: CodeInline
-          code:
-            string: Code header
+          code: Code header
     rowType: HeaderRow
   - type: TableRow
     cells:
@@ -35,8 +32,7 @@ content:
       - type: Paragraph
         content:
         - type: CodeInline
-          code:
-            string: Code inline
+          code: Code inline
     - type: TableCell
       content:
       - type: Paragraph
@@ -44,8 +40,7 @@ content:
         - type: Strong
           content:
           - type: Text
-            value:
-              string: Strong cell
+            value: Strong cell
   - type: TableRow
     cells:
     - type: TableCell
@@ -53,15 +48,13 @@ content:
       - type: Paragraph
         content:
         - type: CodeExpression
-          code:
-            string: Code expression
+          code: Code expression
     - type: TableCell
       content:
       - type: Paragraph
         content:
         - type: CodeExpression
-          code:
-            string: ' 2 * 2 '
+          code: ' 2 * 2 '
           programmingLanguage: jinja
   - type: TableRow
     cells:
@@ -70,29 +63,24 @@ content:
       - type: Paragraph
         content:
         - type: MathInline
-          code:
-            string: E = mc^2
+          code: E = mc^2
           mathLanguage: tex
     - type: TableCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: H
+          value: H
         - type: Subscript
           content:
           - type: Text
-            value:
-              string: '2'
+            value: '2'
         - type: Text
-          value:
-            string: '0'
+          value: '0'
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A table in Markdown with horizontal alignment specified for columns
+    value: A table in Markdown with horizontal alignment specified for columns
 - type: Table
   rows:
   - type: TableRow
@@ -103,8 +91,7 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: Left
+          value: Left
       horizontalAlignment: AlignLeft
     - type: TableCell
       cellType: HeaderCell
@@ -112,8 +99,7 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: Center
+          value: Center
       horizontalAlignment: AlignCenter
     - type: TableCell
       cellType: HeaderCell
@@ -121,8 +107,7 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: Right
+          value: Right
       horizontalAlignment: AlignRight
     rowType: HeaderRow
   - type: TableRow
@@ -132,24 +117,21 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: L1
+          value: L1
       horizontalAlignment: AlignLeft
     - type: TableCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: C1
+          value: C1
       horizontalAlignment: AlignCenter
     - type: TableCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: R1
+          value: R1
       horizontalAlignment: AlignRight
   - type: TableRow
     cells:
@@ -158,22 +140,19 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: L2
+          value: L2
       horizontalAlignment: AlignLeft
     - type: TableCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: C2
+          value: C2
       horizontalAlignment: AlignCenter
     - type: TableCell
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: R2
+          value: R2
       horizontalAlignment: AlignRight

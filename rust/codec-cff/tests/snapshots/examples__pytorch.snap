@@ -338,9 +338,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation"
-      }
+      "value": "PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation"
     }
   ],
   "content": [],

@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This content should be extracted as document metadata and removed from the main content. The Abstract heading and this paragraph should become the document's abstract property."
-          }
+          "value": "This content should be extracted as document metadata and removed from the main content. The Abstract heading and this paragraph should become the document's abstract property."
         }
       ]
     }
@@ -40,9 +38,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Machine Learning Applications"
-          }
+          "value": "Machine Learning Applications"
         }
       ],
       "publisher": {
@@ -72,9 +68,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Data Analysis Methods"
-          }
+          "value": "Data Analysis Methods"
         }
       ],
       "publisher": {
@@ -104,9 +98,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Statistical Approaches"
-          }
+          "value": "Statistical Approaches"
         }
       ],
       "publisher": {
@@ -122,9 +114,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This tests that Abstract and References sections are extracted as document metadata while remaining sections get proper structure."
-          }
+          "value": "This tests that Abstract and References sections are extracted as document metadata while remaining sections get proper structure."
         }
       ]
     },
@@ -138,9 +128,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Introduction"
-              }
+              "value": "Introduction"
             }
           ]
         },
@@ -149,9 +137,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This section should remain in the main content and be wrapped in a section element."
-              }
+              "value": "This section should remain in the main content and be wrapped in a section element."
             }
           ]
         }
@@ -167,9 +153,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Methods"
-              }
+              "value": "Methods"
             }
           ]
         },
@@ -178,9 +162,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This section should remain in the main content and be properly structured as a section."
-              }
+              "value": "This section should remain in the main content and be properly structured as a section."
             }
           ]
         }
@@ -196,9 +178,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Results"
-              }
+              "value": "Results"
             }
           ]
         },
@@ -207,9 +187,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The results section should also remain and be wrapped in a section element."
-              }
+              "value": "The results section should also remain and be wrapped in a section element."
             }
           ]
         }
@@ -225,9 +203,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Conclusion"
-              }
+              "value": "Conclusion"
             }
           ]
         },
@@ -236,9 +212,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The References section above should be extracted as document metadata, and the reference list should be processed into structured references while being removed from the main content."
-              }
+              "value": "The References section above should be extracted as document metadata, and the reference list should be processed into structured references while being removed from the main content."
             }
           ]
         }

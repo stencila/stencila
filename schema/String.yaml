@@ -12,8 +12,7 @@ $comment: |
   primitive node types. The rename emphasizes its role as a primitive value
   rather than rich inline text content.
 
-  See also [`Cord`](./cord.md) for character-sequence content and
-  [`Primitive`](./primitive.md) for the enclosing union.
+  See also [`Primitive`](./primitive.md) for the enclosing union.
 analogues:
   - id: schema:Text
     notes: Direct schema.org source type, renamed in Stencila to emphasize primitive string semantics rather than rich text-node content.

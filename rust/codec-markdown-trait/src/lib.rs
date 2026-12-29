@@ -177,7 +177,7 @@ impl MarkdownEncodeContext {
             if self.content.ends_with("\n\n") {
                 end -= 1;
             }
-            self.mapping.add(start, end, node_type, node_id, None, None)
+            self.mapping.add(start, end, node_type, node_id, None)
         }
         self
     }
@@ -189,7 +189,7 @@ impl MarkdownEncodeContext {
     pub fn exit_node_final(&mut self) -> &mut Self {
         if let Some((node_type, node_id, start)) = self.node_stack.pop() {
             let end = self.char_index();
-            self.mapping.add(start, end, node_type, node_id, None, None)
+            self.mapping.add(start, end, node_type, node_id, None)
         }
         self
     }
@@ -317,29 +317,6 @@ impl MarkdownEncodeContext {
         self
     }
 
-    /// Push a string with authorship info onto the Markdown content
-    pub fn push_authored_str(&mut self, runs: &[(u8, u64, u8, u32)], value: &str) -> &mut Self {
-        let mut start = self.char_index();
-
-        self.push_str(value);
-
-        if let Some((node_type, node_id, ..)) = self.node_stack.last() {
-            for &(count, authors, mii, length) in runs {
-                self.mapping.add(
-                    start,
-                    start + (length as usize),
-                    *node_type,
-                    node_id.clone(),
-                    None,
-                    Some((count, authors, mii)),
-                );
-                start += length as usize
-            }
-        }
-
-        self
-    }
-
     /// Push a property represented as a string onto the Markdown content
     ///
     /// Creates a new mapping entry for the property.
@@ -351,7 +328,7 @@ impl MarkdownEncodeContext {
         if let Some((node_type, node_id, ..)) = self.node_stack.last() {
             let end = self.char_index();
             self.mapping
-                .add(start, end, *node_type, node_id.clone(), Some(prop), None);
+                .add(start, end, *node_type, node_id.clone(), Some(prop));
         }
         self
     }
@@ -370,7 +347,7 @@ impl MarkdownEncodeContext {
         if let Some((node_type, node_id, ..)) = self.node_stack.last() {
             let end = self.char_index();
             self.mapping
-                .add(start, end, *node_type, node_id.clone(), Some(prop), None);
+                .add(start, end, *node_type, node_id.clone(), Some(prop));
         }
         self
     }
@@ -529,7 +506,6 @@ impl MarkdownEncodeContext {
                     entry.node_type,
                     entry.node_id.clone(),
                     entry.property,
-                    None,
                 );
             }
             self.content.push_str(&footnote.content);
@@ -559,7 +535,6 @@ impl MarkdownEncodeContext {
                     entry.node_type,
                     entry.node_id.clone(),
                     entry.property,
-                    None,
                 );
             }
             self.content.push_str(&comment.content);
@@ -636,7 +611,7 @@ to_string!(f64, "Number");
 
 impl MarkdownCodec for String {
     fn to_markdown(&self, context: &mut MarkdownEncodeContext) {
-        context.push_str(&self.to_string());
+        context.push_str(self);
     }
 }
 

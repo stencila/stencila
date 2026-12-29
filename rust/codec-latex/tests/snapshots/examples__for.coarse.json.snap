@@ -7,35 +7,27 @@ expression: article
   "content": [
     {
       "type": "ForBlock",
-      "code": {
-        "string": "c(1,2,3)"
-      },
+      "code": "c(1,2,3)",
       "variable": "item",
       "content": [
         {
           "type": "RawBlock",
           "format": "latex",
-          "content": {
-            "string": "\\p This is item "
-          }
+          "content": "\\p This is item "
         },
         {
           "type": "InlinesBlock",
           "content": [
             {
               "type": "CodeExpression",
-              "code": {
-                "string": "item"
-              }
+              "code": "item"
             }
           ]
         },
         {
           "type": "RawBlock",
           "format": "latex",
-          "content": {
-            "string": ".\n"
-          }
+          "content": ".\n"
         }
       ]
     }

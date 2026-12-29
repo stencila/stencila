@@ -11,22 +11,11 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 12
-      characterPercent: 100
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: grass rabbit
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 12
+          value: grass rabbit
       authors:
         - type: AuthorRole
           author:
@@ -34,24 +23,17 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 12
-          characterPercent: 100
 new:
   type: Article
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: "grass "
+          value: "grass "
         - type: Emphasis
           content:
             - type: Text
-              value:
-                string: rabbit
+              value: rabbit
 merged:
   type: Article
   authors:
@@ -67,32 +49,15 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 12
-      characterPercent: 100
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: "grass "
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 6
+          value: "grass "
         - type: Emphasis
           content:
             - type: Text
-              value:
-                string: rabbit
-                authorship:
-                  - - 1
-                    - 1
-                    - 0
-                    - 6
+              value: rabbit
       authors:
         - type: AuthorRole
           author:
@@ -106,11 +71,6 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 12
-          characterPercent: 100
 ops:
   - - - content
       - 0
@@ -119,8 +79,7 @@ ops:
         type: Emphasis
         content:
           - type: Text
-            value:
-              string: rabbit
+            value: rabbit
   - - - content
       - 0
       - content

@@ -41,9 +41,6 @@ pub struct MappingEntry {
 
     /// The node property for property entries
     pub property: Option<NodeProperty>,
-
-    /// The authorship (`count`, `authors`, and `provenance`) for `Cord` runs
-    pub authorship: Option<(u8, u64, u8)>,
 }
 
 impl Mapping {
@@ -63,7 +60,6 @@ impl Mapping {
         node_type: NodeType,
         node_id: NodeId,
         property: Option<NodeProperty>,
-        authorship: Option<(u8, u64, u8)>,
     ) {
         let last = match self.entries.last() {
             Some(entry) => &entry.range,
@@ -76,7 +72,6 @@ impl Mapping {
             node_type,
             node_id,
             property,
-            authorship,
         };
         self.entries.push(entry)
     }
@@ -116,7 +111,6 @@ impl Mapping {
                     node_type,
                     node_id,
                     property,
-                    authorship,
                     ..
                 } = self.entries.remove(first_index);
 
@@ -128,7 +122,6 @@ impl Mapping {
                     node_type,
                     node_id,
                     property,
-                    authorship,
                 };
                 self.entries.insert(second_index, entry);
             }
@@ -163,16 +156,10 @@ impl Mapping {
             .and_then(|entry| entry.property.as_ref())
     }
 
-    /// Get the authorship of the `Cord` run, if any, at a UTF-8 character index
-    pub fn authorship_at(&self, index: usize) -> Option<&(u8, u64, u8)> {
-        self.entry_at(index)
-            .and_then(|entry| entry.authorship.as_ref())
-    }
-
     /// Get the range of UTF-8 character indices, if any, of a node
     pub fn range_of_node(&self, node_id: &NodeId) -> Option<Range<usize>> {
         for entry in self.entries.iter() {
-            if &entry.node_id == node_id && entry.property.is_none() && entry.authorship.is_none() {
+            if &entry.node_id == node_id && entry.property.is_none() {
                 return Some(entry.range.clone());
             }
         }
@@ -216,7 +203,7 @@ impl Mapping {
     /// positions
     ///
     /// This format is used in nodemap.json files. Only includes entries without
-    /// property or authorship (i.e. node-level entries only).
+    /// property (i.e. node-level entries only).
     ///
     /// # Arguments
     /// * `shifter` - Optional shifter to translate indices from generated
@@ -227,7 +214,7 @@ impl Mapping {
     pub fn to_nodemap<'a>(&self, shifter: Option<&Shifter<'a, 'a>>) -> Vec<NodeMapEntry> {
         self.entries
             .iter()
-            .filter(|entry| entry.property.is_none() && entry.authorship.is_none())
+            .filter(|entry| entry.property.is_none())
             .map(|entry| {
                 // Shift indices from generated to source if shifter is provided
                 let (start, end) = match shifter {
@@ -257,7 +244,7 @@ impl Display for Mapping {
             f,
             // For `insta` inline snapshots, the first column header should be
             // left aligned to avoid indentation reformatting on insert of snapshot
-            "start     end        offsets   node_type+property                   authorship"
+            "start     end        offsets   node_type+property"
         )?;
 
         for MappingEntry {
@@ -266,7 +253,6 @@ impl Display for Mapping {
             end_offset,
             node_type,
             property,
-            authorship,
             ..
         } in &self.entries
         {
@@ -277,12 +263,7 @@ impl Display for Mapping {
                 |prop| format!("{node_type}.{prop}"),
             );
 
-            let authorship = authorship
-                .as_ref()
-                .map_or_else(String::new, |authorship| format!("{authorship:?}"));
-
-            let line =
-                format!("{start:>6} {end:>6} {offsets:>14}   {node_type_prop:<36} {authorship}");
+            let line = format!("{start:>6} {end:>6} {offsets:>14}   {node_type_prop}");
             let line = line.trim_end();
 
             writeln!(f, "{line}")?;

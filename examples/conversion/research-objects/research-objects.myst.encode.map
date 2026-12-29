@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
     19     29       (19, 29)   Text.value
     19     29         (0, 0)   Text
     19     29         (0, 0)   Claim.title

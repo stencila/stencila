@@ -11,9 +11,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Research Methodology"
-          }
+          "value": "Research Methodology"
         }
       ]
     },
@@ -22,9 +20,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This level 2 heading is the first block, but it should NOT be extracted as title because Heading1ToTitle only extracts level 1 headings. This heading should remain in the content even though it appears first."
-          }
+          "value": "This level 2 heading is the first block, but it should NOT be extracted as title because Heading1ToTitle only extracts level 1 headings. This heading should remain in the content even though it appears first."
         }
       ]
     }

@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      2     18        (2, 18)   Paragraph
      0     18        (-2, 0)   Admonition
     22     57       (22, 39)   Paragraph

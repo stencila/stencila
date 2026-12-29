@@ -1,6 +1,5 @@
 ---
 source: rust/codec-latex/tests/examples.rs
-assertion_line: 89
 expression: article
 ---
 {
@@ -9,9 +8,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "Before.\n\n"
-      }
+      "content": "Before.\n\n"
     },
     {
       "type": "Island",
@@ -20,9 +17,7 @@ expression: article
         {
           "type": "RawBlock",
           "format": "latex",
-          "content": {
-            "string": "\\begin{figure}\n\\caption{First figure}\n\\label{fig:first}\n\\end{figure}\n\n\\begin{figure}\n\\ContinuedFloat\n\\caption{Second figure}\n\\label{fig:second}\n\\end{figure}\n"
-          }
+          "content": "\\begin{figure}\n\\caption{First figure}\n\\label{fig:first}\n\\end{figure}\n\n\\begin{figure}\n\\ContinuedFloat\n\\caption{Second figure}\n\\label{fig:second}\n\\end{figure}\n"
         }
       ],
       "labelType": "FigureLabel",
@@ -34,9 +29,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\nAfter.\n"
-      }
+      "content": "\nAfter.\n"
     }
   ],
   "repository": "https://github.com/stencila/stencila",

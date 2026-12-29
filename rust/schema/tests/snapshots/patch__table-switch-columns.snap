@@ -11,11 +11,6 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 46
-      characterPercent: 100
   content:
     - type: Table
       authors:
@@ -25,11 +20,6 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 46
-          characterPercent: 100
       rows:
         - type: TableRow
           cells:
@@ -39,54 +29,21 @@ old:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Name
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 4
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 4
-                      characterPercent: 100
+                      value: Name
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Occupation
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 10
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 10
-                      characterPercent: 100
+                      value: Occupation
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Age
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 3
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 3
-                      characterPercent: 100
+                      value: Age
           rowType: HeaderRow
         - type: TableRow
           cells:
@@ -95,52 +52,19 @@ old:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Alice
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 5
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 5
-                      characterPercent: 100
+                      value: Alice
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Developer
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 9
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 9
-                      characterPercent: 100
+                      value: Developer
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "30"
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 2
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 2
-                      characterPercent: 100
+                      value: "30"
         - type: TableRow
           cells:
             - type: TableCell
@@ -148,52 +72,19 @@ old:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Bob
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 3
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 3
-                      characterPercent: 100
+                      value: Bob
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Designer
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 8
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 8
-                      characterPercent: 100
+                      value: Designer
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "25"
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 2
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 2
-                      characterPercent: 100
+                      value: "25"
 new:
   type: Article
   content:
@@ -207,24 +98,21 @@ new:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Age
+                      value: Age
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Name
+                      value: Name
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Occupation
+                      value: Occupation
           rowType: HeaderRow
         - type: TableRow
           cells:
@@ -233,22 +121,19 @@ new:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "30"
+                      value: "30"
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Alice
+                      value: Alice
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Developer
+                      value: Developer
         - type: TableRow
           cells:
             - type: TableCell
@@ -256,22 +141,19 @@ new:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "25"
+                      value: "25"
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Bob
+                      value: Bob
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Designer
+                      value: Designer
 merged:
   type: Article
   authors:
@@ -287,15 +169,6 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 25
-      characterPercent: 54
-    - type: ProvenanceCount
-      provenanceCategory: HwHe
-      characterCount: 21
-      characterPercent: 46
   content:
     - type: Table
       authors:
@@ -311,15 +184,6 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 25
-          characterPercent: 54
-        - type: ProvenanceCount
-          provenanceCategory: HwHe
-          characterCount: 21
-          characterPercent: 46
       rows:
         - type: TableRow
           cells:
@@ -329,54 +193,21 @@ merged:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Age
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 3
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 3
-                      characterPercent: 100
+                      value: Age
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Name
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 4
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 4
-                      characterPercent: 100
+                      value: Name
             - type: TableCell
               cellType: HeaderCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Occupation
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 10
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 10
-                      characterPercent: 100
+                      value: Occupation
           rowType: HeaderRow
         - type: TableRow
           cells:
@@ -385,64 +216,19 @@ merged:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "30"
-                        authorship:
-                          - - 2
-                            - 1
-                            - 2
-                            - 2
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: HwHe
-                      characterCount: 2
-                      characterPercent: 100
+                      value: "30"
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Alice
-                        authorship:
-                          - - 2
-                            - 1
-                            - 2
-                            - 5
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: HwHe
-                      characterCount: 5
-                      characterPercent: 100
+                      value: Alice
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Developer
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 2
-                          - - 2
-                            - 1
-                            - 2
-                            - 5
-                          - - 1
-                            - 0
-                            - 0
-                            - 2
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 4
-                      characterPercent: 44
-                    - type: ProvenanceCount
-                      provenanceCategory: HwHe
-                      characterCount: 5
-                      characterPercent: 56
+                      value: Developer
         - type: TableRow
           cells:
             - type: TableCell
@@ -450,64 +236,19 @@ merged:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: "25"
-                        authorship:
-                          - - 2
-                            - 1
-                            - 2
-                            - 2
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: HwHe
-                      characterCount: 2
-                      characterPercent: 100
+                      value: "25"
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Bob
-                        authorship:
-                          - - 2
-                            - 1
-                            - 2
-                            - 3
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: HwHe
-                      characterCount: 3
-                      characterPercent: 100
+                      value: Bob
             - type: TableCell
               content:
                 - type: Paragraph
                   content:
                     - type: Text
-                      value:
-                        string: Designer
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 2
-                          - - 2
-                            - 1
-                            - 2
-                            - 4
-                          - - 1
-                            - 0
-                            - 0
-                            - 2
-                  provenance:
-                    - type: ProvenanceCount
-                      provenanceCategory: Hw
-                      characterCount: 4
-                      characterPercent: 50
-                    - type: ProvenanceCount
-                      provenanceCategory: HwHe
-                      characterCount: 4
-                      characterPercent: 50
+                      value: Designer
 ops:
   - - - content
       - 0

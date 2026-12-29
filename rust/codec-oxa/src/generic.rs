@@ -85,23 +85,14 @@ fn to_value(value: &impl Serialize) -> Value {
 }
 
 /// Post-process a serde-serialized value to fix known serialization quirks:
-/// - Cord type serializes as `{"string": "..."}` → flatten to just the string
 /// - Certain enum variants use Rust naming (e.g., `HeaderCell`) → map to OXA naming
 fn normalize_value(value: &Value) -> Value {
     match value {
-        Value::Object(obj) => {
-            // Cord type: {"string": "..."} → "..."
-            if obj.len() == 1
-                && let Some(s) = obj.get("string").and_then(|v| v.as_str())
-            {
-                return Value::String(s.to_string());
-            }
-            Value::Object(
-                obj.iter()
-                    .map(|(k, v)| (k.clone(), normalize_value(v)))
-                    .collect(),
-            )
-        }
+        Value::Object(obj) => Value::Object(
+            obj.iter()
+                .map(|(k, v)| (k.clone(), normalize_value(v)))
+                .collect(),
+        ),
         Value::Array(arr) => Value::Array(arr.iter().map(normalize_value).collect()),
         Value::String(s) => match s.as_str() {
             "HeaderCell" => Value::String("Header".into()),

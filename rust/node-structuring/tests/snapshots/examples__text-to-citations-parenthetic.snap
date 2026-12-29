@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The theory holds "
-          }
+          "value": "The theory holds "
         },
         {
           "type": "Citation",
@@ -21,17 +19,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "2"
-              }
+              "value": "2"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": ". Studies "
-          }
+          "value": ". Studies "
         },
         {
           "type": "CitationGroup",
@@ -42,9 +36,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "1"
-                  }
+                  "value": "1"
                 }
               ]
             },
@@ -54,9 +46,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "3"
-                  }
+                  "value": "3"
                 }
               ]
             },
@@ -66,9 +56,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "4"
-                  }
+                  "value": "4"
                 }
               ]
             },
@@ -78,9 +66,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "5"
-                  }
+                  "value": "5"
                 }
               ]
             }
@@ -88,9 +74,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": " confirm this hypothesis."
-          }
+          "value": " confirm this hypothesis."
         }
       ]
     }

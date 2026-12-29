@@ -4,26 +4,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2009). "
-        }
+        "value": "Cormen, T. H., Leiserson, C. E., Rivest, R. L., & Stein, C. (2009). "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Introduction to Algorithms"
-            }
+            "value": "Introduction to Algorithms"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": " (3). MIT Press."
-        }
+        "value": " (3). MIT Press."
       }
     ]
   },
@@ -32,26 +26,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Donne, J. (1995). "
-        }
+        "value": "Donne, J. (1995). "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "The \"Anniversaries\" and the \"Epicedes and Obsequies\""
-            }
+            "value": "The \"Anniversaries\" and the \"Epicedes and Obsequies\""
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": " (G. A. Stringer & T.-L. Pebworth, Eds.; Vol. 6). Indiana University Press."
-        }
+        "value": " (G. A. Stringer & T.-L. Pebworth, Eds.; Vol. 6). Indiana University Press."
       }
     ]
   },
@@ -60,26 +48,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Duval, F. (2018). "
-        }
+        "value": "Duval, F. (2018). "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Renaissance, Les Déracinés"
-            }
+            "value": "Renaissance, Les Déracinés"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": " (1, Vol. 1). Dargaud."
-        }
+        "value": " (1, Vol. 1). Dargaud."
       }
     ]
   },
@@ -88,26 +70,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). "
-        }
+        "value": "Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Design Patterns: Elements of Reusable Object-Oriented Software"
-            }
+            "value": "Design Patterns: Elements of Reusable Object-Oriented Software"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". Addison-Wesley Professional."
-        }
+        "value": ". Addison-Wesley Professional."
       }
     ]
   },
@@ -116,26 +92,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Günther-Haug, B. (2020). "
-        }
+        "value": "Günther-Haug, B. (2020). "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Den Boden unter den Füßen verlieren"
-            }
+            "value": "Den Boden unter den Füßen verlieren"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". MVG."
-        }
+        "value": ". MVG."
       }
     ]
   }

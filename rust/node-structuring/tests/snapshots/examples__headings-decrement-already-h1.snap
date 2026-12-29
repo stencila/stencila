@@ -7,9 +7,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Research Paper Title"
-      }
+      "value": "Research Paper Title"
     }
   ],
   "frontmatter": "structuring:\n  - heading1-to-title\n  - headings-decrement",
@@ -19,9 +17,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The above level 1 heading should be extracted as title, enabling heading decrement for remaining headings."
-          }
+          "value": "The above level 1 heading should be extracted as title, enabling heading decrement for remaining headings."
         }
       ]
     },
@@ -31,9 +27,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Main Findings"
-          }
+          "value": "Main Findings"
         }
       ]
     },
@@ -42,9 +36,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This level 1 heading should remain at level 1 after decrementing (minimum level is 1)."
-          }
+          "value": "This level 1 heading should remain at level 1 after decrementing (minimum level is 1)."
         }
       ]
     },
@@ -54,9 +46,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Analysis Details"
-          }
+          "value": "Analysis Details"
         }
       ]
     },
@@ -65,9 +55,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This level 2 heading should become level 1 after decrementing."
-          }
+          "value": "This level 2 heading should become level 1 after decrementing."
         }
       ]
     },
@@ -77,9 +65,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Conclusion"
-          }
+          "value": "Conclusion"
         }
       ]
     },
@@ -88,9 +74,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Another level 1 heading that should remain at level 1 after decrementing."
-          }
+          "value": "Another level 1 heading that should remain at level 1 after decrementing."
         }
       ]
     }

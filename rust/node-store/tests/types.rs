@@ -4,7 +4,7 @@ use eyre::Result;
 use pretty_assertions::assert_eq;
 
 use stencila_schema::{
-    Array, Article, Block, Cord, Inline, Node, Null, Object, Paragraph, Primitive, Text,
+    Array, Article, Block, Inline, Node, Null, Object, Paragraph, Primitive, Text,
 };
 
 use stencila_node_store::{ReadNode, WriteNode, WriteStore};
@@ -132,10 +132,10 @@ fn text() -> Result<()> {
     // Make modifications, merge changes back into
     // store and check both stores for consistency
 
-    root.get_mut("insert").unwrap().value = Cord::from("a_bcd");
-    root.get_mut("delete").unwrap().value = Cord::from("acd");
-    root.get_mut("replace").unwrap().value = Cord::from("a_cd");
-    root.get_mut("varied").unwrap().value = Cord::from("_ace");
+    root.get_mut("insert").unwrap().value = String::from("a_bcd");
+    root.get_mut("delete").unwrap().value = String::from("acd");
+    root.get_mut("replace").unwrap().value = String::from("a_cd");
+    root.get_mut("varied").unwrap().value = String::from("_ace");
 
     root.dump(&mut fork)?;
     assert_eq!(Root::load(&fork)?, root);
@@ -145,11 +145,11 @@ fn text() -> Result<()> {
 
     // Make concurrent changes to and checked merged values are as expected
 
-    root.get_mut("varied").unwrap().value = Cord::from("Space");
+    root.get_mut("varied").unwrap().value = String::from("Space");
     let mut fork1 = base.fork();
     root.dump(&mut fork1)?;
 
-    root.get_mut("varied").unwrap().value = Cord::from("ace invaders");
+    root.get_mut("varied").unwrap().value = String::from("ace invaders");
     let mut fork2 = base.fork();
     root.dump(&mut fork2)?;
 
@@ -245,7 +245,7 @@ fn merge_list_changes_and_nested_edit() -> Result<()> {
         let Inline::Text(second) = &mut edited.content[1] else {
             eyre::bail!("Expected a text node")
         };
-        second.value = Cord::from("two!");
+        second.value = String::from("two!");
         structural.dump(&mut store)?;
         edited.dump(&mut fork)?;
         store.merge(&mut fork)?;

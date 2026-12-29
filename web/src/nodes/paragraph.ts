@@ -10,8 +10,6 @@ import { Entity } from './entity'
 
 import '../ui/nodes/cards/block-on-demand'
 import '../ui/nodes/properties/authors'
-import '../ui/nodes/properties/authorship'
-import '../ui/nodes/properties/provenance'
 
 /**
  * Web component representing a Stencila Schema `Paragraph` node
@@ -108,9 +106,6 @@ export class Paragraph extends Entity {
       >
         <div slot="body">
           <stencila-ui-node-authors type="Paragraph">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
         </div>

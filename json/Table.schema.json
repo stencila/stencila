@@ -10,7 +10,7 @@
   ],
   "category": "works",
   "description": "A table.",
-  "$comment": "This is an implementation of schema.org [`Table`](https://schema.org/Table),\nextended in Stencila Schema for document-oriented table content.\n\nIn addition to the schema.org model, this type supports structured rows,\nnotes, captions, authorship, provenance, and labeling behavior needed for\nauthoring and publishing documents. It is focused on presentational and\nnarrative tables, in contrast to [`Datatable`](./datatable.md), which is\noptimized for typed data.\n\nKey properties include `rows`, `caption`, `notes`, `label`, and\n`labelAutomatically`. Additional metadata features may be inherited from\n[`CreativeWork`](./creative-work.md).\n",
+  "$comment": "This is an implementation of schema.org [`Table`](https://schema.org/Table),\nextended in Stencila Schema for document-oriented table content.\n\nIn addition to the schema.org model, this type supports structured rows,\nnotes, captions, authorship, and labeling behavior needed for\nauthoring and publishing documents. It is focused on presentational and\nnarrative tables, in contrast to [`Datatable`](./datatable.md), which is\noptimized for typed data.\n\nKey properties include `rows`, `caption`, `notes`, `label`, and\n`labelAutomatically`. Additional metadata features may be inherited from\n[`CreativeWork`](./creative-work.md).\n",
   "analogues": [
     {
       "id": "schema:Table",
@@ -58,8 +58,7 @@
     "labelAutomatically",
     "caption",
     "notes",
-    "authors",
-    "provenance"
+    "authors"
   ],
   "properties": {
     "type": {
@@ -242,20 +241,6 @@
       "type": "array",
       "items": {
         "$ref": "Author.schema.json"
-      }
-    },
-    "provenance": {
-      "@id": "stencila:provenance",
-      "description": "A summary of the provenance of the content within the work.",
-      "strip": [
-        "provenance"
-      ],
-      "dom": {
-        "elem": "div"
-      },
-      "type": "array",
-      "items": {
-        "$ref": "ProvenanceCount.schema.json"
       }
     },
     "contributors": {

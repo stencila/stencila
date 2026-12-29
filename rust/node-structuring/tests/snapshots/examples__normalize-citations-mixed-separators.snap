@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Mixed separators "
-          }
+          "value": "Mixed separators "
         },
         {
           "type": "CitationGroup",
@@ -23,9 +21,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Smith 2020"
-                  }
+                  "value": "Smith 2020"
                 }
               ]
             },
@@ -35,9 +31,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Jones 2021"
-                  }
+                  "value": "Jones 2021"
                 }
               ]
             },
@@ -47,9 +41,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Brown 2022"
-                  }
+                  "value": "Brown 2022"
                 }
               ]
             },
@@ -59,9 +51,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Davis 2023"
-                  }
+                  "value": "Davis 2023"
                 }
               ]
             }
@@ -69,9 +59,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": " should group."
-          }
+          "value": " should group."
         }
       ]
     }

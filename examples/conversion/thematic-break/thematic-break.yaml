@@ -3,19 +3,16 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A paragraph before first thematic break.
+    value: A paragraph before first thematic break.
 - type: ThematicBreak
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A paragraph after first thematic break.
+    value: A paragraph after first thematic break.
 - type: ThematicBreak
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: Two consecutive thematic breaks follow this paragraph.
+    value: Two consecutive thematic breaks follow this paragraph.
 - type: ThematicBreak
 - type: ThematicBreak

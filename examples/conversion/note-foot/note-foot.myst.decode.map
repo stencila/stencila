@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
    111    115     (111, 115)   Note
    119    123         (8, 8)   Note
    127    131         (8, 8)   Note

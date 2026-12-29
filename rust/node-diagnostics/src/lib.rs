@@ -415,7 +415,7 @@ impl Collector {
                     help: None,
                     notes: Vec::new(),
                     format: lang.map(Format::from_name),
-                    code: code.map(|cord| cord.to_string()),
+                    code: code.map(str::to_owned),
                     code_location: msg.code_location.clone(),
                 }
             })
@@ -453,7 +453,7 @@ impl Collector {
                 help: None,
                 notes: Vec::new(),
                 format: lang.map(Format::from_name),
-                code: code.map(|cord| cord.to_string()),
+                code: code.map(str::to_owned),
                 code_location: msg.code_location.clone(),
             })
             .collect();

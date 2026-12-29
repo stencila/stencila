@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "An image "
-          }
+          "value": "An image "
         },
         {
           "@type": "ImageObject",
@@ -20,9 +18,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", with a caption "
-          }
+          "value": ", with a caption "
         },
         {
           "@type": "ImageObject",
@@ -30,35 +26,27 @@
           "caption": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A cat"
-              }
+              "value": "A cat"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", with a caption and title "
-          }
+          "value": ", with a caption and title "
         },
         {
           "@type": "ImageObject",
           "headline": [
             {
               "@type": "Text",
-              "value": {
-                "string": "The cat"
-              }
+              "value": "The cat"
             }
           ],
           "contentUrl": "https://example.org/cat.jpg",
           "caption": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A cat"
-              }
+              "value": "A cat"
             }
           ]
         }
@@ -69,9 +57,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Some audio "
-          }
+          "value": "Some audio "
         },
         {
           "@type": "AudioObject",
@@ -84,9 +70,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A video "
-          }
+          "value": "A video "
         },
         {
           "@type": "VideoObject",

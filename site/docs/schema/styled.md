@@ -8,7 +8,7 @@ code.
 
 It exists to represent styling separately from a node's core structural or
 semantic role, while still allowing style code, style language, authorship,
-provenance, and compiled CSS to be stored within the document model. This
+and compiled CSS to be stored within the document model. This
 supports authoring, theming, and style-aware publishing workflows.
 
 Key properties include `code`, `styleLanguage`, `compilationDigest`, `css`,
@@ -21,17 +21,16 @@ This type is marked as unstable and is subject to change.
 
 The `Styled` type has these properties:
 
-| Name                  | Description                                                            | Type                                              | Inherited from          |
-| --------------------- | ---------------------------------------------------------------------- | ------------------------------------------------- | ----------------------- |
-| `code`                | The code of the equation in the `styleLanguage`.                       | [`Cord`](./cord.md)                               | -                       |
-| `styleLanguage`       | The language used for the style specification e.g. css, tw             | [`String`](./string.md)                           | -                       |
-| `authors`             | The authors of the code and content in the styled node.                | [`Author`](./author.md)*                          | -                       |
-| `provenance`          | A summary of the provenance of the code and content in the styed node. | [`ProvenanceCount`](./provenance-count.md)*       | -                       |
-| `compilationDigest`   | A digest of the `code` and `styleLanguage`.                            | [`CompilationDigest`](./compilation-digest.md)    | -                       |
-| `compilationMessages` | Messages generated while parsing and transpiling the style.            | [`CompilationMessage`](./compilation-message.md)* | -                       |
-| `css`                 | A Cascading Style Sheet (CSS) transpiled from the `code` property.     | [`String`](./string.md)                           | -                       |
-| `classList`           | A space separated list of class names associated with the node.        | [`String`](./string.md)                           | -                       |
-| `id`                  | The identifier for this item.                                          | [`String`](./string.md)                           | [`Entity`](./entity.md) |
+| Name                  | Description                                                        | Type                                              | Inherited from          |
+| --------------------- | ------------------------------------------------------------------ | ------------------------------------------------- | ----------------------- |
+| `code`                | The code of the equation in the `styleLanguage`.                   | [`String`](./string.md)                           | -                       |
+| `styleLanguage`       | The language used for the style specification e.g. css, tw         | [`String`](./string.md)                           | -                       |
+| `authors`             | The authors of the code and content in the styled node.            | [`Author`](./author.md)*                          | -                       |
+| `compilationDigest`   | A digest of the `code` and `styleLanguage`.                        | [`CompilationDigest`](./compilation-digest.md)    | -                       |
+| `compilationMessages` | Messages generated while parsing and transpiling the style.        | [`CompilationMessage`](./compilation-message.md)* | -                       |
+| `css`                 | A Cascading Style Sheet (CSS) transpiled from the `code` property. | [`String`](./string.md)                           | -                       |
+| `classList`           | A space separated list of class names associated with the node.    | [`String`](./string.md)                           | -                       |
+| `id`                  | The identifier for this item.                                      | [`String`](./string.md)                           | [`Entity`](./entity.md) |
 
 # Related
 

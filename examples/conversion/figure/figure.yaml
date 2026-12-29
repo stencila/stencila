@@ -11,8 +11,7 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A dog.
+      value: A dog.
   content:
   - type: ImageObject
     contentUrl: https://example.org/dog.jpg
@@ -23,8 +22,7 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A figure of a mouse inside a section.
+        value: A figure of a mouse inside a section.
     content:
     - type: ImageObject
       contentUrl: https://example.org/mouse.jpg

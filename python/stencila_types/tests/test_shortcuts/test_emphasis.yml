@@ -1,5 +1,6 @@
 content:
-- id: null
+- compilation_messages: null
+  id: null
   type: Text
   value: Banana
 id: null

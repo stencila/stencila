@@ -3,57 +3,42 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A '
+    value: 'A '
   - type: StyledInline
-    code:
-      string: text-green-600
+    code: text-green-600
     content:
     - type: Text
-      value:
-        string: styled span
+      value: styled span
   - type: Text
-    value:
-      string: ', and one with language specified: '
+    value: ', and one with language specified: '
   - type: StyledInline
-    code:
-      string: color:red
+    code: color:red
     styleLanguage: css
     content:
     - type: Text
-      value:
-        string: CSS span
+      value: CSS span
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'Containing other spans '
+    value: 'Containing other spans '
   - type: StyledInline
-    code:
-      string: text-blue-600
+    code: text-blue-600
     content:
     - type: Text
-      value:
-        string: 'blue '
+      value: 'blue '
     - type: StyledInline
-      code:
-        string: text-red-600
+      code: text-red-600
       content:
       - type: Text
-        value:
-          string: red
+        value: red
     - type: Text
-      value:
-        string: ' blue'
+      value: ' blue'
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'Containing variable interpolations '
+    value: 'Containing variable interpolations '
   - type: StyledInline
-    code:
-      string: 'color: {{var1}}; padding: {{var2}}; margin: $var3'
+    code: 'color: {{var1}}; padding: {{var2}}; margin: $var3'
     content:
     - type: Text
-      value:
-        string: styled
+      value: styled

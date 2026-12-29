@@ -13,9 +13,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "unknown"
-              }
+              "value": "unknown"
             }
           ]
         }
@@ -30,9 +28,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "new"
-              }
+              "value": "new"
             }
           ]
         },
@@ -41,9 +37,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "tail"
-              }
+              "value": "tail"
             }
           ]
         }
@@ -54,9 +48,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "old"
-              }
+              "value": "old"
             }
           ]
         }

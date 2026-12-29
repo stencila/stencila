@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This heading ends with a period and should be converted to a paragraph."
-          }
+          "value": "This heading ends with a period and should be converted to a paragraph."
         }
       ]
     },
@@ -21,9 +19,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This heading ends with a question mark and should be converted?"
-          }
+          "value": "This heading ends with a question mark and should be converted?"
         }
       ]
     },
@@ -32,9 +28,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This heading ends with an exclamation and should be converted!"
-          }
+          "value": "This heading ends with an exclamation and should be converted!"
         }
       ]
     },
@@ -43,9 +37,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This heading has no punctuation and should remain a heading"
-          }
+          "value": "This heading has no punctuation and should remain a heading"
         }
       ]
     }

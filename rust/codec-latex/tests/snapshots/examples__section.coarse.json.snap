@@ -8,9 +8,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\\documentclass{article}\n\n\\begin{document}\n\n"
-      }
+      "content": "\\documentclass{article}\n\n\\begin{document}\n\n"
     },
     {
       "type": "Heading",
@@ -18,18 +16,14 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "This is a section without a label.\n\n"
-      }
+      "content": "This is a section without a label.\n\n"
     },
     {
       "type": "Heading",
@@ -38,18 +32,14 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Methodology"
-          }
+          "value": "Methodology"
         }
       ]
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "This section has a label after it.\n\n"
-      }
+      "content": "This section has a label after it.\n\n"
     },
     {
       "type": "Heading",
@@ -58,18 +48,14 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Results"
-          }
+          "value": "Results"
         }
       ]
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "This section has a label before it.\n\n"
-      }
+      "content": "This section has a label before it.\n\n"
     },
     {
       "type": "Heading",
@@ -78,18 +64,14 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Discussion"
-          }
+          "value": "Discussion"
         }
       ]
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "Another section with label after.\n\n  "
-      }
+      "content": "Another section with label after.\n\n  "
     },
     {
       "type": "Heading",
@@ -98,18 +80,14 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Conclusion"
-          }
+          "value": "Conclusion"
         }
       ]
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "Final section with label before.\n\n\\end{document}"
-      }
+      "content": "Final section with label before.\n\n\\end{document}"
     }
   ],
   "repository": "https://github.com/stencila/stencila",

@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      9     10        (9, 10)   Datatable.label
     12     28        (3, 18)   Datatable.id
     30     52       (18, 24)   Text.value

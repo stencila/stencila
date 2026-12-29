@@ -5,8 +5,7 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A cat with an annotation overlay.
+      value: A cat with an annotation overlay.
   content:
   - type: ImageObject
     contentUrl: https://example.org/cat.jpg
@@ -20,16 +19,14 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A figure with a subfigure overlay.
+      value: A figure with a subfigure overlay.
   content:
   - type: Figure
     caption:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Left panel.
+        value: Left panel.
     content:
     - type: ImageObject
       contentUrl: https://example.org/panel-a.jpg
@@ -43,8 +40,7 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Right panel.
+        value: Right panel.
     content:
     - type: ImageObject
       contentUrl: https://example.org/panel-b.jpg

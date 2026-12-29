@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A paragraph with "
-          }
+          "value": "A paragraph with "
         },
         {
           "@type": "stencila:Boundary",
@@ -20,9 +18,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "a comment on some content"
-          }
+          "value": "a comment on some content"
         },
         {
           "@type": "stencila:Boundary",
@@ -30,9 +26,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": " and "
-          }
+          "value": " and "
         },
         {
           "@type": "stencila:Boundary",
@@ -40,9 +34,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "an overlapping comment in it."
-          }
+          "value": "an overlapping comment in it."
         }
       ]
     },
@@ -51,9 +43,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A paragraph that is "
-          }
+          "value": "A paragraph that is "
         },
         {
           "@type": "stencila:Boundary",
@@ -61,9 +51,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "within the overlapping comment"
-          }
+          "value": "within the overlapping comment"
         },
         {
           "@type": "stencila:Boundary",
@@ -71,9 +59,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -82,9 +68,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A paragraph with a point comment"
-          }
+          "value": "A paragraph with a point comment"
         },
         {
           "@type": "stencila:Boundary",
@@ -92,9 +76,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }
@@ -109,9 +91,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "This is the first comment."
-              }
+              "value": "This is the first comment."
             }
           ]
         }
@@ -126,9 +106,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "A reply to the first comment."
-                  }
+                  "value": "A reply to the first comment."
                 }
               ]
             }
@@ -148,9 +126,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "This is the second comment, spanning multiple paragraphs."
-              }
+              "value": "This is the second comment, spanning multiple paragraphs."
             }
           ]
         },
@@ -159,9 +135,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "It has multiple paragraphs."
-              }
+              "value": "It has multiple paragraphs."
             }
           ]
         }
@@ -188,9 +162,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A third comment."
-              }
+              "value": "A third comment."
             }
           ]
         }

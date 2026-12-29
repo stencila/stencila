@@ -9,7 +9,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A figure with four subfigures showing colored placeholders." }
+              value: "A figure with four subfigures showing colored placeholders."
             }
           ]
         }
@@ -23,7 +23,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "A red placeholder image." }
+                  value: "A red placeholder image."
                 }
               ]
             }
@@ -43,7 +43,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "A green placeholder image." }
+                  value: "A green placeholder image."
                 }
               ]
             }
@@ -63,7 +63,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "A blue placeholder image." }
+                  value: "A blue placeholder image."
                 }
               ]
             }
@@ -83,7 +83,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "An orange placeholder image." }
+                  value: "An orange placeholder image."
                 }
               ]
             }
@@ -106,7 +106,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A two-panel figure combining a real image with an executable plot." }
+              value: "A two-panel figure combining a real image with an executable plot."
             }
           ]
         }
@@ -120,7 +120,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "First subfigure." }
+                  value: "First subfigure."
                 }
               ]
             }
@@ -134,7 +134,7 @@
         },
         {
           type: "CodeChunk",
-          code: { string: '{\n  "data": [\n    {\n      "type": "bar",\n      "x": ["Capture", "Draft", "Review", "Publish"],\n      "y": [6, 10, 14, 9]\n    }\n  ]\n}' },
+          code: '{\n  "data": [\n    {\n      "type": "bar",\n      "x": ["Capture", "Draft", "Review", "Publish"],\n      "y": [6, 10, 14, 9]\n    }\n  ]\n}',
           programmingLanguage: "plotly",
           labelType: "FigureLabel",
           caption: [
@@ -143,7 +143,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "Second subfigure." }
+                  value: "Second subfigure."
                 }
               ]
             }
@@ -160,7 +160,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A figure with two code chunk subfigures and a transcluded subfigure." }
+              value: "A figure with two code chunk subfigures and a transcluded subfigure."
             }
           ]
         }
@@ -168,7 +168,7 @@
       content: [
         {
           type: "CodeChunk",
-          code: { string: 'hist(rnorm(1000), col = "lightblue", main = "")' },
+          code: 'hist(rnorm(1000), col = "lightblue", main = "")',
           programmingLanguage: "r",
           labelType: "FigureLabel",
           caption: [
@@ -177,7 +177,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "A light blue histogram of random normal values generated in R." }
+                  value: "A light blue histogram of random normal values generated in R."
                 }
               ]
             }
@@ -185,7 +185,7 @@
         },
         {
           type: "CodeChunk",
-          code: { string: '{\n  "data": [\n    {\n      "type": "bar",\n      "x": ["A", "B", "C", "D", "E"],\n      "y": [4, 7, 2, 9, 5],\n      "marker": {"color": "pink"}\n    }\n  ],\n  "layout": {\n    "xaxis": {"title": {"text": "Category"}},\n    "yaxis": {"title": {"text": "Value"}}\n  }\n}' },
+          code: '{\n  "data": [\n    {\n      "type": "bar",\n      "x": ["A", "B", "C", "D", "E"],\n      "y": [4, 7, 2, 9, 5],\n      "marker": {"color": "pink"}\n    }\n  ],\n  "layout": {\n    "xaxis": {"title": {"text": "Category"}},\n    "yaxis": {"title": {"text": "Value"}}\n  }\n}',
           programmingLanguage: "plotly",
           labelType: "FigureLabel",
           caption: [
@@ -194,7 +194,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "A pink bar chart generated using Plotly." }
+                  value: "A pink bar chart generated using Plotly."
                 }
               ]
             }
@@ -208,7 +208,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "A line graph included from subfigure.ipynb" }
+                  value: "A line graph included from subfigure.ipynb"
                 }
               ]
             }
@@ -231,7 +231,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A figure using the row preset to place three subfigures side by side." }
+              value: "A figure using the row preset to place three subfigures side by side."
             }
           ]
         }
@@ -245,7 +245,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "Left panel." }
+                  value: "Left panel."
                 }
               ]
             }
@@ -265,7 +265,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "Middle panel." }
+                  value: "Middle panel."
                 }
               ]
             }
@@ -285,7 +285,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "Right panel." }
+                  value: "Right panel."
                 }
               ]
             }
@@ -308,7 +308,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A figure using an explicit layout map with a vertically spanning left panel." }
+              value: "A figure using an explicit layout map with a vertically spanning left panel."
             }
           ]
         }
@@ -322,7 +322,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "Spans both rows." }
+                  value: "Spans both rows."
                 }
               ]
             }
@@ -342,7 +342,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "Top right panel." }
+                  value: "Top right panel."
                 }
               ]
             }
@@ -362,7 +362,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "Bottom right panel." }
+                  value: "Bottom right panel."
                 }
               ]
             }
@@ -385,7 +385,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A figure using explicit gap tracks between two equal-width columns." }
+              value: "A figure using explicit gap tracks between two equal-width columns."
             }
           ]
         }
@@ -399,7 +399,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "Left panel with gap." }
+                  value: "Left panel with gap."
                 }
               ]
             }
@@ -419,7 +419,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "Right panel with gap." }
+                  value: "Right panel with gap."
                 }
               ]
             }

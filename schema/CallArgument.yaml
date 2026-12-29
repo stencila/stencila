@@ -26,25 +26,26 @@ properties:
   code:
     '@id': stencila:code
     description: The code to be evaluated for the parameter.
-    $ref: Cord
+    type: string
+    editable: true
     strip: [code]
     patch:
       formats: [md, smd, myst, ipynb, qmd]
     proptest:
       min:
         description: Generate a simple fixed string of code.
-        value: Cord::from("code")
+        value: String::from("code")
       low:
         description: |
           Generate a random string of up to 10 alphanumeric characters.
-        strategy: r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)
+        strategy: r"[a-zA-Z0-9]{1,10}"
       high:
         description: |
           Generate a random string of up to 100 characters (excluding control characters).
-        strategy: r"[^\p{C}]{1,100}".prop_map(Cord::from)
+        strategy: r"[^\p{C}]{1,100}"
       max:
         description: Generate an arbitrary string.
-        strategy: String::arbitrary().prop_map(Cord::from)
+        strategy: String::arbitrary()
   value:
     '@id': schema:value
     description: The current value of the argument.

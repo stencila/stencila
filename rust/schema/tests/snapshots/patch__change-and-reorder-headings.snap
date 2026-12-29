@@ -11,23 +11,12 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 32
-      characterPercent: 100
   content:
     - type: Heading
       level: 1
       content:
         - type: Text
-          value:
-            string: heading1
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading1
       authors:
         - type: AuthorRole
           author:
@@ -35,22 +24,11 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
     - type: Heading
       level: 2
       content:
         - type: Text
-          value:
-            string: heading2
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading2
       authors:
         - type: AuthorRole
           author:
@@ -58,22 +36,11 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
     - type: Heading
       level: 3
       content:
         - type: Text
-          value:
-            string: heading3
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading3
       authors:
         - type: AuthorRole
           author:
@@ -81,22 +48,11 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
     - type: Heading
       level: 4
       content:
         - type: Text
-          value:
-            string: heading4
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading4
       authors:
         - type: AuthorRole
           author:
@@ -104,11 +60,6 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
 new:
   type: Article
   content:
@@ -116,26 +67,22 @@ new:
       level: 2
       content:
         - type: Text
-          value:
-            string: heading2
+          value: heading2
     - type: Heading
       level: 1
       content:
         - type: Text
-          value:
-            string: heading1
+          value: heading1
     - type: Heading
       level: 4
       content:
         - type: Text
-          value:
-            string: heading4delta
+          value: heading4delta
     - type: Heading
       level: 1
       content:
         - type: Text
-          value:
-            string: heading3
+          value: heading3
 merged:
   type: Article
   authors:
@@ -151,23 +98,12 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 37
-      characterPercent: 100
   content:
     - type: Heading
       level: 2
       content:
         - type: Text
-          value:
-            string: heading2
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading2
       authors:
         - type: AuthorRole
           author:
@@ -175,22 +111,11 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
     - type: Heading
       level: 1
       content:
         - type: Text
-          value:
-            string: heading1
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading1
       authors:
         - type: AuthorRole
           author:
@@ -198,26 +123,11 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
     - type: Heading
       level: 4
       content:
         - type: Text
-          value:
-            string: heading4delta
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
-              - - 1
-                - 1
-                - 0
-                - 5
+          value: heading4delta
       authors:
         - type: AuthorRole
           author:
@@ -231,22 +141,11 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 13
-          characterPercent: 100
     - type: Heading
       level: 1
       content:
         - type: Text
-          value:
-            string: heading3
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading3
       authors:
         - type: AuthorRole
           author:
@@ -260,11 +159,6 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
 ops:
   - - - content
     - Move:

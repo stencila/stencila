@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
     40     84       (40, 84)   ImageObject
     36     84        (-4, 0)   ImageObject
     86    114       (50, 30)   Paragraph
@@ -21,13 +21,13 @@ start     end        offsets   node_type+property                   authorship
    561    589        (-4, 0)   ImageObject
    591    611       (30, 22)   Paragraph
    541    620       (-50, 9)   Figure
-   839    860      (193, 23)   Paragraph
+   839    860     (298, 240)   Paragraph
    622    869      (-217, 9)   CodeChunk
    871    937      (249, 68)   Paragraph
    525    942      (-346, 5)   Figure
-  1059   1125       (71, 68)   Paragraph
+  1059   1125     (534, 183)   Paragraph
    964   1134       (-95, 9)   CodeChunk
-  1500   1544      (340, 46)   Paragraph
+  1500   1544     (536, 410)   Paragraph
   1136   1553      (-364, 9)   CodeChunk
   1575   1606      (439, 53)   IncludeBlock
   1608   1654       (33, 48)   Paragraph

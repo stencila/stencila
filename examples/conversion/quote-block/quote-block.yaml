@@ -3,8 +3,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'An empty quote block:'
+    value: 'An empty quote block:'
 - type: QuoteBlock
   content: []
 - type: QuoteBlock
@@ -12,38 +11,32 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: This is a quote block
+      value: This is a quote block
 - type: QuoteBlock
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: This quote block...
+      value: This quote block...
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Has two paragraphs
+      value: Has two paragraphs
 - type: QuoteBlock
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: This quote block...
+      value: This quote block...
   - type: QuoteBlock
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Has another inside it.
+        value: Has another inside it.
     - type: QuoteBlock
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: And another inside that!
+          value: And another inside that!

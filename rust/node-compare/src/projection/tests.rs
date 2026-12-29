@@ -26,7 +26,7 @@ use proptest::prelude::{ProptestConfig, TestCaseError, prop_assert_eq, proptest}
 use stencila_node_path::{NodePath, NodeSlot};
 use stencila_node_type::{NodeProperty, NodeType};
 use stencila_schema::{
-    Array, Cord, CordAuthorship, ExecutionMode, Node, Object, Paragraph, Primitive, Text,
+    Array, ExecutionMode, Node, Object, Paragraph, Primitive, Text,
     shortcuts::{art, p, sec, t},
 };
 
@@ -194,16 +194,10 @@ fn intrinsic_machinery_is_absent() -> Result<()> {
     Ok(())
 }
 
-/// A `Cord` projects to its string only, and its authorship is ignored entirely
 #[test]
-fn cord_projects_to_its_string() -> Result<()> {
-    let mut with_authorship = Text::from("Hello");
-    with_authorship.value = Cord {
-        string: "Hello".to_string(),
-        authorship: vec![CordAuthorship::new(1, 1, 1, 5)],
-    };
-
-    let projection = project(&Node::Text(with_authorship.clone()))?;
+fn text_projects_to_string() -> Result<()> {
+    let text = Text::from("Hello");
+    let projection = project(&Node::Text(text.clone()))?;
     let Root::Structured(id) = projection.root() else {
         bail!("Expected a structured root")
     };
@@ -213,24 +207,13 @@ fn cord_projects_to_its_string() -> Result<()> {
         Some(&ScalarValue::string("Hello"))
     );
 
-    // An authorship-only change is not a difference
-    let without_authorship = Text::from("Hello");
-    assert!(projections_equal(
-        &Node::Text(with_authorship.clone()),
-        &Node::Text(without_authorship)
-    )?);
-
-    // A string change is
     let changed = Text::from("Goodbye");
-    assert!(!projections_equal(
-        &Node::Text(with_authorship),
-        &Node::Text(changed)
-    )?);
+    assert!(!projections_equal(&Node::Text(text), &Node::Text(changed))?);
 
     Ok(())
 }
 
-/// Explicit `id`, provenance, execution state and compilation messages are projected
+/// Explicit `id`, execution state and compilation messages are projected
 /// by default
 #[test]
 fn declared_schema_data_is_projected() -> Result<()> {
@@ -248,7 +231,7 @@ fn declared_schema_data_is_projected() -> Result<()> {
         Some(&ScalarValue::string("para-1"))
     );
     // Present but absent-valued properties are still projected
-    assert!(scalar(occurrence, NodeProperty::Provenance)?.is_none());
+    assert!(scalar(occurrence, NodeProperty::Authors)?.is_none());
 
     // Canonical projection equality preserves IDs even though comparison ignores
     // their spelling after alignment.

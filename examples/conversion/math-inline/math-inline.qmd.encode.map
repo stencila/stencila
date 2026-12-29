@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0     15        (0, 15)   Text.value
      0     15         (0, 0)   Text
     16     25       (16, 10)   MathInline.code

@@ -11,22 +11,11 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 99
-      characterPercent: 100
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: "..................................................................................................."
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 99
+          value: "..................................................................................................."
       authors:
         - type: AuthorRole
           author:
@@ -34,29 +23,21 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 99
-          characterPercent: 100
 new:
   type: Article
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: "..................................................................................................."
+          value: "..................................................................................................."
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: "................................................................................................xxx"
+          value: "................................................................................................xxx"
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: "..............................................................................................zzzzz"
+          value: "..............................................................................................zzzzz"
 merged:
   type: Article
   authors:
@@ -72,26 +53,11 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 294
-      characterPercent: 99
-    - type: ProvenanceCount
-      provenanceCategory: HwHe
-      characterCount: 3
-      characterPercent: 1
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: "..................................................................................................."
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 99
+          value: "..................................................................................................."
       authors:
         - type: AuthorRole
           author:
@@ -99,25 +65,10 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 99
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: "................................................................................................xxx"
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 96
-              - - 2
-                - 1
-                - 2
-                - 3
+          value: "................................................................................................xxx"
       authors:
         - type: AuthorRole
           author:
@@ -131,25 +82,10 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 96
-          characterPercent: 97
-        - type: ProvenanceCount
-          provenanceCategory: HwHe
-          characterCount: 3
-          characterPercent: 3
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: "..............................................................................................zzzzz"
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 99
+          value: "..............................................................................................zzzzz"
       authors:
         - type: AuthorRole
           author:
@@ -157,11 +93,6 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 99
-          characterPercent: 100
 ops:
   - - - content
     - Copy:
@@ -173,8 +104,7 @@ ops:
           - type: Paragraph
             content:
               - type: Text
-                value:
-                  string: "..............................................................................................zzzzz"
+                value: "..............................................................................................zzzzz"
   - - - content
       - 1
       - content

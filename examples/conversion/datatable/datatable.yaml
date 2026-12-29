@@ -9,8 +9,7 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A caption for the data
+      value: A caption for the data
   columns:
   - type: DatatableColumn
     name: A
@@ -34,5 +33,4 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Some notes.
+      value: Some notes.

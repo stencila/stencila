@@ -275,8 +275,6 @@ fn text(node: &Value) -> String {
             .get(match kind(node) {
                 "Text" => "value",
                 "CodeInline" | "MathInline" => "code",
-                // Cords serialize as objects even when they have no authorship.
-                "" => "string",
                 _ => "content",
             })
             .map(text)

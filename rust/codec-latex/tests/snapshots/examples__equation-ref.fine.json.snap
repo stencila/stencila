@@ -10,18 +10,14 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "An autoref "
-          }
+          "value": "An autoref "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "[eq:one]"
-              }
+              "value": "[eq:one]"
             }
           ],
           "target": "#eq:one",
@@ -29,9 +25,7 @@ expression: article
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -40,18 +34,14 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "A ref "
-          }
+          "value": "A ref "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "[eq:one]"
-              }
+              "value": "[eq:one]"
             }
           ],
           "target": "#eq:one",
@@ -59,17 +49,13 @@ expression: article
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
     {
       "type": "MathBlock",
-      "code": {
-        "string": "\\begin{equation}\na = b\n\\label{eq:one}\n\\end{equation}"
-      },
+      "code": "\\begin{equation}\na = b\n\\label{eq:one}\n\\end{equation}",
       "mathLanguage": "tex"
     }
   ],

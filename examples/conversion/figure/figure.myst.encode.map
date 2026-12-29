@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0     45        (0, 45)   Figure
     94     95       (94, 50)   Figure.label
     97    103         (3, 8)   Text.value

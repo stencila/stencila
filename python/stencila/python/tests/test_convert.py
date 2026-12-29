@@ -11,7 +11,6 @@ from stencila_types import types as T
 from stencila.convert import from_path, from_string, from_to, to_path, to_string
 
 
-@pytest.mark.skip(reason="failing due to changes in serialization shape of Cord")
 def test_from_string():
     txt = """{
         type: "Article",
@@ -30,7 +29,6 @@ def test_from_string():
     assert node == a
 
 
-@pytest.mark.skip(reason="failing due to changes in serialization shape of Cord")
 def test_from_path():
     node = from_path("../../examples/conversion/paragraph/paragraph.json")
 
@@ -61,7 +59,6 @@ def test_to_string():
     assert markdown == "Hello **world**!\n"
 
 
-@pytest.mark.skip(reason="failing due to changes in serialization shape of Cord")
 def test_to_path(tmp_path: Path):
     node = T.Article(
         content=[

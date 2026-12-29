@@ -115,10 +115,6 @@ impl DomCodec for CodeChunk {
             context.push_slot_fn("div", "authors", |context| authors.to_dom(context));
         }
 
-        if let Some(provenance) = &self.provenance {
-            context.push_slot_fn("div", "provenance", |context| provenance.to_dom(context));
-        }
-
         if let Some(id) = &self.id {
             context
                 .enter_slot("div", "id")

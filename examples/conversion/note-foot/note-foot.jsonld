@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "This example only has footnotes (not end or side notes) for compatibility with Markdown roundtrip conversions: "
-          }
+          "value": "This example only has footnotes (not end or side notes) for compatibility with Markdown roundtrip conversions: "
         },
         {
           "@type": "stencila:Note",
@@ -23,9 +21,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "A paragraph"
-                  }
+                  "value": "A paragraph"
                 }
               ]
             }
@@ -33,9 +29,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", a "
-          }
+          "value": ", a "
         },
         {
           "@type": "stencila:Note",
@@ -46,9 +40,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "First paragraph."
-                  }
+                  "value": "First paragraph."
                 }
               ]
             },
@@ -57,9 +49,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "Second paragraph."
-                  }
+                  "value": "Second paragraph."
                 }
               ]
             }
@@ -67,9 +57,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", a "
-          }
+          "value": ", a "
         },
         {
           "@type": "stencila:Note",
@@ -80,17 +68,13 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "A paragraph."
-                  }
+                  "value": "A paragraph."
                 }
               ]
             },
             {
               "@type": "stencila:CodeBlock",
-              "stencila:code": {
-                "string": "A code block"
-              }
+              "stencila:code": "A code block"
             },
             {
               "@type": "stencila:QuoteBlock",
@@ -100,9 +84,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "A quote block"
-                      }
+                      "value": "A quote block"
                     }
                   ]
                 }
@@ -112,9 +94,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }

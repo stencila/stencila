@@ -4,35 +4,27 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Allen Institute. (2024, ). "
-        }
+        "value": "Allen Institute. (2024, ). "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Allen Brain Atlas - Interactive Brain Explorer"
-            }
+            "value": "Allen Brain Atlas - Interactive Brain Explorer"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". "
-        }
+        "value": ". "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://portal.brain-map.org/"
-            }
+            "value": "https://portal.brain-map.org/"
           }
         ],
         "target": "https://portal.brain-map.org/"
@@ -44,35 +36,27 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "British Ecological Society. (2024, ). "
-        }
+        "value": "British Ecological Society. (2024, ). "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Methods in Ecology and Evolution Blog"
-            }
+            "value": "Methods in Ecology and Evolution Blog"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". "
-        }
+        "value": ". "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://methodsblog.com/"
-            }
+            "value": "https://methodsblog.com/"
           }
         ],
         "target": "https://methodsblog.com/"
@@ -87,26 +71,20 @@
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Jupyter Notebook Documentation"
-            }
+            "value": "Jupyter Notebook Documentation"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". (2023, ). "
-        }
+        "value": ". (2023, ). "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://jupyter-notebook.readthedocs.io/"
-            }
+            "value": "https://jupyter-notebook.readthedocs.io/"
           }
         ],
         "target": "https://jupyter-notebook.readthedocs.io/"
@@ -118,35 +96,27 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Martinez, C., & Team Members. (2024, ). "
-        }
+        "value": "Martinez, C., & Team Members. (2024, ). "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "The Computational Biology Lab"
-            }
+            "value": "The Computational Biology Lab"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". Stanford School of Medicine. "
-        }
+        "value": ". Stanford School of Medicine. "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://compbio.stanford.edu/"
-            }
+            "value": "https://compbio.stanford.edu/"
           }
         ],
         "target": "https://compbio.stanford.edu/"
@@ -161,26 +131,20 @@
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "NASA Climate Change and Global Warming"
-            }
+            "value": "NASA Climate Change and Global Warming"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". (2023, ). "
-        }
+        "value": ". (2023, ). "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://climate.nasa.gov/"
-            }
+            "value": "https://climate.nasa.gov/"
           }
         ],
         "target": "https://climate.nasa.gov/"

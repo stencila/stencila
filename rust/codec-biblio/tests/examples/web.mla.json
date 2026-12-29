@@ -4,44 +4,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Allen Institute. "
-        }
+        "value": "Allen Institute. "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Allen Brain Atlas - Interactive Brain Explorer"
-            }
+            "value": "Allen Brain Atlas - Interactive Brain Explorer"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". 2024, "
-        }
+        "value": ". 2024, "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://portal.brain-map.org/"
-            }
+            "value": "https://portal.brain-map.org/"
           }
         ],
         "target": "https://portal.brain-map.org/"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -50,44 +40,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "British Ecological Society. "
-        }
+        "value": "British Ecological Society. "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Methods in Ecology and Evolution Blog"
-            }
+            "value": "Methods in Ecology and Evolution Blog"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". 2024, "
-        }
+        "value": ". 2024, "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://methodsblog.com/"
-            }
+            "value": "https://methodsblog.com/"
           }
         ],
         "target": "https://methodsblog.com/"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -99,35 +79,27 @@
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Jupyter Notebook Documentation"
-            }
+            "value": "Jupyter Notebook Documentation"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". 2023, "
-        }
+        "value": ". 2023, "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://jupyter-notebook.readthedocs.io/"
-            }
+            "value": "https://jupyter-notebook.readthedocs.io/"
           }
         ],
         "target": "https://jupyter-notebook.readthedocs.io/"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -136,44 +108,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Martinez, Carlos, and Team Members. “The Computational Biology Lab.” "
-        }
+        "value": "Martinez, Carlos, and Team Members. “The Computational Biology Lab.” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Stanford School of Medicine"
-            }
+            "value": "Stanford School of Medicine"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", 2024, "
-        }
+        "value": ", 2024, "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://compbio.stanford.edu/"
-            }
+            "value": "https://compbio.stanford.edu/"
           }
         ],
         "target": "https://compbio.stanford.edu/"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -185,35 +147,27 @@
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "NASA Climate Change and Global Warming"
-            }
+            "value": "NASA Climate Change and Global Warming"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". 2023, "
-        }
+        "value": ". 2023, "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://climate.nasa.gov/"
-            }
+            "value": "https://climate.nasa.gov/"
           }
         ],
         "target": "https://climate.nasa.gov/"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   }

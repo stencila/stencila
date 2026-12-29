@@ -14,9 +14,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Section One"
-              }
+              "value": "Section One"
             }
           ]
         },
@@ -25,9 +23,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Content for section one should be wrapped in a section element."
-              }
+              "value": "Content for section one should be wrapped in a section element."
             }
           ]
         }
@@ -42,9 +38,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Section Two"
-              }
+              "value": "Section Two"
             }
           ]
         },
@@ -53,9 +47,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Content for section two should be wrapped in a separate section element."
-              }
+              "value": "Content for section two should be wrapped in a separate section element."
             }
           ]
         }
@@ -70,9 +62,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Section Three"
-              }
+              "value": "Section Three"
             }
           ]
         },
@@ -81,9 +71,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Content for section three should be wrapped in another section element."
-              }
+              "value": "Content for section three should be wrapped in another section element."
             }
           ]
         }

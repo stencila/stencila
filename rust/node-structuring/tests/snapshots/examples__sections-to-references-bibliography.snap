@@ -27,9 +27,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Advanced Statistical Methods"
-          }
+          "value": "Advanced Statistical Methods"
         }
       ],
       "publisher": {
@@ -79,9 +77,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Deep Learning Applications"
-          }
+          "value": "Deep Learning Applications"
         }
       ],
       "publisher": {
@@ -97,9 +93,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -108,9 +102,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Article with a \"bibliography\" section with references as paragraphs."
-          }
+          "value": "Article with a \"bibliography\" section with references as paragraphs."
         }
       ]
     }

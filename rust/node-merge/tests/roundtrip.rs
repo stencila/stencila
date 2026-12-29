@@ -201,7 +201,7 @@ fn rejoin(value: &mut serde_json::Value) {
                 if let (Some(previous), Some(addition)) = (previous, addition) {
                     if let Some(string) = joined
                         .last_mut()
-                        .and_then(|last| last.pointer_mut("/value/string"))
+                        .and_then(|last| last.pointer_mut("/value"))
                     {
                         *string = serde_json::Value::String(previous + &addition);
                     }
@@ -222,14 +222,11 @@ fn rejoin(value: &mut serde_json::Value) {
 }
 
 /// The string of a JSON value that is a `Text` node
-///
-/// `Text.value` is a `Cord`, which serializes as an object carrying the string and its
-/// authorship rather than as a bare string.
 fn text_value(value: &serde_json::Value) -> Option<String> {
     (value.get("type")?.as_str()? == "Text")
         .then(|| {
             value
-                .pointer("/value/string")
+                .pointer("/value")
                 .and_then(serde_json::Value::as_str)
                 .map(str::to_string)
         })

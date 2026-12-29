@@ -6,16 +6,16 @@
       content: [
         {
           type: "Text",
-          value: { string: "A TeX equation " }
+          value: "A TeX equation "
         },
         {
           type: "MathInline",
-          code: { string: "2 \\pi r^2" },
+          code: "2 \\pi r^2",
           mathLanguage: "asciimath"
         },
         {
           type: "Text",
-          value: { string: "." }
+          value: "."
         }
       ]
     },
@@ -24,16 +24,16 @@
       content: [
         {
           type: "Text",
-          value: { string: "An ASCIIMath equation " }
+          value: "An ASCIIMath equation "
         },
         {
           type: "MathInline",
-          code: { string: "2 pi r^2" },
+          code: "2 pi r^2",
           mathLanguage: "asciimath"
         },
         {
           type: "Text",
-          value: { string: "." }
+          value: "."
         }
       ]
     },
@@ -42,16 +42,16 @@
       content: [
         {
           type: "Text",
-          value: { string: "A MathML equation " }
+          value: "A MathML equation "
         },
         {
           type: "MathInline",
-          code: { string: "<math><mrow><mn>2</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math>" },
+          code: "<math><mrow><mn>2</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math>",
           mathLanguage: "mathml"
         },
         {
           type: "Text",
-          value: { string: "." }
+          value: "."
         }
       ]
     }

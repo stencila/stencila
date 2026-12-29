@@ -8,9 +8,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\\documentclass{article}\n\n\\begin{document}\n\nAn autoref "
-      }
+      "content": "\\documentclass{article}\n\n\\begin{document}\n\nAn autoref "
     },
     {
       "type": "InlinesBlock",
@@ -25,9 +23,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": ".\n\nA ref "
-      }
+      "content": ".\n\nA ref "
     },
     {
       "type": "InlinesBlock",
@@ -43,24 +39,18 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": ".\n\n"
-      }
+      "content": ".\n\n"
     },
     {
       "type": "MathBlock",
       "id": "eq:one",
-      "code": {
-        "string": "\\begin{equation}\na = b\n\\end{equation}"
-      },
+      "code": "\\begin{equation}\na = b\n\\end{equation}",
       "mathLanguage": "tex"
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\n\\end{document}\n"
-      }
+      "content": "\n\\end{document}\n"
     }
   ],
   "repository": "https://github.com/stencila/stencila",

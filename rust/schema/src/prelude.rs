@@ -5,7 +5,7 @@ pub use itertools::Itertools;
 pub use monostate::MustBe;
 pub use serde::{Deserialize, Serialize};
 pub use serde_json;
-pub use serde_with::{serde_as, skip_serializing_none};
+pub use serde_with::skip_serializing_none;
 pub use smart_default::SmartDefault;
 pub use smol_str::SmolStr;
 pub use strum::EnumString;
@@ -37,7 +37,7 @@ pub use crate::inspect::{
 pub use crate::patch::{Patch, PatchContext, PatchNode, PatchOp, PatchValue};
 pub use crate::probe::{NodeSet, ProbeNode};
 pub use crate::walk::{Visitor, VisitorAsync, VisitorMut, WalkNode};
-pub use crate::{Author, AuthorType, Node, ProvenanceCount};
+pub use crate::{Author, Node};
 
 #[cfg(feature = "proptest")]
 pub use crate::proptests::*;

@@ -68,7 +68,7 @@ pub struct ProvenanceSnapshot {
     /// Projection of C2PA AI disclosure details.
     pub ai_disclosure: Option<AiDisclosureSnapshot>,
 
-    /// Compact projection of Stencila `ProvenanceCount` values.
+    /// Legacy character provenance summary.
     pub provenance_summary: Option<ProvenanceSummarySnapshot>,
 
     /// Reproducibility status and comparison details known at signing time.

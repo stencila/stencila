@@ -4,35 +4,29 @@ content:
   level: 1
   content:
   - type: Text
-    value:
-      string: Level 1
+    value: Level 1
 - type: Heading
   level: 2
   content:
   - type: Text
-    value:
-      string: Level 2
+    value: Level 2
 - type: Heading
   level: 3
   content:
   - type: Text
-    value:
-      string: Level 3
+    value: Level 3
 - type: Heading
   level: 4
   content:
   - type: Text
-    value:
-      string: Level 4
+    value: Level 4
 - type: Heading
   level: 5
   content:
   - type: Text
-    value:
-      string: Level 5
+    value: Level 5
 - type: Heading
   level: 6
   content:
   - type: Text
-    value:
-      string: Level 6
+    value: Level 6

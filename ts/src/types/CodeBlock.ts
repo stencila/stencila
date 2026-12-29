@@ -4,7 +4,6 @@ import { Block } from "./Block.js";
 import { CodeStatic } from "./CodeStatic.js";
 import { CompilationDigest } from "./CompilationDigest.js";
 import { CompilationMessage } from "./CompilationMessage.js";
-import { Cord } from "./Cord.js";
 
 /**
  * A code block.
@@ -33,7 +32,7 @@ export class CodeBlock extends CodeStatic {
    */
   content?: Block[];
 
-  constructor(code: Cord, options?: Partial<CodeBlock>) {
+  constructor(code: string, options?: Partial<CodeBlock>) {
     super(code);
     this.type = "CodeBlock";
     if (options) Object.assign(this, options);
@@ -44,6 +43,6 @@ export class CodeBlock extends CodeStatic {
 /**
 * Create a new `CodeBlock`
 */
-export function codeBlock(code: Cord, options?: Partial<CodeBlock>): CodeBlock {
+export function codeBlock(code: string, options?: Partial<CodeBlock>): CodeBlock {
   return new CodeBlock(code, options);
 }

@@ -20,7 +20,7 @@ See existing examples for conventions used for both content and file naming. For
 
 - a `simple.smd` file which has a single example with only the properties that can be represented using Markdown.
 
-- other `.smd` files, with sidecar JSON files, for examples with other properties that can not be represented using Markdown e.g `authors`, `provenance`, execution details.
+- other `.smd` files, with sidecar JSON files, for examples with other properties that can not be represented using Markdown such as authors and execution details.
 
 The recommended way to add examples with a JSON sidecar file is to use the `new` command to create the document and its sidecar:
 

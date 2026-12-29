@@ -3,22 +3,19 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'An include of a sibling example:'
+    value: 'An include of a sibling example:'
 - type: IncludeBlock
   source: ../heading/heading.md
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'An include of a remote document:'
+    value: 'An include of a remote document:'
 - type: IncludeBlock
   source: http://example.org/document.md
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'With options:'
+    value: 'With options:'
 - type: IncludeBlock
   executionMode: Always
   source: ../paragraph/paragraph.md

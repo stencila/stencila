@@ -7,55 +7,41 @@ expression: article
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Knitting LaTeX and code with Stencila"
-      }
+      "value": "Knitting LaTeX and code with Stencila"
     }
   ],
   "content": [
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\\documentclass{article}\n\n\\begin{document}\n\n\\title{Knitting LaTeX and code with Stencila}\n\nOne plus two equals "
-      }
+      "content": "\\documentclass{article}\n\n\\begin{document}\n\n\\title{Knitting LaTeX and code with Stencila}\n\nOne plus two equals "
     },
     {
       "type": "InlinesBlock",
       "content": [
         {
           "type": "CodeExpression",
-          "code": {
-            "string": "1 + 2"
-          }
+          "code": "1 + 2"
         }
       ]
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": ".\n\nNo language or other options:\n\n"
-      }
+      "content": ".\n\nNo language or other options:\n\n"
     },
     {
       "type": "CodeChunk",
-      "code": {
-        "string": "3 + 1\n"
-      }
+      "code": "3 + 1\n"
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\nWith lang and options:\n\n"
-      }
+      "content": "\nWith lang and options:\n\n"
     },
     {
       "type": "CodeChunk",
-      "code": {
-        "string": "x <- 3\n3 + 2\n"
-      },
+      "code": "x <- 3\n3 + 2\n",
       "programmingLanguage": "r",
       "isEchoed": true,
       "isHidden": true
@@ -63,23 +49,17 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\n"
-      }
+      "content": "\n"
     },
     {
       "type": "CodeChunk",
-      "code": {
-        "string": "#| fig.height: 6\n#| fig.width: 12\nplot(1:10)\n"
-      },
+      "code": "#| fig.height: 6\n#| fig.width: 12\nplot(1:10)\n",
       "programmingLanguage": "r"
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\n\\end{document}\n"
-      }
+      "content": "\n\\end{document}\n"
     }
   ],
   "repository": "https://github.com/stencila/stencila",

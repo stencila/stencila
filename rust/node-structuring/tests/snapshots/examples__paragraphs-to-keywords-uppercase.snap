@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document uses uppercase keywords format."
-          }
+          "value": "This document uses uppercase keywords format."
         }
       ]
     },
@@ -21,9 +19,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The above paragraph starting with KEYWORDS should be converted to document keywords and removed from content."
-          }
+          "value": "The above paragraph starting with KEYWORDS should be converted to document keywords and removed from content."
         }
       ]
     }

@@ -10,26 +10,20 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A styled block with two paragraphs:"
-          }
+          "value": "A styled block with two paragraphs:"
         }
       ]
     },
     {
       "@type": "stencila:StyledBlock",
-      "stencila:code": {
-        "string": "rounded border border-solid border-blue-200 bg-blue-100 p-2"
-      },
+      "stencila:code": "rounded border border-solid border-blue-200 bg-blue-100 p-2",
       "stencila:content": [
         {
           "@type": "stencila:Paragraph",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Styled paragraph one."
-              }
+              "value": "Styled paragraph one."
             }
           ]
         },
@@ -38,9 +32,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Styled paragraph two."
-              }
+              "value": "Styled paragraph two."
             }
           ]
         }
@@ -51,17 +43,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With style language specified:"
-          }
+          "value": "With style language specified:"
         }
       ]
     },
     {
       "@type": "stencila:StyledBlock",
-      "stencila:code": {
-        "string": "color:red"
-      },
+      "stencila:code": "color:red",
       "stencila:styleLanguage": "css",
       "stencila:content": [
         {
@@ -69,9 +57,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Styled paragraph."
-              }
+              "value": "Styled paragraph."
             }
           ]
         }
@@ -82,43 +68,33 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Nested styled blocks:"
-          }
+          "value": "Nested styled blocks:"
         }
       ]
     },
     {
       "@type": "stencila:StyledBlock",
-      "stencila:code": {
-        "string": "bg-red-100 p-2"
-      },
+      "stencila:code": "bg-red-100 p-2",
       "stencila:content": [
         {
           "@type": "stencila:Paragraph",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Outer paragraph."
-              }
+              "value": "Outer paragraph."
             }
           ]
         },
         {
           "@type": "stencila:StyledBlock",
-          "stencila:code": {
-            "string": "bg-blue-100"
-          },
+          "stencila:code": "bg-blue-100",
           "stencila:content": [
             {
               "@type": "stencila:Paragraph",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "Inner paragraph."
-                  }
+                  "value": "Inner paragraph."
                 }
               ]
             }
@@ -131,26 +107,20 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Containing variable interpolations:"
-          }
+          "value": "Containing variable interpolations:"
         }
       ]
     },
     {
       "@type": "stencila:StyledBlock",
-      "stencila:code": {
-        "string": "bg-red-{{var1}} p-$var2 m-$var3"
-      },
+      "stencila:code": "bg-red-{{var1}} p-$var2 m-$var3",
       "stencila:content": [
         {
           "@type": "stencila:Paragraph",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Dynamically styled paragraph."
-              }
+              "value": "Dynamically styled paragraph."
             }
           ]
         }

@@ -2,7 +2,6 @@
 
 import { Block } from "./Block.js";
 import { CodeExecutable } from "./CodeExecutable.js";
-import { Cord } from "./Cord.js";
 
 /**
  * A clause within an `IfBlock` node.
@@ -21,7 +20,7 @@ export class IfBlockClause extends CodeExecutable {
    */
   content: Block[];
 
-  constructor(code: Cord, content: Block[], options?: Partial<IfBlockClause>) {
+  constructor(code: string, content: Block[], options?: Partial<IfBlockClause>) {
     super(code);
     this.type = "IfBlockClause";
     if (options) Object.assign(this, options);
@@ -33,6 +32,6 @@ export class IfBlockClause extends CodeExecutable {
 /**
 * Create a new `IfBlockClause`
 */
-export function ifBlockClause(code: Cord, content: Block[], options?: Partial<IfBlockClause>): IfBlockClause {
+export function ifBlockClause(code: string, content: Block[], options?: Partial<IfBlockClause>): IfBlockClause {
   return new IfBlockClause(code, content, options);
 }

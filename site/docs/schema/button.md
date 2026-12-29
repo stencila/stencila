@@ -27,12 +27,11 @@ The `Button` type has these properties:
 | `name`                | The name of the variable associated with the button.             | [`String`](./string.md)                           | -                                        |
 | `label`               | A label for the button                                           | [`String`](./string.md)                           | -                                        |
 | `isDisabled`          | Whether the button is currently disabled                         | [`Boolean`](./boolean.md)                         | -                                        |
-| `code`                | The code.                                                        | [`Cord`](./cord.md)                               | [`CodeExecutable`](./code-executable.md) |
+| `code`                | The code.                                                        | [`String`](./string.md)                           | [`CodeExecutable`](./code-executable.md) |
 | `programmingLanguage` | The programming language of the code.                            | [`String`](./string.md)                           | [`CodeExecutable`](./code-executable.md) |
 | `executionBounds`     | The environment in which code should be executed.                | [`ExecutionBounds`](./execution-bounds.md)        | [`CodeExecutable`](./code-executable.md) |
 | `executionBounded`    | The execution bounds, if any, on the last execution.             | [`ExecutionBounds`](./execution-bounds.md)        | [`CodeExecutable`](./code-executable.md) |
 | `authors`             | The authors of the executable code.                              | [`Author`](./author.md)*                          | [`CodeExecutable`](./code-executable.md) |
-| `provenance`          | A summary of the provenance of the code.                         | [`ProvenanceCount`](./provenance-count.md)*       | [`CodeExecutable`](./code-executable.md) |
 | `executionMode`       | Under which circumstances the node should be executed.           | [`ExecutionMode`](./execution-mode.md)            | [`Executable`](./executable.md)          |
 | `compilationDigest`   | A digest of the content, semantics and dependencies of the node. | [`CompilationDigest`](./compilation-digest.md)    | [`Executable`](./executable.md)          |
 | `compilationMessages` | Messages generated while compiling the code.                     | [`CompilationMessage`](./compilation-message.md)* | [`Executable`](./executable.md)          |

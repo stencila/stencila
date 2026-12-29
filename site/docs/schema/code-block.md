@@ -35,10 +35,9 @@ The `CodeBlock` type has these properties:
 | `compilationDigest`   | A digest of the `code` and `programmingLanguage`.              | [`CompilationDigest`](./compilation-digest.md)    | -                                |
 | `compilationMessages` | Messages generated while compiling the demo content.           | [`CompilationMessage`](./compilation-message.md)* | -                                |
 | `content`             | The content rendered from the code when `isDemo` is true.      | [`Block`](./block.md)*                            | -                                |
-| `code`                | The code.                                                      | [`Cord`](./cord.md)                               | [`CodeStatic`](./code-static.md) |
+| `code`                | The code.                                                      | [`String`](./string.md)                           | [`CodeStatic`](./code-static.md) |
 | `programmingLanguage` | The programming language of the code.                          | [`String`](./string.md)                           | [`CodeStatic`](./code-static.md) |
 | `authors`             | The authors of the code.                                       | [`Author`](./author.md)*                          | [`CodeStatic`](./code-static.md) |
-| `provenance`          | A summary of the provenance of the code.                       | [`ProvenanceCount`](./provenance-count.md)*       | [`CodeStatic`](./code-static.md) |
 | `id`                  | The identifier for this item.                                  | [`String`](./string.md)                           | [`Entity`](./entity.md)          |
 
 # Related
@@ -66,10 +65,10 @@ During property-based (a.k.a generative) testing, the properties of the `CodeBlo
 
 | Property              | Complexity | Description                                                                                                             | Strategy                                      |
 | --------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| `code`                | Min+       | Generate a simple fixed string of code.                                                                                 | `Cord::from("code")`                          |
-|                       | Low+       | Generate a random string of up to 10 alphanumeric characters (exclude whitespace which can be problematic in Markdown). | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)`   |
-|                       | High+      | Generate a random string of up to 100 characters (excluding control characters).                                        | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`     |
-|                       | Max        | Generate an arbitrary string.                                                                                           | `String::arbitrary().prop_map(Cord::from)`    |
+| `code`                | Min+       | Generate a simple fixed string of code.                                                                                 | `String::from("code")`                        |
+|                       | Low+       | Generate a random string of up to 10 alphanumeric characters (exclude whitespace which can be problematic in Markdown). | `r"[a-zA-Z0-9]{1,10}"`                        |
+|                       | High+      | Generate a random string of up to 100 characters (excluding control characters).                                        | `r"[^\p{C}]{1,100}"`                          |
+|                       | Max        | Generate an arbitrary string.                                                                                           | `String::arbitrary()`                         |
 | `programmingLanguage` | Min+       | Do not generate a programming language.                                                                                 | `None`                                        |
 |                       | Low+       | Generate one of the well known programming language short names.                                                        | `option::of(r"(cpp)\|(js)\|(py)\|(r)\|(ts)")` |
 |                       | High+      | Generate a random string of up to 10 alphanumeric characters.                                                           | `option::of(r"[a-zA-Z0-9]{1,10}")`            |

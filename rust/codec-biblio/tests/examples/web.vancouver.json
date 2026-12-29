@@ -4,18 +4,14 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Allen Institute. Allen Brain Atlas - Interactive Brain Explorer [Internet]. 2024. Available from: "
-        }
+        "value": "Allen Institute. Allen Brain Atlas - Interactive Brain Explorer [Internet]. 2024. Available from: "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://portal.brain-map.org/"
-            }
+            "value": "https://portal.brain-map.org/"
           }
         ],
         "target": "https://portal.brain-map.org/"
@@ -27,18 +23,14 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "British Ecological Society. Methods in Ecology and Evolution Blog [Internet]. 2024. Available from: "
-        }
+        "value": "British Ecological Society. Methods in Ecology and Evolution Blog [Internet]. 2024. Available from: "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://methodsblog.com/"
-            }
+            "value": "https://methodsblog.com/"
           }
         ],
         "target": "https://methodsblog.com/"
@@ -50,18 +42,14 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Jupyter Notebook Documentation [Internet]. 2023. Available from: "
-        }
+        "value": "Jupyter Notebook Documentation [Internet]. 2023. Available from: "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://jupyter-notebook.readthedocs.io/"
-            }
+            "value": "https://jupyter-notebook.readthedocs.io/"
           }
         ],
         "target": "https://jupyter-notebook.readthedocs.io/"
@@ -73,18 +61,14 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Martinez C, Team Members. Stanford School of Medicine. 2024. The Computational Biology Lab. Available from: "
-        }
+        "value": "Martinez C, Team Members. Stanford School of Medicine. 2024. The Computational Biology Lab. Available from: "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://compbio.stanford.edu/"
-            }
+            "value": "https://compbio.stanford.edu/"
           }
         ],
         "target": "https://compbio.stanford.edu/"
@@ -96,18 +80,14 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "NASA Climate Change and Global Warming [Internet]. 2023. Available from: "
-        }
+        "value": "NASA Climate Change and Global Warming [Internet]. 2023. Available from: "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://climate.nasa.gov/"
-            }
+            "value": "https://climate.nasa.gov/"
           }
         ],
         "target": "https://climate.nasa.gov/"

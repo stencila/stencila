@@ -8,13 +8,13 @@ $comment: |
   HTML, JATS, and scholarly publishing systems.
 
   It extends [`CreativeWork`](./creative-work.md) so figures can carry rich
-  metadata, authorship, captions, and provenance, while also adding
+  metadata, authorship, and captions, while also adding
   document-oriented support for multi-panel layout and SVG overlays. This makes
   it suitable for executable and annotated figures, not just static media
   wrappers.
 
   Key properties include `content`, `caption`, `label`, `layout`, `padding`, and
-  `overlay`. Additional metadata and provenance features are inherited from
+  `overlay`. Additional metadata are inherited from
   [`CreativeWork`](./creative-work.md).
 analogues:
   - id: html:figure
@@ -39,7 +39,6 @@ required:
 core:
   - caption
   - authors
-  - provenance
 properties:
   caption:
     '@id': schema:caption

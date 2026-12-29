@@ -52,9 +52,7 @@ export class UINodeAuthors extends LitElement {
   override firstUpdated(changedProperties: Map<string, string | boolean>) {
     super.firstUpdated(changedProperties)
 
-    const slot: HTMLSlotElement = this.shadowRoot.querySelector(
-      'slot:not([name="provenance"])'
-    )
+    const slot: HTMLSlotElement = this.shadowRoot.querySelector('slot')
     if (slot) {
       slot.addEventListener('slotchange', () => {
         this.hasItems = slot.assignedElements({ flatten: true }).length !== 0
@@ -70,7 +68,6 @@ export class UINodeAuthors extends LitElement {
       wrapper-css="${this.hasItems ? '' : 'hidden'}"
       ?expanded=${this.expanded}
     >
-      <slot name="provenance" slot="header-content"></slot>
       <slot></slot>
     </stencila-ui-node-collapsible-details>`
   }

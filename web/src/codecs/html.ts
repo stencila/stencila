@@ -40,7 +40,6 @@ import type {
   CodeBlock,
   CodeChunk,
   CodeInline,
-  Cord,
   Entity,
   Figure,
   Heading,
@@ -134,13 +133,8 @@ class EncodeContext {
 
     let attrValue: string
     if (typeof value === 'object' && value !== null) {
-      // Handle Cord type (extract string value)
-      if ('string' in value && typeof value.string === 'string') {
-        attrValue = value.string
-      } else {
-        // Serialize complex objects as JSON
-        attrValue = JSON.stringify(value)
-      }
+      // Serialize complex objects as JSON
+      attrValue = JSON.stringify(value)
     } else {
       attrValue = String(value)
     }
@@ -289,7 +283,6 @@ const NODE_SCHEMAS: Partial<Record<NodeType, NodeSchema>> = {
     fields: {
       title: { element: 'h1' },
       authors: { element: 'section' },
-      provenance: { element: 'div' },
       abstract: { element: 'section' },
       content: { element: 'section' },
       references: { element: 'section' },
@@ -315,7 +308,6 @@ const NODE_SCHEMAS: Partial<Record<NodeType, NodeSchema>> = {
       claimType: { attribute: 'claim-type' },
       content: { element: 'aside' },
       authors: { element: 'div' },
-      provenance: { element: 'div' },
     },
   },
 
@@ -369,7 +361,6 @@ const NODE_SCHEMAS: Partial<Record<NodeType, NodeSchema>> = {
       mathLanguage: { attribute: 'math-language', position: 20 },
       compilationMessages: { element: 'div' },
       authors: { element: 'div' },
-      provenance: { element: 'div' },
       mathml: { element: 'div' },
       images: { element: 'div' },
     },
@@ -381,7 +372,6 @@ const NODE_SCHEMAS: Partial<Record<NodeType, NodeSchema>> = {
       mathLanguage: { attribute: 'math-language', position: 20 },
       compilationMessages: { element: 'span' },
       authors: { element: 'span' },
-      provenance: { element: 'span' },
       mathml: { element: 'span' },
       images: { element: 'span' },
     },
@@ -527,10 +517,7 @@ function collectSubfigureCaptions(content: Block[]): SubfigureCaption[] {
       }
     } else if (block.type === 'CodeChunk') {
       const chunk = block as CodeChunk
-      if (
-        chunk.labelType === ('FigureLabel' as LabelType) &&
-        chunk.caption
-      ) {
+      if (chunk.labelType === ('FigureLabel' as LabelType) && chunk.caption) {
         position += 1
         const alpha =
           extractSubfigureAlpha(chunk.label) ?? numberToAlpha(position)
@@ -560,10 +547,7 @@ function extractSubfigureAlpha(label: string | undefined): string | null {
  * More advanced layout-specific structure is intentionally omitted here while
  * the newer figure layout / overlay golden tests are skipped.
  */
-function encodeFigureContentArea(
-  content: string,
-  overlay?: string
-): string {
+function encodeFigureContentArea(content: string, overlay?: string): string {
   const overlayContent = overlay ? `<div slot="overlay">${overlay}</div>` : ''
 
   return `<div class="figure-content-area">${content}${overlayContent}</div>`
@@ -580,7 +564,10 @@ const MANUAL_ENCODERS: Partial<
   Record<NodeType, (node: Node, context: EncodeContext) => void>
 > = {
   Admonition: (node: Admonition, context: EncodeContext) => {
-    context.enterNode('Admonition', { 'admonition-type': node.admonitionType, 'is-folded': node.isFolded })
+    context.enterNode('Admonition', {
+      'admonition-type': node.admonitionType,
+      'is-folded': node.isFolded,
+    })
 
     const ancestors = [...context.ancestors, 'Admonition' as NodeType]
 
@@ -646,15 +633,7 @@ const MANUAL_ENCODERS: Partial<
       context.pushSlot('div', 'authors', encodeNodes(node.authors, ancestors))
     }
 
-    if (node.provenance) {
-      context.pushSlot(
-        'div',
-        'provenance',
-        encodeNodes(node.provenance, ancestors)
-      )
-    }
-
-    context.html += `<pre><code>${context.escapeHtml(cordToString(node.code))}</code></pre>`
+    context.html += `<pre><code>${context.escapeHtml(editableString(node.code))}</code></pre>`
 
     context.exitNode()
   },
@@ -671,15 +650,7 @@ const MANUAL_ENCODERS: Partial<
       context.pushSlot('span', 'authors', encodeNodes(node.authors, ancestors))
     }
 
-    if (node.provenance) {
-      context.pushSlot(
-        'span',
-        'provenance',
-        encodeNodes(node.provenance, ancestors)
-      )
-    }
-
-    context.html += `<code>${context.escapeHtml(String(cordToString(node.code)))}</code>`
+    context.html += `<code>${context.escapeHtml(editableString(node.code))}</code>`
 
     context.exitNode()
   },
@@ -721,14 +692,6 @@ const MANUAL_ENCODERS: Partial<
       context.pushSlot('div', 'authors', encodeNodes(node.authors, ancestors))
     }
 
-    if (node.provenance) {
-      context.pushSlot(
-        'div',
-        'provenance',
-        encodeNodes(node.provenance, ancestors)
-      )
-    }
-
     if (node.labelType == 'TableLabel') {
       context.pushSlot(
         'div',
@@ -746,7 +709,9 @@ const MANUAL_ENCODERS: Partial<
       context.pushSlot(
         'div',
         'outputs',
-        hasFigureOverlay ? encodeFigureContentArea(outputs, node.overlay) : outputs
+        hasFigureOverlay
+          ? encodeFigureContentArea(outputs, node.overlay)
+          : outputs
       )
     }
 
@@ -784,14 +749,6 @@ const MANUAL_ENCODERS: Partial<
       context.pushSlot('div', 'authors', encodeNodes(node.authors, ancestors))
     }
 
-    if (node.provenance) {
-      context.pushSlot(
-        'div',
-        'provenance',
-        encodeNodes(node.provenance, ancestors)
-      )
-    }
-
     if (node.id) {
       context.pushSlot('div', 'id', '', { id: node.id })
     }
@@ -821,7 +778,7 @@ const MANUAL_ENCODERS: Partial<
           content: [
             {
               type: 'Text',
-              value: { string: ` (${sc.alpha}) ` },
+              value: ` (${sc.alpha}) `,
             } as Text,
           ],
         }
@@ -848,12 +805,7 @@ const MANUAL_ENCODERS: Partial<
       }
 
       figureContent += '<figcaption>'
-      figureContent += encodeCaption(
-        caption,
-        'Figure',
-        node.label,
-        ancestors
-      )
+      figureContent += encodeCaption(caption, 'Figure', node.label, ancestors)
       figureContent += '</figcaption>'
     }
 
@@ -878,14 +830,6 @@ const MANUAL_ENCODERS: Partial<
 
     if (node.authors) {
       context.pushSlot('div', 'authors', encodeNodes(node.authors, ancestors))
-    }
-
-    if (node.provenance) {
-      context.pushSlot(
-        'div',
-        'provenance',
-        encodeNodes(node.provenance, ancestors)
-      )
     }
 
     context.exitNode()
@@ -981,14 +925,6 @@ const MANUAL_ENCODERS: Partial<
       context.pushSlot('div', 'authors', encodeNodes(node.authors, ancestors))
     }
 
-    if (node.provenance) {
-      context.pushSlot(
-        'div',
-        'provenance',
-        encodeNodes(node.provenance, ancestors)
-      )
-    }
-
     context.pushSlot('div', 'content', encodeNodes(node.content, ancestors), {
       class: node.classList,
       'un-cloak': node.classList && node.classList.length > 0 ? '' : undefined,
@@ -1008,14 +944,6 @@ const MANUAL_ENCODERS: Partial<
 
     if (node.authors) {
       context.pushSlot('span', 'authors', encodeNodes(node.authors, ancestors))
-    }
-
-    if (node.provenance) {
-      context.pushSlot(
-        'span',
-        'provenance',
-        encodeNodes(node.provenance, ancestors)
-      )
     }
 
     context.pushSlot('span', 'content', encodeNodes(node.content, ancestors), {
@@ -1038,21 +966,18 @@ const MANUAL_ENCODERS: Partial<
       context.pushSlot('div', 'authors', encodeNodes(node.authors, ancestors))
     }
 
-    if (node.provenance) {
-      context.pushSlot(
-        'div',
-        'provenance',
-        encodeNodes(node.provenance, ancestors)
-      )
-    }
-
     if (node.rows && node.rows.length > 0) {
       let tableContent = ''
 
       // Add caption inside table if it exists
       if (node.caption) {
         tableContent += '<caption>'
-        tableContent += encodeCaption(node.caption, 'Table', node.label, ancestors)
+        tableContent += encodeCaption(
+          node.caption,
+          'Table',
+          node.label,
+          ancestors
+        )
         tableContent += '</caption>'
       }
 
@@ -1109,12 +1034,7 @@ const MANUAL_ENCODERS: Partial<
   Text: (node: Text, context: EncodeContext) => {
     context.enterNode('Text')
 
-    let text = node.value || ''
-
-    // Handle Cord type - extract string value
-    if (typeof text === 'object' && text !== null && 'string' in text) {
-      text = text.string
-    }
+    const text = editableString(node.value || '')
 
     // Ensure we have a string value and trim whitespace to match Rust implementation
     const textValue =
@@ -1378,12 +1298,12 @@ function encodeFallback(node: Entity, context: EncodeContext): void {
 }
 
 /**
- * Encode a `Cord` as a string
+ * Encode legacy text as a string
  *
  * This is necessary because cords may be serialized to JSON as
- * a plain string or a Cord object (with `string` and possibly `authorship` properties)
+ * a plain string or a legacy object (with `string` and possibly `authorship` properties)
  */
-function cordToString(cord: Cord | string): string {
+function editableString(cord: unknown): string {
   if (typeof cord == 'string') {
     return cord
   }

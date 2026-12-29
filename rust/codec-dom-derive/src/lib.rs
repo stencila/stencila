@@ -169,9 +169,9 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             };
 
 
-            let tokens = if  field_type == "Cord" || field_type == "String" 
+            let tokens = if field_type == "String"
             {
-                // Avoid having <stencila-string> wrapping text for the few `Cord` and `String` properties represented as slots
+                // Avoid having <stencila-string> wrapping text for `String` properties represented as slots
                 quote! {
                     context.enter_slot(#elem, stringify!(#field_name)).push_text(&self.#field_name).exit_slot();
                 }

@@ -7,7 +7,7 @@
 use std::collections::HashSet;
 
 use stencila_codec::stencila_schema::{
-    Article, Block, Cord, Inline, Link, List, ListItem, ListOrder, Node, Paragraph, Text,
+    Article, Block, Inline, Link, List, ListItem, ListOrder, Node, Paragraph, Text,
 };
 
 use stencila_config::{AutoIndexConfig, NavItem};
@@ -64,7 +64,7 @@ pub fn generate_auto_index_article(route: &str, children: Vec<ChildPage>) -> Nod
             .map(|child| {
                 let link = Link::new(
                     vec![Inline::Text(Text {
-                        value: Cord::from(child.label),
+                        value: String::from(child.label),
                         ..Default::default()
                     })],
                     child.route,
@@ -93,7 +93,7 @@ pub fn generate_auto_index_article(route: &str, children: Vec<ChildPage>) -> Nod
     // Create article with title in metadata
     let article = Article {
         title: Some(vec![Inline::Text(Text {
-            value: Cord::from(title),
+            value: String::from(title),
             ..Default::default()
         })]),
         content,

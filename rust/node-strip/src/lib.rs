@@ -27,7 +27,6 @@ where
         node,
         StripTargets::scopes(vec![
             StripScope::Authors,
-            StripScope::Provenance,
             StripScope::Metadata,
             StripScope::Archive,
             StripScope::Temporary,
@@ -44,9 +43,6 @@ where
 pub enum StripScope {
     /// Strip authorship properties of nodes
     Authors,
-
-    /// Strip provenance properties of nodes
-    Provenance,
 
     /// Strip metadata properties of nodes
     Metadata,

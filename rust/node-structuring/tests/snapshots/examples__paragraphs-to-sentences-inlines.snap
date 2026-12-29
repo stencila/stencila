@@ -13,26 +13,20 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This paragraph has "
-              }
+              "value": "This paragraph has "
             },
             {
               "type": "Strong",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "bold text"
-                  }
+                  "value": "bold text"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " in the first sentence. "
-              }
+              "value": " in the first sentence. "
             }
           ]
         },
@@ -41,26 +35,20 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The "
-              }
+              "value": "The "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "emphasized text"
-                  }
+                  "value": "emphasized text"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " should remain with the second sentence. "
-              }
+              "value": " should remain with the second sentence. "
             }
           ]
         },
@@ -69,27 +57,21 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Links like "
-              }
+              "value": "Links like "
             },
             {
               "type": "Link",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "example"
-                  }
+                  "value": "example"
                 }
               ],
               "target": "http://example.com"
             },
             {
               "type": "Text",
-              "value": {
-                "string": " should stay within their sentence."
-              }
+              "value": " should stay within their sentence."
             }
           ]
         }
@@ -103,21 +85,15 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This sentence has "
-              }
+              "value": "This sentence has "
             },
             {
               "type": "CodeInline",
-              "code": {
-                "string": "code"
-              }
+              "code": "code"
             },
             {
               "type": "Text",
-              "value": {
-                "string": " inline. "
-              }
+              "value": " inline. "
             }
           ]
         },
@@ -126,43 +102,33 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This sentence has both "
-              }
+              "value": "This sentence has both "
             },
             {
               "type": "Strong",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "bold"
-                  }
+                  "value": "bold"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " and "
-              }
+              "value": " and "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "italic"
-                  }
+                  "value": "italic"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " elements that should be preserved within the sentence structure."
-              }
+              "value": " elements that should be preserved within the sentence structure."
             }
           ]
         }

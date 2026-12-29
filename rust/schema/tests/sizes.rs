@@ -64,7 +64,6 @@ fn sizes() {
         CompilationMessage,
         ConstantValidator,
         ContactPoint,
-        Cord,
         CreativeWork,
         Datatable,
         DatatableColumn,
@@ -124,7 +123,6 @@ fn sizes() {
         PostalAddress,
         Product,
         PropertyValue,
-        ProvenanceCount,
         PublicationIssue,
         PublicationVolume,
         QuoteBlock,
@@ -263,4 +261,13 @@ fn sizes() {
         Array,
         Object
     );
+}
+
+/// Prevent a large, rarely used variant from inflating every document.
+#[test]
+#[cfg(target_pointer_width = "64")]
+fn common_union_sizes() {
+    assert!(size_of::<Inline>() <= 240);
+    assert!(size_of::<Block>() <= 304);
+    assert!(size_of::<Node>() <= 424);
 }

@@ -22,9 +22,6 @@ struct FieldAttr {
     authors: bool,
 
     #[darling(default)]
-    provenance: bool,
-
-    #[darling(default)]
     metadata: bool,
 
     #[darling(default)]
@@ -107,7 +104,6 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         let strip = if field_type == "Option" {
             quote! { = None }
         } else if field_type == "String"
-            || field_type == "Cord"
             || field_type == "Vec"
             || field_type == "HashMap"
             || field_type == "IndexMap"
@@ -122,14 +118,6 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             if field.authors {
                 fields.extend(quote! {
                     if targets.scopes.contains(&StripScope::Authors) {
-                        self.#field_name #strip;
-                    }
-                })
-            }
-
-            if field.provenance {
-                fields.extend(quote! {
-                    if targets.scopes.contains(&StripScope::Provenance) {
                         self.#field_name #strip;
                     }
                 })

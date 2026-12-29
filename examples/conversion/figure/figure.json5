@@ -20,7 +20,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A dog." }
+              value: "A dog."
             }
           ]
         }
@@ -43,7 +43,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "A figure of a mouse inside a section." }
+                  value: "A figure of a mouse inside a section."
                 }
               ]
             }

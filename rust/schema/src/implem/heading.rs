@@ -26,7 +26,7 @@ impl Heading {
         }
         context
             .losses
-            .merge(lost_options!(self, label_type, label, authors, provenance));
+            .merge(lost_options!(self, label_type, label, authors));
         elem(
             &format!("h{level}"),
             &[json_attr("id", &self.id.to_html_attr(context))],
@@ -66,10 +66,6 @@ impl DomCodec for Heading {
 
         if let Some(authors) = &self.authors {
             context.push_slot_fn("div", "authors", |context| authors.to_dom(context));
-        }
-
-        if let Some(provenance) = &self.provenance {
-            context.push_slot_fn("div", "provenance", |context| provenance.to_dom(context));
         }
 
         context.exit_node();
@@ -123,7 +119,7 @@ impl MarkdownCodec for Heading {
     fn to_markdown(&self, context: &mut MarkdownEncodeContext) {
         context
             .enter_node(self.node_type(), self.node_id())
-            .merge_losses(lost_options!(self, id, authors, provenance));
+            .merge_losses(lost_options!(self, id, authors));
 
         // Add indentation for SMD format
         if matches!(context.format, Format::Smd) {

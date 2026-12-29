@@ -309,9 +309,6 @@
       "$ref": "Protocol.schema.json"
     },
     {
-      "$ref": "ProvenanceCount.schema.json"
-    },
-    {
       "$ref": "PublicationIssue.schema.json"
     },
     {
@@ -439,9 +436,6 @@
     },
     {
       "$ref": "WalkthroughStep.schema.json"
-    },
-    {
-      "$ref": "Cord.schema.json"
     },
     {
       "$ref": "Object.schema.json"

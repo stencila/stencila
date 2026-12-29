@@ -17,10 +17,6 @@ impl DomCodec for CodeBlock {
             context.push_slot_fn("div", "authors", |context| authors.to_dom(context));
         }
 
-        if let Some(provenance) = &self.provenance {
-            context.push_slot_fn("div", "provenance", |context| provenance.to_dom(context));
-        }
-
         if self.is_demo == Some(true) {
             context.push_attr("is-demo", "true");
         }

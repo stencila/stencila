@@ -14,9 +14,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This tests that citations remain intact when paragraphs are split into sentences. "
-              }
+              "value": "This tests that citations remain intact when paragraphs are split into sentences. "
             }
           ]
         },
@@ -25,9 +23,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This interaction is important because sentence boundaries must not break citation groups and abbreviations like Dr. must not cause incorrect splits that damage citations."
-              }
+              "value": "This interaction is important because sentence boundaries must not break citation groups and abbreviations like Dr. must not cause incorrect splits that damage citations."
             }
           ]
         }
@@ -41,9 +37,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "According to "
-              }
+              "value": "According to "
             },
             {
               "type": "Citation",
@@ -52,17 +46,13 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Smith (2023)"
-                  }
+                  "value": "Smith (2023)"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": ", machine learning shows promise. "
-              }
+              "value": ", machine learning shows promise. "
             }
           ]
         },
@@ -71,9 +61,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "However, Dr. Jones and Prof. "
-              }
+              "value": "However, Dr. Jones and Prof. "
             },
             {
               "type": "Citation",
@@ -82,17 +70,13 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Wilson (2022)"
-                  }
+                  "value": "Wilson (2022)"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " disagree with this approach. "
-              }
+              "value": " disagree with this approach. "
             }
           ]
         },
@@ -101,9 +85,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Multiple studies "
-              }
+              "value": "Multiple studies "
             },
             {
               "type": "CitationGroup",
@@ -114,9 +96,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Brown et al., 2021"
-                      }
+                      "value": "Brown et al., 2021"
                     }
                   ]
                 },
@@ -126,9 +106,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Davis, 2020"
-                      }
+                      "value": "Davis, 2020"
                     }
                   ]
                 },
@@ -138,9 +116,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Wilson and Taylor, 2019"
-                      }
+                      "value": "Wilson and Taylor, 2019"
                     }
                   ]
                 }
@@ -148,9 +124,7 @@ expression: node
             },
             {
               "type": "Text",
-              "value": {
-                "string": " support the original findings."
-              }
+              "value": " support the original findings."
             }
           ]
         }
@@ -164,9 +138,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The paragraph above should be split into sentences while preserving the citation structures: \""
-              }
+              "value": "The paragraph above should be split into sentences while preserving the citation structures: \""
             },
             {
               "type": "Citation",
@@ -175,17 +147,13 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Smith (2023)"
-                  }
+                  "value": "Smith (2023)"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "\", \"Dr. "
-              }
+              "value": "\", \"Dr. "
             }
           ]
         },
@@ -194,9 +162,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Jones and Prof. "
-              }
+              "value": "Jones and Prof. "
             },
             {
               "type": "Citation",
@@ -205,17 +171,13 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Wilson (2022)"
-                  }
+                  "value": "Wilson (2022)"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "\", and the citation group \""
-              }
+              "value": "\", and the citation group \""
             },
             {
               "type": "CitationGroup",
@@ -226,9 +188,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Brown et al., 2021"
-                      }
+                      "value": "Brown et al., 2021"
                     }
                   ]
                 },
@@ -238,9 +198,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Davis, 2020"
-                      }
+                      "value": "Davis, 2020"
                     }
                   ]
                 },
@@ -250,9 +208,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Wilson and Taylor, 2019"
-                      }
+                      "value": "Wilson and Taylor, 2019"
                     }
                   ]
                 }
@@ -260,9 +216,7 @@ expression: node
             },
             {
               "type": "Text",
-              "value": {
-                "string": "\". "
-              }
+              "value": "\". "
             }
           ]
         },
@@ -271,9 +225,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The abbreviations \"Dr.\" and \"Prof.\" should not cause incorrect sentence splits."
-              }
+              "value": "The abbreviations \"Dr.\" and \"Prof.\" should not cause incorrect sentence splits."
             }
           ]
         }

@@ -9,11 +9,11 @@ $comment: |
   as the main base type for document-like works and publishable artifacts.
 
   In addition to broad schema.org creative-work metadata, Stencila adds support
-  for structured authorship, provenance summaries, comments, richer date fields,
+  for structured authorship, comments, richer date fields,
   grants, references, and document-oriented relationships between works. Many of
   the schema's concrete publishable node types inherit from this type.
 
-  Key Stencila Schema properties include `workType`, `provenance`,
+  Key Stencila Schema properties include `workType`,
   `dateAccepted`, and `fundedBy`. Many other metadata properties are inherited
   directly from schema.org.
 analogues:
@@ -66,15 +66,6 @@ properties:
       deserializeWith: option_one_or_many_string_or_object
     dom:
       elem: section
-  provenance:
-    "@id": stencila:provenance
-    description: A summary of the provenance of the content within the work.
-    type: array
-    items:
-      $ref: ProvenanceCount
-    strip: [provenance]
-    dom:
-      elem: div
   contributors:
     "@id": schema:contributor
     description: A secondary contributor to the `CreativeWork`.

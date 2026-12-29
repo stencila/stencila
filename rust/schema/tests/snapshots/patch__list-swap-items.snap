@@ -11,11 +11,6 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 77
-      characterPercent: 100
   content:
     - type: List
       items:
@@ -24,13 +19,7 @@ old:
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: "an item with an image "
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 22
+                  value: "an item with an image "
                 - type: ImageObject
                   contentUrl: image.png
                   authors:
@@ -41,13 +30,7 @@ old:
                           - Alice
                       roleName: Importer
                 - type: Text
-                  value:
-                    string: ", see!"
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 6
+                  value: ", see!"
               authors:
                 - type: AuthorRole
                   author:
@@ -55,33 +38,16 @@ old:
                     givenNames:
                       - Alice
                   roleName: Importer
-              provenance:
-                - type: ProvenanceCount
-                  provenanceCategory: Hw
-                  characterCount: 28
-                  characterPercent: 100
         - type: ListItem
           content:
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: "an item with "
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 13
+                  value: "an item with "
                 - type: Emphasis
                   content:
                     - type: Text
-                      value:
-                        string: emphasis
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 8
+                      value: emphasis
               authors:
                 - type: AuthorRole
                   author:
@@ -89,33 +55,16 @@ old:
                     givenNames:
                       - Alice
                   roleName: Importer
-              provenance:
-                - type: ProvenanceCount
-                  provenanceCategory: Hw
-                  characterCount: 21
-                  characterPercent: 100
         - type: ListItem
           content:
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: "an item with HTML "
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 18
+                  value: "an item with HTML "
                 - type: Underline
                   content:
                     - type: Text
-                      value:
-                        string: underlined
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 10
+                      value: underlined
               authors:
                 - type: AuthorRole
                   author:
@@ -123,11 +72,6 @@ old:
                     givenNames:
                       - Alice
                   roleName: Importer
-              provenance:
-                - type: ProvenanceCount
-                  provenanceCategory: Hw
-                  characterCount: 28
-                  characterPercent: 100
       order: Unordered
       authors:
         - type: AuthorRole
@@ -136,11 +80,6 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 77
-          characterPercent: 100
 new:
   type: Article
   content:
@@ -151,37 +90,31 @@ new:
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: "an item with "
+                  value: "an item with "
                 - type: Emphasis
                   content:
                     - type: Text
-                      value:
-                        string: emphasis
+                      value: emphasis
         - type: ListItem
           content:
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: "an item with an image "
+                  value: "an item with an image "
                 - type: ImageObject
                   contentUrl: image.png
                 - type: Text
-                  value:
-                    string: ", see!"
+                  value: ", see!"
         - type: ListItem
           content:
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: "an item with HTML "
+                  value: "an item with HTML "
                 - type: Underline
                   content:
                     - type: Text
-                      value:
-                        string: underlined
+                      value: underlined
       order: Unordered
 merged:
   type: Article
@@ -198,11 +131,6 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 77
-      characterPercent: 100
   content:
     - type: List
       items:
@@ -211,23 +139,11 @@ merged:
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: "an item with "
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 13
+                  value: "an item with "
                 - type: Emphasis
                   content:
                     - type: Text
-                      value:
-                        string: emphasis
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 8
+                      value: emphasis
               authors:
                 - type: AuthorRole
                   author:
@@ -235,23 +151,12 @@ merged:
                     givenNames:
                       - Alice
                   roleName: Importer
-              provenance:
-                - type: ProvenanceCount
-                  provenanceCategory: Hw
-                  characterCount: 21
-                  characterPercent: 100
         - type: ListItem
           content:
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: "an item with an image "
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 22
+                  value: "an item with an image "
                 - type: ImageObject
                   contentUrl: image.png
                   authors:
@@ -262,13 +167,7 @@ merged:
                           - Alice
                       roleName: Importer
                 - type: Text
-                  value:
-                    string: ", see!"
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 6
+                  value: ", see!"
               authors:
                 - type: AuthorRole
                   author:
@@ -276,33 +175,16 @@ merged:
                     givenNames:
                       - Alice
                   roleName: Importer
-              provenance:
-                - type: ProvenanceCount
-                  provenanceCategory: Hw
-                  characterCount: 28
-                  characterPercent: 100
         - type: ListItem
           content:
             - type: Paragraph
               content:
                 - type: Text
-                  value:
-                    string: "an item with HTML "
-                    authorship:
-                      - - 1
-                        - 0
-                        - 0
-                        - 18
+                  value: "an item with HTML "
                 - type: Underline
                   content:
                     - type: Text
-                      value:
-                        string: underlined
-                        authorship:
-                          - - 1
-                            - 0
-                            - 0
-                            - 10
+                      value: underlined
               authors:
                 - type: AuthorRole
                   author:
@@ -310,11 +192,6 @@ merged:
                     givenNames:
                       - Alice
                   roleName: Importer
-              provenance:
-                - type: ProvenanceCount
-                  provenanceCategory: Hw
-                  characterCount: 28
-                  characterPercent: 100
       order: Unordered
       authors:
         - type: AuthorRole
@@ -329,11 +206,6 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 77
-          characterPercent: 100
 ops:
   - - - content
       - 0

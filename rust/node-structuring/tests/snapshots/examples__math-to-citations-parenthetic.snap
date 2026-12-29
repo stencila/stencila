@@ -10,22 +10,16 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The relationship "
-          }
+          "value": "The relationship "
         },
         {
           "type": "MathInline",
-          "code": {
-            "string": "F = (ma)"
-          },
+          "code": "F = (ma)",
           "mathLanguage": "tex"
         },
         {
           "type": "Text",
-          "value": {
-            "string": " is fundamental. But "
-          }
+          "value": " is fundamental. But "
         },
         {
           "type": "Citation",
@@ -34,17 +28,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "1"
-              }
+              "value": "1"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "type": "CitationGroup",
@@ -55,9 +45,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "3"
-                  }
+                  "value": "3"
                 }
               ]
             },
@@ -67,9 +55,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "5"
-                  }
+                  "value": "5"
                 }
               ]
             },
@@ -79,9 +65,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "6"
-                  }
+                  "value": "6"
                 }
               ]
             },
@@ -91,9 +75,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "7"
-                  }
+                  "value": "7"
                 }
               ]
             }
@@ -101,9 +83,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": ", and "
-          }
+          "value": ", and "
         },
         {
           "type": "CitationGroup",
@@ -114,9 +94,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "9"
-                  }
+                  "value": "9"
                 }
               ]
             },
@@ -126,9 +104,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "10"
-                  }
+                  "value": "10"
                 }
               ]
             },
@@ -138,9 +114,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "11"
-                  }
+                  "value": "11"
                 }
               ]
             },
@@ -150,9 +124,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "12"
-                  }
+                  "value": "12"
                 }
               ]
             }
@@ -160,9 +132,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": " are treated as parenthetic citations in math expressions."
-          }
+          "value": " are treated as parenthetic citations in math expressions."
         }
       ]
     }

@@ -12,9 +12,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Identification guide to the mesopelagic fishes of the central and south east Atlantic Ocean"
-      }
+      "value": "Identification guide to the mesopelagic fishes of the central and south east Atlantic Ocean"
     }
   ],
   "content": [],

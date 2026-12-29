@@ -7,9 +7,7 @@ expression: article
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Knitting LaTeX and code with Stencila"
-      }
+      "value": "Knitting LaTeX and code with Stencila"
     }
   ],
   "content": [
@@ -18,21 +16,15 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "One plus two equals "
-          }
+          "value": "One plus two equals "
         },
         {
           "type": "CodeExpression",
-          "code": {
-            "string": "1 + 2"
-          }
+          "code": "1 + 2"
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -41,43 +33,33 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "No language or other options:"
-          }
+          "value": "No language or other options:"
         }
       ]
     },
     {
       "type": "CodeChunk",
-      "code": {
-        "string": "3 + 1"
-      }
+      "code": "3 + 1"
     },
     {
       "type": "Paragraph",
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "With lang and options:"
-          }
+          "value": "With lang and options:"
         }
       ]
     },
     {
       "type": "CodeChunk",
-      "code": {
-        "string": "x <- 3\n3 + 2"
-      },
+      "code": "x <- 3\n3 + 2",
       "programmingLanguage": "r",
       "isEchoed": true,
       "isHidden": true
     },
     {
       "type": "CodeChunk",
-      "code": {
-        "string": "#| fig.height: 6\n#| fig.width: 12\nplot(1:10)"
-      },
+      "code": "#| fig.height: 6\n#| fig.width: 12\nplot(1:10)",
       "programmingLanguage": "r"
     }
   ],

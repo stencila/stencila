@@ -4,44 +4,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Doan, T. D., D. B. Tran Thoai, and Hartmut Haug. 2020. “Kinetics and Luminescence of the Excitations of a Nonequilibrium Polariton Condensate.” "
-        }
+        "value": "Doan, T. D., D. B. Tran Thoai, and Hartmut Haug. 2020. “Kinetics and Luminescence of the Excitations of a Nonequilibrium Polariton Condensate.” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Physical Review B"
-            }
+            "value": "Physical Review B"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": " 102 (16): 165126–165139. https://doi.org/"
-        }
+        "value": " 102 (16): 165126–165139. https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1103/PhysRevB.102.165126"
-            }
+            "value": "10.1103/PhysRevB.102.165126"
           }
         ],
         "target": "https://doi.org/10.1103/PhysRevB.102.165126"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -50,44 +40,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Jerrentrup, Andreas, Tobias Mueller, Ulrich Glowalla, et al. 2018. “Teaching Medicine with the Help of \"Dr. House\".” "
-        }
+        "value": "Jerrentrup, Andreas, Tobias Mueller, Ulrich Glowalla, et al. 2018. “Teaching Medicine with the Help of \"Dr. House\".” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Plos ONE"
-            }
+            "value": "Plos ONE"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": " 13 (3). https://doi.org/"
-        }
+        "value": " 13 (3). https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1371/journal.pone.0193972"
-            }
+            "value": "10.1371/journal.pone.0193972"
           }
         ],
         "target": "https://doi.org/10.1371/journal.pone.0193972"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -96,44 +76,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Nielsen, Michael A., and Isaac L. Chuang. 2022. “Quantum Computing: Progress and Prospects.” "
-        }
+        "value": "Nielsen, Michael A., and Isaac L. Chuang. 2022. “Quantum Computing: Progress and Prospects.” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Physics"
-            }
+            "value": "Nature Physics"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": " 18 (3): 234–245. https://doi.org/"
-        }
+        "value": " 18 (3): 234–245. https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1038/s41567-022-01234-5"
-            }
+            "value": "10.1038/s41567-022-01234-5"
           }
         ],
         "target": "https://doi.org/10.1038/s41567-022-01234-5"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -142,27 +112,21 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Pedbost, Marven F., Trillean Pomalgu, Chris Lintott, Nora Eisner, and Belinda Nicholson. 2020. “Defining the Really Habitable Zone.” Preprint,. "
-        }
+        "value": "Pedbost, Marven F., Trillean Pomalgu, Chris Lintott, Nora Eisner, and Belinda Nicholson. 2020. “Defining the Really Habitable Zone.” Preprint,. "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://arxiv.org/abs/2003.13722"
-            }
+            "value": "https://arxiv.org/abs/2003.13722"
           }
         ],
         "target": "https://arxiv.org/abs/2003.13722"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -171,44 +135,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Prekas, George, Marios Kogias, and Edouard Bugnion. 2017. “Zygos: Achieving Low Tail Latency for Microsecond-Scale Networked Tasks.” In “Proceedings of the 26th Symposium on Operating Systems Principles.” Special issue, "
-        }
+        "value": "Prekas, George, Marios Kogias, and Edouard Bugnion. 2017. “Zygos: Achieving Low Tail Latency for Microsecond-Scale Networked Tasks.” In “Proceedings of the 26th Symposium on Operating Systems Principles.” Special issue, "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Proceedings of the 26th Symposium on Operating Systems Principles"
-            }
+            "value": "Proceedings of the 26th Symposium on Operating Systems Principles"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", 325–341. https://doi.org/"
-        }
+        "value": ", 325–341. https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1145/3132747.3132780"
-            }
+            "value": "10.1145/3132747.3132780"
           }
         ],
         "target": "https://doi.org/10.1145/3132747.3132780"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   }

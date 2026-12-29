@@ -4,7 +4,6 @@ use crate::prelude::*;
 
 use super::compilation_digest::CompilationDigest;
 use super::compilation_message::CompilationMessage;
-use super::cord::Cord;
 use super::duration::Duration;
 use super::execution_message::ExecutionMessage;
 use super::execution_mode::ExecutionMode;
@@ -19,7 +18,6 @@ use super::validator::Validator;
 
 /// An argument used when calling a document.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -60,13 +58,15 @@ pub struct CallArgument {
     pub value: Option<Box<Node>>,
 
     /// The code to be evaluated for the parameter.
+    #[editable]
+    #[serde(deserialize_with = "editable_string")]
     #[strip(code)]
     #[patch(format = "md", format = "smd", format = "myst", format = "ipynb", format = "qmd")]
-    #[cfg_attr(feature = "proptest-min", proptest(value = r#"Cord::from("code")"#))]
-    #[cfg_attr(feature = "proptest-low", proptest(strategy = r#"r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)"#))]
-    #[cfg_attr(feature = "proptest-high", proptest(strategy = r#"r"[^\p{C}]{1,100}".prop_map(Cord::from)"#))]
-    #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"String::arbitrary().prop_map(Cord::from)"#))]
-    pub code: Cord,
+    #[cfg_attr(feature = "proptest-min", proptest(value = r#"String::from("code")"#))]
+    #[cfg_attr(feature = "proptest-low", proptest(strategy = r#"r"[a-zA-Z0-9]{1,10}""#))]
+    #[cfg_attr(feature = "proptest-high", proptest(strategy = r#"r"[^\p{C}]{1,100}""#))]
+    #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"String::arbitrary()"#))]
+    pub code: String,
 
     /// The programming language of the code.
     #[serde(alias = "programming-language", alias = "programming_language")]
@@ -88,7 +88,6 @@ pub struct CallArgument {
 }
 
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -203,7 +202,7 @@ impl CallArgument {
         NodeId::new(&Self::NICK, &self.uid)
     }
     
-    pub fn new(name: String, code: Cord) -> Self {
+    pub fn new(name: String, code: String) -> Self {
         Self {
             name,
             code,

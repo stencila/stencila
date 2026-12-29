@@ -569,7 +569,7 @@ mod tests {
                 .dump(
                     Format::Markdown,
                     Some(EncodeOptions {
-                        strip_scopes: vec![StripScope::Authors, StripScope::Provenance],
+                        strip_scopes: vec![StripScope::Authors],
                         ..Default::default()
                     }),
                 )
@@ -656,12 +656,12 @@ mod tests {
                 Some(patch_sender),
                 Some(DecodeOptions {
                     format: Some(Format::Markdown),
-                    strip_scopes: vec![StripScope::Authors, StripScope::Provenance],
+                    strip_scopes: vec![StripScope::Authors],
                     ..Default::default()
                 }),
                 Some(EncodeOptions {
                     format: Some(Format::Markdown),
-                    strip_scopes: vec![StripScope::Authors, StripScope::Provenance],
+                    strip_scopes: vec![StripScope::Authors],
                     ..Default::default()
                 }),
             )

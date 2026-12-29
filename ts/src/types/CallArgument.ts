@@ -1,6 +1,5 @@
 // Generated file; do not edit. See https://github.com/stencila/stencila/tree/main/rust/schema-gen
 
-import { Cord } from "./Cord.js";
 import { Node } from "./Node.js";
 import { Parameter } from "./Parameter.js";
 
@@ -19,14 +18,14 @@ export class CallArgument extends Parameter {
   /**
    * The code to be evaluated for the parameter.
    */
-  code: Cord;
+  code: string;
 
   /**
    * The programming language of the code.
    */
   programmingLanguage?: string;
 
-  constructor(name: string, code: Cord, options?: Partial<CallArgument>) {
+  constructor(name: string, code: string, options?: Partial<CallArgument>) {
     super(name);
     this.type = "CallArgument";
     if (options) Object.assign(this, options);
@@ -38,6 +37,6 @@ export class CallArgument extends Parameter {
 /**
 * Create a new `CallArgument`
 */
-export function callArgument(name: string, code: Cord, options?: Partial<CallArgument>): CallArgument {
+export function callArgument(name: string, code: string, options?: Partial<CallArgument>): CallArgument {
   return new CallArgument(name, code, options);
 }

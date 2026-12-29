@@ -595,9 +595,6 @@ fn suggestion_inline_to_pandoc(
     if suggestion.suggestion_status.is_some() {
         context.losses.add("SuggestionInline.suggestionStatus");
     }
-    if suggestion.provenance.is_some() {
-        context.losses.add("SuggestionInline.provenance");
-    }
 
     suggestion_inline_to_pandoc_inlines(suggestion, context)
         .into_iter()
@@ -646,7 +643,6 @@ pub(super) fn merge_adjacent_replacement_suggestions(inlines: &mut Vec<Inline>) 
             && delete.authors == insert.authors
             && delete.date_published == insert.date_published
             && delete.suggestion_status == insert.suggestion_status
-            && delete.provenance == insert.provenance
             && delete.feedback == insert.feedback
         {
             merged.push(Inline::SuggestionInline(SuggestionInline {
@@ -654,7 +650,6 @@ pub(super) fn merge_adjacent_replacement_suggestions(inlines: &mut Vec<Inline>) 
                 date_published: delete.date_published.clone(),
                 suggestion_status: delete.suggestion_status,
                 authors: delete.authors.clone(),
-                provenance: delete.provenance.clone(),
                 feedback: delete.feedback.clone(),
                 content: insert.content.clone(),
                 original: Some(delete.content.clone()),

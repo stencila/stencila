@@ -16,7 +16,7 @@ async fn same() -> Result<()> {
     assert_eq!(generated, source);
 
     assert_snapshot!(mapping, @r"
-    start     end        offsets   node_type+property                   authorship
+    start     end        offsets   node_type+property
          0      5         (0, 5)   Text.value
          0      5         (0, 0)   Text
          0      5         (0, 0)   Paragraph.content
@@ -71,7 +71,7 @@ async fn spacing() -> Result<()> {
     assert_eq!(generated, "para1\n\npara2\n");
 
     assert_snapshot!(mapping, @r"
-    start     end        offsets   node_type+property                   authorship
+    start     end        offsets   node_type+property
          0      5         (0, 5)   Text.value
          0      5         (0, 0)   Text
          0      5         (0, 0)   Paragraph.content
@@ -144,7 +144,7 @@ async fn emoji() -> Result<()> {
     assert_eq!(generated, source);
 
     assert_snapshot!(mapping, @r"
-    start     end        offsets   node_type+property                   authorship
+    start     end        offsets   node_type+property
          0      6         (0, 6)   Text.value
          0      6         (0, 0)   Text
          0      6         (0, 0)   Paragraph.content

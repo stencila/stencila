@@ -11,9 +11,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -22,9 +20,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This is a section without a label."
-          }
+          "value": "This is a section without a label."
         }
       ]
     },
@@ -35,9 +31,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Methodology"
-          }
+          "value": "Methodology"
         }
       ]
     },
@@ -46,9 +40,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This section has a label after it."
-          }
+          "value": "This section has a label after it."
         }
       ]
     },
@@ -59,9 +51,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Results"
-          }
+          "value": "Results"
         }
       ]
     },
@@ -70,9 +60,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This section has a label before it."
-          }
+          "value": "This section has a label before it."
         }
       ]
     },
@@ -83,9 +71,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Discussion"
-          }
+          "value": "Discussion"
         }
       ]
     },
@@ -94,9 +80,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Another section with label after."
-          }
+          "value": "Another section with label after."
         }
       ]
     },
@@ -107,9 +91,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Conclusion"
-          }
+          "value": "Conclusion"
         }
       ]
     },
@@ -118,9 +100,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Final section with label before."
-          }
+          "value": "Final section with label before."
         }
       ]
     }

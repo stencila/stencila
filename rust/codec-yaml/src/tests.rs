@@ -28,8 +28,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: Hello world
+    value: Hello world
 "#
         )
     );

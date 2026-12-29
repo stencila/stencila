@@ -13,17 +13,6 @@ export type DocumentContext = {
    * The current node markers display state
    */
   nodeMarkerState: NodeMarkerState
-
-  /**
-   * Toggles the visibility of the provenance highlighting
-   * on the entire document
-   */
-  showAllAuthorshipHighlight: boolean
-
-  /**
-   * Toggles the display of the `<stencila-article>` level author and provenance info
-   */
-  showAuthorProvenance: boolean
 }
 
 export const documentContext =

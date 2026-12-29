@@ -30,7 +30,13 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
             .map(|ident| ident.to_string())
             .unwrap_or_default();
 
-        let field = if field_name == "r#type" {
+        let field = if field
+            .attrs
+            .iter()
+            .any(|attr| attr.path().is_ident("editable"))
+        {
+            quote! { node.#field_ident = crate::editable::read(store,obj_id,stringify!(#field_ident))?; }
+        } else if field_name == "r#type" {
             // Skip reading type because it is implied
             continue;
         } else if field_name == "uid" {

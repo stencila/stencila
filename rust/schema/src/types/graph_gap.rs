@@ -9,7 +9,6 @@ use super::thing_variant_or_string::ThingVariantOrString;
 
 /// A sourced limitation of an account, occurrence, relationship or evidentiary basis.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[derive(derive_more::Display)]
@@ -29,7 +28,7 @@ pub struct GraphGap {
     pub state: GraphGapState,
 
     /// The producer whose account this gap qualifies.
-    pub source: ThingVariantOrString,
+    pub source: Box<ThingVariantOrString>,
 
     /// The structured scope of the limitation.
     pub target: GraphGapTarget,
@@ -49,7 +48,6 @@ pub struct GraphGap {
 }
 
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 pub struct GraphGapOptions {
@@ -71,7 +69,7 @@ impl GraphGap {
         NodeId::new(&Self::NICK, &self.uid)
     }
     
-    pub fn new(state: GraphGapState, source: ThingVariantOrString, target: GraphGapTarget, description: String) -> Self {
+    pub fn new(state: GraphGapState, source: Box<ThingVariantOrString>, target: GraphGapTarget, description: String) -> Self {
         Self {
             state,
             source,

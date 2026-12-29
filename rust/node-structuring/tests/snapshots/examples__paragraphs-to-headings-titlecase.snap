@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document tests title case bold paragraphs."
-          }
+          "value": "This document tests title case bold paragraphs."
         }
       ]
     },
@@ -22,9 +20,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Methods and Results"
-          }
+          "value": "Methods and Results"
         }
       ]
     },
@@ -33,9 +29,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The above paragraph is in title case, bold, and short, so should be converted to a heading."
-          }
+          "value": "The above paragraph is in title case, bold, and short, so should be converted to a heading."
         }
       ]
     },
@@ -47,17 +41,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "this is not title case"
-              }
+              "value": "this is not title case"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " and should not be converted to a heading."
-          }
+          "value": " and should not be converted to a heading."
         }
       ]
     },
@@ -69,9 +59,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This paragraph ends with punctuation."
-              }
+              "value": "This paragraph ends with punctuation."
             }
           ]
         }
@@ -82,9 +70,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "It should not be converted because of the period."
-          }
+          "value": "It should not be converted because of the period."
         }
       ]
     }

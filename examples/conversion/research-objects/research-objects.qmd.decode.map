@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
     70     83       (70, 83)   Heading
     85    120       (15, 37)   Paragraph
      0    125       (-85, 5)   Claim

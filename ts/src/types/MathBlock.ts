@@ -1,6 +1,5 @@
 // Generated file; do not edit. See https://github.com/stencila/stencila/tree/main/rust/schema-gen
 
-import { Cord } from "./Cord.js";
 import { Math } from "./Math.js";
 
 /**
@@ -25,7 +24,7 @@ export class MathBlock extends Math {
    */
   labelAutomatically?: boolean;
 
-  constructor(code: Cord, options?: Partial<MathBlock>) {
+  constructor(code: string, options?: Partial<MathBlock>) {
     super(code);
     this.type = "MathBlock";
     if (options) Object.assign(this, options);
@@ -36,6 +35,6 @@ export class MathBlock extends Math {
 /**
 * Create a new `MathBlock`
 */
-export function mathBlock(code: Cord, options?: Partial<MathBlock>): MathBlock {
+export function mathBlock(code: string, options?: Partial<MathBlock>): MathBlock {
   return new MathBlock(code, options);
 }

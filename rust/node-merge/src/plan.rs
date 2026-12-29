@@ -39,7 +39,7 @@ pub(crate) enum Edit {
 
     /// Replace the text of one occurrence, marking only the runs that differ
     ///
-    /// Text is the one place where a difference is finer than a node. A `Cord` holds a
+    /// Text is the one place where a difference is finer than a node. An editable string holds a
     /// whole paragraph's worth of prose, so marking the node it belongs to would report
     /// a two-character correction as a rewrite of everything around it.
     ReplaceText {

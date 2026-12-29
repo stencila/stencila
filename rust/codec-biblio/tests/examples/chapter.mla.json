@@ -4,26 +4,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Carroll, Lewis. “Down the Rabbit-Hole.” "
-        }
+        "value": "Carroll, Lewis. “Down the Rabbit-Hole.” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Alice's Adventures in Wonderland"
-            }
+            "value": "Alice's Adventures in Wonderland"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", by Lewis Carroll, no. 1, Macmillan, 1865, p. 1–8."
-        }
+        "value": ", by Lewis Carroll, no. 1, Macmillan, 1865, p. 1–8."
       }
     ]
   },
@@ -32,26 +26,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Eddy, Sean R. “Hidden Markov Models in Computational Biology.” "
-        }
+        "value": "Eddy, Sean R. “Hidden Markov Models in Computational Biology.” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Bioinformatics: The Machine Learning Approach"
-            }
+            "value": "Bioinformatics: The Machine Learning Approach"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", edited by Pierre Baldi and Søren Brunak, 2, no. 4, MIT Press, 2001, p. 83–106."
-        }
+        "value": ", edited by Pierre Baldi and Søren Brunak, 2, no. 4, MIT Press, 2001, p. 83–106."
       }
     ]
   },
@@ -60,26 +48,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Melville, Herman. “Call Me Ishmael.” "
-        }
+        "value": "Melville, Herman. “Call Me Ishmael.” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Moby-Dick; Or, The Whale"
-            }
+            "value": "Moby-Dick; Or, The Whale"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", by Herman Melville, no. 1, Harper & Brothers, 1851, p. 1–7."
-        }
+        "value": ", by Herman Melville, no. 1, Harper & Brothers, 1851, p. 1–7."
       }
     ]
   },
@@ -88,26 +70,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Milne, A. A. “In Which We Are Introduced to Winnie-the-Pooh and Some Bees, And the Stories Begin.” "
-        }
+        "value": "Milne, A. A. “In Which We Are Introduced to Winnie-the-Pooh and Some Bees, And the Stories Begin.” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Winnie-the-Pooh"
-            }
+            "value": "Winnie-the-Pooh"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", by A. A. Milne, no. 1, Methuen & Co., 1926, p. 3–17."
-        }
+        "value": ", by A. A. Milne, no. 1, Methuen & Co., 1926, p. 3–17."
       }
     ]
   },
@@ -116,44 +92,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Ramey, Chet. “Bash.” "
-        }
+        "value": "Ramey, Chet. “Bash.” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "The Architecture of Open Source Applications"
-            }
+            "value": "The Architecture of Open Source Applications"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", edited by Amy Brown and Greg Wilson, no. 2, Lulu.com, 2011, p. 29–47, "
-        }
+        "value": ", edited by Amy Brown and Greg Wilson, no. 2, Lulu.com, 2011, p. 29–47, "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "http://aosabook.org/en/index.html"
-            }
+            "value": "http://aosabook.org/en/index.html"
           }
         ],
         "target": "http://aosabook.org/en/index.html"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   }

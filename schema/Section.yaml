@@ -8,7 +8,7 @@ $comment: |
   containers in HTML, JATS, and other structured document models.
 
   It exists to group block content under headings while carrying structured
-  metadata, authorship, and provenance. Unlike a plain heading hierarchy
+  metadata and authorship. Unlike a plain heading hierarchy
   inferred from text alone, explicit sections allow more reliable transformation
   and editing workflows.
 
@@ -16,7 +16,7 @@ $comment: |
   inherited metadata from [`Entity`](./entity.md).
 analogues:
   - id: html:section
-    notes: Closest HTML sectioning analogue, though Stencila sections can carry typed section roles, authorship, and provenance metadata.
+    notes: Closest HTML sectioning analogue, though Stencila sections can carry typed section roles and authorship metadata.
   - id: jats:sec
     notes: Closest JATS analogue for structured document sections.
   - id: pandoc:Div
@@ -38,7 +38,6 @@ required:
 core:
   - sectionType
   - authors
-  - provenance
 properties:
   sectionType:
     "@id": stencila:sectionType
@@ -85,14 +84,5 @@ properties:
     strip: [authors]
     serde:
       deserializeWith: option_one_or_many_string_or_object
-    dom:
-      elem: div
-  provenance:
-    "@id": stencila:provenance
-    description: A summary of the provenance of the content within the section.
-    type: array
-    items:
-      $ref: ProvenanceCount
-    strip: [provenance]
     dom:
       elem: div

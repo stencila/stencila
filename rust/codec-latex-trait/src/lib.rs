@@ -589,7 +589,7 @@ impl LatexEncodeContext {
             if self.content.ends_with("\n\n") {
                 end -= 1;
             }
-            self.mapping.add(start, end, node_type, node_id, None, None)
+            self.mapping.add(start, end, node_type, node_id, None)
         }
         self
     }
@@ -601,7 +601,7 @@ impl LatexEncodeContext {
     pub fn exit_node_final(&mut self) -> &mut Self {
         if let Some((node_type, node_id, start)) = self.node_stack.pop() {
             let end = self.char_index();
-            self.mapping.add(start, end, node_type, node_id, None, None)
+            self.mapping.add(start, end, node_type, node_id, None)
         }
         self
     }
@@ -617,7 +617,7 @@ impl LatexEncodeContext {
         if let Some((node_type, node_id, ..)) = self.node_stack.last() {
             let end = self.char_index();
             self.mapping
-                .add(start, end, *node_type, node_id.clone(), Some(prop), None);
+                .add(start, end, *node_type, node_id.clone(), Some(prop));
         }
         self
     }
@@ -638,7 +638,7 @@ impl LatexEncodeContext {
         if let Some((node_type, node_id, ..)) = self.node_stack.last() {
             let end = self.char_index();
             self.mapping
-                .add(start, end, *node_type, node_id.clone(), Some(prop), None);
+                .add(start, end, *node_type, node_id.clone(), Some(prop));
         }
         self
     }

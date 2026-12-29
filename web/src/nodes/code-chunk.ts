@@ -13,7 +13,6 @@ import '../ui/nodes/properties/code/code'
 import '../ui/nodes/properties/execution-details'
 import '../ui/nodes/properties/execution-messages'
 import '../ui/nodes/properties/label-and-caption'
-import '../ui/nodes/properties/provenance'
 
 import { CodeExecutable } from './code-executable'
 
@@ -114,9 +113,6 @@ export class CodeChunk extends CodeExecutable {
           </stencila-ui-node-execution-details>
 
           <stencila-ui-node-authors type="CodeChunk">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
 
@@ -124,7 +120,6 @@ export class CodeChunk extends CodeExecutable {
             type="CodeChunk"
             node-id=${this.id}
             code=${this.code}
-            code-authorship=${this.codeAuthorship}
             language=${this.programmingLanguage}
             execution-required=${this.executionRequired}
             ?read-only=${readOnly}
@@ -149,7 +144,6 @@ export class CodeChunk extends CodeExecutable {
         type="CodeChunk"
         node-id=${this.id}
         code=${this.code}
-        code-authorship=${this.codeAuthorship}
         language=${this.programmingLanguage}
         execution-required=${this.executionRequired}
         read-only

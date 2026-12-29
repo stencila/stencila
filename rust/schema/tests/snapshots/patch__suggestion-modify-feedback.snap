@@ -11,11 +11,6 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 27
-      characterPercent: 100
   content:
     - type: SuggestionBlock
       authors:
@@ -25,23 +20,12 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 27
-          characterPercent: 100
       feedback: use metres
       content:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: The five highest mountains.
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 27
+              value: The five highest mountains.
           authors:
             - type: AuthorRole
               author:
@@ -49,11 +33,6 @@ old:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 27
-              characterPercent: 100
 new:
   type: Article
   content:
@@ -63,8 +42,7 @@ new:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: The five highest mountains.
+              value: The five highest mountains.
 merged:
   type: Article
   authors:
@@ -80,11 +58,6 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 27
-      characterPercent: 100
   content:
     - type: SuggestionBlock
       authors:
@@ -100,23 +73,12 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 27
-          characterPercent: 100
       feedback: use feet
       content:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: The five highest mountains.
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 27
+              value: The five highest mountains.
           authors:
             - type: AuthorRole
               author:
@@ -124,11 +86,6 @@ merged:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 27
-              characterPercent: 100
 ops:
   - - - content
       - 0

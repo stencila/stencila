@@ -14,11 +14,10 @@ use stencila_codec::{Codec, DecodeOptions, stencila_format::Format};
 use stencila_codec_markdown::MarkdownCodec;
 use stencila_node_strip::{StripScope, StripTargets, strip};
 use stencila_schema::{
-    Article, Author, AuthorRole, AuthorRoleName, Block, Claim, CodeChunk, Cord, CordAuthorship,
-    CordOp, Figure, Inline, Node, NodeId, NodePath, NodeProperty, NodeSlot, Paragraph, Patch,
-    PatchContext, PatchNode, PatchOp, PatchValue, Person, Primitive, ProvenanceCategory,
-    ProvenanceCount, ResearchObjectRelation, ResearchObjectRelationKind, SoftwareApplication,
-    Strong, Text, TimeUnit, authorship, diff, merge, patch,
+    Article, Author, AuthorRole, AuthorRoleName, Block, Claim, CodeChunk, Figure, Inline, Node,
+    NodeId, NodePath, NodeProperty, NodeSlot, Paragraph, Patch, PatchContext, PatchNode, PatchOp,
+    PatchValue, Person, Primitive, ResearchObjectRelation, ResearchObjectRelationKind,
+    SoftwareApplication, Strong, Text, TextOp, TimeUnit, authorship, diff, merge, patch,
     shortcuts::{art, p, sec, t},
 };
 
@@ -107,9 +106,9 @@ async fn fixtures() -> Result<()> {
         let mut merged = old.clone();
         stencila_schema::patch(&mut merged, patch.clone())?;
 
-        // Assert that, when authors and provenance are stripped from both,
+        // Assert that, when authors are stripped from both,
         // `merged` is the same as `new`
-        let strip_targets = StripTargets::scopes(vec![StripScope::Authors, StripScope::Provenance]);
+        let strip_targets = StripTargets::scope(StripScope::Authors);
         let mut merged_strip = merged.clone();
         strip(&mut merged_strip, strip_targets.clone());
         let mut new_strip = new.clone();
@@ -214,36 +213,36 @@ fn atoms() -> Result<()> {
 }
 
 #[test]
-fn cord() -> Result<()> {
-    assert_eq!(diff_ops(&Cord::from("abc"), &Cord::from("abc"))?, vec![]);
+fn editable_text() -> Result<()> {
+    assert_eq!(diff_ops(&Text::from("abc"), &Text::from("abc"))?, vec![]);
 
-    let mut old = Cord::from("abc");
-    let new = Cord::from("bcad");
+    let mut old = Text::from("abc");
+    let new = Text::from("bcad");
     let ops = diff_ops(&old, &new)?;
     assert_eq!(
         ops,
         vec![(
-            NodePath::new(),
+            NodeProperty::Value.into(),
             PatchOp::Apply(vec![
-                CordOp::Delete(0..1),
-                CordOp::Insert(2, "ad".to_string())
+                TextOp::Delete(0..1),
+                TextOp::Insert(2, "ad".to_string())
             ])
         )]
     );
     patch_anon(&mut old, ops)?;
     assert_eq!(old, new);
 
-    let mut old = Cord::from("height in feet");
-    let new = Cord::from("height in metres");
+    let mut old = Text::from("height in feet");
+    let new = Text::from("height in metres");
     let ops = diff_ops(&old, &new)?;
     assert_eq!(
         ops,
         vec![(
-            NodePath::new(),
+            NodeProperty::Value.into(),
             PatchOp::Apply(vec![
-                CordOp::Replace(10..11, "m".to_string()),
-                CordOp::Insert(12, "tr".to_string()),
-                CordOp::Replace(15..16, "s".to_string())
+                TextOp::Replace(10..11, "m".to_string()),
+                TextOp::Insert(12, "tr".to_string()),
+                TextOp::Replace(15..16, "s".to_string())
             ])
         )]
     );
@@ -544,10 +543,7 @@ fn vec_id_added_without_content_change() -> Result<()> {
         )]
     );
     patch_anon(&mut old, ops)?;
-    strip(
-        &mut old,
-        StripTargets::scopes(vec![StripScope::Authors, StripScope::Provenance]),
-    );
+    strip(&mut old, StripTargets::scope(StripScope::Authors));
     assert_eq!(old, new);
 
     Ok(())
@@ -561,10 +557,7 @@ fn vec_id_removed_without_content_change() -> Result<()> {
     let ops = diff_ops(&old, &new)?;
     assert_eq!(ops, vec![(id_path(0), PatchOp::Set(PatchValue::None))]);
     patch_anon(&mut old, ops)?;
-    strip(
-        &mut old,
-        StripTargets::scopes(vec![StripScope::Authors, StripScope::Provenance]),
-    );
+    strip(&mut old, StripTargets::scope(StripScope::Authors));
     assert_eq!(old, new);
 
     Ok(())
@@ -584,10 +577,7 @@ fn vec_id_changed_without_content_change() -> Result<()> {
         )]
     );
     patch_anon(&mut old, ops)?;
-    strip(
-        &mut old,
-        StripTargets::scopes(vec![StripScope::Authors, StripScope::Provenance]),
-    );
+    strip(&mut old, StripTargets::scope(StripScope::Authors));
     assert_eq!(old, new);
 
     Ok(())
@@ -609,10 +599,7 @@ fn vec_id_added_to_duplicate_content() -> Result<()> {
     );
     patch_anon(&mut old, ops)?;
     assert_eq!(block_node_id(&old, 0)?, first_node_id);
-    strip(
-        &mut old,
-        StripTargets::scopes(vec![StripScope::Authors, StripScope::Provenance]),
-    );
+    strip(&mut old, StripTargets::scope(StripScope::Authors));
     assert_eq!(old, new);
 
     Ok(())
@@ -632,10 +619,7 @@ fn vec_id_match_beats_one_sided_id_change() -> Result<()> {
     );
     patch_anon(&mut old, ops)?;
     assert_eq!(block_node_id(&old, 1)?, node_a_id);
-    strip(
-        &mut old,
-        StripTargets::scopes(vec![StripScope::Authors, StripScope::Provenance]),
-    );
+    strip(&mut old, StripTargets::scope(StripScope::Authors));
     assert_eq!(old, new);
 
     Ok(())
@@ -649,10 +633,7 @@ fn vec_id_content_change() -> Result<()> {
     let ops = diff_ops(&old, &new)?;
     assert!(!ops.is_empty());
     patch_anon(&mut old, ops)?;
-    strip(
-        &mut old,
-        StripTargets::scopes(vec![StripScope::Authors, StripScope::Provenance]),
-    );
+    strip(&mut old, StripTargets::scope(StripScope::Authors));
     assert_eq!(old, new);
 
     Ok(())
@@ -669,10 +650,7 @@ fn vec_id_copy_after_insert_with_content_change() -> Result<()> {
 
     let ops = diff_ops(&old, &new)?;
     patch_anon(&mut old, ops)?;
-    strip(
-        &mut old,
-        StripTargets::scopes(vec![StripScope::Authors, StripScope::Provenance]),
-    );
+    strip(&mut old, StripTargets::scope(StripScope::Authors));
     assert_eq!(old, new);
 
     Ok(())
@@ -690,10 +668,7 @@ fn vec_id_move_and_content_change() -> Result<()> {
             .any(|(path, op)| path == &content_path && matches!(op, PatchOp::Move(..)))
     );
     patch_anon(&mut old, ops)?;
-    strip(
-        &mut old,
-        StripTargets::scopes(vec![StripScope::Authors, StripScope::Provenance]),
-    );
+    strip(&mut old, StripTargets::scope(StripScope::Authors));
     assert_eq!(old, new);
 
     Ok(())
@@ -707,10 +682,7 @@ fn vec_section() -> Result<()> {
     let ops = diff_ops(&old, &new)?;
     assert!(matches!(ops[0].1, PatchOp::Push(..)));
     patch_anon(&mut old, ops)?;
-    strip(
-        &mut old,
-        StripTargets::scopes(vec![StripScope::Authors, StripScope::Provenance]),
-    );
+    strip(&mut old, StripTargets::scope(StripScope::Authors));
     assert_eq!(old, new);
 
     Ok(())
@@ -821,26 +793,14 @@ fn merge_with_authors() -> Result<()> {
         AuthorRoleName::Writer,
     );
 
-    use ProvenanceCategory::*;
-    fn prov(cat: ProvenanceCategory, count: u64, percent: u64) -> ProvenanceCount {
-        ProvenanceCount {
-            provenance_category: cat,
-            character_count: count,
-            character_percent: Some(percent),
-            ..Default::default()
-        }
-    }
-
-    // Strip timestamps below, for determinism
     let strip_targets = StripTargets::scope(StripScope::Timestamps);
 
     // For code chunk, and any thing else with authors, authorship is recorded
     // at that level.
     let mut chunk = CodeChunk::new("a".into());
     authorship(&mut chunk, vec![alice.clone()])?;
-    assert_eq!(chunk.provenance, Some(vec![prov(Hw, 1, 100)]));
 
-    // Extend authorship run for alice
+    // Update text for alice
     merge(
         &mut chunk,
         &CodeChunk::new("abc".into()),
@@ -848,10 +808,8 @@ fn merge_with_authors() -> Result<()> {
         Some(vec![alice.clone()]),
     )?;
     strip(&mut chunk, strip_targets.clone());
-    assert_eq!(chunk.code, "abc".into());
-    assert_eq!(chunk.code.authorship, vec![CordAuthorship::new(1, 0, 0, 3)]);
+    assert_eq!(chunk.code, "abc");
     assert_eq!(chunk.authors, Some(vec![Author::AuthorRole(alice.clone())]));
-    assert_eq!(chunk.provenance, Some(vec![prov(Hw, 3, 100)]));
 
     // Append by bob
     merge(
@@ -861,14 +819,7 @@ fn merge_with_authors() -> Result<()> {
         Some(vec![bob.clone()]),
     )?;
     strip(&mut chunk, strip_targets.clone());
-    assert_eq!(chunk.code, "abcd".into());
-    assert_eq!(
-        chunk.code.authorship,
-        vec![
-            CordAuthorship::new(1, 0, 0, 3),
-            CordAuthorship::new(1, 1, 0, 1)
-        ]
-    );
+    assert_eq!(chunk.code, "abcd");
     assert_eq!(
         chunk.authors,
         Some(vec![
@@ -876,7 +827,6 @@ fn merge_with_authors() -> Result<()> {
             Author::AuthorRole(bob.clone())
         ])
     );
-    assert_eq!(chunk.provenance, Some(vec![prov(Hw, 4, 100)]));
 
     // Insert by bob
     merge(
@@ -886,16 +836,7 @@ fn merge_with_authors() -> Result<()> {
         Some(vec![bob.clone()]),
     )?;
     strip(&mut chunk, strip_targets.clone());
-    assert_eq!(chunk.code, "abxcd".into());
-    assert_eq!(
-        chunk.code.authorship,
-        vec![
-            CordAuthorship::new(1, 0, 0, 2),
-            CordAuthorship::new(1, 1, 0, 1),
-            CordAuthorship::new(1, 0, 0, 1),
-            CordAuthorship::new(1, 1, 0, 1)
-        ]
-    );
+    assert_eq!(chunk.code, "abxcd");
     assert_eq!(
         chunk.authors,
         Some(vec![
@@ -903,7 +844,6 @@ fn merge_with_authors() -> Result<()> {
             Author::AuthorRole(bob.clone())
         ])
     );
-    assert_eq!(chunk.provenance, Some(vec![prov(Hw, 5, 100)]));
 
     // Delete by carol
     merge(
@@ -913,14 +853,7 @@ fn merge_with_authors() -> Result<()> {
         Some(vec![carol.clone()]),
     )?;
     strip(&mut chunk, strip_targets.clone());
-    assert_eq!(chunk.code, "ad".into());
-    assert_eq!(
-        chunk.code.authorship,
-        vec![
-            CordAuthorship::new(1, 0, 0, 1),
-            CordAuthorship::new(1, 1, 0, 1)
-        ]
-    );
+    assert_eq!(chunk.code, "ad");
     assert_eq!(
         chunk.authors,
         Some(vec![
@@ -929,7 +862,6 @@ fn merge_with_authors() -> Result<()> {
             Author::AuthorRole(carol.clone())
         ])
     );
-    assert_eq!(chunk.provenance, Some(vec![prov(Hw, 2, 100)]));
 
     // Insert by carol
     merge(
@@ -939,15 +871,7 @@ fn merge_with_authors() -> Result<()> {
         Some(vec![carol.clone()]),
     )?;
     strip(&mut chunk, strip_targets.clone());
-    assert_eq!(chunk.code, "and".into());
-    assert_eq!(
-        chunk.code.authorship,
-        vec![
-            CordAuthorship::new(1, 0, 0, 1),
-            CordAuthorship::new(1, 2, 0, 1),
-            CordAuthorship::new(1, 1, 0, 1)
-        ]
-    );
+    assert_eq!(chunk.code, "and");
     assert_eq!(
         chunk.authors,
         Some(vec![
@@ -956,7 +880,6 @@ fn merge_with_authors() -> Result<()> {
             Author::AuthorRole(carol.clone())
         ])
     );
-    assert_eq!(chunk.provenance, Some(vec![prov(Hw, 3, 100)]));
 
     // Edit by bob
     merge(
@@ -965,36 +888,13 @@ fn merge_with_authors() -> Result<()> {
         None,
         Some(vec![bob.clone()]),
     )?;
-    assert_eq!(chunk.code, "ant".into());
-    /*
-    //TODO: Fix and then reinstate these assertions
-    assert_eq!(
-        chunk.code.authorship,
-        vec![
-            CordAuthorship::new(1, 0, 0, 1),
-            CordAuthorship::new(1, 2, 0, 1),
-            CordAuthorship::new(2, 513, 2, 1)
-        ]
-    );
-    assert_eq!(
-        chunk.authors,
-        Some(vec![
-            Author::AuthorRole(alice.clone()),
-            Author::AuthorRole(bob.clone()),
-            Author::AuthorRole(carol.clone())
-        ])
-    );
-    assert_eq!(
-        chunk.provenance,
-        Some(vec![prov(Hw, 3, 100), prov(HwHe, 1, 100)])
-    );
-    */
+    assert_eq!(chunk.code, "ant");
 
     Ok(())
 }
 
 /// Test that when two nodes with existing authorship are merged,
-/// that the authorship of both is retained and provenance updated accordingly
+/// that the authorship of both is retained
 #[test]
 fn merge_no_authors() -> Result<()> {
     let alice = AuthorRole::person(
@@ -1058,30 +958,10 @@ fn merge_no_authors() -> Result<()> {
         ]
     );
 
-    // Provenance is updated using the author type of the first
-    // author of the merged in content - in this case a machine.
-    assert_eq!(
-        one.provenance,
-        Some(vec![
-            ProvenanceCount {
-                provenance_category: ProvenanceCategory::Hw,
-                character_count: 3,
-                character_percent: Some(43),
-                ..Default::default()
-            },
-            ProvenanceCount {
-                provenance_category: ProvenanceCategory::Mw,
-                character_count: 4,
-                character_percent: Some(57),
-                ..Default::default()
-            }
-        ])
-    );
-
     Ok(())
 }
 
-/// Test that authorship is set and provenance is passed back up
+/// Test that authorship is set
 #[test]
 fn authorship_on_nodes() -> Result<()> {
     let alice = AuthorRole::person(
@@ -1098,24 +978,6 @@ fn authorship_on_nodes() -> Result<()> {
 
     // Authors set OK?
     assert_eq!(para.authors, Some(vec![Author::AuthorRole(alice.clone())]));
-
-    // Provenance on Cord?
-    match &para.content[0] {
-        Inline::Text(Text { value: cord, .. }) => assert!(cord.provenance().is_some()),
-        _ => bail!("unexpected type"),
-    }
-
-    // Provenance on Text
-    match &para.content[0] {
-        Inline::Text(text) => assert!(text.provenance().is_some()),
-        _ => bail!("unexpected type"),
-    }
-
-    // Provenance on Inline?
-    assert!(para.content[0].provenance().is_some());
-
-    // Provenance on Vec<Inline>?
-    assert!(para.content.provenance().is_some());
 
     Ok(())
 }
@@ -1142,10 +1004,7 @@ fn formats_supported() -> Result<()> {
         let p2 = p([t("Hello world")]);
 
         merge(&mut p1, &p2, Some(format.clone()), None)?;
-        strip(
-            &mut p1,
-            StripTargets::scopes(vec![StripScope::Authors, StripScope::Provenance]),
-        );
+        strip(&mut p1, StripTargets::scope(StripScope::Authors));
 
         assert_eq!(p1, p2, "Failed for format: {}", format);
     }

@@ -691,7 +691,7 @@ fn truncate_text_with_limit(text: &str, max_length: usize) -> String {
 
 #[cfg(test)]
 mod tests {
-    use stencila_codec::stencila_schema::{Cord, Inline, Primitive, QuoteBlock, Text};
+    use stencila_codec::stencila_schema::{Inline, Primitive, QuoteBlock, Text};
 
     use super::*;
 
@@ -737,7 +737,7 @@ mod tests {
     /// Helper to create a simple text inline
     fn text_inline(s: &str) -> Inline {
         Inline::Text(Text {
-            value: Cord::from(s),
+            value: String::from(s),
             ..Default::default()
         })
     }

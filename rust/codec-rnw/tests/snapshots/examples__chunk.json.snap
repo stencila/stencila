@@ -8,46 +8,34 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "Chunk name, no options, no code:\n"
-      }
+      "content": "Chunk name, no options, no code:\n"
     },
     {
       "type": "CodeChunk",
       "id": "chunkname",
-      "code": {
-        "string": ""
-      },
+      "code": "",
       "programmingLanguage": "r"
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\nNo chunk name, options and code:\n"
-      }
+      "content": "\nNo chunk name, options and code:\n"
     },
     {
       "type": "CodeChunk",
-      "code": {
-        "string": "# Some code\n"
-      },
+      "code": "# Some code\n",
       "programmingLanguage": "r",
       "isEchoed": false
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\nAll:\n"
-      }
+      "content": "\nAll:\n"
     },
     {
       "type": "CodeChunk",
       "id": "chunkname",
-      "code": {
-        "string": "# Some code\n"
-      },
+      "code": "# Some code\n",
       "programmingLanguage": "r",
       "isEchoed": false,
       "isHidden": true
@@ -55,24 +43,18 @@ expression: article
     {
       "type": "CodeChunk",
       "id": "chunkname",
-      "code": {
-        "string": "#| fig.height: 6\n#| fig.width: 12\nplot(1:10)\n"
-      },
+      "code": "#| fig.height: 6\n#| fig.width: 12\nplot(1:10)\n",
       "programmingLanguage": "r"
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\nKnitr results=hide:\n"
-      }
+      "content": "\nKnitr results=hide:\n"
     },
     {
       "type": "CodeChunk",
       "id": "results_hide",
-      "code": {
-        "string": "x <- 1\n"
-      },
+      "code": "x <- 1\n",
       "programmingLanguage": "r",
       "isEchoed": false,
       "isHidden": true
@@ -80,16 +62,12 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\nKnitr include=FALSE:\n"
-      }
+      "content": "\nKnitr include=FALSE:\n"
     },
     {
       "type": "CodeChunk",
       "id": "include_false",
-      "code": {
-        "string": "y <- 2\n"
-      },
+      "code": "y <- 2\n",
       "programmingLanguage": "r",
       "isEchoed": false,
       "isHidden": true

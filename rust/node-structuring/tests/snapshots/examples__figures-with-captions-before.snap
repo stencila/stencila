@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document has figure captions before the image."
-          }
+          "value": "This document has figure captions before the image."
         }
       ]
     },
@@ -27,9 +25,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This caption should be combined with the following image into a figure element."
-              }
+              "value": "This caption should be combined with the following image into a figure element."
             }
           ]
         }
@@ -41,9 +37,7 @@ expression: node
           "caption": [
             {
               "type": "Text",
-              "value": {
-                "string": "Example image"
-              }
+              "value": "Example image"
             }
           ]
         }
@@ -54,9 +48,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This content should remain after the figure."
-          }
+          "value": "This content should remain after the figure."
         }
       ]
     }

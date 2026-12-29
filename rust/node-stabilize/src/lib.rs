@@ -164,7 +164,6 @@ impl VisitorMut for Stabilizer {
                     Node::UnsignedInteger(..) |
                     Node::Number(..) |
                     Node::String(..) |
-                    Node::Cord(..) |
                     Node::Array(..) |
                     Node::Object(..) => {},
                 }
@@ -267,7 +266,6 @@ impl VisitorMut for Stabilizer {
             Product,
             PropertyValue,
             Protocol,
-            ProvenanceCount,
             PublicationIssue,
             PublicationVolume,
             Question,

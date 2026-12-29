@@ -23,7 +23,7 @@ The `CallArgument` type has these properties:
 | Name                  | Description                                                                                            | Type                                              | Inherited from                  |
 | --------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------- | ------------------------------- |
 | `value`               | The current value of the argument.                                                                     | [`Node`](./node.md)                               | -                               |
-| `code`                | The code to be evaluated for the parameter.                                                            | [`Cord`](./cord.md)                               | -                               |
+| `code`                | The code to be evaluated for the parameter.                                                            | [`String`](./string.md)                           | -                               |
 | `programmingLanguage` | The programming language of the code.                                                                  | [`String`](./string.md)                           | -                               |
 | `name`                | The name of the parameter.                                                                             | [`String`](./string.md)                           | [`Parameter`](./parameter.md)   |
 | `label`               | A short label for the parameter.                                                                       | [`String`](./string.md)                           | [`Parameter`](./parameter.md)   |
@@ -67,16 +67,16 @@ During property-based (a.k.a generative) testing, the properties of the `CallArg
 
 ::: table
 
-| Property | Complexity | Description                                                                                                                        | Strategy                                    |
-| -------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `name`   | Min+       | Generate a fixed name.                                                                                                             | `String::from("name")`                      |
-|          | Low+       | Generate a random string of up to 10 alphanumeric characters (and at most one underscore to avoid a clash with Markdown emphasis). | Regex `[a-zA-Z_][a-zA-Z0-9]{0,9}`           |
-|          | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                   | Regex `[^\p{C}]{1,100}`                     |
-|          | Max        | Generate an arbitrary string.                                                                                                      | `String::arbitrary()`                       |
-| `code`   | Min+       | Generate a simple fixed string of code.                                                                                            | `Cord::from("code")`                        |
-|          | Low+       | Generate a random string of up to 10 alphanumeric characters.                                                                      | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)` |
-|          | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                   | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`   |
-|          | Max        | Generate an arbitrary string.                                                                                                      | `String::arbitrary().prop_map(Cord::from)`  |
+| Property | Complexity | Description                                                                                                                        | Strategy                          |
+| -------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| `name`   | Min+       | Generate a fixed name.                                                                                                             | `String::from("name")`            |
+|          | Low+       | Generate a random string of up to 10 alphanumeric characters (and at most one underscore to avoid a clash with Markdown emphasis). | Regex `[a-zA-Z_][a-zA-Z0-9]{0,9}` |
+|          | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                   | Regex `[^\p{C}]{1,100}`           |
+|          | Max        | Generate an arbitrary string.                                                                                                      | `String::arbitrary()`             |
+| `code`   | Min+       | Generate a simple fixed string of code.                                                                                            | `String::from("code")`            |
+|          | Low+       | Generate a random string of up to 10 alphanumeric characters.                                                                      | `r"[a-zA-Z0-9]{1,10}"`            |
+|          | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                   | `r"[^\p{C}]{1,100}"`              |
+|          | Max        | Generate an arbitrary string.                                                                                                      | `String::arbitrary()`             |
 
 See the `proptest` [book](https://proptest-rs.github.io/proptest/) and Stencila Schema's [`proptest.rs`](https://github.com/stencila/stencila/blob/main/rust/schema/src/proptests.rs) module for details on proptest generation strategies listed.
 

@@ -1,9 +1,7 @@
 // Generated file; do not edit. See https://github.com/stencila/stencila/tree/main/rust/schema-gen
 
 import { Author } from "./Author.js";
-import { Cord } from "./Cord.js";
 import { Entity } from "./Entity.js";
-import { ProvenanceCount } from "./ProvenanceCount.js";
 
 /**
  * An abstract base type for non-executable code nodes.
@@ -15,7 +13,7 @@ export class CodeStatic extends Entity {
   /**
    * The code.
    */
-  code: Cord;
+  code: string;
 
   /**
    * The programming language of the code.
@@ -27,12 +25,7 @@ export class CodeStatic extends Entity {
    */
   authors?: Author[];
 
-  /**
-   * A summary of the provenance of the code.
-   */
-  provenance?: ProvenanceCount[];
-
-  constructor(code: Cord, options?: Partial<CodeStatic>) {
+  constructor(code: string, options?: Partial<CodeStatic>) {
     super();
     this.type = "CodeStatic";
     if (options) Object.assign(this, options);
@@ -43,6 +36,6 @@ export class CodeStatic extends Entity {
 /**
 * Create a new `CodeStatic`
 */
-export function codeStatic(code: Cord, options?: Partial<CodeStatic>): CodeStatic {
+export function codeStatic(code: string, options?: Partial<CodeStatic>): CodeStatic {
   return new CodeStatic(code, options);
 }

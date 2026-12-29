@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document uses the \"Key words\" variant."
-          }
+          "value": "This document uses the \"Key words\" variant."
         }
       ]
     },
@@ -21,9 +19,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This content should remain while the Key words paragraph should be extracted as document keywords."
-          }
+          "value": "This content should remain while the Key words paragraph should be extracted as document keywords."
         }
       ]
     }

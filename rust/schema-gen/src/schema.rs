@@ -140,6 +140,9 @@ pub struct Schema {
     /// Whether a property should be visited when the node is walked over
     pub walk: Option<bool>,
 
+    /// Whether this string supports collaborative editing and character patches
+    pub editable: Option<bool>,
+
     /// Options for serializing the type or property using Serde
     pub serde: Option<SerdeOptions>,
 
@@ -537,7 +540,6 @@ pub struct ItemsAnyOf {
 #[strum(serialize_all = "lowercase")]
 pub enum StripScopes {
     Authors,
-    Provenance,
     Metadata,
     Content,
     Archive,

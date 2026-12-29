@@ -10,42 +10,30 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A "
-          }
+          "value": "A "
         },
         {
           "@type": "stencila:StyledInline",
-          "stencila:code": {
-            "string": "text-green-600"
-          },
+          "stencila:code": "text-green-600",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "styled span"
-              }
+              "value": "styled span"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", and one with language specified: "
-          }
+          "value": ", and one with language specified: "
         },
         {
           "@type": "stencila:StyledInline",
-          "stencila:code": {
-            "string": "color:red"
-          },
+          "stencila:code": "color:red",
           "stencila:styleLanguage": "css",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "CSS span"
-              }
+              "value": "CSS span"
             }
           ]
         }
@@ -56,41 +44,29 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Containing other spans "
-          }
+          "value": "Containing other spans "
         },
         {
           "@type": "stencila:StyledInline",
-          "stencila:code": {
-            "string": "text-blue-600"
-          },
+          "stencila:code": "text-blue-600",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "blue "
-              }
+              "value": "blue "
             },
             {
               "@type": "stencila:StyledInline",
-              "stencila:code": {
-                "string": "text-red-600"
-              },
+              "stencila:code": "text-red-600",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "red"
-                  }
+                  "value": "red"
                 }
               ]
             },
             {
               "@type": "Text",
-              "value": {
-                "string": " blue"
-              }
+              "value": " blue"
             }
           ]
         }
@@ -101,21 +77,15 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Containing variable interpolations "
-          }
+          "value": "Containing variable interpolations "
         },
         {
           "@type": "stencila:StyledInline",
-          "stencila:code": {
-            "string": "color: {{var1}}; padding: {{var2}}; margin: $var3"
-          },
+          "stencila:code": "color: {{var1}}; padding: {{var2}}; margin: $var3",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "styled"
-              }
+              "value": "styled"
             }
           ]
         }

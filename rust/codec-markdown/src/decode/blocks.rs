@@ -2259,7 +2259,7 @@ fn myst_figure_target(block: &Block) -> Option<String> {
         return None;
     };
 
-    myst_figure_target_label(value.string.trim())
+    myst_figure_target_label(value.trim())
 }
 
 /// Ensure MyST targets immediately before images parse as standalone blocks.

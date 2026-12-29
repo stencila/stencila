@@ -30,18 +30,8 @@ export class DocumentMenu extends LitElement {
   protected context: DocumentContext
 
   @state()
-  protected get showAuthorshipHighlight(): boolean {
-    return this.context?.showAllAuthorshipHighlight ?? false
-  }
-
-  @state()
   protected get nodeMarkerState(): NodeMarkerState {
     return this.context?.nodeMarkerState ?? 'hidden'
-  }
-
-  @state()
-  protected get showAuthorProvenance(): boolean {
-    return this.context?.showAuthorProvenance ?? false
   }
 
   @state()
@@ -307,23 +297,6 @@ export class DocumentMenu extends LitElement {
         >
           <stencila-ui-icon name="latex" slot="prefix"></stencila-ui-icon>
           <span class="text-sm">LaTeX</span>
-        </sl-menu-item>
-        <sl-divider></sl-divider>
-        <sl-menu-label>
-          <div class="flex items-center gap-2">Document</div>
-        </sl-menu-label>
-        ${
-          /*
-        TODO: Consider reinstating this
-        <sl-menu-item type="checkbox" data-event="toggle-author-provenance">
-          <stencila-ui-icon name="feather" slot="prefix"></stencila-ui-icon>
-          <span class="text-sm">Show authors and provenance</span>
-        </sl-menu-item>
-        */ ''
-        }
-        <sl-menu-item type="checkbox" data-event="toggle-authorship-highlight">
-          <stencila-ui-icon name="highlights" slot="prefix"></stencila-ui-icon>
-          <span class="text-sm">Show authorship highlighting</span>
         </sl-menu-item>
         <sl-divider></sl-divider>
         <sl-menu-label>

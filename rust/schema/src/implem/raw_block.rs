@@ -8,7 +8,6 @@ impl DomCodec for RawBlock {
             .enter_node(self.node_type(), self.node_id())
             .push_attr("format", &self.format);
 
-        // Use `Cord::to_dom_attr` here to get both "content" and "content-authorship" attributes
         self.content.to_dom_attr("content", context);
 
         if let Some(messages) = &self.compilation_messages {
@@ -19,10 +18,6 @@ impl DomCodec for RawBlock {
 
         if let Some(authors) = &self.authors {
             context.push_slot_fn("div", "authors", |context| authors.to_dom(context));
-        }
-
-        if let Some(provenance) = &self.provenance {
-            context.push_slot_fn("div", "provenance", |context| provenance.to_dom(context));
         }
 
         // Push any CSS to the context so that it can be put in the right place

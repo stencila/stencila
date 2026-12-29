@@ -14,9 +14,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A note"
-              }
+              "value": "A note"
             }
           ]
         }
@@ -28,9 +26,7 @@
       "headline": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With a title"
-          }
+          "value": "With a title"
         }
       ],
       "stencila:content": [
@@ -39,9 +35,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "A warning"
-              }
+              "value": "A warning"
             }
           ]
         }
@@ -57,9 +51,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Foldable, but unfolded"
-              }
+              "value": "Foldable, but unfolded"
             }
           ]
         }
@@ -71,9 +63,7 @@
       "headline": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Folded with a title"
-          }
+          "value": "Folded with a title"
         }
       ],
       "stencila:isFolded": true,
@@ -83,9 +73,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Foldable"
-              }
+              "value": "Foldable"
             }
           ]
         }
@@ -97,9 +85,7 @@
       "headline": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Nested admonitions"
-          }
+          "value": "Nested admonitions"
         }
       ],
       "stencila:content": [
@@ -116,9 +102,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "This is the first inner-inner admonition"
-                      }
+                      "value": "This is the first inner-inner admonition"
                     }
                   ]
                 }
@@ -133,9 +117,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "This is the second inner-inner admonition"
-                      }
+                      "value": "This is the second inner-inner admonition"
                     }
                   ]
                 }

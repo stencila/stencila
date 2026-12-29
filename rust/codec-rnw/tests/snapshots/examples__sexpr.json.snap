@@ -8,81 +8,63 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "A code expression "
-      }
+      "content": "A code expression "
     },
     {
       "type": "InlinesBlock",
       "content": [
         {
           "type": "CodeExpression",
-          "code": {
-            "string": "6*7"
-          }
+          "code": "6*7"
         }
       ]
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": " within a paragraph.\n\nHandles possible delimiter characters in code:\n\n\\begin{itemize}\n  \\item "
-      }
+      "content": " within a paragraph.\n\nHandles possible delimiter characters in code:\n\n\\begin{itemize}\n  \\item "
     },
     {
       "type": "InlinesBlock",
       "content": [
         {
           "type": "CodeExpression",
-          "code": {
-            "string": "!foo"
-          }
+          "code": "!foo"
         }
       ]
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\n  \\item "
-      }
+      "content": "\n  \\item "
     },
     {
       "type": "InlinesBlock",
       "content": [
         {
           "type": "CodeExpression",
-          "code": {
-            "string": "!foo|bar"
-          }
+          "code": "!foo|bar"
         }
       ]
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\n  \\item "
-      }
+      "content": "\n  \\item "
     },
     {
       "type": "InlinesBlock",
       "content": [
         {
           "type": "CodeExpression",
-          "code": {
-            "string": "!foo|bar+baz"
-          }
+          "code": "!foo|bar+baz"
         }
       ]
     },
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\n\\end{itemize}\n"
-      }
+      "content": "\n\\end{itemize}\n"
     }
   ],
   "repository": "https://github.com/stencila/stencila",

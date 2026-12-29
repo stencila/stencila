@@ -13,9 +13,7 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The intervention improves recovery."
-              }
+              "value": "The intervention improves recovery."
             }
           ]
         }
@@ -31,9 +29,7 @@
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Main claim"
-          }
+          "value": "Main claim"
         }
       ]
     },
@@ -47,9 +43,7 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Participants recovered two days sooner."
-              }
+              "value": "Participants recovered two days sooner."
             }
           ]
         }
@@ -64,9 +58,7 @@
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Trial result"
-          }
+          "value": "Trial result"
         }
       ]
     },
@@ -80,9 +72,7 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Does the intervention shorten recovery?"
-              }
+              "value": "Does the intervention shorten recovery?"
             }
           ]
         }
@@ -97,9 +87,7 @@
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Research question"
-          }
+          "value": "Research question"
         }
       ]
     },
@@ -113,9 +101,7 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Randomize participants and measure recovery daily."
-              }
+              "value": "Randomize participants and measure recovery daily."
             }
           ]
         }
@@ -123,9 +109,7 @@
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Trial protocol"
-          }
+          "value": "Trial protocol"
         }
       ]
     },
@@ -139,9 +123,7 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Replicate the trial in a larger cohort."
-              }
+              "value": "Replicate the trial in a larger cohort."
             }
           ]
         }
@@ -156,9 +138,7 @@
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Replication request"
-          }
+          "value": "Replication request"
         }
       ]
     }

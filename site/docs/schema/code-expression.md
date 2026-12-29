@@ -23,11 +23,10 @@ The `CodeExpression` type has these properties:
 | `executionMode`       | Under which circumstances the code should be executed.           | [`ExecutionMode`](./execution-mode.md)            | -                                        |
 | `programmingLanguage` | The programming language of the code.                            | [`String`](./string.md)                           | -                                        |
 | `output`              | The value of the expression when it was last evaluated.          | [`Node`](./node.md)                               | -                                        |
-| `code`                | The code.                                                        | [`Cord`](./cord.md)                               | [`CodeExecutable`](./code-executable.md) |
+| `code`                | The code.                                                        | [`String`](./string.md)                           | [`CodeExecutable`](./code-executable.md) |
 | `executionBounds`     | The environment in which code should be executed.                | [`ExecutionBounds`](./execution-bounds.md)        | [`CodeExecutable`](./code-executable.md) |
 | `executionBounded`    | The execution bounds, if any, on the last execution.             | [`ExecutionBounds`](./execution-bounds.md)        | [`CodeExecutable`](./code-executable.md) |
 | `authors`             | The authors of the executable code.                              | [`Author`](./author.md)*                          | [`CodeExecutable`](./code-executable.md) |
-| `provenance`          | A summary of the provenance of the code.                         | [`ProvenanceCount`](./provenance-count.md)*       | [`CodeExecutable`](./code-executable.md) |
 | `compilationDigest`   | A digest of the content, semantics and dependencies of the node. | [`CompilationDigest`](./compilation-digest.md)    | [`Executable`](./executable.md)          |
 | `compilationMessages` | Messages generated while compiling the code.                     | [`CompilationMessage`](./compilation-message.md)* | [`Executable`](./executable.md)          |
 | `executionDigest`     | The `compilationDigest` of the node when it was last executed.   | [`CompilationDigest`](./compilation-digest.md)    | [`Executable`](./executable.md)          |
@@ -64,12 +63,12 @@ During property-based (a.k.a generative) testing, the properties of the `CodeExp
 
 ::: table
 
-| Property | Complexity | Description                                                                                                              | Strategy                                    |
-| -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
-| `code`   | Min+       | Generate a simple fixed string of code.                                                                                  | `Cord::from("code")`                        |
-|          | Low+       | Generate a random string of up to 10 alphanumeric characters (excludes whitespace which can be problematic in Markdown). | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)` |
-|          | High+      | Generate a random string of up to 100 characters (excluding control characters).                                         | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`   |
-|          | Max        | Generate an arbitrary string.                                                                                            | `String::arbitrary().prop_map(Cord::from)`  |
+| Property | Complexity | Description                                                                                                              | Strategy               |
+| -------- | ---------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------- |
+| `code`   | Min+       | Generate a simple fixed string of code.                                                                                  | `String::from("code")` |
+|          | Low+       | Generate a random string of up to 10 alphanumeric characters (excludes whitespace which can be problematic in Markdown). | `r"[a-zA-Z0-9]{1,10}"` |
+|          | High+      | Generate a random string of up to 100 characters (excluding control characters).                                         | `r"[^\p{C}]{1,100}"`   |
+|          | Max        | Generate an arbitrary string.                                                                                            | `String::arbitrary()`  |
 
 See the `proptest` [book](https://proptest-rs.github.io/proptest/) and Stencila Schema's [`proptest.rs`](https://github.com/stencila/stencila/blob/main/rust/schema/src/proptests.rs) module for details on proptest generation strategies listed.
 

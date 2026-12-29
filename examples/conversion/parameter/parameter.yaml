@@ -3,23 +3,20 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A boolean parameter '
+    value: 'A boolean parameter '
   - type: Parameter
     name: par_bool_1
     validator:
       type: BooleanValidator
   - type: Text
-    value:
-      string: ', with a default '
+    value: ', with a default '
   - type: Parameter
     name: par_bool_2
     default: true
     validator:
       type: BooleanValidator
   - type: Text
-    value:
-      string: ', with a default and value '
+    value: ', with a default and value '
   - type: Parameter
     name: par_bool_3
     value: true
@@ -29,23 +26,20 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'An integer parameter '
+    value: 'An integer parameter '
   - type: Parameter
     name: par_int_1
     validator:
       type: IntegerValidator
   - type: Text
-    value:
-      string: ', with a default '
+    value: ', with a default '
   - type: Parameter
     name: par_int_2
     default: 123
     validator:
       type: IntegerValidator
   - type: Text
-    value:
-      string: ', with a default and value '
+    value: ', with a default and value '
   - type: Parameter
     name: par_int_3
     value: 456
@@ -53,8 +47,7 @@ content:
     validator:
       type: IntegerValidator
   - type: Text
-    value:
-      string: ', with min, max and mult options '
+    value: ', with min, max and mult options '
   - type: Parameter
     name: par_int_4
     value: 45
@@ -67,8 +60,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A number parameter '
+    value: 'A number parameter '
   - type: Parameter
     name: par_num_1
     value: 4.5
@@ -83,8 +75,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A string parameter '
+    value: 'A string parameter '
   - type: Parameter
     name: par_str_1
     value: hi
@@ -95,8 +86,7 @@ content:
       maxLength: 10
       pattern: '[a-z]+'
   - type: Text
-    value:
-      string: ' with quotes in properties '
+    value: ' with quotes in properties '
   - type: Parameter
     name: par_str_2
     value: a"b
@@ -107,8 +97,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A date parameter '
+    value: 'A date parameter '
   - type: Parameter
     name: par_date
     value: 2022-02-23
@@ -124,8 +113,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A time parameter '
+    value: 'A time parameter '
   - type: Parameter
     name: par_time
     value: 22:23
@@ -141,8 +129,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A date-time parameter '
+    value: 'A date-time parameter '
   - type: Parameter
     name: par_date_time
     value: 2022-02-22T22:23
@@ -158,8 +145,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'An enum parameter '
+    value: 'An enum parameter '
   - type: Parameter
     name: par_enum
     value: red

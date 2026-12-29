@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document has table captions before the table."
-          }
+          "value": "This document has table captions before the table."
         }
       ]
     },
@@ -27,9 +25,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Summary of experimental results showing mean values and standard deviations."
-              }
+              "value": "Summary of experimental results showing mean values and standard deviations."
             }
           ]
         }
@@ -47,9 +43,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Condition"
-                      }
+                      "value": "Condition"
                     }
                   ]
                 }
@@ -64,9 +58,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Mean"
-                      }
+                      "value": "Mean"
                     }
                   ]
                 }
@@ -81,9 +73,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "SD"
-                      }
+                      "value": "SD"
                     }
                   ]
                 }
@@ -103,9 +93,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Control"
-                      }
+                      "value": "Control"
                     }
                   ]
                 }
@@ -119,9 +107,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "5.2"
-                      }
+                      "value": "5.2"
                     }
                   ]
                 }
@@ -135,9 +121,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "1.1"
-                      }
+                      "value": "1.1"
                     }
                   ]
                 }
@@ -156,9 +140,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Treatment"
-                      }
+                      "value": "Treatment"
                     }
                   ]
                 }
@@ -172,9 +154,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "7.8"
-                      }
+                      "value": "7.8"
                     }
                   ]
                 }
@@ -188,9 +168,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "1.3"
-                      }
+                      "value": "1.3"
                     }
                   ]
                 }
@@ -205,9 +183,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This content should remain after the table."
-          }
+          "value": "This content should remain after the table."
         }
       ]
     },
@@ -222,9 +198,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Sometimes a pipe separates the label from the caption."
-              }
+              "value": "Sometimes a pipe separates the label from the caption."
             }
           ]
         }
@@ -242,9 +216,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "A"
-                      }
+                      "value": "A"
                     }
                   ]
                 }
@@ -259,9 +231,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "B"
-                      }
+                      "value": "B"
                     }
                   ]
                 }
@@ -281,9 +251,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "1"
-                      }
+                      "value": "1"
                     }
                   ]
                 }
@@ -297,9 +265,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "2"
-                      }
+                      "value": "2"
                     }
                   ]
                 }
@@ -320,9 +286,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Additional data from supplementary materials."
-              }
+              "value": "Additional data from supplementary materials."
             }
           ]
         }
@@ -340,9 +304,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Sample"
-                      }
+                      "value": "Sample"
                     }
                   ]
                 }
@@ -357,9 +319,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Value"
-                      }
+                      "value": "Value"
                     }
                   ]
                 }
@@ -379,9 +339,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "S1"
-                      }
+                      "value": "S1"
                     }
                   ]
                 }
@@ -395,9 +353,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "4.5"
-                      }
+                      "value": "4.5"
                     }
                   ]
                 }
@@ -416,9 +372,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "S2"
-                      }
+                      "value": "S2"
                     }
                   ]
                 }
@@ -432,9 +386,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "6.2"
-                      }
+                      "value": "6.2"
                     }
                   ]
                 }
@@ -455,9 +407,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Supporting information table with different punctuation."
-              }
+              "value": "Supporting information table with different punctuation."
             }
           ]
         }
@@ -475,9 +425,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Group"
-                      }
+                      "value": "Group"
                     }
                   ]
                 }
@@ -492,9 +440,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Count"
-                      }
+                      "value": "Count"
                     }
                   ]
                 }
@@ -514,9 +460,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "X"
-                      }
+                      "value": "X"
                     }
                   ]
                 }
@@ -530,9 +474,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "12"
-                      }
+                      "value": "12"
                     }
                   ]
                 }
@@ -551,9 +493,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Y"
-                      }
+                      "value": "Y"
                     }
                   ]
                 }
@@ -567,9 +507,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "15"
-                      }
+                      "value": "15"
                     }
                   ]
                 }
@@ -590,9 +528,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Another common prefix pattern used in scientific papers."
-              }
+              "value": "Another common prefix pattern used in scientific papers."
             }
           ]
         }
@@ -610,9 +546,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "ID"
-                      }
+                      "value": "ID"
                     }
                   ]
                 }
@@ -627,9 +561,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Result"
-                      }
+                      "value": "Result"
                     }
                   ]
                 }
@@ -649,9 +581,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "A1"
-                      }
+                      "value": "A1"
                     }
                   ]
                 }
@@ -665,9 +595,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Pass"
-                      }
+                      "value": "Pass"
                     }
                   ]
                 }
@@ -686,9 +614,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "A2"
-                      }
+                      "value": "A2"
                     }
                   ]
                 }
@@ -702,9 +628,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Fail"
-                      }
+                      "value": "Fail"
                     }
                   ]
                 }

@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Unmatched opening "
-          }
+          "value": "Unmatched opening "
         },
         {
           "type": "Citation",
@@ -21,17 +19,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "1"
-              }
+              "value": "1"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " and unmatched closing "
-          }
+          "value": " and unmatched closing "
         },
         {
           "type": "Citation",
@@ -40,17 +34,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "2"
-              }
+              "value": "2"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " and mixed "
-          }
+          "value": " and mixed "
         },
         {
           "type": "Citation",
@@ -59,17 +49,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "3"
-              }
+              "value": "3"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " brackets."
-          }
+          "value": " brackets."
         }
       ]
     }

@@ -37,7 +37,6 @@
     "programmingLanguage",
     "executionBounds",
     "authors",
-    "provenance",
     "otherwise",
     "iterations"
   ],
@@ -286,28 +285,29 @@
           "latex"
         ]
       },
+      "editable": true,
       "jats": {
         "content": true
       },
       "proptest": {
         "min": {
           "description": "Generate a simple fixed string of code.",
-          "value": "Cord::from(\"code\")"
+          "value": "String::from(\"code\")"
         },
         "low": {
           "description": "Generate a random string of up to 10 alphanumeric characters (excludes whitespace which\ncan be problematic in Markdown).\n",
-          "strategy": "r\"[a-zA-Z0-9]{1,10}\".prop_map(Cord::from)"
+          "strategy": "r\"[a-zA-Z0-9]{1,10}\""
         },
         "high": {
           "description": "Generate a random string of up to 100 characters (excluding control characters).\n",
-          "strategy": "r\"[^\\p{C}]{1,100}\".prop_map(Cord::from)"
+          "strategy": "r\"[^\\p{C}]{1,100}\""
         },
         "max": {
           "description": "Generate an arbitrary string.",
-          "strategy": "String::arbitrary().prop_map(Cord::from)"
+          "strategy": "String::arbitrary()"
         }
       },
-      "$ref": "Cord.schema.json"
+      "type": "string"
     },
     "programmingLanguage": {
       "@id": "schema:programmingLanguage",
@@ -405,20 +405,6 @@
       "type": "array",
       "items": {
         "$ref": "Author.schema.json"
-      }
-    },
-    "provenance": {
-      "@id": "stencila:provenance",
-      "description": "A summary of the provenance of the code.",
-      "strip": [
-        "provenance"
-      ],
-      "dom": {
-        "elem": "span"
-      },
-      "type": "array",
-      "items": {
-        "$ref": "ProvenanceCount.schema.json"
       }
     },
     "variable": {

@@ -3,53 +3,43 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'This example only has footnotes (not end or side notes) for compatibility with Markdown roundtrip conversions: '
+    value: 'This example only has footnotes (not end or side notes) for compatibility with Markdown roundtrip conversions: '
   - type: Note
     noteType: Footnote
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A paragraph
+        value: A paragraph
   - type: Text
-    value:
-      string: ', a '
+    value: ', a '
   - type: Note
     noteType: Footnote
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: First paragraph.
+        value: First paragraph.
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Second paragraph.
+        value: Second paragraph.
   - type: Text
-    value:
-      string: ', a '
+    value: ', a '
   - type: Note
     noteType: Footnote
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: A paragraph.
+        value: A paragraph.
     - type: CodeBlock
-      code:
-        string: A code block
+      code: A code block
     - type: QuoteBlock
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: A quote block
+          value: A quote block
   - type: Text
-    value:
-      string: .
+    value: .

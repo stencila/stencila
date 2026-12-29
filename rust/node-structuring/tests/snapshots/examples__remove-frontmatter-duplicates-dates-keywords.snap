@@ -54,9 +54,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Epigenetic Regulation in Neural Development"
-      }
+      "value": "Epigenetic Regulation in Neural Development"
     }
   ],
   "frontmatter": "type: Article\ndoi: 10.1126/science.2025.789012\ntitle: Epigenetic Regulation in Neural Development\nauthors:\n- type: Person\n  givenNames:\n  - Kenji\n  familyNames:\n  - Nakamura\n  orcid: 0000-0006-7890-1234\n  email: kenji.nakamura@example.com\n  affiliations:\n  - type: Organization\n    name: Institute of Neuroscience, Tokyo University\n    ror: 05gxs7b42\n- type: Person\n  givenNames:\n  - Maria\n  familyNames:\n  - Santos\n  orcid: 0000-0007-8901-2345\n  email: maria.santos@example.com\n  affiliations:\n  - type: Organization\n    name: Center for Developmental Biology, University of Lisbon\n    ror: 04z8k7n28\ndateReceived: 2025-02-10\ndateAccepted: 2025-05-22\ndatePublished: 2025-06-15\nkeywords:\n- epigenetics\n- neural development\n- chromatin remodeling\n- gene expression\n- histone modification\nisPartOf:\n  type: Periodical\n  name: Science\n  publisher:\n    type: Organization\n    name: American Association for the Advancement of Science\n    ror: 03e8mv210\nlicenses:\n- Creative Commons Attribution 4.0 International License",
@@ -67,9 +65,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -78,9 +74,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Epigenetic mechanisms play crucial roles in regulating gene expression during neural development. This study investigates the role of chromatin remodeling complexes in neuronal differentiation."
-          }
+          "value": "Epigenetic mechanisms play crucial roles in regulating gene expression during neural development. This study investigates the role of chromatin remodeling complexes in neuronal differentiation."
         }
       ]
     }

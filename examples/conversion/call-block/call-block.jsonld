@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A call of sibling document"
-          }
+          "value": "A call of sibling document"
         }
       ]
     },
@@ -26,9 +24,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A call with one value argument"
-          }
+          "value": "A call with one value argument"
         }
       ]
     },
@@ -40,9 +36,7 @@
           "@type": "stencila:CallArgument",
           "name": "arg1",
           "value": 123,
-          "stencila:code": {
-            "string": ""
-          }
+          "stencila:code": ""
         }
       ]
     },
@@ -51,9 +45,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A call with one code expression argument"
-          }
+          "value": "A call with one code expression argument"
         }
       ]
     },
@@ -64,9 +56,7 @@
         {
           "@type": "stencila:CallArgument",
           "name": "arg1",
-          "stencila:code": {
-            "string": "1 + 2 + 3"
-          }
+          "stencila:code": "1 + 2 + 3"
         }
       ]
     },
@@ -75,9 +65,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A call with several arguments with mixed naming and types"
-          }
+          "value": "A call with several arguments with mixed naming and types"
         }
       ]
     },
@@ -88,32 +76,24 @@
         {
           "@type": "stencila:CallArgument",
           "name": "arg1",
-          "stencila:code": {
-            "string": "1 + 2 + 3"
-          }
+          "stencila:code": "1 + 2 + 3"
         },
         {
           "@type": "stencila:CallArgument",
           "name": "argtwo",
           "value": "t w o",
-          "stencila:code": {
-            "string": ""
-          }
+          "stencila:code": ""
         },
         {
           "@type": "stencila:CallArgument",
           "name": "arg_three",
           "value": 1.23,
-          "stencila:code": {
-            "string": ""
-          }
+          "stencila:code": ""
         },
         {
           "@type": "stencila:CallArgument",
           "name": "arg4",
-          "stencila:code": {
-            "string": "2 * 2"
-          }
+          "stencila:code": "2 * 2"
         },
         {
           "@type": "stencila:CallArgument",
@@ -123,9 +103,7 @@
             2,
             3
           ],
-          "stencila:code": {
-            "string": ""
-          }
+          "stencila:code": ""
         }
       ]
     }

@@ -7,9 +7,7 @@ expression: article
   "content": [
     {
       "type": "ForBlock",
-      "code": {
-        "string": "c(1,2,3)"
-      },
+      "code": "c(1,2,3)",
       "variable": "item",
       "content": [
         {
@@ -17,21 +15,15 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This is item "
-              }
+              "value": "This is item "
             },
             {
               "type": "CodeExpression",
-              "code": {
-                "string": "item"
-              }
+              "code": "item"
             },
             {
               "type": "Text",
-              "value": {
-                "string": "."
-              }
+              "value": "."
             }
           ]
         }

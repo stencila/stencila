@@ -7,24 +7,22 @@ This is an abstract base type used in Stencila Schema for non-executable code no
 
 It exists to represent code as document content without normal execution
 semantics, while still preserving source text, programming language,
-authorship, and provenance metadata. This provides a common foundation for
+and authorship metadata. This provides a common foundation for
 static code blocks and inline code.
 
-Key properties include `code`, `programmingLanguage`, `authors`, and
-`provenance`.
+Key properties include `code`, `programmingLanguage`, and `authors`.
 
 
 # Properties
 
 The `CodeStatic` type has these properties:
 
-| Name                  | Description                              | Type                                        | Inherited from          |
-| --------------------- | ---------------------------------------- | ------------------------------------------- | ----------------------- |
-| `code`                | The code.                                | [`Cord`](./cord.md)                         | -                       |
-| `programmingLanguage` | The programming language of the code.    | [`String`](./string.md)                     | -                       |
-| `authors`             | The authors of the code.                 | [`Author`](./author.md)*                    | -                       |
-| `provenance`          | A summary of the provenance of the code. | [`ProvenanceCount`](./provenance-count.md)* | -                       |
-| `id`                  | The identifier for this item.            | [`String`](./string.md)                     | [`Entity`](./entity.md) |
+| Name                  | Description                           | Type                     | Inherited from          |
+| --------------------- | ------------------------------------- | ------------------------ | ----------------------- |
+| `code`                | The code.                             | [`String`](./string.md)  | -                       |
+| `programmingLanguage` | The programming language of the code. | [`String`](./string.md)  | -                       |
+| `authors`             | The authors of the code.              | [`Author`](./author.md)* | -                       |
+| `id`                  | The identifier for this item.         | [`String`](./string.md)  | [`Entity`](./entity.md) |
 
 # Related
 

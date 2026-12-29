@@ -222,56 +222,6 @@
       "schema:rangeIncludes": {
         "@id": "stencila:Author"
       }
-    },
-    {
-      "@id": "stencila:provenance",
-      "@type": "rdfs:Property",
-      "rdfs:label": "provenance",
-      "rdfs:comment": "A summary of the provenance of the content within the section.",
-      "schema:domainIncludes": [
-        {
-          "@id": "schema:CreativeWork"
-        },
-        {
-          "@id": "schema:ItemList"
-        },
-        {
-          "@id": "stencila:Admonition"
-        },
-        {
-          "@id": "stencila:CodeExecutable"
-        },
-        {
-          "@id": "stencila:CodeStatic"
-        },
-        {
-          "@id": "stencila:Heading"
-        },
-        {
-          "@id": "stencila:Math"
-        },
-        {
-          "@id": "stencila:Paragraph"
-        },
-        {
-          "@id": "stencila:QuoteBlock"
-        },
-        {
-          "@id": "stencila:RawBlock"
-        },
-        {
-          "@id": "stencila:Section"
-        },
-        {
-          "@id": "stencila:Styled"
-        },
-        {
-          "@id": "stencila:Suggestion"
-        }
-      ],
-      "schema:rangeIncludes": {
-        "@id": "stencila:ProvenanceCount"
-      }
     }
   ]
 }

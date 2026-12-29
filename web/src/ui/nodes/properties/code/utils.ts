@@ -1,25 +1,8 @@
 import { Diagnostic } from '@codemirror/lint'
-import {
-  Decoration,
-  EditorView,
-  KeyBinding,
-  hoverTooltip,
-} from '@codemirror/view'
+import { EditorView, KeyBinding } from '@codemirror/view'
 
 import { CompilationMessage } from '../../../../nodes/compilation-message'
 import { ExecutionMessage } from '../../../../nodes/execution-message'
-import {
-  ProvenanceOpacityLevel,
-  getProvenanceOpacity,
-} from '../../icons-and-colours'
-import { getTooltipContent } from '../authorship/utils'
-
-import type { AuthorshipMarker } from './types'
-
-/**
- * Creates a set of CodeMirror mark type decorations from the
- * array of `AuthorshipMarkers`
- */
 export const createLinterDiagnostics = (
   view: EditorView,
   messages: (CompilationMessage | ExecutionMessage)[]
@@ -61,63 +44,6 @@ export const createLinterDiagnostics = (
     }
   })
 }
-
-/**
- * Creates a set of CodeMirror mark type decorations from the
- * array of `AuthorshipMarkers`
- *
- * @param marks AuthorshipMarker[]
- * @returns DecorationSet
- */
-export const createProvenanceDecorations = (marks: AuthorshipMarker[]) =>
-  Decoration.set(
-    marks.map((mark) => {
-      return Decoration.mark({
-        tagName: 'span',
-        class: `cm-authorship prov-lvl-${mark.mi}`,
-        attributes: {
-          style:
-            mark.mi >= 0 && mark.mi <= 5
-              ? `opacity: ${getProvenanceOpacity(mark.mi as ProvenanceOpacityLevel)};`
-              : '',
-        },
-      }).range(mark.from, mark.to)
-    })
-  )
-
-/**
- * Create a hover tooltip to display the authorship provenance information
- */
-export const provenanceTooltip = (
-  marks: AuthorshipMarker[],
-  diagnostics: Diagnostic[]
-) =>
-  hoverTooltip((_, pos) => {
-    // Disable tooltip if diagnostics are present, to avoid a merged tooltip
-    if (diagnostics.length > 0) {
-      return null
-    }
-
-    for (const mark of marks) {
-      if (pos >= mark.from && pos <= mark.to) {
-        return {
-          pos,
-          above: false,
-          arrow: true,
-          create: () => {
-            const dom = document.createElement('div')
-            dom.className = 'cm-provenance-tooltip'
-
-            dom.textContent = getTooltipContent(mark.count, mark.provenance)
-
-            return { dom, offset: { x: 0, y: 10 } }
-          },
-        }
-      }
-    }
-
-    return null
-  })
 
 /**
  * Clipboard keybindings for embedded code editors

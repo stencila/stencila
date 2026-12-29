@@ -15,9 +15,9 @@ use stencila_codec::{
     stencila_format::Format,
     stencila_schema::{
         AudioObject, BooleanValidator, Boundary, Button, Citation, CitationGroup, CitationMode,
-        CodeExpression, CodeInline, Cord, DateTimeValidator, DateValidator, DurationValidator,
-        Emphasis, EnumValidator, Icon, ImageObject, Inline, IntegerValidator, Link, MathInline,
-        Node, NodeType, Note, NoteType, NumberValidator, Parameter, ParameterOptions, QuoteInline,
+        CodeExpression, CodeInline, DateTimeValidator, DateValidator, DurationValidator, Emphasis,
+        EnumValidator, Icon, ImageObject, Inline, IntegerValidator, Link, MathInline, Node,
+        NodeType, Note, NoteType, NumberValidator, Parameter, ParameterOptions, QuoteInline,
         Strikeout, StringValidator, Strong, StyledInline, Subscript, SuggestionInline,
         SuggestionType, Superscript, Text, TimeValidator, TimestampValidator, Underline, Validator,
         VideoObject,
@@ -59,7 +59,7 @@ pub(super) fn mds_to_inlines(mds: Vec<mdast::Node>, context: &mut Context) -> Ve
                     && let Inline::Text(text) = &mut inline
                     && text.value.contains('\n')
                 {
-                    text.value.string = text.value.replace('\n', " ");
+                    text.value = text.value.replace('\n', " ");
                 }
                 (inline, offset + span.start..offset + span.end)
             })
@@ -951,7 +951,7 @@ fn button(input: &mut Located<&str>) -> ModalResult<Inline> {
 
             Inline::Button(Button {
                 name: name.to_string(),
-                code: condition.map_or_else(Cord::default, Cord::from),
+                code: condition.map_or_else(String::default, String::from),
                 programming_language: options.first().map(|(lang, ..)| lang.to_string()),
                 label: options.swap_remove("label").flatten().map(node_to_string),
                 ..Default::default()

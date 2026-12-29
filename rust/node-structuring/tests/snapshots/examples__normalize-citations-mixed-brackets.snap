@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "First "
-          }
+          "value": "First "
         },
         {
           "type": "Citation",
@@ -21,17 +19,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "1"
-              }
+              "value": "1"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " and second "
-          }
+          "value": " and second "
         },
         {
           "type": "Citation",
@@ -40,17 +34,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Smith 2023"
-              }
+              "value": "Smith 2023"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " citations."
-          }
+          "value": " citations."
         }
       ]
     }

@@ -1,30 +1,6 @@
 use std::str::FromStr;
 
-use crate::{Author, AuthorRole, AuthorRoleAuthor, AuthorRoleName, Person, prelude::*};
-
-#[derive(Debug, Clone, Copy)]
-pub enum AuthorType {
-    Human,
-    Machine,
-}
-
-impl From<&Author> for AuthorType {
-    fn from(value: &Author) -> Self {
-        match value {
-            Author::SoftwareApplication(..) => Self::Machine,
-            _ => Self::Human,
-        }
-    }
-}
-
-impl From<&AuthorRoleAuthor> for AuthorType {
-    fn from(value: &AuthorRoleAuthor) -> Self {
-        match value {
-            AuthorRoleAuthor::SoftwareApplication(..) => Self::Machine,
-            _ => Self::Human,
-        }
-    }
-}
+use crate::{Author, AuthorRole, AuthorRoleName, Person, prelude::*};
 
 impl FromStr for Author {
     type Err = ErrReport;

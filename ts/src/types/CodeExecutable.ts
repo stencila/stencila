@@ -1,10 +1,8 @@
 // Generated file; do not edit. See https://github.com/stencila/stencila/tree/main/rust/schema-gen
 
 import { Author } from "./Author.js";
-import { Cord } from "./Cord.js";
 import { Executable } from "./Executable.js";
 import { ExecutionBounds } from "./ExecutionBounds.js";
-import { ProvenanceCount } from "./ProvenanceCount.js";
 
 /**
  * An abstract base type for executable code nodes.
@@ -16,7 +14,7 @@ export class CodeExecutable extends Executable {
   /**
    * The code.
    */
-  code: Cord;
+  code: string;
 
   /**
    * The programming language of the code.
@@ -38,12 +36,7 @@ export class CodeExecutable extends Executable {
    */
   authors?: Author[];
 
-  /**
-   * A summary of the provenance of the code.
-   */
-  provenance?: ProvenanceCount[];
-
-  constructor(code: Cord, options?: Partial<CodeExecutable>) {
+  constructor(code: string, options?: Partial<CodeExecutable>) {
     super();
     this.type = "CodeExecutable";
     if (options) Object.assign(this, options);
@@ -54,6 +47,6 @@ export class CodeExecutable extends Executable {
 /**
 * Create a new `CodeExecutable`
 */
-export function codeExecutable(code: Cord, options?: Partial<CodeExecutable>): CodeExecutable {
+export function codeExecutable(code: string, options?: Partial<CodeExecutable>): CodeExecutable {
   return new CodeExecutable(code, options);
 }

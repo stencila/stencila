@@ -67,11 +67,8 @@ async fn paragraph() -> Result<()> {
     assert_snapshot!(md, @"Hello, world!");
 
     assert_snapshot!(mapping, @r"
-    start     end        offsets   node_type+property                   authorship
-         0      1         (0, 1)   Text                                 (1, 0, 0)
-         1     12        (1, 11)   Text                                 (2, 1, 2)
-        12     13        (11, 1)   Text                                 (1, 0, 0)
-         0     13       (-12, 0)   Text.value
+    start     end        offsets   node_type+property
+         0     13        (0, 13)   Text.value
          0     13         (0, 0)   Text
          0     13         (0, 0)   Paragraph.content
          0     14         (0, 1)   Paragraph
@@ -140,12 +137,9 @@ print('Hello, world!')
     ");
 
     assert_snapshot!(mapping, @r"
-    start     end        offsets   node_type+property                   authorship
+    start     end        offsets   node_type+property
          3      9         (3, 9)   CodeChunk.programmingLanguage
-        15     23       (12, 14)   CodeChunk                            (1, 0, 0)
-        23     34        (8, 11)   CodeChunk                            (2, 1, 2)
-        34     37        (11, 3)   CodeChunk                            (1, 0, 0)
-        15     37       (-19, 0)   CodeChunk.code
+        15     37       (12, 28)   CodeChunk.code
          0     42       (-15, 5)   CodeChunk
          0     43         (0, 1)   Article.content
          0     43         (0, 0)   Article

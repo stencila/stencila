@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Multiple studies confirm this "
-          }
+          "value": "Multiple studies confirm this "
         },
         {
           "type": "CitationGroup",
@@ -23,9 +21,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "1"
-                  }
+                  "value": "1"
                 }
               ]
             },
@@ -35,9 +31,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "2"
-                  }
+                  "value": "2"
                 }
               ]
             }
@@ -45,9 +39,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }

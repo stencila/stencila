@@ -13,16 +13,7 @@
     <disp-formula code="2 pi r^2" language="asciimath"></disp-formula>
     <p>A MathML block:</p>
     <disp-formula>
-      <math display="block">
-        <mrow>
-          <mn>2</mn>
-          <mi>π</mi>
-          <msup>
-            <mi>r</mi>
-            <mn>2</mn>
-          </msup>
-        </mrow>
-      </math>
+      <math display="block"><mrow><mn>2</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math>
     </disp-formula>
   </body>
 </article>

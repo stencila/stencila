@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A simple if block"
-          }
+          "value": "A simple if block"
         }
       ]
     },
@@ -21,18 +19,14 @@
       "stencila:clauses": [
         {
           "@type": "stencila:IfBlockClause",
-          "stencila:code": {
-            "string": "true"
-          },
+          "stencila:code": "true",
           "stencila:content": [
             {
               "@type": "stencila:Paragraph",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "This paragraph should be shown"
-                  }
+                  "value": "This paragraph should be shown"
                 }
               ]
             }
@@ -45,9 +39,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "An if block with programming language specified"
-          }
+          "value": "An if block with programming language specified"
         }
       ]
     },
@@ -56,9 +48,7 @@
       "stencila:clauses": [
         {
           "@type": "stencila:IfBlockClause",
-          "stencila:code": {
-            "string": "True"
-          },
+          "stencila:code": "True",
           "programmingLanguage": "python",
           "stencila:content": [
             {
@@ -66,9 +56,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "This paragraph should be shown"
-                  }
+                  "value": "This paragraph should be shown"
                 }
               ]
             }
@@ -81,9 +69,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With an else clause"
-          }
+          "value": "With an else clause"
         }
       ]
     },
@@ -92,18 +78,14 @@
       "stencila:clauses": [
         {
           "@type": "stencila:IfBlockClause",
-          "stencila:code": {
-            "string": "false"
-          },
+          "stencila:code": "false",
           "stencila:content": [
             {
               "@type": "stencila:Paragraph",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "This paragraph should NOT be shown"
-                  }
+                  "value": "This paragraph should NOT be shown"
                 }
               ]
             }
@@ -111,18 +93,14 @@
         },
         {
           "@type": "stencila:IfBlockClause",
-          "stencila:code": {
-            "string": ""
-          },
+          "stencila:code": "",
           "stencila:content": [
             {
               "@type": "stencila:Paragraph",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "This paragraph should be shown"
-                  }
+                  "value": "This paragraph should be shown"
                 }
               ]
             }
@@ -135,9 +113,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With multiple clauses"
-          }
+          "value": "With multiple clauses"
         }
       ]
     },
@@ -146,18 +122,14 @@
       "stencila:clauses": [
         {
           "@type": "stencila:IfBlockClause",
-          "stencila:code": {
-            "string": "false"
-          },
+          "stencila:code": "false",
           "stencila:content": [
             {
               "@type": "stencila:Paragraph",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "This first paragraph should NOT be shown"
-                  }
+                  "value": "This first paragraph should NOT be shown"
                 }
               ]
             }
@@ -165,18 +137,14 @@
         },
         {
           "@type": "stencila:IfBlockClause",
-          "stencila:code": {
-            "string": "false"
-          },
+          "stencila:code": "false",
           "stencila:content": [
             {
               "@type": "stencila:Paragraph",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "This second paragraph should NOT be shown"
-                  }
+                  "value": "This second paragraph should NOT be shown"
                 }
               ]
             }
@@ -184,18 +152,14 @@
         },
         {
           "@type": "stencila:IfBlockClause",
-          "stencila:code": {
-            "string": "true"
-          },
+          "stencila:code": "true",
           "stencila:content": [
             {
               "@type": "stencila:Paragraph",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "This third paragraph should be shown"
-                  }
+                  "value": "This third paragraph should be shown"
                 }
               ]
             }
@@ -203,18 +167,14 @@
         },
         {
           "@type": "stencila:IfBlockClause",
-          "stencila:code": {
-            "string": "true"
-          },
+          "stencila:code": "true",
           "stencila:content": [
             {
               "@type": "stencila:Paragraph",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "This fourth paragraph should NOT be shown because above clause is"
-                  }
+                  "value": "This fourth paragraph should NOT be shown because above clause is"
                 }
               ]
             }
@@ -222,18 +182,14 @@
         },
         {
           "@type": "stencila:IfBlockClause",
-          "stencila:code": {
-            "string": ""
-          },
+          "stencila:code": "",
           "stencila:content": [
             {
               "@type": "stencila:Paragraph",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "This final paragraph should NOT be shown because above clause is"
-                  }
+                  "value": "This final paragraph should NOT be shown because above clause is"
                 }
               ]
             }
@@ -246,9 +202,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Nested if blocks"
-          }
+          "value": "Nested if blocks"
         }
       ]
     },
@@ -257,27 +211,21 @@
       "stencila:clauses": [
         {
           "@type": "stencila:IfBlockClause",
-          "stencila:code": {
-            "string": "true"
-          },
+          "stencila:code": "true",
           "stencila:content": [
             {
               "@type": "stencila:IfBlock",
               "stencila:clauses": [
                 {
                   "@type": "stencila:IfBlockClause",
-                  "stencila:code": {
-                    "string": "true"
-                  },
+                  "stencila:code": "true",
                   "stencila:content": [
                     {
                       "@type": "stencila:Paragraph",
                       "stencila:content": [
                         {
                           "@type": "Text",
-                          "value": {
-                            "string": "This paragraph should be shown"
-                          }
+                          "value": "This paragraph should be shown"
                         }
                       ]
                     }

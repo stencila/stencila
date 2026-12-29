@@ -11,22 +11,11 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 15
-      characterPercent: 100
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para1
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 5
+          value: para1
       authors:
         - type: AuthorRole
           author:
@@ -34,19 +23,8 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
     - type: CodeChunk
-      code:
-        string: 1 + 2
-        authorship:
-          - - 1
-            - 0
-            - 0
-            - 5
+      code: 1 + 2
       programmingLanguage: python
       authors:
         - type: AuthorRole
@@ -55,21 +33,10 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para2
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 5
+          value: para2
       authors:
         - type: AuthorRole
           author:
@@ -77,24 +44,17 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
 new:
   type: Article
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para1
+          value: para1
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para2
+          value: para2
 merged:
   type: Article
   authors:
@@ -110,22 +70,11 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 10
-      characterPercent: 100
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para1
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 5
+          value: para1
       authors:
         - type: AuthorRole
           author:
@@ -133,21 +82,10 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para2
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 5
+          value: para2
       authors:
         - type: AuthorRole
           author:
@@ -155,11 +93,6 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
 ops:
   - - - content
     - Remove:

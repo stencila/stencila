@@ -10,7 +10,7 @@ impl Executable for Excerpt {
         if let Some(id) = &self.id {
             executor
                 .bibliography
-                .insert(id.to_string(), self.source.clone());
+                .insert(id.to_string(), self.source.as_ref().clone());
         }
 
         WalkControl::Continue

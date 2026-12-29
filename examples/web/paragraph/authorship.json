@@ -19,121 +19,13 @@
       }
     }
   ],
-  "provenance": [
-    {
-      "type": "ProvenanceCount",
-      "provenanceCategory": "Hw",
-      "characterCount": 138,
-      "characterPercent": 41
-    },
-    {
-      "type": "ProvenanceCount",
-      "provenanceCategory": "Mw",
-      "characterCount": 190,
-      "characterPercent": 57
-    },
-    {
-      "type": "ProvenanceCount",
-      "provenanceCategory": "MwHe",
-      "characterCount": 6,
-      "characterPercent": 2
-    }
-  ],
   "content": [
     {
       "type": "Paragraph",
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Lorem ipsum dolor sit, dark text added by human, consectetur adipiscing elit, sed do eiusmod tempor ut labore et aliqua, the light text is AI generated.",
-            "authorship": [
-              [
-                1,
-                0,
-                1,
-                21
-              ],
-              [
-                1,
-                4,
-                0,
-                1
-              ],
-              [
-                1,
-                0,
-                1,
-                1
-              ],
-              [
-                1,
-                4,
-                0,
-                11
-              ],
-              [
-                2,
-                4,
-                3,
-                2
-              ],
-              [
-                1,
-                4,
-                0,
-                1
-              ],
-              [
-                2,
-                4,
-                3,
-                1
-              ],
-              [
-                1,
-                4,
-                0,
-                9
-              ],
-              [
-                1,
-                0,
-                1,
-                72
-              ],
-              [
-                1,
-                4,
-                0,
-                20
-              ],
-              [
-                1,
-                4,
-                0,
-                3
-              ],
-              [
-                1,
-                4,
-                0,
-                4
-              ],
-              [
-                1,
-                4,
-                0,
-                5
-              ],
-              [
-                1,
-                0,
-                1,
-                1
-              ]
-            ]
-          }
+          "value": "This paragraph was drafted by an AI assistant and edited by a human author."
         }
       ],
       "authors": [
@@ -224,26 +116,6 @@
             "timeUnit": "Millisecond"
           }
         }
-      ],
-      "provenance": [
-        {
-          "type": "ProvenanceCount",
-          "provenanceCategory": "Mw",
-          "characterCount": 95,
-          "characterPercent": 63
-        },
-        {
-          "type": "ProvenanceCount",
-          "provenanceCategory": "MwHe",
-          "characterCount": 3,
-          "characterPercent": 2
-        },
-        {
-          "type": "ProvenanceCount",
-          "provenanceCategory": "Hw",
-          "characterCount": 54,
-          "characterPercent": 36
-        }
       ]
     }
   ],
@@ -266,9 +138,7 @@
             "content": [
               {
                 "type": "Text",
-                "value": {
-                  "string": "Instructions"
-                }
+                "value": "Instructions"
               }
             ]
           },
@@ -277,9 +147,7 @@
             "content": [
               {
                 "type": "Text",
-                "value": {
-                  "string": "You are an assistant that writes figure captions to insert into a Markdown document. Your task is to write the caption following the user's instruction and incorporating the following contextual information where appropriate."
-                }
+                "value": "You are an assistant that writes figure captions to insert into a Markdown document. Your task is to write the caption following the user's instruction and incorporating the following contextual information where appropriate."
               }
             ]
           },
@@ -288,9 +156,7 @@
             "content": [
               {
                 "type": "Text",
-                "value": {
-                  "string": "If necessary, the caption should expand the user's instruction into one or more complete, accurate and descriptive sentences."
-                }
+                "value": "If necessary, the caption should expand the user's instruction into one or more complete, accurate and descriptive sentences."
               }
             ]
           },
@@ -299,9 +165,7 @@
             "content": [
               {
                 "type": "Text",
-                "value": {
-                  "string": "Pay attention to the style and length of any figure captions already in the document."
-                }
+                "value": "Pay attention to the style and length of any figure captions already in the document."
               }
             ]
           },
@@ -314,9 +178,7 @@
             "content": [
               {
                 "type": "Text",
-                "value": {
-                  "string": "Only provide ONE figure caption. Do NOT provide a label indicating the figure number. Do NOT provide any comments or explanation before or after the caption."
-                }
+                "value": "Only provide ONE figure caption. Do NOT provide a label indicating the figure number. Do NOT provide any comments or explanation before or after the caption."
               }
             ]
           },
@@ -326,9 +188,7 @@
             "content": [
               {
                 "type": "Text",
-                "value": {
-                  "string": "Context"
-                }
+                "value": "Context"
               }
             ]
           },
@@ -377,17 +237,7 @@
         "parts": [
           {
             "type": "Text",
-            "value": {
-              "string": "write 20 words of random lorem",
-              "authorship": [
-                [
-                  1,
-                  0,
-                  0,
-                  30
-                ]
-              ]
-            }
+            "value": "write 20 words of random lorem"
           }
         ],
         "authors": [
@@ -405,14 +255,6 @@
               "value": 1736294334293,
               "timeUnit": "Millisecond"
             }
-          }
-        ],
-        "provenance": [
-          {
-            "type": "ProvenanceCount",
-            "provenanceCategory": "Hw",
-            "characterCount": 30,
-            "characterPercent": 100
           }
         ]
       },
@@ -497,26 +339,6 @@
               }
             }
           ],
-          "provenance": [
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Mw",
-              "characterCount": 95,
-              "characterPercent": 63
-            },
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "MwHe",
-              "characterCount": 3,
-              "characterPercent": 2
-            },
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Hw",
-              "characterCount": 54,
-              "characterPercent": 36
-            }
-          ],
           "executionDuration": {
             "type": "Duration",
             "value": 4493,
@@ -533,95 +355,7 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Lorem ipsum dolor sit, dark text added by human, consectetur adipiscing elit, sed do eiusmod tempor ut labore et aliqua, the light text is AI generated.",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        1,
-                        21
-                      ],
-                      [
-                        1,
-                        4,
-                        0,
-                        1
-                      ],
-                      [
-                        1,
-                        0,
-                        1,
-                        1
-                      ],
-                      [
-                        1,
-                        4,
-                        0,
-                        11
-                      ],
-                      [
-                        2,
-                        4,
-                        3,
-                        2
-                      ],
-                      [
-                        1,
-                        4,
-                        0,
-                        1
-                      ],
-                      [
-                        2,
-                        4,
-                        3,
-                        1
-                      ],
-                      [
-                        1,
-                        4,
-                        0,
-                        9
-                      ],
-                      [
-                        1,
-                        0,
-                        1,
-                        72
-                      ],
-                      [
-                        1,
-                        4,
-                        0,
-                        20
-                      ],
-                      [
-                        1,
-                        4,
-                        0,
-                        3
-                      ],
-                      [
-                        1,
-                        4,
-                        0,
-                        4
-                      ],
-                      [
-                        1,
-                        4,
-                        0,
-                        5
-                      ],
-                      [
-                        1,
-                        0,
-                        1,
-                        1
-                      ]
-                    ]
-                  }
+                  "value": "This paragraph was drafted by an AI assistant and edited by a human author."
                 }
               ],
               "authors": [
@@ -696,26 +430,6 @@
                     "value": 1736294477275,
                     "timeUnit": "Millisecond"
                   }
-                }
-              ],
-              "provenance": [
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Mw",
-                  "characterCount": 95,
-                  "characterPercent": 63
-                },
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "MwHe",
-                  "characterCount": 3,
-                  "characterPercent": 2
-                },
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Hw",
-                  "characterCount": 54,
-                  "characterPercent": 36
                 }
               ]
             }

@@ -10,7 +10,7 @@ use stencila_node_compare::{
 use stencila_node_path::{NodePath, NodeSlot};
 use stencila_node_type::{NodeProperty, NodeType};
 use stencila_schema::{
-    Article, Block, Cord, CordAuthorship, Heading, Node, Paragraph, Text,
+    Article, Block, Heading, Node, Paragraph, Text,
     shortcuts::{art, h1, p, sec, t},
 };
 
@@ -64,31 +64,6 @@ fn a_changed_scalar_is_one_difference() -> Result<()> {
             value: ScalarValue::string("Goodbye")
         }
     );
-
-    Ok(())
-}
-
-/// A `Cord` compares by its string only, so an authorship-only change is not a
-/// difference
-#[test]
-fn cord_authorship_is_ignored() -> Result<()> {
-    let plain = Text::from("Hello");
-    let authored = Text {
-        value: Cord {
-            string: "Hello".to_string(),
-            authorship: vec![CordAuthorship::new(1, 1, 1, 5)],
-        },
-        ..Text::from("Hello")
-    };
-
-    let comparison = compare(&Node::Text(plain.clone()), &Node::Text(authored.clone()))?;
-    assert!(comparison.differences().is_empty());
-    assert!(comparison.is_equal());
-
-    // A string change is still exact
-    let changed = Text::from("Goodbye");
-    let comparison = compare(&Node::Text(authored), &Node::Text(changed))?;
-    assert_eq!(of_property(&comparison, NodeProperty::Value).len(), 1);
 
     Ok(())
 }

@@ -20,34 +20,11 @@ authors:
       type: Timestamp
       value: redacted
       timeUnit: Millisecond
-provenance:
-  - type: ProvenanceCount
-    provenanceCategory: Hw
-    characterCount: 2
-    characterPercent: 15
-  - type: ProvenanceCount
-    provenanceCategory: HwHe
-    characterCount: 11
-    characterPercent: 85
 content:
   - type: Paragraph
     content:
       - type: Text
-        value:
-          string: "Hello, world!"
-          authorship:
-            - - 1
-              - 0
-              - 0
-              - 1
-            - - 2
-              - 1
-              - 2
-              - 11
-            - - 1
-              - 0
-              - 0
-              - 1
+        value: "Hello, world!"
     authors:
       - type: AuthorRole
         author:
@@ -65,12 +42,3 @@ content:
           type: Timestamp
           value: redacted
           timeUnit: Millisecond
-    provenance:
-      - type: ProvenanceCount
-        provenanceCategory: Hw
-        characterCount: 2
-        characterPercent: 15
-      - type: ProvenanceCount
-        provenanceCategory: HwHe
-        characterCount: 11
-        characterPercent: 85

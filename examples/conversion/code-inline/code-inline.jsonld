@@ -10,21 +10,15 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A code fragment: "
-          }
+          "value": "A code fragment: "
         },
         {
           "@type": "stencila:CodeInline",
-          "stencila:code": {
-            "string": "2 * pi * r^2"
-          }
+          "stencila:code": "2 * pi * r^2"
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -33,22 +27,16 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With language: "
-          }
+          "value": "With language: "
         },
         {
           "@type": "stencila:CodeInline",
-          "stencila:code": {
-            "string": "6 * 7"
-          },
+          "stencila:code": "6 * 7",
           "programmingLanguage": "python"
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }

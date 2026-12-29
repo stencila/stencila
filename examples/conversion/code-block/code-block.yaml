@@ -3,35 +3,27 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A code block
+    value: A code block
 - type: CodeBlock
-  code:
-    string: |-
-      # Some python code
-      a = 3
+  code: |-
+    # Some python code
+    a = 3
   programmingLanguage: python
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A code block with no language
+    value: A code block with no language
 - type: CodeBlock
-  code:
-    string: No language
+  code: No language
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: An empty code block
+    value: An empty code block
 - type: CodeBlock
-  code:
-    string: ''
+  code: ''
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A code block with only whitespace
+    value: A code block with only whitespace
 - type: CodeBlock
-  code:
-    string: " \t\n "
+  code: " \t\n "

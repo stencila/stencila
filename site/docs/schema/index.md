@@ -171,7 +171,6 @@ includes the full set of properties and constraints.
 - [`Boolean`](./boolean.md) - A value that is either true or false.
 - [`BooleanValidator`](./boolean-validator.md) - A validator for boolean values.
 - [`ConstantValidator`](./constant-validator.md) - A validator specifying a constant value that a node must have.
-- [`Cord`](./cord.md) - A CRDT-backed sequence of characters.
 - [`Datatable`](./datatable.md) - A table of data.
 - [`DatatableColumn`](./datatable-column.md) - A column of data within a `Datatable`.
 - [`DatatableColumnHint`](./datatable-column-hint.md) - A concise summary of the properties of a `DatatableColumn`.
@@ -282,8 +281,6 @@ includes the full set of properties and constraints.
 - [`PostalAddress`](./postal-address.md) - A physical mailing address.
 - [`Product`](./product.md) - A product or service.
 - [`PropertyValue`](./property-value.md) - A property-value pair.
-- [`ProvenanceCategory`](./provenance-category.md) - A category of content provenance.
-- [`ProvenanceCount`](./provenance-count.md) - The count of the number of characters in a `ProvenanceCategory` within an entity.
 - [`RawBlock`](./raw-block.md) - A block of raw content in a specific format.
 - [`Role`](./role.md) - Represents additional information about a relationship or property.
 - [`Thing`](./thing.md) - The most generic type of item.

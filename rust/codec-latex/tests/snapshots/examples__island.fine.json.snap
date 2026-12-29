@@ -10,9 +10,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Before island."
-          }
+          "value": "Before island."
         }
       ]
     },
@@ -24,21 +22,15 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Within island. There can be inline code expression: "
-              }
+              "value": "Within island. There can be inline code expression: "
             },
             {
               "type": "CodeExpression",
-              "code": {
-                "string": "1 + 2"
-              }
+              "code": "1 + 2"
             },
             {
               "type": "Text",
-              "value": {
-                "string": "."
-              }
+              "value": "."
             }
           ]
         },
@@ -47,17 +39,13 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "And there can be block code chunk:"
-              }
+              "value": "And there can be block code chunk:"
             }
           ]
         },
         {
           "type": "CodeChunk",
-          "code": {
-            "string": "2 + 3"
-          }
+          "code": "2 + 3"
         }
       ]
     },
@@ -66,9 +54,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "After island."
-          }
+          "value": "After island."
         }
       ]
     },
@@ -77,9 +63,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Island with id"
-          }
+          "value": "Island with id"
         }
       ]
     },
@@ -92,9 +76,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Within the island with table id."
-              }
+              "value": "Within the island with table id."
             }
           ]
         }
@@ -110,9 +92,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Within the island with figure id."
-              }
+              "value": "Within the island with figure id."
             }
           ]
         }
@@ -124,9 +104,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Island with options"
-          }
+          "value": "Island with options"
         }
       ]
     },
@@ -140,9 +118,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Within the island with options."
-              }
+              "value": "Within the island with options."
             }
           ]
         }

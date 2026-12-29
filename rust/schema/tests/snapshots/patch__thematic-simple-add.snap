@@ -11,22 +11,11 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 37
-      characterPercent: 100
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: This is something.
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 18
+          value: This is something.
       authors:
         - type: AuthorRole
           author:
@@ -34,21 +23,10 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 18
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: And something else.
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 19
+          value: And something else.
       authors:
         - type: AuthorRole
           author:
@@ -56,25 +34,18 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 19
-          characterPercent: 100
 new:
   type: Article
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: This is something.
+          value: This is something.
     - type: ThematicBreak
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: And something else.
+          value: And something else.
 merged:
   type: Article
   authors:
@@ -90,22 +61,11 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 37
-      characterPercent: 100
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: This is something.
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 18
+          value: This is something.
       authors:
         - type: AuthorRole
           author:
@@ -113,22 +73,11 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 18
-          characterPercent: 100
     - type: ThematicBreak
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: And something else.
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 19
+          value: And something else.
       authors:
         - type: AuthorRole
           author:
@@ -136,11 +85,6 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 19
-          characterPercent: 100
 ops:
   - - - content
     - Insert:

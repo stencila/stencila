@@ -4,7 +4,6 @@ import { Block } from "./Block.js";
 import { CodeExecutable } from "./CodeExecutable.js";
 import { CompilationDigest } from "./CompilationDigest.js";
 import { CompilationMessage } from "./CompilationMessage.js";
-import { Cord } from "./Cord.js";
 import { LabelType } from "./LabelType.js";
 import { Node } from "./Node.js";
 
@@ -80,7 +79,7 @@ export class CodeChunk extends CodeExecutable {
    */
   executionPure?: boolean;
 
-  constructor(code: Cord, options?: Partial<CodeChunk>) {
+  constructor(code: string, options?: Partial<CodeChunk>) {
     super(code);
     this.type = "CodeChunk";
     if (options) Object.assign(this, options);
@@ -91,6 +90,6 @@ export class CodeChunk extends CodeExecutable {
 /**
 * Create a new `CodeChunk`
 */
-export function codeChunk(code: Cord, options?: Partial<CodeChunk>): CodeChunk {
+export function codeChunk(code: string, options?: Partial<CodeChunk>): CodeChunk {
   return new CodeChunk(code, options);
 }

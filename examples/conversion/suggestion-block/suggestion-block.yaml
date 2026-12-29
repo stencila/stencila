@@ -3,53 +3,45 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A paragraph before an inserted block.
+    value: A paragraph before an inserted block.
 - type: SuggestionBlock
   suggestionType: Insert
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A suggested inserted paragraph.
+      value: A suggested inserted paragraph.
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A paragraph before a deleted block.
+    value: A paragraph before a deleted block.
 - type: SuggestionBlock
   suggestionType: Delete
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A suggested deleted paragraph.
+      value: A suggested deleted paragraph.
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A paragraph before a replaced block.
+    value: A paragraph before a replaced block.
 - type: SuggestionBlock
   suggestionType: Replace
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Replacement paragraph.
+      value: Replacement paragraph.
   original:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Original paragraph.
+      value: Original paragraph.
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A paragraph before an inserted block with metadata.
+    value: A paragraph before an inserted block with metadata.
 - type: SuggestionBlock
   suggestionType: Insert
   authors:
@@ -65,5 +57,4 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A suggested inserted paragraph with metadata.
+      value: A suggested inserted paragraph with metadata.

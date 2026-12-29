@@ -23,13 +23,15 @@ struct TypeAttr {
 }
 
 #[derive(FromField)]
+#[darling(forward_attrs(editable))]
 struct FieldAttr {
+    attrs: Vec<syn::Attribute>,
     ident: Option<Ident>,
     ty: Type,
 }
 
 /// Derive the `InspectType` and `InspectNode` traits for a `struct` or `enum`
-#[proc_macro_derive(InspectNode)]
+#[proc_macro_derive(InspectNode, attributes(editable))]
 pub fn derive(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
     use proc_macro::TokenStream;
 
@@ -172,9 +174,11 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             slot,
         } = field_shape(&field.ty);
 
+        let editable = !field.attrs.is_empty();
         let decl = quote! {
             PropertyDecl {
                 property: NodeProperty::#property,
+                editable: #editable,
                 required: #required,
                 repeated: #repeated,
                 kind: <#inner as InspectType>::VALUE_KIND,

@@ -1,6 +1,5 @@
 ---
 source: rust/schema/tests/patch.rs
-assertion_line: 121
 expression: "Fixture { old, new, ops: patch.ops, merged }"
 ---
 old:
@@ -12,11 +11,6 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 32
-      characterPercent: 100
   content:
     - type: Claim
       authors:
@@ -26,22 +20,11 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 32
-          characterPercent: 100
       content:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Relatively interesting.
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 23
+              value: Relatively interesting.
           authors:
             - type: AuthorRole
               author:
@@ -49,19 +32,8 @@ old:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 23
-              characterPercent: 100
         - type: MathBlock
-          code:
-            string: e = m*c^2
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 9
+          code: e = m*c^2
           mathLanguage: latex
           authors:
             - type: AuthorRole
@@ -70,11 +42,6 @@ old:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 9
-              characterPercent: 100
       claimType: Theorem
 new:
   type: Article
@@ -84,17 +51,14 @@ new:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Relatively interesting.
+              value: Relatively interesting.
         - type: MathBlock
-          code:
-            string: e = m*c^2
+          code: e = m*c^2
           mathLanguage: latex
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: May be true.
+              value: May be true.
       claimType: Theorem
 merged:
   type: Article
@@ -111,11 +75,6 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 44
-      characterPercent: 100
   content:
     - type: Claim
       authors:
@@ -131,22 +90,11 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 44
-          characterPercent: 100
       content:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Relatively interesting.
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 23
+              value: Relatively interesting.
           authors:
             - type: AuthorRole
               author:
@@ -154,19 +102,8 @@ merged:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 23
-              characterPercent: 100
         - type: MathBlock
-          code:
-            string: e = m*c^2
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 9
+          code: e = m*c^2
           mathLanguage: latex
           authors:
             - type: AuthorRole
@@ -175,21 +112,10 @@ merged:
                 givenNames:
                   - Alice
               roleName: Importer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 9
-              characterPercent: 100
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: May be true.
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 12
+              value: May be true.
           authors:
             - type: AuthorRole
               author:
@@ -197,11 +123,6 @@ merged:
                 givenNames:
                   - Bob
               roleName: Writer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 12
-              characterPercent: 100
       claimType: Theorem
 ops:
   - - - content
@@ -211,5 +132,4 @@ ops:
         type: Paragraph
         content:
           - type: Text
-            value:
-              string: May be true.
+            value: May be true.

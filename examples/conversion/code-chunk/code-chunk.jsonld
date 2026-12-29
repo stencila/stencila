@@ -10,34 +10,26 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With no language:"
-          }
+          "value": "With no language:"
         }
       ]
     },
     {
       "@type": "stencila:CodeChunk",
-      "stencila:code": {
-        "string": "No language"
-      }
+      "stencila:code": "No language"
     },
     {
       "@type": "stencila:Paragraph",
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With language:"
-          }
+          "value": "With language:"
         }
       ]
     },
     {
       "@type": "stencila:CodeChunk",
-      "stencila:code": {
-        "string": "# Some python code\na = 3"
-      },
+      "stencila:code": "# Some python code\na = 3",
       "programmingLanguage": "python"
     },
     {
@@ -45,18 +37,14 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With language and execution mode:"
-          }
+          "value": "With language and execution mode:"
         }
       ]
     },
     {
       "@type": "stencila:CodeChunk",
       "stencila:executionMode": "Always",
-      "stencila:code": {
-        "string": "// Javascript"
-      },
+      "stencila:code": "// Javascript",
       "programmingLanguage": "js"
     },
     {
@@ -64,17 +52,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With label:"
-          }
+          "value": "With label:"
         }
       ]
     },
     {
       "@type": "stencila:CodeChunk",
-      "stencila:code": {
-        "string": "# Chunk 1A"
-      },
+      "stencila:code": "# Chunk 1A",
       "stencila:label": "1A",
       "stencila:labelAutomatically": false
     },
@@ -83,17 +67,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Code figure with caption:"
-          }
+          "value": "Code figure with caption:"
         }
       ]
     },
     {
       "@type": "stencila:CodeChunk",
-      "stencila:code": {
-        "string": "plot(y~x)"
-      },
+      "stencila:code": "plot(y~x)",
       "programmingLanguage": "r",
       "stencila:label": "1",
       "stencila:labelAutomatically": false,
@@ -104,9 +84,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Y against X."
-              }
+              "value": "Y against X."
             }
           ]
         }
@@ -117,17 +95,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Code table with caption:"
-          }
+          "value": "Code table with caption:"
         }
       ]
     },
     {
       "@type": "stencila:CodeChunk",
-      "stencila:code": {
-        "string": "head(mtcars)"
-      },
+      "stencila:code": "head(mtcars)",
       "programmingLanguage": "r",
       "stencila:label": "1",
       "stencila:labelAutomatically": false,
@@ -138,9 +112,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Some cars."
-              }
+              "value": "Some cars."
             }
           ]
         }

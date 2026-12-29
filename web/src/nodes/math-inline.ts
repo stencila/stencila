@@ -7,7 +7,6 @@ import '../ui/nodes/cards/inline-on-demand'
 import '../ui/nodes/cards/block-in-flow'
 import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/code/code'
-import '../ui/nodes/properties/provenance'
 
 import { Math } from './math'
 
@@ -23,9 +22,6 @@ export class MathInline extends Math {
       <stencila-ui-inline-on-demand type="MathInline">
         <div slot="body">
           <stencila-ui-node-authors type="MathInline">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
 
@@ -33,7 +29,6 @@ export class MathInline extends Math {
             type="MathInline"
             code=${this.code}
             node-id=${this.id}
-            .code-authorship=${this.codeAuthorship}
             language=${this.mathLanguage ?? 'tex'}
             read-only
           >

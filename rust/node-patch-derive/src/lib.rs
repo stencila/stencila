@@ -23,8 +23,9 @@ struct TypeAttr {
 }
 
 #[derive(FromField)]
-#[darling(attributes(patch))]
+#[darling(attributes(patch), forward_attrs(editable))]
 struct FieldAttr {
+    attrs: Vec<syn::Attribute>,
     ident: Option<Ident>,
 
     ty: Type,
@@ -209,10 +210,8 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
 
     let is_options = struct_name.to_string().ends_with("Options");
     let mut has_options = false;
-    let mut has_provenance = false;
 
     let mut authorship_fields = TokenStream::new();
-    let mut provenance_fields = TokenStream::new();
     let mut similarity_fields = TokenStream::new();
     let mut alignment_fields = TokenStream::new();
     let mut alignment_identity_fields = TokenStream::new();
@@ -220,7 +219,7 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
     let mut diff_fields = TokenStream::new();
     let mut patch_fields = TokenStream::new();
     let mut apply_fields = TokenStream::new();
-    let mut apply_verify_fields = TokenStream::new();
+
     type_attr.data.map_struct_fields(|field_attr| {
         let Some(field_name) = field_attr.ident else {
             return;
@@ -242,25 +241,16 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             return;
         }
 
-        // Provenance should not need to be patched etc
-        if field_name == "provenance" {
-            has_provenance = true;
-            return;
-        }
 
         let property = Ident::new(
             &field_name.to_string().replace("r#", "").to_pascal_case(),
             Span::call_site(),
         );
 
-        // Do no apply authorship and provenance to any `authors` field (e.g. on SoftwareApplication)
-        // and other common, atomic properties
-        if field_name != "id" && field_name != "authors" {
+        let editable = !field_attr.attrs.is_empty();
+        if !is_options && !editable && field_name != "id" {
             authorship_fields.extend(quote! {
                 self.#field_name.authorship(context)?;
-            });
-            provenance_fields.extend(quote! {
-                self.#field_name.provenance(),
             });
         }
 
@@ -271,18 +261,24 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             }
         });
         // Borrowing rules prevent the use of `within_property` here:
+        let apply_field = if editable {
+            quote!(crate::editable::apply(&mut self.#field_name, path, op))
+        } else {
+            quote!(self.#field_name.apply(path, op, context))
+        };
         apply_fields.extend(quote! {
             NodeProperty::#property => {
                 context.enter_property(NodeProperty::#property);
-                let result = self.#field_name.apply(path, op, context);
+                let result = #apply_field;
                 context.exit_property();
                 result?;
             },
         });
-        apply_verify_fields.extend(quote! {
-            self.#field_name.apply(path, op.clone(), context)?;
-        });
 
+        // Parents only delegate patch lookup and application to flattened options.
+        if is_options {
+            return;
+        }
         // Diffing related methods are conditionally implemented based on the format
         let field_diffed = if field_attr.formats.contains(&"all".to_string()) {
             // Field should be diffed for all formats
@@ -291,7 +287,7 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             // Field should be diffed if the context has no, or lossless format, or if
             // the context format is explicitly listed.
             let mut condition = quote! {
-                context.format.is_none() || context.format.as_ref().map(|format| format.is_lossless()).unwrap_or_default()
+                context.format_is_lossless()
             };
 
             let formats = field_attr.formats.iter().fold(TokenStream::new(), |mut tokens, format| {
@@ -327,6 +323,22 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             condition
         };
 
+        if editable {
+            let score = quote! {
+                if #field_diffed {
+                    fields.push(crate::editable::similarity(&self.#field_name, &other.#field_name));
+                }
+            };
+            similarity_fields.extend(score.clone());
+            alignment_fields.extend(score);
+            diff_fields.extend(quote! {
+                if #field_diffed {
+                    context.within_property(NodeProperty::#property, |context|
+                        crate::editable::diff(&self.#field_name, &other.#field_name, context))?;
+                }
+            });
+            return;
+        }
         if field_name == "id" {
             similarity_fields.extend(id_similarity(&field_name, &field_diffed, &field_attr.ty));
             alignment_fields.extend(id_alignment(&field_name, &field_diffed, &field_attr.ty));
@@ -379,16 +391,6 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         }
     };
 
-    let call_update_provenance = if has_provenance && !provenance_fields.is_empty() {
-        quote! {
-            PatchContext::update_provenance(&mut self.provenance, vec![
-                #provenance_fields
-            ]);
-        }
-    } else {
-        TokenStream::new()
-    };
-
     // Special implementations for node types that belong to
     // properties that are not `Block`s or `Inline`s.
     let to_from_value = if struct_name == "SuggestionBlock" {
@@ -425,7 +427,7 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         TokenStream::new()
     };
 
-    let authorship = if !authorship_fields.is_empty() {
+    let authorship = if type_attr.authors_on.is_some() || !authorship_fields.is_empty() {
         let (call_update_authors, call_release_authors) = call_update_and_release_authors(true);
         quote! {
             fn authorship(&mut self, context: &mut PatchContext) -> Result<()> {
@@ -434,30 +436,8 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
                 #authorship_fields
 
                 #call_release_authors
-                #call_update_provenance
 
                 Ok(())
-            }
-        }
-    } else {
-        TokenStream::new()
-    };
-
-    let provenance = if has_provenance {
-        // The struct has provence so pass that up
-        quote! {
-            fn provenance(&self) -> Option<Vec<ProvenanceCount>> {
-                self.provenance.clone()
-            }
-        }
-    } else if !provenance_fields.is_empty() {
-        // The struct has fields that potentially have provenance
-        // so flatten those and pass up
-        quote! {
-            fn provenance(&self) -> Option<Vec<ProvenanceCount>> {
-                PatchContext::flatten_provenance(vec![
-                    #provenance_fields
-                ])
             }
         }
     } else {
@@ -467,13 +447,9 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
     let similarity = if !similarity_fields.is_empty() {
         quote! {
             fn similarity(&self, other: &Self, context: &mut PatchContext) -> Result<f32> {
-                let mut fields = Vec::new();
+                let mut fields = crate::patch::Similarity::default();
                 #similarity_fields
-                if fields.is_empty() {
-                    Ok(self.minimum_similarity())
-                } else {
-                    PatchContext::mean_similarity(fields)
-                }
+                Ok(fields.mean_or(self.minimum_similarity()))
             }
         }
     } else {
@@ -483,13 +459,9 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
     let alignment = if !alignment_fields.is_empty() {
         quote! {
             fn alignment(&self, other: &Self, context: &mut PatchContext) -> Result<f32> {
-                let mut fields = Vec::new();
+                let mut fields = crate::patch::Similarity::default();
                 #alignment_fields
-                if fields.is_empty() {
-                    Ok(self.minimum_similarity())
-                } else {
-                    PatchContext::mean_similarity(fields)
-                }
+                Ok(fields.mean_or(self.minimum_similarity()))
             }
         }
     } else {
@@ -600,9 +572,7 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
 
                 #call_update_authors
 
-                if matches!(op, PatchOp::Verify) {
-                    #apply_verify_fields;
-                } else if !matches!(op, PatchOp::Nothing) {
+                if !matches!(op, PatchOp::Nothing) {
                     let Some(NodeSlot::Property(property)) = path.pop_front() else {
                         bail!("Invalid empty patch path for `{}`", stringify!(#struct_name));
                     };
@@ -614,7 +584,6 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
                 }
 
                 #call_release_authors
-                #call_update_provenance
 
                 Ok(())
             }
@@ -626,7 +595,6 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             #to_from_value
             #authors
             #authorship
-            #provenance
             #similarity
             #alignment
             #alignment_is_identity
@@ -645,7 +613,6 @@ fn derive_enum(type_attr: TypeAttr, data: &DataEnum) -> TokenStream {
     let mut is_unit = false;
     let mut authors_variants = TokenStream::new();
     let mut authorship_variants = TokenStream::new();
-    let mut provenance_variants = TokenStream::new();
     let mut similarity_variants = TokenStream::new();
     let mut alignment_variants = TokenStream::new();
     let mut alignment_identity_variants = TokenStream::new();
@@ -663,9 +630,6 @@ fn derive_enum(type_attr: TypeAttr, data: &DataEnum) -> TokenStream {
                 });
                 authorship_variants.extend(quote! {
                     Self::#variant_name(me) => me.authorship(context),
-                });
-                provenance_variants.extend(quote! {
-                    Self::#variant_name(me) => me.provenance(),
                 });
                 similarity_variants.extend(quote! {
                     (Self::#variant_name(me), Self::#variant_name(other)) => me.similarity(other, context),
@@ -697,9 +661,6 @@ fn derive_enum(type_attr: TypeAttr, data: &DataEnum) -> TokenStream {
                 authorship_variants.extend(quote! {
                     Self::#variant_name => Ok(()),
                 });
-                provenance_variants.extend(quote! {
-                    Self::#variant_name => None,
-                });
                 similarity_variants.extend(quote! {
                     (Self::#variant_name, Self::#variant_name) => Ok(1.0),
                 });
@@ -725,9 +686,7 @@ fn derive_enum(type_attr: TypeAttr, data: &DataEnum) -> TokenStream {
                 Ok(false)
             },
             quote! {
-                if matches!(op, PatchOp::Verify) {
-                    Ok(())
-                } else if let PatchOp::Set(value) = op {
+                if let PatchOp::Set(value) = op {
                     *self = Self::from_value(value)?;
                     Ok(())
                 } else {
@@ -804,12 +763,6 @@ fn derive_enum(type_attr: TypeAttr, data: &DataEnum) -> TokenStream {
             fn authorship(&mut self, context: &mut PatchContext) -> Result<()> {
                 match self {
                     #authorship_variants
-                }
-            }
-
-            fn provenance(&self) -> Option<Vec<ProvenanceCount>> {
-                match self {
-                    #provenance_variants
                 }
             }
 

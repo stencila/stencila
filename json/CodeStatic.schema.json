@@ -9,7 +9,7 @@
   "category": "code",
   "abstract": true,
   "description": "An abstract base type for non-executable code nodes.",
-  "$comment": "This is an abstract base type used in Stencila Schema for non-executable code nodes.\n\nIt exists to represent code as document content without normal execution\nsemantics, while still preserving source text, programming language,\nauthorship, and provenance metadata. This provides a common foundation for\nstatic code blocks and inline code.\n\nKey properties include `code`, `programmingLanguage`, `authors`, and\n`provenance`.\n",
+  "$comment": "This is an abstract base type used in Stencila Schema for non-executable code nodes.\n\nIt exists to represent code as document content without normal execution\nsemantics, while still preserving source text, programming language,\nand authorship metadata. This provides a common foundation for\nstatic code blocks and inline code.\n\nKey properties include `code`, `programmingLanguage`, and `authors`.\n",
   "required": [
     "type",
     "code"
@@ -17,8 +17,7 @@
   "core": [
     "id",
     "programmingLanguage",
-    "authors",
-    "provenance"
+    "authors"
   ],
   "properties": {
     "type": {
@@ -67,6 +66,7 @@
           "tiptap"
         ]
       },
+      "editable": true,
       "html": {
         "content": true
       },
@@ -76,22 +76,22 @@
       "proptest": {
         "min": {
           "description": "Generate a simple fixed string of code.",
-          "value": "Cord::from(\"code\")"
+          "value": "String::from(\"code\")"
         },
         "low": {
           "description": "Generate a random string of up to 10 alphanumeric characters (exclude whitespace which\ncan be problematic in Markdown).\n",
-          "strategy": "r\"[a-zA-Z0-9]{1,10}\".prop_map(Cord::from)"
+          "strategy": "r\"[a-zA-Z0-9]{1,10}\""
         },
         "high": {
           "description": "Generate a random string of up to 100 characters (excluding control characters).\n",
-          "strategy": "r\"[^\\p{C}]{1,100}\".prop_map(Cord::from)"
+          "strategy": "r\"[^\\p{C}]{1,100}\""
         },
         "max": {
           "description": "Generate an arbitrary string.",
-          "strategy": "String::arbitrary().prop_map(Cord::from)"
+          "strategy": "String::arbitrary()"
         }
       },
-      "$ref": "Cord.schema.json"
+      "type": "string"
     },
     "programmingLanguage": {
       "@id": "schema:programmingLanguage",
@@ -154,20 +154,6 @@
       "type": "array",
       "items": {
         "$ref": "Author.schema.json"
-      }
-    },
-    "provenance": {
-      "@id": "stencila:provenance",
-      "description": "A summary of the provenance of the code.",
-      "strip": [
-        "provenance"
-      ],
-      "dom": {
-        "elem": "span"
-      },
-      "type": "array",
-      "items": {
-        "$ref": "ProvenanceCount.schema.json"
       }
     }
   }

@@ -4,13 +4,11 @@ use crate::prelude::*;
 
 use super::author::Author;
 use super::block::Block;
-use super::provenance_count::ProvenanceCount;
 use super::section_type::SectionType;
 use super::string::String;
 
 /// A section of a document.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -60,13 +58,6 @@ pub struct Section {
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
     #[dom(elem = "div")]
     pub authors: Option<Vec<Author>>,
-
-    /// A summary of the provenance of the content within the section.
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(provenance)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[dom(elem = "div")]
-    pub provenance: Option<Vec<ProvenanceCount>>,
 
     /// A unique identifier for a node within a document
     #[serde(skip)]

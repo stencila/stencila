@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      2     31        (2, 31)   StyledInline
     66     87       (64, 56)   StyledInline
      0     87       (-66, 0)   Paragraph

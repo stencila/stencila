@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0     13        (0, 13)   Paragraph
     15     21        (15, 8)   TableCell
     21     27         (6, 6)   TableCell
@@ -25,5 +25,5 @@ start     end        offsets   node_type+property                   authorship
    162    175        (-6, 0)   TableRow
    120    175       (-42, 0)   Table
    177    210       (57, 35)   Paragraph
-   212    341      (35, 131)   Table
-     0    342      (-212, 1)   Article
+   212    293       (35, 83)   Table
+     0    294      (-212, 1)   Article

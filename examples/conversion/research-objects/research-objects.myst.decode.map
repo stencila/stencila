@@ -1,7 +1,7 @@
-start     end        offsets   node_type+property                   authorship
-     0    175       (0, 175)   Claim
-   177    352     (177, 177)   Evidence
-   354    538     (177, 186)   Question
-   540    708     (186, 170)   Protocol
-   710    895     (170, 187)   Request
-     0    896      (-710, 1)   Article
+start     end        offsets   node_type+property
+     0    127       (0, 127)   Claim
+   129    256     (129, 129)   Evidence
+   258    394     (129, 138)   Question
+   396    516     (138, 122)   Protocol
+   518    655     (122, 139)   Request
+     0    656      (-518, 1)   Article

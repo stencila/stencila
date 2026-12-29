@@ -11,7 +11,7 @@ shared handling of nested inline content and common metadata while keeping
 specific mark semantics in derived types.
 
 Key properties usually include wrapped `content`, together with inherited
-metadata and provenance features from [`Entity`](./entity.md).
+metadata from [`Entity`](./entity.md).
 
 
 # Analogues

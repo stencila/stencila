@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "According to "
-          }
+          "value": "According to "
         },
         {
           "type": "Citation",
@@ -21,17 +19,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Smith (1990)"
-              }
+              "value": "Smith (1990)"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": ", the study found significant results. The theory holds "
-          }
+          "value": ", the study found significant results. The theory holds "
         },
         {
           "type": "CitationGroup",
@@ -42,9 +36,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Smith, 1990"
-                  }
+                  "value": "Smith, 1990"
                 }
               ]
             },
@@ -54,9 +46,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Jones, 1991"
-                  }
+                  "value": "Jones, 1991"
                 }
               ]
             }
@@ -64,9 +54,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }

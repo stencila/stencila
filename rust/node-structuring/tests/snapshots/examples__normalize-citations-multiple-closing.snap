@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "See "
-          }
+          "value": "See "
         },
         {
           "type": "Citation",
@@ -21,17 +19,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "1"
-              }
+              "value": "1"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " for details."
-          }
+          "value": " for details."
         }
       ]
     }

@@ -1,7 +1,7 @@
-start     end        offsets   node_type+property                   authorship
-     0     70        (0, 70)   Admonition
-    72    161       (72, 91)   Admonition
-   163    269      (91, 108)   Admonition
-   271    382     (108, 113)   Admonition
-   384    725     (113, 343)   Admonition
-     0    726      (-384, 1)   Article
+start     end        offsets   node_type+property
+     0     22        (0, 22)   Admonition
+    24     65       (24, 43)   Admonition
+    67    125       (43, 60)   Admonition
+   127    190       (60, 65)   Admonition
+   192    381      (65, 191)   Admonition
+     0    382      (-192, 1)   Article

@@ -7,9 +7,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Technical Specification"
-      }
+      "value": "Technical Specification"
     }
   ],
   "frontmatter": "structuring:\n  - heading1-to-title\n  - headings-decrement",
@@ -19,9 +17,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The above should be extracted, triggering heading decrement for all remaining headings."
-          }
+          "value": "The above should be extracted, triggering heading decrement for all remaining headings."
         }
       ]
     },
@@ -31,9 +27,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Overview"
-          }
+          "value": "Overview"
         }
       ]
     },
@@ -42,9 +36,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Level 2 → Level 1"
-          }
+          "value": "Level 2 → Level 1"
         }
       ]
     },
@@ -54,9 +46,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Architecture"
-          }
+          "value": "Architecture"
         }
       ]
     },
@@ -65,9 +55,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Level 3 → Level 2"
-          }
+          "value": "Level 3 → Level 2"
         }
       ]
     },
@@ -77,9 +65,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Components"
-          }
+          "value": "Components"
         }
       ]
     },
@@ -88,9 +74,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Level 4 → Level 3"
-          }
+          "value": "Level 4 → Level 3"
         }
       ]
     },
@@ -100,9 +84,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Implementation"
-          }
+          "value": "Implementation"
         }
       ]
     },
@@ -111,9 +93,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Level 5 → Level 4"
-          }
+          "value": "Level 5 → Level 4"
         }
       ]
     },
@@ -123,9 +103,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Details"
-          }
+          "value": "Details"
         }
       ]
     },
@@ -134,9 +112,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Level 6 → Level 5"
-          }
+          "value": "Level 6 → Level 5"
         }
       ]
     },
@@ -145,9 +121,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This tests that all heading levels from 2-6 are properly decremented by 1 when a title is extracted."
-          }
+          "value": "This tests that all heading levels from 2-6 are properly decremented by 1 when a title is extracted."
         }
       ]
     }

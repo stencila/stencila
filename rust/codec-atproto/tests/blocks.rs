@@ -559,9 +559,9 @@ fn paragraph_without_id_does_not_record_dropped_id_loss() {
 #[test]
 fn block_with_classes_records_dropped_property_classes_loss() {
     // StyledBlock has a class_list field — use it to verify classes loss tracking
-    use stencila_codec::stencila_schema::{Cord, StyledBlock, StyledBlockOptions};
+    use stencila_codec::stencila_schema::{StyledBlock, StyledBlockOptions};
     let block = Block::StyledBlock(StyledBlock {
-        code: Cord::from("color: red"),
+        code: String::from("color: red"),
         content: vec![p([t("Styled content")])],
         options: Box::new(StyledBlockOptions {
             class_list: Some("highlight important".to_string()),

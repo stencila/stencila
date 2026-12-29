@@ -3,12 +3,10 @@
 use crate::prelude::*;
 
 use super::compilation_message::CompilationMessage;
-use super::cord::Cord;
 use super::string::String;
 
 /// A text node.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -28,13 +26,15 @@ pub struct Text {
     pub id: Option<String>,
 
     /// The value of the text content
+    #[editable]
+    #[serde(deserialize_with = "editable_string")]
     #[patch(format = "all")]
-    #[cfg_attr(feature = "proptest-min", proptest(value = r#"Cord::from("text")"#))]
-    #[cfg_attr(feature = "proptest-low", proptest(strategy = r#"r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)"#))]
-    #[cfg_attr(feature = "proptest-high", proptest(strategy = r#"r"[a-zA-Z0-9 \t\-_.!?*+-/()'<>=]{1,100}".prop_map(Cord::from)"#))]
-    #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"String::arbitrary().prop_map(Cord::from)"#))]
+    #[cfg_attr(feature = "proptest-min", proptest(value = r#"String::from("text")"#))]
+    #[cfg_attr(feature = "proptest-low", proptest(strategy = r#"r"[a-zA-Z0-9]{1,10}""#))]
+    #[cfg_attr(feature = "proptest-high", proptest(strategy = r#"r"[a-zA-Z0-9 \t\-_.!?*+-/()'<>=]{1,100}""#))]
+    #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"String::arbitrary()"#))]
     #[html(content)]
-    pub value: Cord,
+    pub value: String,
 
     /// Messages generated while compiling the text.
     #[serde(alias = "compilation-messages", alias = "compilation_messages", alias = "compilationMessage", alias = "compilation-message", alias = "compilation_message")]
@@ -60,7 +60,7 @@ impl Text {
         NodeId::new(&Self::NICK, &self.uid)
     }
     
-    pub fn new(value: Cord) -> Self {
+    pub fn new(value: String) -> Self {
         Self {
             value,
             ..Default::default()

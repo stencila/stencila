@@ -1,6 +1,6 @@
 //! Finding the runs of a text that differ
 //!
-//! A `Cord` holds as much prose as its node does — a whole paragraph, a whole abstract —
+//! An editable string holds as much prose as its node does — a whole paragraph, a whole abstract —
 //! so a difference in one is almost never a difference in all of it. Marking the node
 //! that holds it would report a two-character correction as a rewrite of everything
 //! around it, which is both wrong as a description and unreadable as a review.

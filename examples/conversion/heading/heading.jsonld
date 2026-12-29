@@ -11,9 +11,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Level 1"
-          }
+          "value": "Level 1"
         }
       ]
     },
@@ -23,9 +21,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Level 2"
-          }
+          "value": "Level 2"
         }
       ]
     },
@@ -35,9 +31,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Level 3"
-          }
+          "value": "Level 3"
         }
       ]
     },
@@ -47,9 +41,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Level 4"
-          }
+          "value": "Level 4"
         }
       ]
     },
@@ -59,9 +51,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Level 5"
-          }
+          "value": "Level 5"
         }
       ]
     },
@@ -71,9 +61,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Level 6"
-          }
+          "value": "Level 6"
         }
       ]
     }

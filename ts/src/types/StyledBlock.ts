@@ -1,7 +1,6 @@
 // Generated file; do not edit. See https://github.com/stencila/stencila/tree/main/rust/schema-gen
 
 import { Block } from "./Block.js";
-import { Cord } from "./Cord.js";
 import { Styled } from "./Styled.js";
 
 /**
@@ -16,7 +15,7 @@ export class StyledBlock extends Styled {
    */
   content: Block[];
 
-  constructor(code: Cord, content: Block[], options?: Partial<StyledBlock>) {
+  constructor(code: string, content: Block[], options?: Partial<StyledBlock>) {
     super(code);
     this.type = "StyledBlock";
     if (options) Object.assign(this, options);
@@ -28,6 +27,6 @@ export class StyledBlock extends Styled {
 /**
 * Create a new `StyledBlock`
 */
-export function styledBlock(code: Cord, content: Block[], options?: Partial<StyledBlock>): StyledBlock {
+export function styledBlock(code: string, content: Block[], options?: Partial<StyledBlock>): StyledBlock {
   return new StyledBlock(code, content, options);
 }

@@ -10,18 +10,14 @@ expression: article
       "clauses": [
         {
           "type": "IfBlockClause",
-          "code": {
-            "string": "true"
-          },
+          "code": "true",
           "content": [
             {
               "type": "Paragraph",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Conditional content."
-                  }
+                  "value": "Conditional content."
                 }
               ]
             }

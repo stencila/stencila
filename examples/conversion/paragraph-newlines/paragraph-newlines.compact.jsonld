@@ -1,1 +1,1 @@
-{"@context":{"@vocab":"https://schema.org/","stencila":"https://stencila.org/"},"@type":"Article","stencila:content":[{"@type":"stencila:Paragraph","stencila:content":[{"@type":"Text","value":{"string":"Newlines in Markdown paragraphs are decoded to a single space."}}]}]}
+{"@context":{"@vocab":"https://schema.org/","stencila":"https://stencila.org/"},"@type":"Article","stencila:content":[{"@type":"stencila:Paragraph","stencila:content":[{"@type":"Text","value":"Newlines in Markdown paragraphs are decoded to a single space."}]}]}

@@ -30,13 +30,12 @@ The following external types, elements, or nodes are similar to a `List`:
 
 The `List` type has these properties:
 
-| Name         | Description                                                 | Type                                        | Inherited from          |
-| ------------ | ----------------------------------------------------------- | ------------------------------------------- | ----------------------- |
-| `items`      | The items in the list.                                      | [`ListItem`](./list-item.md)*               | -                       |
-| `order`      | The ordering of the list.                                   | [`ListOrder`](./list-order.md)              | -                       |
-| `authors`    | The authors of the list.                                    | [`Author`](./author.md)*                    | -                       |
-| `provenance` | A summary of the provenance of the content within the list. | [`ProvenanceCount`](./provenance-count.md)* | -                       |
-| `id`         | The identifier for this item.                               | [`String`](./string.md)                     | [`Entity`](./entity.md) |
+| Name      | Description                   | Type                           | Inherited from          |
+| --------- | ----------------------------- | ------------------------------ | ----------------------- |
+| `items`   | The items in the list.        | [`ListItem`](./list-item.md)*  | -                       |
+| `order`   | The ordering of the list.     | [`ListOrder`](./list-order.md) | -                       |
+| `authors` | The authors of the list.      | [`Author`](./author.md)*       | -                       |
+| `id`      | The identifier for this item. | [`String`](./string.md)        | [`Entity`](./entity.md) |
 
 # Related
 

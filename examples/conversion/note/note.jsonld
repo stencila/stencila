@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "This paragraph has a simple notes: "
-          }
+          "value": "This paragraph has a simple notes: "
         },
         {
           "@type": "stencila:Note",
@@ -23,9 +21,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "A footnote"
-                  }
+                  "value": "A footnote"
                 }
               ]
             }
@@ -33,9 +29,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", a "
-          }
+          "value": ", a "
         },
         {
           "@type": "stencila:Note",
@@ -46,9 +40,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "An endnote"
-                  }
+                  "value": "An endnote"
                 }
               ]
             }
@@ -56,9 +48,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", a "
-          }
+          "value": ", a "
         },
         {
           "@type": "stencila:Note",
@@ -69,9 +59,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "A side note"
-                  }
+                  "value": "A side note"
                 }
               ]
             }
@@ -79,9 +67,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -90,9 +76,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "This paragraph has a more complex notes: "
-          }
+          "value": "This paragraph has a more complex notes: "
         },
         {
           "@type": "stencila:Note",
@@ -103,9 +87,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "A footnote with..."
-                  }
+                  "value": "A footnote with..."
                 }
               ]
             },
@@ -114,9 +96,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "Another paragraph"
-                  }
+                  "value": "Another paragraph"
                 }
               ]
             }
@@ -124,9 +104,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", a "
-          }
+          "value": ", a "
         },
         {
           "@type": "stencila:Note",
@@ -137,25 +115,19 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "An endnote with..."
-                  }
+                  "value": "An endnote with..."
                 }
               ]
             },
             {
               "@type": "stencila:CodeBlock",
-              "stencila:code": {
-                "string": "A code block"
-              }
+              "stencila:code": "A code block"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", a "
-          }
+          "value": ", a "
         },
         {
           "@type": "stencila:Note",
@@ -166,9 +138,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "A sidenote with..."
-                  }
+                  "value": "A sidenote with..."
                 }
               ]
             },
@@ -180,9 +150,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "A quote block"
-                      }
+                      "value": "A quote block"
                     }
                   ]
                 }
@@ -192,9 +160,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }

@@ -10,9 +10,7 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "A cat with an annotation overlay."
-              }
+              "value": "A cat with an annotation overlay."
             }
           ]
         }
@@ -33,9 +31,7 @@
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "A figure with a subfigure overlay."
-              }
+              "value": "A figure with a subfigure overlay."
             }
           ]
         }
@@ -50,9 +46,7 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Left panel."
-                  }
+                  "value": "Left panel."
                 }
               ]
             }
@@ -72,9 +66,7 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Right panel."
-                  }
+                  "value": "Right panel."
                 }
               ]
             }

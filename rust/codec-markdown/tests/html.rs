@@ -25,37 +25,30 @@ fn inlines() -> Result<()> {
         decode("Some <sup>super</sup> and <sub>sub</sub>.")?,
         @r#"
     - type: Text
-      value:
-        string: "Some "
+      value: "Some "
     - type: Superscript
       content:
         - type: Text
-          value:
-            string: super
+          value: super
     - type: Text
-      value:
-        string: " and "
+      value: " and "
     - type: Subscript
       content:
         - type: Text
-          value:
-            string: sub
+          value: sub
     - type: Text
-      value:
-        string: "."
+      value: "."
     "#);
 
     assert_yaml_snapshot!(
         decode(r#"A <a href="http://example.org" title="title">link</a>"#)?,
         @r#"
     - type: Text
-      value:
-        string: "A "
+      value: "A "
     - type: Link
       content:
         - type: Text
-          value:
-            string: link
+          value: link
       target: "http://example.org"
       title: title
     "#);
@@ -65,53 +58,44 @@ fn inlines() -> Result<()> {
         decode(r#"Not a http://example.org link"#)?,
         @r#"
     - type: Text
-      value:
-        string: "Not a http://example.org link"
+      value: "Not a http://example.org link"
     "#);
 
     assert_yaml_snapshot!(
         decode(r#"An <img src="http://example.org/image.png">."#)?,
         @r#"
     - type: Text
-      value:
-        string: "An "
+      value: "An "
     - type: ImageObject
       contentUrl: "http://example.org/image.png"
     - type: Text
-      value:
-        string: "."
+      value: "."
     "#);
 
     assert_yaml_snapshot!(
         decode("Some <em>emphasis</em>.")?,
         @r#"
     - type: Text
-      value:
-        string: "Some "
+      value: "Some "
     - type: Emphasis
       content:
         - type: Text
-          value:
-            string: emphasis
+          value: emphasis
     - type: Text
-      value:
-        string: "."
+      value: "."
     "#);
 
     assert_yaml_snapshot!(
         decode("Some <strong>strong</strong>.")?,
         @r#"
     - type: Text
-      value:
-        string: "Some "
+      value: "Some "
     - type: Strong
       content:
         - type: Text
-          value:
-            string: strong
+          value: strong
     - type: Text
-      value:
-        string: "."
+      value: "."
     "#);
 
     // Because the `commonmark` parser splits this into text + emphasis + text
@@ -121,37 +105,30 @@ fn inlines() -> Result<()> {
         decode("HTML around Markdown is <strong>_not_</strong> supported.")?,
         @r#"
     - type: Text
-      value:
-        string: "HTML around Markdown is "
+      value: "HTML around Markdown is "
     - type: Emphasis
       content:
         - type: Text
-          value:
-            string: not
+          value: not
     - type: Text
-      value:
-        string: " supported."
+      value: " supported."
     "#);
 
     assert_yaml_snapshot!(
         decode("HTML in Markdown _is supported <strong>strong</strong>_.")?,
         @r#"
     - type: Text
-      value:
-        string: "HTML in Markdown "
+      value: "HTML in Markdown "
     - type: Emphasis
       content:
         - type: Text
-          value:
-            string: "is supported "
+          value: "is supported "
         - type: Strong
           content:
             - type: Text
-              value:
-                string: strong
+              value: strong
     - type: Text
-      value:
-        string: "."
+      value: "."
     "#);
 
     // Other HTML tags are ignored, but not the content between them
@@ -159,8 +136,7 @@ fn inlines() -> Result<()> {
         decode(r#"<span class="red">Hello</span> <foo>world</bar>"#)?,
         @r"
     - type: Text
-      value:
-        string: Hello world
+      value: Hello world
     ");
 
     Ok(())

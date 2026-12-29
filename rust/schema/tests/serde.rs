@@ -112,7 +112,7 @@ fn ambiguous_value() -> Result<()> {
         )])))
     );
 
-    // Should be deserialized to Object, not Cord, because has "number" key (in addition to "string")
+    // A string property on a generic object carries no special meaning.
     assert_eq!(
         serde_json::from_str::<Node>(r#"{"number": 1.23, "string": "one"}"#)?,
         Node::Object(Object(IndexMap::from([

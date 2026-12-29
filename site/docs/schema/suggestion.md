@@ -6,7 +6,7 @@ description: Abstract base type for nodes that indicate a suggested change to co
 This is an abstract base type used in Stencila Schema for suggested document changes.
 
 It exists to represent proposed edits as first-class nodes that can carry
-status, feedback, provenance, and original or replacement content. This
+status, feedback, and original or replacement content. This
 supports review and model-assisted editing workflows that need suggestions to
 persist within the document model.
 
@@ -29,7 +29,6 @@ The `Suggestion` type has these properties:
 | `suggestionType`    | The type of suggestion including whether it is an insertion or a deletion.                      | [`SuggestionType`](./suggestion-type.md)     | -                       |
 | `suggestionStatus`  | The status of the suggestion including whether it is the original, or is accepted, or rejected. | [`SuggestionStatus`](./suggestion-status.md) | -                       |
 | `authors`           | The authors of the suggestion                                                                   | [`Author`](./author.md)*                     | -                       |
-| `provenance`        | A summary of the provenance of the content within the suggestion.                               | [`ProvenanceCount`](./provenance-count.md)*  | -                       |
 | `datePublished`     | Date of the suggestion was created.                                                             | [`DateTime`](./date-time.md)                 | -                       |
 | `executionDuration` | Time taken to generate the suggestion.                                                          | [`Duration`](./duration.md)                  | -                       |
 | `executionEnded`    | The timestamp when the generation ended.                                                        | [`Timestamp`](./timestamp.md)                | -                       |

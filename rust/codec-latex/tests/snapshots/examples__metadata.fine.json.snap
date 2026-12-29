@@ -10,9 +10,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This is a sample abstract that describes the content of the document.\nIt provides a brief overview of the main topics covered."
-          }
+          "value": "This is a sample abstract that describes the content of the document.\nIt provides a brief overview of the main topics covered."
         }
       ]
     }
@@ -44,9 +42,7 @@ expression: article
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "A Sample Document Title"
-      }
+      "value": "A Sample Document Title"
     }
   ],
   "content": [
@@ -56,9 +52,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -67,9 +61,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This is the introduction section."
-          }
+          "value": "This is the introduction section."
         }
       ]
     },
@@ -79,9 +71,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Methods"
-          }
+          "value": "Methods"
         }
       ]
     },
@@ -90,9 +80,7 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This section describes the methods used."
-          }
+          "value": "This section describes the methods used."
         }
       ]
     }

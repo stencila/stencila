@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      9     41        (9, 41)   ImageObject
     58     95       (49, 54)   ImageObject
    122    169       (64, 74)   ImageObject

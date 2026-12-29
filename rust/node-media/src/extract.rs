@@ -448,7 +448,7 @@ mod tests {
     use eyre::{OptionExt, Result, bail};
     use tempfile::tempdir;
 
-    use stencila_schema::{CodeChunk, Cord, Figure, Inline, LabelType, Paragraph, Text};
+    use stencila_schema::{CodeChunk, Figure, Inline, LabelType, Paragraph, Text};
 
     use super::*;
 
@@ -499,7 +499,7 @@ mod tests {
     #[test]
     fn extracts_multiple_code_chunk_outputs_with_collision_suffix() -> Result<()> {
         let media_dir = tempdir()?;
-        let mut chunk = CodeChunk::new(Cord::from("plot()"));
+        let mut chunk = CodeChunk::new(String::from("plot()"));
         chunk.id = Some("fig-1".to_string());
         chunk.outputs = Some(vec![
             Node::ImageObject(ImageObject::new(DATA_URI_1.to_string())),
@@ -554,7 +554,7 @@ mod tests {
     #[test]
     fn extracts_subfigure_code_chunk_output_using_existing_id() -> Result<()> {
         let media_dir = tempdir()?;
-        let mut chunk = CodeChunk::new(Cord::from("plot()"));
+        let mut chunk = CodeChunk::new(String::from("plot()"));
         chunk.id = Some("fig-1a".to_string());
         chunk.label_type = Some(LabelType::FigureLabel);
         chunk.label = Some("1a".to_string());

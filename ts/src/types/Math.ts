@@ -3,10 +3,8 @@
 import { Author } from "./Author.js";
 import { CompilationDigest } from "./CompilationDigest.js";
 import { CompilationMessage } from "./CompilationMessage.js";
-import { Cord } from "./Cord.js";
 import { Entity } from "./Entity.js";
 import { ImageObject } from "./ImageObject.js";
-import { ProvenanceCount } from "./ProvenanceCount.js";
 
 /**
  * An abstract base type for mathematical content.
@@ -18,7 +16,7 @@ export class Math extends Entity {
   /**
    * The code of the equation in the `mathLanguage`.
    */
-  code: Cord;
+  code: string;
 
   /**
    * The language used for the equation e.g tex, mathml, asciimath.
@@ -29,11 +27,6 @@ export class Math extends Entity {
    * The authors of the math.
    */
   authors?: Author[];
-
-  /**
-   * A summary of the provenance of the math.
-   */
-  provenance?: ProvenanceCount[];
 
   /**
    * A digest of the `code` and `mathLanguage`.
@@ -55,7 +48,7 @@ export class Math extends Entity {
    */
   images?: ImageObject[];
 
-  constructor(code: Cord, options?: Partial<Math>) {
+  constructor(code: string, options?: Partial<Math>) {
     super();
     this.type = "Math";
     if (options) Object.assign(this, options);
@@ -66,6 +59,6 @@ export class Math extends Entity {
 /**
 * Create a new `Math`
 */
-export function math(code: Cord, options?: Partial<Math>): Math {
+export function math(code: string, options?: Partial<Math>): Math {
   return new Math(code, options);
 }

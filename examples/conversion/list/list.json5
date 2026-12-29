@@ -6,7 +6,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "Simple lists" }
+          value: "Simple lists"
         }
       ]
     },
@@ -21,7 +21,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "apple" }
+                  value: "apple"
                 }
               ]
             }
@@ -35,7 +35,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "pear" }
+                  value: "pear"
                 }
               ]
             }
@@ -49,7 +49,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "orange" }
+                  value: "orange"
                 }
               ]
             }
@@ -69,7 +69,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "first" }
+                  value: "first"
                 }
               ]
             }
@@ -83,7 +83,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "second" }
+                  value: "second"
                 }
               ]
             }
@@ -97,7 +97,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "third" }
+                  value: "third"
                 }
               ]
             }
@@ -111,7 +111,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "Nested lists" }
+          value: "Nested lists"
         }
       ]
     },
@@ -126,7 +126,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "1" }
+                  value: "1"
                 }
               ]
             },
@@ -141,7 +141,7 @@
                       content: [
                         {
                           type: "Text",
-                          value: { string: "2a" }
+                          value: "2a"
                         }
                       ]
                     },
@@ -156,7 +156,7 @@
                               content: [
                                 {
                                   type: "Text",
-                                  value: { string: "3a" }
+                                  value: "3a"
                                 }
                               ]
                             }
@@ -175,7 +175,7 @@
                       content: [
                         {
                           type: "Text",
-                          value: { string: "2b" }
+                          value: "2b"
                         }
                       ]
                     }
@@ -189,7 +189,7 @@
                       content: [
                         {
                           type: "Text",
-                          value: { string: "2c" }
+                          value: "2c"
                         }
                       ]
                     },
@@ -204,7 +204,7 @@
                               content: [
                                 {
                                   type: "Text",
-                                  value: { string: "3b" }
+                                  value: "3b"
                                 }
                               ]
                             },
@@ -219,7 +219,7 @@
                                       content: [
                                         {
                                           type: "Text",
-                                          value: { string: "4a" }
+                                          value: "4a"
                                         }
                                       ]
                                     }
@@ -248,7 +248,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "Lists with check boxes" }
+          value: "Lists with check boxes"
         }
       ]
     },
@@ -263,7 +263,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "first" }
+                  value: "first"
                 }
               ]
             }
@@ -278,7 +278,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "second" }
+                  value: "second"
                 }
               ]
             }
@@ -293,7 +293,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "third" }
+                  value: "third"
                 }
               ]
             }
@@ -314,7 +314,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "done" }
+                  value: "done"
                 }
               ]
             }
@@ -329,7 +329,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "todo" }
+                  value: "todo"
                 }
               ]
             }
@@ -344,7 +344,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "still todo" }
+                  value: "still todo"
                 }
               ]
             }
@@ -359,7 +359,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "A paragraph to keep the previous and following lists separate (otherwise they get merged)." }
+          value: "A paragraph to keep the previous and following lists separate (otherwise they get merged)."
         }
       ]
     },
@@ -374,7 +374,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "an item with an image " }
+                  value: "an item with an image "
                 },
                 {
                   type: "ImageObject",
@@ -382,7 +382,7 @@
                 },
                 {
                   type: "Text",
-                  value: { string: ", see!" }
+                  value: ", see!"
                 }
               ]
             }
@@ -396,14 +396,14 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "an item with " }
+                  value: "an item with "
                 },
                 {
                   type: "Emphasis",
                   content: [
                     {
                       type: "Text",
-                      value: { string: "emphasis" }
+                      value: "emphasis"
                     }
                   ]
                 }
@@ -419,14 +419,14 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "an item with HTML " }
+                  value: "an item with HTML "
                 },
                 {
                   type: "Underline",
                   content: [
                     {
                       type: "Text",
-                      value: { string: "underlined" }
+                      value: "underlined"
                     }
                   ]
                 }
@@ -442,7 +442,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "A list with multiple paragraphs in each item" }
+          value: "A list with multiple paragraphs in each item"
         }
       ]
     },
@@ -457,7 +457,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "para 1a" }
+                  value: "para 1a"
                 }
               ]
             },
@@ -466,7 +466,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "para 1b" }
+                  value: "para 1b"
                 }
               ]
             },
@@ -475,7 +475,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "para 1c" }
+                  value: "para 1c"
                 }
               ]
             }
@@ -489,7 +489,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "para 2a" }
+                  value: "para 2a"
                 }
               ]
             },
@@ -498,7 +498,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "para 2b" }
+                  value: "para 2b"
                 }
               ]
             }
@@ -512,7 +512,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "para 3" }
+                  value: "para 3"
                 }
               ]
             }

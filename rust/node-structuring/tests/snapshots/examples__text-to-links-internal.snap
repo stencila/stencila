@@ -10,63 +10,49 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "See "
-          }
+          "value": "See "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Figure 1"
-              }
+              "value": "Figure 1"
             }
           ],
           "target": "#fig-1"
         },
         {
           "type": "Text",
-          "value": {
-            "string": " for details. The "
-          }
+          "value": " for details. The "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Table 2"
-              }
+              "value": "Table 2"
             }
           ],
           "target": "#tab-2"
         },
         {
           "type": "Text",
-          "value": {
-            "string": " shows results and "
-          }
+          "value": " shows results and "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Appendix A"
-              }
+              "value": "Appendix A"
             }
           ],
           "target": "#app-a"
         },
         {
           "type": "Text",
-          "value": {
-            "string": " contains methodology."
-          }
+          "value": " contains methodology."
         }
       ]
     },
@@ -75,63 +61,49 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "These internal references ("
-          }
+          "value": "These internal references ("
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Figure 1"
-              }
+              "value": "Figure 1"
             }
           ],
           "target": "#fig-1"
         },
         {
           "type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Table 2"
-              }
+              "value": "Table 2"
             }
           ],
           "target": "#tab-2"
         },
         {
           "type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Appendix A"
-              }
+              "value": "Appendix A"
             }
           ],
           "target": "#app-a"
         },
         {
           "type": "Text",
-          "value": {
-            "string": ") should be converted to Link elements with targets like #fig-1, #tab-2, #app-a."
-          }
+          "value": ") should be converted to Link elements with targets like #fig-1, #tab-2, #app-a."
         }
       ]
     }

@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Citation with no content "
-          }
+          "value": "Citation with no content "
         },
         {
           "type": "Citation",
@@ -21,9 +19,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": " and normal "
-          }
+          "value": " and normal "
         },
         {
           "type": "Citation",
@@ -32,17 +28,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Smith 2023"
-              }
+              "value": "Smith 2023"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": ". Citation with empty text "
-          }
+          "value": ". Citation with empty text "
         },
         {
           "type": "Citation",
@@ -51,17 +43,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": ""
-              }
+              "value": ""
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": ""
-          }
+          "value": ""
         },
         {
           "type": "Citation",
@@ -70,17 +58,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "4"
-              }
+              "value": "4"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " and whitespace-only "
-          }
+          "value": " and whitespace-only "
         },
         {
           "type": "Citation",
@@ -89,17 +73,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "  \n  "
-              }
+              "value": "  \n  "
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }

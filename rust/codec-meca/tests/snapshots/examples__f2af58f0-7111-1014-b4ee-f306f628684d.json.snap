@@ -1,6 +1,5 @@
 ---
 source: rust/codec-meca/tests/examples.rs
-assertion_line: 38
 expression: article
 ---
 {
@@ -12,77 +11,59 @@ expression: article
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Duchenne muscular dystrophy (DMD) involves progressive muscle degeneration associated with calcium dysregulation, but the mechanisms linking extracellular matrix (ECM) integrity to calcium homeostasis remain unclear. We investigated whether MUA- 3, a fibrillin-related ECM protein in "
-          }
+          "value": "Duchenne muscular dystrophy (DMD) involves progressive muscle degeneration associated with calcium dysregulation, but the mechanisms linking extracellular matrix (ECM) integrity to calcium homeostasis remain unclear. We investigated whether MUA- 3, a fibrillin-related ECM protein in "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Caenorhabditis elegans"
-              }
+              "value": "Caenorhabditis elegans"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": ", contributes to calcium regulation in dystrophic muscle. Using fluorescent calcium imaging in transgenic worms expressing muscle-specific GCaMP2, we found that downregulating "
-          }
+          "value": ", contributes to calcium regulation in dystrophic muscle. Using fluorescent calcium imaging in transgenic worms expressing muscle-specific GCaMP2, we found that downregulating "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "mua-3"
-              }
+              "value": "mua-3"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " selectively elevated resting calcium levels in healthy muscle but had no effect in dystrophic ("
-          }
+          "value": " selectively elevated resting calcium levels in healthy muscle but had no effect in dystrophic ("
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "dys-1"
-              }
+              "value": "dys-1"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": ") muscle, suggesting impaired MUA-3 function in dystrophy. Despite altered calcium dynamics, "
-          }
+          "value": ") muscle, suggesting impaired MUA-3 function in dystrophy. Despite altered calcium dynamics, "
         },
         {
           "type": "Emphasis",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "mua-3"
-              }
+              "value": "mua-3"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " downregulation did not affect locomotor function. In human dystrophic myoblasts, we observed significantly elevated sarcoplasmic calcium levels concurrent with substantial downregulation of fibrillin genes FBN1/FBN2. These findings demonstrate that fibrillin-related proteins regulate calcium homeostasis across species, suggesting that ECM integrity directly contributes to cellular calcium control in muscle. This work identifies a conserved mechanism linking extracellular matrix stability to intracellular calcium regulation and suggests that targeting ECM-calcium coupling may offer new therapeutic approaches for muscular dystrophy."
-          }
+          "value": " downregulation did not affect locomotor function. In human dystrophic myoblasts, we observed significantly elevated sarcoplasmic calcium levels concurrent with substantial downregulation of fibrillin genes FBN1/FBN2. These findings demonstrate that fibrillin-related proteins regulate calcium homeostasis across species, suggesting that ECM integrity directly contributes to cellular calcium control in muscle. This work identifies a conserved mechanism linking extracellular matrix stability to intracellular calcium regulation and suggests that targeting ECM-calcium coupling may offer new therapeutic approaches for muscular dystrophy."
         }
       ]
     }
@@ -176,9 +157,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Absence of Dystrophin Disrupts Skeletal Muscle Signaling: Roles of Ca2+, Reactive Oxygen Species, and Nitric Oxide in the Development of Muscular Dystrophy"
-          }
+          "value": "Absence of Dystrophin Disrupts Skeletal Muscle Signaling: Roles of Ca2+, Reactive Oxygen Species, and Nitric Oxide in the Development of Muscular Dystrophy"
         }
       ],
       "isPartOf": {
@@ -187,9 +166,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Physiological Reviews"
-            }
+            "value": "Physiological Reviews"
           }
         ],
         "volumeNumber": 96,
@@ -279,9 +256,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Mua-3, a gene required for mechanical tissue integrity in Caenorhabditis elegans, encodes a novel transmembrane protein of epithelial attachment complexes"
-          }
+          "value": "Mua-3, a gene required for mechanical tissue integrity in Caenorhabditis elegans, encodes a novel transmembrane protein of epithelial attachment complexes"
         }
       ],
       "isPartOf": {
@@ -290,9 +265,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "The Journal of Cell Biology"
-            }
+            "value": "The Journal of Cell Biology"
           }
         ],
         "volumeNumber": 154,
@@ -324,9 +297,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "THE GENETICS OF CAENORHABDITIS ELEGANS"
-          }
+          "value": "THE GENETICS OF CAENORHABDITIS ELEGANS"
         }
       ],
       "isPartOf": {
@@ -335,9 +306,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Genetics"
-            }
+            "value": "Genetics"
           }
         ],
         "volumeNumber": 77,
@@ -485,9 +454,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Ultrasensitive fluorescent proteins for imaging neuronal activity"
-          }
+          "value": "Ultrasensitive fluorescent proteins for imaging neuronal activity"
         }
       ],
       "isPartOf": {
@@ -496,9 +463,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature"
-            }
+            "value": "Nature"
           }
         ],
         "volumeNumber": 499,
@@ -541,9 +506,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Structure and function of the mammalian fibrillin gene family: Implications for human connective tissue diseases"
-          }
+          "value": "Structure and function of the mammalian fibrillin gene family: Implications for human connective tissue diseases"
         }
       ],
       "isPartOf": {
@@ -552,9 +515,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Molecular Genetics and Metabolism"
-            }
+            "value": "Molecular Genetics and Metabolism"
           }
         ],
         "volumeNumber": 107,
@@ -617,9 +578,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Duchenne muscular dystrophy"
-          }
+          "value": "Duchenne muscular dystrophy"
         }
       ],
       "isPartOf": {
@@ -628,9 +587,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Reviews Disease Primers"
-            }
+            "value": "Nature Reviews Disease Primers"
           }
         ],
         "volumeNumber": 7,
@@ -706,9 +663,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "DPY-17 and MUA-3 Interact for Connective Tissue-Like Tissue Integrity in Caenorhabditis elegans: A Model for Marfan Syndrome"
-          }
+          "value": "DPY-17 and MUA-3 Interact for Connective Tissue-Like Tissue Integrity in Caenorhabditis elegans: A Model for Marfan Syndrome"
         }
       ],
       "isPartOf": {
@@ -717,9 +672,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "G3 Genes|Genomes|Genetics"
-            }
+            "value": "G3 Genes|Genomes|Genetics"
           }
         ],
         "volumeNumber": 5,
@@ -819,9 +772,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The embryonic muscle transcriptome of Caenorhabditis elegans"
-          }
+          "value": "The embryonic muscle transcriptome of Caenorhabditis elegans"
         }
       ],
       "isPartOf": {
@@ -830,9 +781,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Genome Biology"
-            }
+            "value": "Genome Biology"
           }
         ],
         "volumeNumber": 8,
@@ -1029,9 +978,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Physical exertion exacerbates decline in the musculature of an animal model of Duchenne muscular dystrophy"
-          }
+          "value": "Physical exertion exacerbates decline in the musculature of an animal model of Duchenne muscular dystrophy"
         }
       ],
       "isPartOf": {
@@ -1040,9 +987,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Proceedings of the National Academy of Sciences"
-            }
+            "value": "Proceedings of the National Academy of Sciences"
           }
         ],
         "volumeNumber": 116,
@@ -1103,9 +1048,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Abnormal Calcium Handling in Duchenne Muscular Dystrophy: Mechanisms and Potential Therapies"
-          }
+          "value": "Abnormal Calcium Handling in Duchenne Muscular Dystrophy: Mechanisms and Potential Therapies"
         }
       ],
       "isPartOf": {
@@ -1114,9 +1057,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Frontiers in Physiology"
-            }
+            "value": "Frontiers in Physiology"
           }
         ],
         "volumeNumber": 12
@@ -1164,9 +1105,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "A high signal-to-noise Ca2+ probe composed of a single green fluorescent protein"
-          }
+          "value": "A high signal-to-noise Ca2+ probe composed of a single green fluorescent protein"
         }
       ],
       "isPartOf": {
@@ -1175,9 +1114,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Biotechnology"
-            }
+            "value": "Nature Biotechnology"
           }
         ],
         "volumeNumber": 19,
@@ -1219,9 +1156,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Biogenesis and function of fibrillin assemblies"
-          }
+          "value": "Biogenesis and function of fibrillin assemblies"
         }
       ],
       "isPartOf": {
@@ -1230,9 +1165,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Cell and Tissue Research"
-            }
+            "value": "Cell and Tissue Research"
           }
         ],
         "volumeNumber": 339,
@@ -1285,9 +1218,7 @@ expression: article
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "NIH Image to ImageJ: 25 years of image analysis"
-          }
+          "value": "NIH Image to ImageJ: 25 years of image analysis"
         }
       ],
       "isPartOf": {
@@ -1296,9 +1227,7 @@ expression: article
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Methods"
-            }
+            "value": "Nature Methods"
           }
         ],
         "volumeNumber": 9,
@@ -1311,9 +1240,7 @@ expression: article
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Fibrillin-Related Proteins Control Calcium Homeostasis in Dystrophic Muscle Across Species"
-      }
+      "value": "Fibrillin-Related Proteins Control Calcium Homeostasis in Dystrophic Muscle Across Species"
     }
   ],
   "content": [
@@ -1327,9 +1254,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Description"
-              }
+              "value": "Description"
             }
           ]
         },
@@ -1338,26 +1263,20 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Duchenne Muscular Dystrophy (DMD) is a severe X-linked neuromuscular disorder characterized by progressive muscle degeneration and weakness. DMD results from loss-of-function mutations in the dystrophin ("
-              }
+              "value": "Duchenne Muscular Dystrophy (DMD) is a severe X-linked neuromuscular disorder characterized by progressive muscle degeneration and weakness. DMD results from loss-of-function mutations in the dystrophin ("
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "DMD"
-                  }
+                  "value": "DMD"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": ") gene, leading to the absence of dystrophin, a critical cytoskeletal protein that connects the intracellular actin cytoskeleton to the extracellular matrix via the dystrophin-associated protein complex (DAPC) (Duan et al., n.d.). The loss of dystrophin leads to the destabilization of the DAPC and compromises the structural integrity of the sarcolemma, rendering it susceptible to damage during muscle contraction and stretching ("
-              }
+              "value": ") gene, leading to the absence of dystrophin, a critical cytoskeletal protein that connects the intracellular actin cytoskeleton to the extracellular matrix via the dystrophin-associated protein complex (DAPC) (Duan et al., n.d.). The loss of dystrophin leads to the destabilization of the DAPC and compromises the structural integrity of the sarcolemma, rendering it susceptible to damage during muscle contraction and stretching ("
             },
             {
               "type": "Citation",
@@ -1365,17 +1284,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Allen et al., 2016"
-                  }
+                  "value": "Allen et al., 2016"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). Consequently, repeated mechanical stress leads to sarcolemmal tears, increased sarcoplasmic calcium influx, proteolytic enzyme activation, and eventual muscle fiber necrosis ("
-              }
+              "value": "). Consequently, repeated mechanical stress leads to sarcolemmal tears, increased sarcoplasmic calcium influx, proteolytic enzyme activation, and eventual muscle fiber necrosis ("
             },
             {
               "type": "Citation",
@@ -1383,17 +1298,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Mareedu et al., 2021"
-                  }
+                  "value": "Mareedu et al., 2021"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). Over time, the regenerative capacity of muscle tissue diminishes, resulting in replacement of muscle fibers with fibrotic and adipose tissue."
-              }
+              "value": "). Over time, the regenerative capacity of muscle tissue diminishes, resulting in replacement of muscle fibers with fibrotic and adipose tissue."
             }
           ]
         },
@@ -1402,26 +1313,20 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "In the nematode "
-              }
+              "value": "In the nematode "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Caenorhabditis elegans"
-                  }
+                  "value": "Caenorhabditis elegans"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": ", the gene MUA-3 encodes a transmembrane cell adhesion receptor that shares functional properties with human fibrillin-1 and 2 (FBN1, FBN2), which are components of connective tissue microfibrils and the extracellular matrix (ECM)("
-              }
+              "value": ", the gene MUA-3 encodes a transmembrane cell adhesion receptor that shares functional properties with human fibrillin-1 and 2 (FBN1, FBN2), which are components of connective tissue microfibrils and the extracellular matrix (ECM)("
             },
             {
               "type": "Citation",
@@ -1429,17 +1334,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Davis & Summers, 2012"
-                  }
+                  "value": "Davis & Summers, 2012"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "; "
-              }
+              "value": "; "
             },
             {
               "type": "Citation",
@@ -1447,17 +1348,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Ramirez & Sakai, 2010"
-                  }
+                  "value": "Ramirez & Sakai, 2010"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). MUA-3 localizes to hypodermal cells, facilitating the attachment of body wall muscles to the overlying cuticle, and is essential for maintaining the integrity of hemidesmosome-like structures that anchor muscle cells in the worm ("
-              }
+              "value": "). MUA-3 localizes to hypodermal cells, facilitating the attachment of body wall muscles to the overlying cuticle, and is essential for maintaining the integrity of hemidesmosome-like structures that anchor muscle cells in the worm ("
             },
             {
               "type": "Citation",
@@ -1465,17 +1362,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Bercher et al., 2001"
-                  }
+                  "value": "Bercher et al., 2001"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "; "
-              }
+              "value": "; "
             },
             {
               "type": "Citation",
@@ -1483,34 +1376,26 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Fotopoulos et al., 2015"
-                  }
+                  "value": "Fotopoulos et al., 2015"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). Mutations in "
-              }
+              "value": "). Mutations in "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " lead to progressive muscle detachment during larval development into adulthood, highlighting its critical role in muscle adhesion and structural stability. Given that both MUA-3 and human fibrillins are essential for ECM integrity and tissue mechanical properties, we hypothesized that dysfunction of these fibrillin-related proteins contributes to altered calcium homeostasis in dystrophic muscle. To investigate this, we used a synergistic approach of worm and human myocyte cultures to investigate the role of these proteins in the pathology of DMD."
-              }
+              "value": " lead to progressive muscle detachment during larval development into adulthood, highlighting its critical role in muscle adhesion and structural stability. Given that both MUA-3 and human fibrillins are essential for ECM integrity and tissue mechanical properties, we hypothesized that dysfunction of these fibrillin-related proteins contributes to altered calcium homeostasis in dystrophic muscle. To investigate this, we used a synergistic approach of worm and human myocyte cultures to investigate the role of these proteins in the pathology of DMD."
             }
           ]
         },
@@ -1519,26 +1404,20 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "To understand the role of MUA-3 in maintaining muscle calcium homeostasis, we downregulated "
-              }
+              "value": "To understand the role of MUA-3 in maintaining muscle calcium homeostasis, we downregulated "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " in both healthy (ZW495) and dystrophic (AVG6) worms expressing muscle-specific GCaMP protein, using fluorescence as an indirect indicator of calcium ("
-              }
+              "value": " in both healthy (ZW495) and dystrophic (AVG6) worms expressing muscle-specific GCaMP protein, using fluorescence as an indirect indicator of calcium ("
             },
             {
               "type": "Citation",
@@ -1546,17 +1425,13 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Chen et al., 2013"
-                  }
+                  "value": "Chen et al., 2013"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "; "
-              }
+              "value": "; "
             },
             {
               "type": "Citation",
@@ -1564,51 +1439,39 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Nakai et al., 2001"
-                  }
+                  "value": "Nakai et al., 2001"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). Downregulating "
-              }
+              "value": "). Downregulating "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " did not increase calcium levels during contraction in either wild-type or "
-              }
+              "value": " did not increase calcium levels during contraction in either wild-type or "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "dys-1"
-                  }
+                  "value": "dys-1"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " worms ("
-              }
+              "value": " worms ("
             },
             {
               "type": "Strong",
@@ -1618,9 +1481,7 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Fig. 1B"
-                      }
+                      "value": "Fig. 1B"
                     }
                   ],
                   "target": "#fig1",
@@ -1630,26 +1491,20 @@ expression: article
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). However, downregulating "
-              }
+              "value": "). However, downregulating "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " selectively increased calcium levels only in the relaxed muscles of healthy worms ("
-              }
+              "value": " selectively increased calcium levels only in the relaxed muscles of healthy worms ("
             },
             {
               "type": "Strong",
@@ -1659,9 +1514,7 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Fig. 1C"
-                      }
+                      "value": "Fig. 1C"
                     }
                   ],
                   "target": "#fig1",
@@ -1671,43 +1524,33 @@ expression: article
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). Downregulating "
-              }
+              "value": "). Downregulating "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " had no effect on the relaxed muscle brightness in dystrophic worms. Downregulating "
-              }
+              "value": " had no effect on the relaxed muscle brightness in dystrophic worms. Downregulating "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " also decreased the contracted:relaxed calcium ratio in healthy but not dystrophic worms ("
-              }
+              "value": " also decreased the contracted:relaxed calcium ratio in healthy but not dystrophic worms ("
             },
             {
               "type": "Strong",
@@ -1717,9 +1560,7 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Fig. 1D"
-                      }
+                      "value": "Fig. 1D"
                     }
                   ],
                   "target": "#fig1",
@@ -1729,43 +1570,33 @@ expression: article
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). The lack of a calcium increase when downregulating "
-              }
+              "value": "). The lack of a calcium increase when downregulating "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " in dystrophic worms suggests that "
-              }
+              "value": " in dystrophic worms suggests that "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " may not function properly in dystrophic worms."
-              }
+              "value": " may not function properly in dystrophic worms."
             }
           ]
         },
@@ -1780,196 +1611,150 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "MUA-3 and FBN1/2 contribute to elevated baseline calcium in muscle. "
-                  }
+                  "value": "MUA-3 and FBN1/2 contribute to elevated baseline calcium in muscle. "
                 },
                 {
                   "type": "Strong",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "A)"
-                      }
+                      "value": "A)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " Representative images of brightness levels of wildtype and dystrophic strains in both the control and RNAi treated conditions via "
-                  }
+                  "value": " Representative images of brightness levels of wildtype and dystrophic strains in both the control and RNAi treated conditions via "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Pmyo3::gCaMP"
-                      }
+                      "value": "Pmyo3::gCaMP"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " expression. Brightness levels were linearly adjusted for each image to enhance the visualization of each worm. "
-                  }
+                  "value": " expression. Brightness levels were linearly adjusted for each image to enhance the visualization of each worm. "
                 },
                 {
                   "type": "Strong",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "B)"
-                      }
+                      "value": "B)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " Muscle brightness changes in the contracted muscle of each worm (Tukey’s Honest Significance Test, n=50) "
-                  }
+                  "value": " Muscle brightness changes in the contracted muscle of each worm (Tukey’s Honest Significance Test, n=50) "
                 },
                 {
                   "type": "Strong",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "C)"
-                      }
+                      "value": "C)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " Muscle brightness changes in the relaxed muscle of each worm (Tukey’s Honest Significance Test, n=50) "
-                  }
+                  "value": " Muscle brightness changes in the relaxed muscle of each worm (Tukey’s Honest Significance Test, n=50) "
                 },
                 {
                   "type": "Strong",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "D)"
-                      }
+                      "value": "D)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " Contracted:relaxed muscle brightness ratio changes of each worm (Tukey’s Honest Significance Test, n=50) "
-                  }
+                  "value": " Contracted:relaxed muscle brightness ratio changes of each worm (Tukey’s Honest Significance Test, n=50) "
                 },
                 {
                   "type": "Strong",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "E)"
-                      }
+                      "value": "E)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " Representative images depicting brightness levels of healthy and dystrophic myoblasts via Fluo-4 AM. Brightness levels were linearly adjusted for each image to enhance visualization. "
-                  }
+                  "value": " Representative images depicting brightness levels of healthy and dystrophic myoblasts via Fluo-4 AM. Brightness levels were linearly adjusted for each image to enhance visualization. "
                 },
                 {
                   "type": "Strong",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "F)"
-                      }
+                      "value": "F)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " Dystrophic myoblasts contain elevated sarcoplasmic calcium compared to healthy myoblasts after 1 day of differentiation (unpaired two-tailed t-test, n=300) "
-                  }
+                  "value": " Dystrophic myoblasts contain elevated sarcoplasmic calcium compared to healthy myoblasts after 1 day of differentiation (unpaired two-tailed t-test, n=300) "
                 },
                 {
                   "type": "Strong",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "G)"
-                      }
+                      "value": "G)"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " Fold change differences in "
-                  }
+                  "value": " Fold change differences in "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "FBN1"
-                      }
+                      "value": "FBN1"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " and "
-                  }
+                  "value": " and "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "FBN2"
-                      }
+                      "value": "FBN2"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " expression in dystrophic compared to healthy myoblasts via RNASeq of healthy and dystrophic myoblasts (Wald test, n=6). *=p<0.05, **=p<0.01, "
-                  }
+                  "value": " expression in dystrophic compared to healthy myoblasts via RNASeq of healthy and dystrophic myoblasts (Wald test, n=6). *=p<0.05, **=p<0.01, "
                 },
                 {
                   "type": "Strong",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "**"
-                      }
+                      "value": "**"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "*=p<0.001 ****=p<0.0001, *****=p< 0.00000001, ******=p<1.88E-13."
-                  }
+                  "value": "*=p<0.001 ****=p<0.0001, *****=p< 0.00000001, ******=p<1.88E-13."
                 }
               ]
             }
@@ -1987,52 +1772,40 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Next, we subjected worms to bouts of swimming and recorded the swimming frequency at both the beginning of the bout and after 3 h of swimming in liquid NGM media to measure exercise-induced fatigue. While healthy and dystrophic worms treated with an L4440 empty vector control significantly differed in swimming frequency at both the pre- and post-exercise periods, no significant differences were observed when "
-              }
+              "value": "Next, we subjected worms to bouts of swimming and recorded the swimming frequency at both the beginning of the bout and after 3 h of swimming in liquid NGM media to measure exercise-induced fatigue. While healthy and dystrophic worms treated with an L4440 empty vector control significantly differed in swimming frequency at both the pre- and post-exercise periods, no significant differences were observed when "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " was downregulated in each condition. Healthy worms with downregulated "
-              }
+              "value": " was downregulated in each condition. Healthy worms with downregulated "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " were still able to swim at a significantly higher frequency than dystrophic worms ("
-              }
+              "value": " were still able to swim at a significantly higher frequency than dystrophic worms ("
             },
             {
               "type": "Link",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Fig. 1E"
-                  }
+                  "value": "Fig. 1E"
                 }
               ],
               "target": "#fig1",
@@ -2040,26 +1813,20 @@ expression: article
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). These results suggest that MUA-3 is not required for proper swimming in healthy or dystrophic worms. Although downregulating "
-              }
+              "value": "). These results suggest that MUA-3 is not required for proper swimming in healthy or dystrophic worms. Although downregulating "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " increased resting calcium levels in wild-type worms, they were able to maintain their swimming ability."
-              }
+              "value": " increased resting calcium levels in wild-type worms, they were able to maintain their swimming ability."
             }
           ]
         },
@@ -2068,9 +1835,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Next, we aimed to validate these findings in human myocyte cultures, where FBN1 and FBN2 represent the fibrillin-related proteins analogous to MUA-3 function in ECM integrity. Using Fluo-4 AM calcium indicator dye, we quantified calcium levels in healthy and dystrophic myoblasts after one day of differentiation. Dystrophic myoblasts displayed significantly elevated calcium levels compared to healthy controls ("
-              }
+              "value": "Next, we aimed to validate these findings in human myocyte cultures, where FBN1 and FBN2 represent the fibrillin-related proteins analogous to MUA-3 function in ECM integrity. Using Fluo-4 AM calcium indicator dye, we quantified calcium levels in healthy and dystrophic myoblasts after one day of differentiation. Dystrophic myoblasts displayed significantly elevated calcium levels compared to healthy controls ("
             },
             {
               "type": "Strong",
@@ -2080,9 +1845,7 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Fig. 1F/G"
-                      }
+                      "value": "Fig. 1F/G"
                     }
                   ],
                   "target": "#fig1",
@@ -2092,9 +1855,7 @@ expression: article
             },
             {
               "type": "Text",
-              "value": {
-                "string": "). To examine FBN1/FBN2 expression, we analyzed RNASeq data from an independent, unpublished study (Marchiafava et al., in preparation), which revealed significant downregulation of both genes in dystrophic myoblasts."
-              }
+              "value": "). To examine FBN1/FBN2 expression, we analyzed RNASeq data from an independent, unpublished study (Marchiafava et al., in preparation), which revealed significant downregulation of both genes in dystrophic myoblasts."
             }
           ]
         },
@@ -2103,60 +1864,46 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Collectively, our data indicate that downregulation of FBN1 and FBN2 is associated with elevated resting sarcoplasmic calcium levels in dystrophic human myoblasts, mirroring the calcium dysregulation observed upon downregulating "
-              }
+              "value": "Collectively, our data indicate that downregulation of FBN1 and FBN2 is associated with elevated resting sarcoplasmic calcium levels in dystrophic human myoblasts, mirroring the calcium dysregulation observed upon downregulating "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " in "
-              }
+              "value": " in "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "C. elegans"
-                  }
+                  "value": "C. elegans"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": ". The absence of calcium elevation in contracted muscles of "
-              }
+              "value": ". The absence of calcium elevation in contracted muscles of "
             },
             {
               "type": "Emphasis",
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "mua-3"
-                  }
+                  "value": "mua-3"
                 }
               ]
             },
             {
               "type": "Text",
-              "value": {
-                "string": " downregulated dystrophic worms suggests that dystrophic conditions may impair MUA-3 function, potentially compromising sarcolemmal integrity. This is further supported by the parallel downregulation of fibrillin-related proteins (FBN1/FBN2) in human dystrophic myoblasts. Given the established role of fibrillins in organizing ECM-integrin-cytoskeleton linkages critical for sarcolemmal stability, we propose that FBN1/FBN2 deficiency could contribute to calcium dyshomeostasis in dystrophic muscle by weakening cell-ECM coupling."
-              }
+              "value": " downregulated dystrophic worms suggests that dystrophic conditions may impair MUA-3 function, potentially compromising sarcolemmal integrity. This is further supported by the parallel downregulation of fibrillin-related proteins (FBN1/FBN2) in human dystrophic myoblasts. Given the established role of fibrillins in organizing ECM-integrin-cytoskeleton linkages critical for sarcolemmal stability, we propose that FBN1/FBN2 deficiency could contribute to calcium dyshomeostasis in dystrophic muscle by weakening cell-ECM coupling."
             }
           ]
         }
@@ -2173,9 +1920,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Methods"
-              }
+              "value": "Methods"
             }
           ]
         },
@@ -2192,17 +1937,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "C. elegans"
-                      }
+                      "value": "C. elegans"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " strains and culture conditions"
-                  }
+                  "value": " strains and culture conditions"
                 }
               ]
             },
@@ -2211,26 +1952,20 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Animals were maintained at 20°C on nematode growth media (NGM) agar plates seeded with "
-                  }
+                  "value": "Animals were maintained at 20°C on nematode growth media (NGM) agar plates seeded with "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Escherichia coli"
-                      }
+                      "value": "Escherichia coli"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " OP50 as previously described ("
-                  }
+                  "value": " OP50 as previously described ("
                 },
                 {
                   "type": "Citation",
@@ -2238,51 +1973,39 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Brenner, 1974"
-                      }
+                      "value": "Brenner, 1974"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "). Strains used in this study included the ZW495 strain ("
-                  }
+                  "value": "). Strains used in this study included the ZW495 strain ("
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "zwIs132[myo-3p::GCaMP2 + lin-15(+)]"
-                      }
+                      "value": "zwIs132[myo-3p::GCaMP2 + lin-15(+)]"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": ")and the AVG6 strain generated by crossing ZW495 with the BZ33 strain ("
-                  }
+                  "value": ")and the AVG6 strain generated by crossing ZW495 with the BZ33 strain ("
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "dys-1(eg33))"
-                      }
+                      "value": "dys-1(eg33))"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": ". All strains were obtained from the Caenorhabditis Genetics Center (CGC) which is supported by the NIH Office of Research Infrastructure Programs (P40 OD010440)."
-                  }
+                  "value": ". All strains were obtained from the Caenorhabditis Genetics Center (CGC) which is supported by the NIH Office of Research Infrastructure Programs (P40 OD010440)."
                 }
               ]
             }
@@ -2298,26 +2021,20 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Calcium imaging in "
-                  }
+                  "value": "Calcium imaging in "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "C. elegans"
-                      }
+                      "value": "C. elegans"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " embryos"
-                  }
+                  "value": " embryos"
                 }
               ]
             },
@@ -2326,26 +2043,20 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Animals carrying "
-                  }
+                  "value": "Animals carrying "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "zwIs132[Pmyo- 3::GCaMP2::unc-54_3’UTR]"
-                      }
+                      "value": "zwIs132[Pmyo- 3::GCaMP2::unc-54_3’UTR]"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " were imaged as previously described ("
-                  }
+                  "value": " were imaged as previously described ("
                 },
                 {
                   "type": "Citation",
@@ -2353,17 +2064,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Fox et al., 2007"
-                      }
+                      "value": "Fox et al., 2007"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "; "
-                  }
+                  "value": "; "
                 },
                 {
                   "type": "Citation",
@@ -2371,17 +2078,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Hughes et al., 2019"
-                      }
+                      "value": "Hughes et al., 2019"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "). Motion recording was followed by single-frame fluorescence imaging under blue-light illumination using a Sola Light Engine. Images were acquired to minimize fluorophore bleaching."
-                  }
+                  "value": "). Motion recording was followed by single-frame fluorescence imaging under blue-light illumination using a Sola Light Engine. Images were acquired to minimize fluorophore bleaching."
                 }
               ]
             }
@@ -2397,18 +2100,14 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Calcium quantification in "
-                  }
+                  "value": "Calcium quantification in "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "C. elegans"
-                      }
+                      "value": "C. elegans"
                     }
                   ]
                 }
@@ -2419,9 +2118,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "ImageJ was used to draw a region of interest (ROI) around each specified region of animal muscle to measure maximum GCaMP2 brightness (indicating relative calcium levels) ("
-                  }
+                  "value": "ImageJ was used to draw a region of interest (ROI) around each specified region of animal muscle to measure maximum GCaMP2 brightness (indicating relative calcium levels) ("
                 },
                 {
                   "type": "Citation",
@@ -2429,17 +2126,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Schneider et al., 2012"
-                      }
+                      "value": "Schneider et al., 2012"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "). A matched ROI outside the animal served as background. The brightness ratio was calculated as animal fluorescence in the region of interest divided by adjacent background fluorescence."
-                  }
+                  "value": "). A matched ROI outside the animal served as background. The brightness ratio was calculated as animal fluorescence in the region of interest divided by adjacent background fluorescence."
                 }
               ]
             }
@@ -2458,17 +2151,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "C. elegans"
-                      }
+                      "value": "C. elegans"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " RNA interference (RNAi)"
-                  }
+                  "value": " RNA interference (RNAi)"
                 }
               ]
             },
@@ -2477,26 +2166,20 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "WT (ZW495) and dystrophic (AVG6) worms were cultivated on NGM plates containing IPTG and seeded with bacteria expressing either the L4440 empty vector (control) or RNAi targeting "
-                  }
+                  "value": "WT (ZW495) and dystrophic (AVG6) worms were cultivated on NGM plates containing IPTG and seeded with bacteria expressing either the L4440 empty vector (control) or RNAi targeting "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "mua-3"
-                      }
+                      "value": "mua-3"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": ". Downregulation of gene expression was confirmed via qPCR."
-                  }
+                  "value": ". Downregulation of gene expression was confirmed via qPCR."
                 }
               ]
             }
@@ -2515,17 +2198,13 @@ expression: article
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "C. elegans"
-                      }
+                      "value": "C. elegans"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " swimming assays"
-                  }
+                  "value": " swimming assays"
                 }
               ]
             },
@@ -2534,9 +2213,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Day-one adults were placed in a 12-well agar plate and flooded with 1mL liquid NGM. Animals were filmed and swimming frequency was calculated as the number of body bends per second once placed in the NGM as well as after a 3-hour period to quantify endurance."
-                  }
+                  "value": "Day-one adults were placed in a 12-well agar plate and flooded with 1mL liquid NGM. Animals were filmed and swimming frequency was calculated as the number of body bends per second once placed in the NGM as well as after a 3-hour period to quantify endurance."
                 }
               ]
             }
@@ -2552,9 +2229,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Human myocyte cultures"
-                  }
+                  "value": "Human myocyte cultures"
                 }
               ]
             },
@@ -2563,9 +2238,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Age matched (16 yo male) immortalized healthy (AB1190) and dystrophic (Ab1071) skeletal myoblast lines (Myology Institute in France) were maintained in Skeletal Muscle Growth Media (PromoCell) on Matrigel (1%, Fisher, Cat #CB-40234A) until ∼40% confluence. All experiments used cells within six passages."
-                  }
+                  "value": "Age matched (16 yo male) immortalized healthy (AB1190) and dystrophic (Ab1071) skeletal myoblast lines (Myology Institute in France) were maintained in Skeletal Muscle Growth Media (PromoCell) on Matrigel (1%, Fisher, Cat #CB-40234A) until ∼40% confluence. All experiments used cells within six passages."
                 }
               ]
             }
@@ -2581,9 +2254,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Human myocyte calcium imaging"
-                  }
+                  "value": "Human myocyte calcium imaging"
                 }
               ]
             },
@@ -2592,26 +2263,20 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Myoblasts were seeded at 1×10"
-                  }
+                  "value": "Myoblasts were seeded at 1×10"
                 },
                 {
                   "type": "Superscript",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "5"
-                      }
+                      "value": "5"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": " cells/mL on Matrigel-coated 12-well plates and loaded with 5 μM Fluo 4-AM (Thermo Fisher) in growth medium for 30 minutes at 37°C, then washed and imaged in live imaging medium (Gibco) using the Keyence BZ-X810 fluorescent microscope. ImageJ was used to calculate mean brightness of each myoblast."
-                  }
+                  "value": " cells/mL on Matrigel-coated 12-well plates and loaded with 5 μM Fluo 4-AM (Thermo Fisher) in growth medium for 30 minutes at 37°C, then washed and imaged in live imaging medium (Gibco) using the Keyence BZ-X810 fluorescent microscope. ImageJ was used to calculate mean brightness of each myoblast."
                 }
               ]
             }
@@ -2627,9 +2292,7 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "RNASeq"
-                  }
+                  "value": "RNASeq"
                 }
               ]
             },
@@ -2638,26 +2301,20 @@ expression: article
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Unpublished RNASeq data (Marchiafava et al., "
-                  }
+                  "value": "Unpublished RNASeq data (Marchiafava et al., "
                 },
                 {
                   "type": "Emphasis",
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "in preparation"
-                      }
+                      "value": "in preparation"
                     }
                   ]
                 },
                 {
                   "type": "Text",
-                  "value": {
-                    "string": ") are available from the authors upon reasonable request. RNA was extracted from wildtype or dystrophic myoblasts using the DirectZol RNA Miniprep Kit (Zymo). RNA-seq library preparation and sequencing were performed by Azenta Life Sciences. Briefly, mRNA was enriched using poly-A selection, and libraries were prepared using the NEBNext Ultra II RNA Library Prep Kit for Illumina (NEB). Paired-end sequencing was performed targeting a minimum depth of 30 million reads per sample."
-                  }
+                  "value": ") are available from the authors upon reasonable request. RNA was extracted from wildtype or dystrophic myoblasts using the DirectZol RNA Miniprep Kit (Zymo). RNA-seq library preparation and sequencing were performed by Azenta Life Sciences. Briefly, mRNA was enriched using poly-A selection, and libraries were prepared using the NEBNext Ultra II RNA Library Prep Kit for Illumina (NEB). Paired-end sequencing was performed targeting a minimum depth of 30 million reads per sample."
                 }
               ]
             }
@@ -2675,9 +2332,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Competing Interest Statement"
-              }
+              "value": "Competing Interest Statement"
             }
           ]
         },
@@ -2686,9 +2341,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The authors have declared no competing interest."
-              }
+              "value": "The authors have declared no competing interest."
             }
           ]
         }
@@ -2704,9 +2357,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Acknowledgements"
-              }
+              "value": "Acknowledgements"
             }
           ]
         },
@@ -2715,9 +2366,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Strains were provided by the Caenorhabditis Genetics Center (funded by NIH grant P40 OD010440)."
-              }
+              "value": "Strains were provided by the Caenorhabditis Genetics Center (funded by NIH grant P40 OD010440)."
             }
           ]
         }
@@ -2734,9 +2383,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Funding"
-              }
+              "value": "Funding"
             }
           ]
         },
@@ -2745,9 +2392,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Funding was provided by the National Institutes of Health, National Institute of Arthritis and Musculoskeletal and Skin Diseases award 2R15AR068583-02."
-              }
+              "value": "Funding was provided by the National Institutes of Health, National Institute of Arthritis and Musculoskeletal and Skin Diseases award 2R15AR068583-02."
             }
           ]
         }
@@ -2764,9 +2409,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Author Contributions"
-              }
+              "value": "Author Contributions"
             }
           ]
         },
@@ -2775,9 +2418,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Damiano Marchiafava: Conceptualization, Project administration, Methodology, Visualization, Writing original draft."
-              }
+              "value": "Damiano Marchiafava: Conceptualization, Project administration, Methodology, Visualization, Writing original draft."
             }
           ]
         },
@@ -2786,9 +2427,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Andres Vidal-Gadea: Conceptualization, Project administration, Resources, Funding acquisition, Supervision, Writing (review & editing)."
-              }
+              "value": "Andres Vidal-Gadea: Conceptualization, Project administration, Resources, Funding acquisition, Supervision, Writing (review & editing)."
             }
           ]
         }
@@ -2805,9 +2444,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Conflict of Interest"
-              }
+              "value": "Conflict of Interest"
             }
           ]
         },
@@ -2816,9 +2453,7 @@ expression: article
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The authors declare no conflict of interest."
-              }
+              "value": "The authors declare no conflict of interest."
             }
           ]
         }
@@ -2934,5 +2569,13 @@ expression: article
   ],
   "copyrightStatement": "© 2025, Posted by Cold Spring Harbor Laboratory",
   "copyrightYear": "2025",
-  "licenseText": "This pre-print is available under a Creative Commons License (Attribution 4.0 International), CC BY 4.0, as described at http://creativecommons.org/licenses/by/4.0/"
+  "licenseText": "This pre-print is available under a Creative Commons License (Attribution 4.0 International), CC BY 4.0, as described at http://creativecommons.org/licenses/by/4.0/",
+  "authorNotes": [
+    {
+      "element": "corresp",
+      "id": "cor1",
+      "label": "*",
+      "text": "avidal@ilstu.edu"
+    }
+  ]
 }

@@ -11,7 +11,7 @@ impl JatsCodec for Table {
     fn to_jats(&self, context: &mut JatsEncodeContext) {
         context.enter_elem("table-wrap");
         context
-            .merge_losses(lost_options!(self, authors, provenance))
+            .merge_losses(lost_options!(self, authors))
             .merge_losses(lost_options_of!(
                 "Table",
                 self.options,
@@ -122,7 +122,6 @@ impl Table {
             work_type,
             doi,
             authors,
-            provenance,
             id_automatically,
             label_automatically,
             notes
@@ -188,10 +187,6 @@ impl DomCodec for Table {
             context.push_slot_fn("div", "authors", |context| authors.to_dom(context));
         }
 
-        if let Some(provenance) = &self.provenance {
-            context.push_slot_fn("div", "provenance", |context| provenance.to_dom(context));
-        }
-
         if let Some(id) = &self.id {
             context
                 .enter_slot("div", "id")
@@ -234,7 +229,7 @@ impl MarkdownCodec for Table {
 
         context
             .enter_node(self.node_type(), self.node_id())
-            .merge_losses(lost_options!(self, authors, provenance));
+            .merge_losses(lost_options!(self, authors));
 
         if matches!(context.mode, MarkdownEncodeMode::Render) {
             if self.label.is_some() || self.caption.is_some() {

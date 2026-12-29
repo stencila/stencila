@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
     41     74       (41, 74)   Text.value
     41     74         (0, 0)   Text
     41     74         (0, 0)   Paragraph.content

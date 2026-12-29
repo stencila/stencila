@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      4     13        (4, 13)   Claim.claimType
     14     21        (10, 8)   Claim.label
     23     30         (9, 9)   Claim.id

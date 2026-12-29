@@ -8,9 +8,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "Before.\n\n"
-      }
+      "content": "Before.\n\n"
     },
     {
       "type": "Island",
@@ -19,9 +17,7 @@ expression: article
         {
           "type": "RawBlock",
           "format": "latex",
-          "content": {
-            "string": "\\begin{figure}[!htbp]\n  \\centering\n  \\begin{subfigure}{0.48\\textwidth}\n    \\caption{Site A}\n    \\includegraphics[width=\\textwidth]{site_a.jpg}\n  \\end{subfigure}\\quad\n  \\begin{subfigure}{0.48\\textwidth}\n    \\caption{Site B}\n    \\includegraphics[width=\\textwidth]{site_b.jpg}\n  \\end{subfigure}\n  \\caption{Study sites. (\\emph{Continued on next page})}\n  \\label{fig:study-sites}\n\\end{figure}"
-          }
+          "content": "\\begin{figure}[!htbp]\n  \\centering\n  \\begin{subfigure}{0.48\\textwidth}\n    \\caption{Site A}\n    \\includegraphics[width=\\textwidth]{site_a.jpg}\n  \\end{subfigure}\\quad\n  \\begin{subfigure}{0.48\\textwidth}\n    \\caption{Site B}\n    \\includegraphics[width=\\textwidth]{site_b.jpg}\n  \\end{subfigure}\n  \\caption{Study sites. (\\emph{Continued on next page})}\n  \\label{fig:study-sites}\n\\end{figure}"
         }
       ],
       "isAutomatic": true,
@@ -33,9 +29,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\n\n"
-      }
+      "content": "\n\n"
     },
     {
       "type": "Island",
@@ -44,9 +38,7 @@ expression: article
         {
           "type": "RawBlock",
           "format": "latex",
-          "content": {
-            "string": "\\begin{figure}[!htbp]\n  \\ContinuedFloat\n  \\centering\n  \\begin{subfigure}{0.48\\textwidth}\n    \\caption{Site C}\n    \\includegraphics[width=\\textwidth]{site_c.jpg}\n  \\end{subfigure}\\quad\n  \\begin{subfigure}{0.48\\textwidth}\n    \\caption{Site D}\n    \\includegraphics[width=\\textwidth]{site_d.jpg}\n  \\end{subfigure}\n  \\caption{(\\emph{continued}) Study sites.}\n  \\label{fig:study-sites2}\n\\end{figure}"
-          }
+          "content": "\\begin{figure}[!htbp]\n  \\ContinuedFloat\n  \\centering\n  \\begin{subfigure}{0.48\\textwidth}\n    \\caption{Site C}\n    \\includegraphics[width=\\textwidth]{site_c.jpg}\n  \\end{subfigure}\\quad\n  \\begin{subfigure}{0.48\\textwidth}\n    \\caption{Site D}\n    \\includegraphics[width=\\textwidth]{site_d.jpg}\n  \\end{subfigure}\n  \\caption{(\\emph{continued}) Study sites.}\n  \\label{fig:study-sites2}\n\\end{figure}"
         }
       ],
       "isAutomatic": true,
@@ -59,9 +51,7 @@ expression: article
     {
       "type": "RawBlock",
       "format": "latex",
-      "content": {
-        "string": "\nAfter.\n"
-      }
+      "content": "\nAfter.\n"
     }
   ],
   "repository": "https://github.com/stencila/stencila",

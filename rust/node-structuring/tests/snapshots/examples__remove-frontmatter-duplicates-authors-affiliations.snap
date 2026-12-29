@@ -74,9 +74,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Novel Approaches to Protein Folding Prediction"
-      }
+      "value": "Novel Approaches to Protein Folding Prediction"
     }
   ],
   "frontmatter": "type: Article\ntitle: Novel Approaches to Protein Folding Prediction\ndoi: 10.1016/j.cell.2025.03.015\nauthors:\n- type: Person\n  givenNames:\n  - Sophia\n  familyNames:\n  - Yamamoto\n  orcid: 0000-0003-4567-8901\n  email: sophia.yamamoto@example.com\n  affiliations:\n  - type: Organization\n    name: Computational Biology Lab, Stanford University\n    ror: 00f54p054\n- type: Person\n  givenNames:\n  - David\n  familyNames:\n  - O'Brien\n  orcid: 0000-0004-5678-9012\n  email: david.obrien@example.com\n  affiliations:\n  - type: Organization\n    name: Department of Biochemistry, Harvard Medical School\n    ror: 03vek6s52\n- type: Person\n  givenNames:\n  - Anya\n  familyNames:\n  - Petrov\n  orcid: 0000-0005-6789-0123\n  email: anya.petrov@example.com\n  affiliations:\n  - type: Organization\n    name: Max Planck Institute for Biophysics\n    ror: 02e1wjd14\ndatePublished: 2025-03-15",
@@ -87,9 +85,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Abstract"
-          }
+          "value": "Abstract"
         }
       ]
     },
@@ -98,9 +94,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This study presents new computational methods for predicting protein folding patterns using machine learning techniques."
-          }
+          "value": "This study presents new computational methods for predicting protein folding patterns using machine learning techniques."
         }
       ]
     }

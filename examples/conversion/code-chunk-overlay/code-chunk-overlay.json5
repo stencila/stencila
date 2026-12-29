@@ -6,13 +6,13 @@
       content: [
         {
           type: "Text",
-          value: { string: "Figure-labeled code chunk with overlay:" }
+          value: "Figure-labeled code chunk with overlay:"
         }
       ]
     },
     {
       type: "CodeChunk",
-      code: { string: "plot(data)" },
+      code: "plot(data)",
       programmingLanguage: "python",
       label: "1",
       labelAutomatically: false,
@@ -23,7 +23,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A code-generated figure with an annotation overlay." }
+              value: "A code-generated figure with an annotation overlay."
             }
           ]
         }
@@ -35,13 +35,13 @@
       content: [
         {
           type: "Text",
-          value: { string: "Plain SVG code block in caption should not become overlay:" }
+          value: "Plain SVG code block in caption should not become overlay:"
         }
       ]
     },
     {
       type: "CodeChunk",
-      code: { string: "plot(other_data)" },
+      code: "plot(other_data)",
       programmingLanguage: "python",
       label: "2",
       labelAutomatically: false,
@@ -49,7 +49,7 @@
       caption: [
         {
           type: "CodeBlock",
-          code: { string: '<svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">\n  <circle cx="5" cy="5" r="4" />\n</svg>' },
+          code: '<svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg">\n  <circle cx="5" cy="5" r="4" />\n</svg>',
           programmingLanguage: "svg"
         },
         {
@@ -57,7 +57,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A figure whose caption includes an SVG example, not an overlay." }
+              value: "A figure whose caption includes an SVG example, not an overlay."
             }
           ]
         }

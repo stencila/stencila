@@ -11,23 +11,12 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 31
-      characterPercent: 100
   content:
     - type: Heading
       level: 1
       content:
         - type: Text
-          value:
-            string: heading1
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading1
       authors:
         - type: AuthorRole
           author:
@@ -35,21 +24,10 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para1
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 5
+          value: para1
       authors:
         - type: AuthorRole
           author:
@@ -57,21 +35,10 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para2
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 5
+          value: para2
       authors:
         - type: AuthorRole
           author:
@@ -79,22 +46,11 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
     - type: Heading
       level: 2
       content:
         - type: Text
-          value:
-            string: heading2
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading2
       authors:
         - type: AuthorRole
           author:
@@ -102,21 +58,10 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para3
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 5
+          value: para3
       authors:
         - type: AuthorRole
           author:
@@ -124,11 +69,6 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
 new:
   type: Article
   content:
@@ -136,39 +76,32 @@ new:
       level: 1
       content:
         - type: Text
-          value:
-            string: heading1
+          value: heading1
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para1
+          value: para1
     - type: CodeBlock
-      code:
-        string: ""
+      code: ""
       programmingLanguage: python
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para2
+          value: para2
     - type: Heading
       level: 2
       content:
         - type: Text
-          value:
-            string: heading3
+          value: heading3
     - type: Heading
       level: 2
       content:
         - type: Text
-          value:
-            string: heading2
+          value: heading2
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para3
+          value: para3
 merged:
   type: Article
   authors:
@@ -184,23 +117,12 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 39
-      characterPercent: 100
   content:
     - type: Heading
       level: 1
       content:
         - type: Text
-          value:
-            string: heading1
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading1
       authors:
         - type: AuthorRole
           author:
@@ -208,21 +130,10 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para1
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 5
+          value: para1
       authors:
         - type: AuthorRole
           author:
@@ -230,19 +141,8 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
     - type: CodeBlock
-      code:
-        string: ""
-        authorship:
-          - - 1
-            - 0
-            - 0
-            - 0
+      code: ""
       programmingLanguage: python
       authors:
         - type: AuthorRole
@@ -254,13 +154,7 @@ merged:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para2
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 5
+          value: para2
       authors:
         - type: AuthorRole
           author:
@@ -268,22 +162,11 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
     - type: Heading
       level: 2
       content:
         - type: Text
-          value:
-            string: heading3
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading3
       authors:
         - type: AuthorRole
           author:
@@ -291,22 +174,11 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
     - type: Heading
       level: 2
       content:
         - type: Text
-          value:
-            string: heading2
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: heading2
       authors:
         - type: AuthorRole
           author:
@@ -314,21 +186,10 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: para3
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 5
+          value: para3
       authors:
         - type: AuthorRole
           author:
@@ -336,23 +197,16 @@ merged:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
 ops:
   - - - content
     - Insert:
         - - 2
           - type: CodeBlock
-            code:
-              string: ""
+            code: ""
             programmingLanguage: python
         - - 4
           - type: Heading
             level: 2
             content:
               - type: Text
-                value:
-                  string: heading3
+                value: heading3

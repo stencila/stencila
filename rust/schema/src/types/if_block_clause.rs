@@ -7,7 +7,6 @@ use super::block::Block;
 use super::boolean::Boolean;
 use super::compilation_digest::CompilationDigest;
 use super::compilation_message::CompilationMessage;
-use super::cord::Cord;
 use super::duration::Duration;
 use super::execution_bounds::ExecutionBounds;
 use super::execution_message::ExecutionMessage;
@@ -16,13 +15,11 @@ use super::execution_required::ExecutionRequired;
 use super::execution_status::ExecutionStatus;
 use super::execution_tag::ExecutionTag;
 use super::integer::Integer;
-use super::provenance_count::ProvenanceCount;
 use super::string::String;
 use super::timestamp::Timestamp;
 
 /// A clause within an `IfBlock` node.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -50,14 +47,16 @@ pub struct IfBlockClause {
     pub execution_mode: Option<ExecutionMode>,
 
     /// The code.
+    #[editable]
+    #[serde(deserialize_with = "editable_string")]
     #[strip(code)]
     #[patch(format = "md", format = "smd", format = "myst", format = "ipynb", format = "qmd", format = "latex")]
-    #[cfg_attr(feature = "proptest-min", proptest(value = r#"Cord::from("code")"#))]
-    #[cfg_attr(feature = "proptest-low", proptest(strategy = r#"r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)"#))]
-    #[cfg_attr(feature = "proptest-high", proptest(strategy = r#"r"[^\p{C}]{1,100}".prop_map(Cord::from)"#))]
-    #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"String::arbitrary().prop_map(Cord::from)"#))]
+    #[cfg_attr(feature = "proptest-min", proptest(value = r#"String::from("code")"#))]
+    #[cfg_attr(feature = "proptest-low", proptest(strategy = r#"r"[a-zA-Z0-9]{1,10}""#))]
+    #[cfg_attr(feature = "proptest-high", proptest(strategy = r#"r"[^\p{C}]{1,100}""#))]
+    #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"String::arbitrary()"#))]
     #[jats(content)]
-    pub code: Cord,
+    pub code: String,
 
     /// The programming language of the code.
     #[serde(alias = "programming-language", alias = "programming_language")]
@@ -84,13 +83,6 @@ pub struct IfBlockClause {
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
     #[dom(elem = "span")]
     pub authors: Option<Vec<Author>>,
-
-    /// A summary of the provenance of the code.
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(provenance)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[dom(elem = "span")]
-    pub provenance: Option<Vec<ProvenanceCount>>,
 
     /// Whether this clause is the active clause in the parent `IfBlock` node
     #[serde(alias = "is-active", alias = "is_active")]
@@ -123,7 +115,6 @@ pub struct IfBlockClause {
 }
 
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -222,7 +213,7 @@ impl IfBlockClause {
         NodeId::new(&Self::NICK, &self.uid)
     }
     
-    pub fn new(code: Cord, content: Vec<Block>) -> Self {
+    pub fn new(code: String, content: Vec<Block>) -> Self {
         Self {
             code,
             content,

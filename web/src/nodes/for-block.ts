@@ -11,7 +11,6 @@ import '../ui/nodes/properties/code/code'
 import '../ui/nodes/properties/execution-details'
 import '../ui/nodes/properties/execution-messages'
 import '../ui/nodes/properties/programming-language'
-import '../ui/nodes/properties/provenance'
 
 import { CodeExecutable } from './code-executable'
 
@@ -89,9 +88,6 @@ export class ForBlock extends CodeExecutable {
           </stencila-ui-node-execution-messages>
 
           <stencila-ui-node-authors type="ForBlock">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
 

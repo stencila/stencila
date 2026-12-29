@@ -2,7 +2,7 @@
 source: rust/codec-latex/tests/examples.rs
 expression: info.mapping
 ---
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0     59        (0, 59)   RawBlock.content
      0     58        (0, -1)   RawBlock
     75    127       (75, 69)   RawBlock.content

@@ -20,32 +20,9 @@ authors:
       type: Timestamp
       value: redacted
       timeUnit: Millisecond
-provenance:
-  - type: ProvenanceCount
-    provenanceCategory: Hw
-    characterCount: 11
-    characterPercent: 50
-  - type: ProvenanceCount
-    provenanceCategory: HwHe
-    characterCount: 11
-    characterPercent: 50
 content:
   - type: CodeChunk
-    code:
-      string: "print('Hello, world!')"
-      authorship:
-        - - 1
-          - 0
-          - 0
-          - 8
-        - - 2
-          - 1
-          - 2
-          - 11
-        - - 1
-          - 0
-          - 0
-          - 3
+    code: "print('Hello, world!')"
     programmingLanguage: python
     authors:
       - type: AuthorRole
@@ -64,12 +41,3 @@ content:
           type: Timestamp
           value: redacted
           timeUnit: Millisecond
-    provenance:
-      - type: ProvenanceCount
-        provenanceCategory: Hw
-        characterCount: 11
-        characterPercent: 50
-      - type: ProvenanceCount
-        provenanceCategory: HwHe
-        characterCount: 11
-        characterPercent: 50

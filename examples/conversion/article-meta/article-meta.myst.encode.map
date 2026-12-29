@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0    370       (0, 370)   Article.frontmatter
    370    478     (370, 108)   Text.value
    370    478         (0, 0)   Text

@@ -5,12 +5,10 @@ use crate::prelude::*;
 use super::author::Author;
 use super::list_item::ListItem;
 use super::list_order::ListOrder;
-use super::provenance_count::ProvenanceCount;
 use super::string::String;
 
 /// A list of items.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, JatsCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -59,12 +57,6 @@ pub struct List {
     #[strip(authors)]
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
     pub authors: Option<Vec<Author>>,
-
-    /// A summary of the provenance of the content within the list.
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(provenance)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    pub provenance: Option<Vec<ProvenanceCount>>,
 
     /// A unique identifier for a node within a document
     #[serde(skip)]

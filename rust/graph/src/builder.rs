@@ -7,8 +7,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use eyre::{Result, bail};
 use stencila_schema::{
-    Author, Cord, Graph, GraphAction, GraphEdge, GraphEdgeKind, GraphEvidence, GraphGap, GraphNode,
-    Node, StripNode, StripScope, StripTargets,
+    Author, Graph, GraphAction, GraphEdge, GraphEdgeKind, GraphEvidence, GraphGap, GraphNode, Node,
+    StripNode, StripScope, StripTargets,
 };
 
 use crate::{analysis::GraphDiagnostic, code::StaticAnalysisDiagnostic};
@@ -588,7 +588,7 @@ fn shallow_node(node: &Node) -> Node {
         Node::CodeChunk(chunk) => {
             let mut chunk = chunk.clone();
             chunk.execution_mode = None;
-            chunk.code = code_preview(&chunk.code);
+            chunk.code = truncate_code_preview(&chunk.code);
             chunk.execution_bounds = None;
             chunk.label_automatically = None;
             chunk.overlay = None;
@@ -601,7 +601,7 @@ fn shallow_node(node: &Node) -> Node {
         Node::CodeExpression(expression) => {
             let mut expression = expression.clone();
             expression.execution_mode = None;
-            expression.code = code_preview(&expression.code);
+            expression.code = truncate_code_preview(&expression.code);
             expression.execution_bounds = None;
             expression.output = None;
             Node::CodeExpression(expression)
@@ -676,7 +676,6 @@ fn shallow_node(node: &Node) -> Node {
 fn strip_graph_metadata(node: &mut Node) {
     node.strip(&StripTargets::scopes(vec![
         StripScope::Authors,
-        StripScope::Provenance,
         StripScope::Archive,
         StripScope::Compilation,
         StripScope::Execution,
@@ -710,10 +709,6 @@ fn redact_data_url(content_url: &mut String) {
 }
 
 /// Return a bounded code preview for graph display and inspection.
-fn code_preview(code: &Cord) -> Cord {
-    Cord::from(truncate_code_preview(&code.string))
-}
-
 fn truncate_code_preview(code: &str) -> String {
     let exceeds_chars = code.chars().count() > CODE_PREVIEW_MAX_CHARS;
     let exceeds_lines = code.lines().nth(CODE_PREVIEW_MAX_LINES).is_some();

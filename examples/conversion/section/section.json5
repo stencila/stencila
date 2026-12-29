@@ -11,7 +11,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Introduction" }
+              value: "Introduction"
             }
           ]
         },
@@ -20,7 +20,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Sections will usually start with a header." }
+              value: "Sections will usually start with a header."
             }
           ]
         }
@@ -35,7 +35,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Nested sections" }
+              value: "Nested sections"
             }
           ]
         },
@@ -48,7 +48,7 @@
               content: [
                 {
                   type: "Text",
-                  value: { string: "Inner section" }
+                  value: "Inner section"
                 }
               ]
             },
@@ -61,7 +61,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "First inner-inner section" }
+                      value: "First inner-inner section"
                     }
                   ]
                 },
@@ -70,7 +70,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "This is the first inner-inner section" }
+                      value: "This is the first inner-inner section"
                     }
                   ]
                 }
@@ -85,7 +85,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "Second inner-inner section" }
+                      value: "Second inner-inner section"
                     }
                   ]
                 },
@@ -94,7 +94,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "This is the second inner-inner section" }
+                      value: "This is the second inner-inner section"
                     }
                   ]
                 }
@@ -113,7 +113,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "This is the header" }
+              value: "This is the header"
             }
           ]
         }
@@ -128,7 +128,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "This is the introduction" }
+              value: "This is the introduction"
             }
           ]
         }
@@ -143,7 +143,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "This is the discussion" }
+              value: "This is the discussion"
             }
           ]
         }
@@ -158,7 +158,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "This is the footer" }
+              value: "This is the footer"
             }
           ]
         }

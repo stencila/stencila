@@ -10,7 +10,7 @@ use stencila_node_compare::{
 use stencila_node_path::{NodePath, NodeSlot};
 use stencila_node_type::{NodeProperty, NodeType};
 use stencila_schema::{
-    Array, Block, CodeChunk, Cord, Node, Object, Primitive,
+    Array, Block, CodeChunk, Node, Object, Primitive,
     shortcuts::{art, p, t},
 };
 
@@ -18,7 +18,7 @@ use stencila_schema::{
 fn chunk(outputs: Vec<Node>) -> Block {
     Block::CodeChunk(CodeChunk {
         outputs: Some(outputs),
-        ..CodeChunk::new(Cord::from("plot()"))
+        ..CodeChunk::new(String::from("plot()"))
     })
 }
 

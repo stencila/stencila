@@ -17,8 +17,6 @@ export abstract class CodeExecutable extends Executable {
    * Important should be kept as a `String`
    * to avoid errors when passing down to children.
    */
-  @property({ attribute: 'code-authorship' })
-  codeAuthorship?: string
 
   @property({ attribute: 'programming-language' })
   programmingLanguage?: string

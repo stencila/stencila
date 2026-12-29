@@ -13,7 +13,7 @@ $comment: |
   specific mark semantics in derived types.
 
   Key properties usually include wrapped `content`, together with inherited
-  metadata and provenance features from [`Entity`](./entity.md).
+  metadata from [`Entity`](./entity.md).
 analogues:
   - name: HTML phrasing elements
     url: https://html.spec.whatwg.org/multipage/dom.html#phrasing-content-2

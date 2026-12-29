@@ -5,13 +5,12 @@ description: Annotated content.
 
 This is a type used in Stencila Schema for annotated inline content.
 
-It extends [`Mark`](./mark.md) to attach structured authorship and
-provenance-aware commentary to a span of content, rather than relying only on
-presentational markup. This makes annotations useful in collaborative and
+It extends [`Mark`](./mark.md) to attach structured commentary to a span of
+content. This makes annotations useful in collaborative and
 review-oriented document workflows.
 
-Key properties include `annotation`, together with inherited metadata and
-provenance features from [`Mark`](./mark.md).
+Key properties include `annotation`, together with inherited content
+from [`Mark`](./mark.md).
 
 
 # Analogues

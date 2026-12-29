@@ -47,7 +47,6 @@ impl Node {
             ContainerImage,
             ContactPoint,
             ConvertAction,
-            Cord,
             CreateAction,
             CreativeWork,
             Datatable,
@@ -115,7 +114,6 @@ impl Node {
             Product,
             PropertyValue,
             Protocol,
-            ProvenanceCount,
             PublicationIssue,
             PublicationVolume,
             Question,
@@ -176,7 +174,6 @@ impl Node {
                     Node::UnsignedInteger(..) |
                     Node::Number(..) |
                     Node::String(..) |
-                    Node::Cord(..) |
                     Node::Array(..) |
                     Node::Object(..) => None,
                 }
@@ -279,7 +276,6 @@ impl Node {
             Product,
             PropertyValue,
             Protocol,
-            ProvenanceCount,
             PublicationIssue,
             PublicationVolume,
             Question,
@@ -421,7 +417,6 @@ impl ReadNode for Node {
             ContainerImage,
             ContactPoint,
             ConvertAction,
-            Cord,
             CreateAction,
             CreativeWork,
             Datatable,
@@ -485,7 +480,6 @@ impl ReadNode for Node {
             Product,
             PropertyValue,
             Protocol,
-            ProvenanceCount,
             PublicationIssue,
             PublicationVolume,
             Question,

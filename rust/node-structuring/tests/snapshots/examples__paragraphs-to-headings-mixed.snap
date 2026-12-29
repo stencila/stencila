@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document has a mix of paragraphs that should and should not be converted."
-          }
+          "value": "This document has a mix of paragraphs that should and should not be converted."
         }
       ]
     },
@@ -22,9 +20,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Analysis"
-          }
+          "value": "Analysis"
         }
       ]
     },
@@ -33,9 +29,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This should be converted to a heading - single bold element, short, no punctuation."
-          }
+          "value": "This should be converted to a heading - single bold element, short, no punctuation."
         }
       ]
     },
@@ -44,26 +38,20 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This is a "
-          }
+          "value": "This is a "
         },
         {
           "type": "Strong",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "bold word"
-              }
+              "value": "bold word"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " in the middle of a paragraph and should not be converted."
-          }
+          "value": " in the middle of a paragraph and should not be converted."
         }
       ]
     },
@@ -75,51 +63,39 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Multiple"
-              }
+              "value": "Multiple"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " "
-          }
+          "value": " "
         },
         {
           "type": "Strong",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "bold"
-              }
+              "value": "bold"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " "
-          }
+          "value": " "
         },
         {
           "type": "Strong",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "elements"
-              }
+              "value": "elements"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " in this paragraph should prevent conversion to heading."
-          }
+          "value": " in this paragraph should prevent conversion to heading."
         }
       ]
     },
@@ -128,9 +104,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Regular paragraph text that should remain unchanged."
-          }
+          "value": "Regular paragraph text that should remain unchanged."
         }
       ]
     }

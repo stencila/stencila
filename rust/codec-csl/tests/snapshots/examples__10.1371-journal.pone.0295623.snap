@@ -11,9 +11,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The aims of this study in elite youth French players were to 1) describe the anthropometric and physical characteristics of international and non-international players from U16 to U20, and 2) compare these characteristics across age categories and playing standard (international or non-international). Altogether, 1423 players from the French Rugby Federation’s academies participated in a physical testing battery, part of its national young player development pathway. From seasons 2010 to 2020, players were assessed for anthropometric (body mass and height), off-field (bench press; isometric squat, vertical jump) and on-field physical characteristics (aerobic capacity: maximal aerobic speed [MAS]; speed: 10-m, 50-m sprint). A 2-way mixed model analysis of variance (ANOVA) was used to compare physical characteristics across age categories and playing standards. Two separate models were used for forwards and backs. A main statistical effect was observed for age category and playing standard (range p &lt; 0.05 –p &lt; 0.001). Pair-wise category comparisons showed that older players were generally taller, heavier, stronger, faster and demonstrated better aerobic qualities than younger peers. The same results were observed for INT compared with NI players while INT forwards were also taller and heavier than NI peers (range p &lt; 0.01 –p &lt; 0.001). Findings revealed a clear progression in anthropometric characteristics and physical qualities throughout the age development pathway in elite young French rugby players. Findings also identified certain physical qualities (strength, power and speed) necessary at younger levels to achieve international standard."
-          }
+          "value": "The aims of this study in elite youth French players were to 1) describe the anthropometric and physical characteristics of international and non-international players from U16 to U20, and 2) compare these characteristics across age categories and playing standard (international or non-international). Altogether, 1423 players from the French Rugby Federation’s academies participated in a physical testing battery, part of its national young player development pathway. From seasons 2010 to 2020, players were assessed for anthropometric (body mass and height), off-field (bench press; isometric squat, vertical jump) and on-field physical characteristics (aerobic capacity: maximal aerobic speed [MAS]; speed: 10-m, 50-m sprint). A 2-way mixed model analysis of variance (ANOVA) was used to compare physical characteristics across age categories and playing standards. Two separate models were used for forwards and backs. A main statistical effect was observed for age category and playing standard (range p &lt; 0.05 –p &lt; 0.001). Pair-wise category comparisons showed that older players were generally taller, heavier, stronger, faster and demonstrated better aerobic qualities than younger peers. The same results were observed for INT compared with NI players while INT forwards were also taller and heavier than NI peers (range p &lt; 0.01 –p &lt; 0.001). Findings revealed a clear progression in anthropometric characteristics and physical qualities throughout the age development pathway in elite young French rugby players. Findings also identified certain physical qualities (strength, power and speed) necessary at younger levels to achieve international standard."
         }
       ]
     }
@@ -98,9 +96,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Applied physiology and game analysis of rugby union"
-          }
+          "value": "Applied physiology and game analysis of rugby union"
         }
       ],
       "isPartOf": {
@@ -109,9 +105,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Sports Med"
-            }
+            "value": "Sports Med"
           }
         ],
         "volumeNumber": 33,
@@ -138,9 +132,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Talent identification in sport: a systematic review"
-          }
+          "value": "Talent identification in sport: a systematic review"
         }
       ],
       "isPartOf": {
@@ -149,9 +141,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Sports Med"
-            }
+            "value": "Sports Med"
           }
         ],
         "volumeNumber": 48
@@ -177,9 +167,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Challenges and [possible] solutions to optimizing talent identification and development in sport"
-          }
+          "value": "Challenges and [possible] solutions to optimizing talent identification and development in sport"
         }
       ],
       "isPartOf": {
@@ -188,9 +176,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Front Psychol"
-            }
+            "value": "Front Psychol"
           }
         ],
         "volumeNumber": 11
@@ -215,9 +201,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "A multidimensional approach to identifying the physical qualities of male English regional academy rugby union players; considerations of position, chronological age, relative age and maturation"
-          }
+          "value": "A multidimensional approach to identifying the physical qualities of male English regional academy rugby union players; considerations of position, chronological age, relative age and maturation"
         }
       ],
       "isPartOf": {
@@ -226,9 +210,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Eur J Sports Sci"
-            }
+            "value": "Eur J Sports Sci"
           }
         ]
       },
@@ -253,9 +235,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Testing methods and physical qualities of male age grade rugby union players: A systematic review"
-          }
+          "value": "Testing methods and physical qualities of male age grade rugby union players: A systematic review"
         }
       ],
       "isPartOf": {
@@ -264,9 +244,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Plos one"
-            }
+            "value": "Plos one"
           }
         ],
         "volumeNumber": 15,
@@ -293,9 +271,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Applied Sport Science for Male Age-Grade Rugby Union in England"
-          }
+          "value": "Applied Sport Science for Male Age-Grade Rugby Union in England"
         }
       ],
       "isPartOf": {
@@ -304,9 +280,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Sports Med Open"
-            }
+            "value": "Sports Med Open"
           }
         ],
         "volumeNumber": 6,
@@ -333,9 +307,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Relationships between physical qualities and key performance indicators during match-play in senior international rugby union players"
-          }
+          "value": "Relationships between physical qualities and key performance indicators during match-play in senior international rugby union players"
         }
       ],
       "isPartOf": {
@@ -344,9 +316,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "PloS one"
-            }
+            "value": "PloS one"
           }
         ],
         "volumeNumber": 13,
@@ -373,9 +343,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Anthropometric and physical profiles of English academy rugby union players"
-          }
+          "value": "Anthropometric and physical profiles of English academy rugby union players"
         }
       ],
       "isPartOf": {
@@ -384,9 +352,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Strength Cond Res"
-            }
+            "value": "J Strength Cond Res"
           }
         ],
         "volumeNumber": 29,
@@ -413,9 +379,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "A comparison of running and contact loads in U18 and U20 international rugby union competition"
-          }
+          "value": "A comparison of running and contact loads in U18 and U20 international rugby union competition"
         }
       ],
       "isPartOf": {
@@ -424,9 +388,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Biol Sport"
-            }
+            "value": "Biol Sport"
           }
         ],
         "volumeNumber": 40,
@@ -453,9 +415,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Anthropometric, sprint, and high-intensity running profiles of English academy rugby union players by position"
-          }
+          "value": "Anthropometric, sprint, and high-intensity running profiles of English academy rugby union players by position"
         }
       ],
       "isPartOf": {
@@ -464,9 +424,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Strength Cond Res"
-            }
+            "value": "J Strength Cond Res"
           }
         ],
         "volumeNumber": 30,
@@ -493,9 +451,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Changes in body size and physical characteristics of South African under-20 rugby union players over a 13-year period"
-          }
+          "value": "Changes in body size and physical characteristics of South African under-20 rugby union players over a 13-year period"
         }
       ],
       "isPartOf": {
@@ -504,9 +460,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Strength Cond Res"
-            }
+            "value": "J Strength Cond Res"
           }
         ],
         "volumeNumber": 29,
@@ -533,9 +487,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The physical characteristics of match-play in English schoolboy and academy rugby union"
-          }
+          "value": "The physical characteristics of match-play in English schoolboy and academy rugby union"
         }
       ],
       "isPartOf": {
@@ -544,9 +496,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Sports Sci"
-            }
+            "value": "J Sports Sci"
           }
         ],
         "volumeNumber": 36,
@@ -573,9 +523,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Bigger, stronger, faster, fitter: the differences in physical qualities of school and academy rugby union players"
-          }
+          "value": "Bigger, stronger, faster, fitter: the differences in physical qualities of school and academy rugby union players"
         }
       ],
       "isPartOf": {
@@ -584,9 +532,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Sports Sci"
-            }
+            "value": "J Sports Sci"
           }
         ],
         "volumeNumber": 36,
@@ -613,9 +559,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Long-term training-induced changes in sprinting speed and sprint momentum in elite rugby union players"
-          }
+          "value": "Long-term training-induced changes in sprinting speed and sprint momentum in elite rugby union players"
         }
       ],
       "isPartOf": {
@@ -624,9 +568,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Strength Cond Res"
-            }
+            "value": "J Strength Cond Res"
           }
         ],
         "volumeNumber": 28,
@@ -653,9 +595,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The effects of augmented feedback on sprint, jump, and strength adaptations in rugby union players after a 4-week training program"
-          }
+          "value": "The effects of augmented feedback on sprint, jump, and strength adaptations in rugby union players after a 4-week training program"
         }
       ],
       "isPartOf": {
@@ -664,9 +604,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Int J Sports Physiol Perform"
-            }
+            "value": "Int J Sports Physiol Perform"
           }
         ],
         "volumeNumber": 14,
@@ -693,9 +631,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Reliability of force-velocity relationships during deadlift high pull"
-          }
+          "value": "Reliability of force-velocity relationships during deadlift high pull"
         }
       ],
       "isPartOf": {
@@ -704,9 +640,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Sports Biomechanics"
-            }
+            "value": "Sports Biomechanics"
           }
         ],
         "volumeNumber": 18,
@@ -733,9 +667,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Sources of variability in iso-inertial jump assessments"
-          }
+          "value": "Sources of variability in iso-inertial jump assessments"
         }
       ],
       "isPartOf": {
@@ -744,9 +676,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Int J Sports Physiol Perform"
-            }
+            "value": "Int J Sports Physiol Perform"
           }
         ],
         "volumeNumber": 5,
@@ -773,9 +703,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Validity and reliability of Optojump photoelectric cells for estimating vertical jump height"
-          }
+          "value": "Validity and reliability of Optojump photoelectric cells for estimating vertical jump height"
         }
       ],
       "isPartOf": {
@@ -784,9 +712,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Strength Cond Res"
-            }
+            "value": "J Strength Cond Res"
           }
         ],
         "volumeNumber": 25,
@@ -813,9 +739,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Sprint running performance monitoring: methodological and practical considerations"
-          }
+          "value": "Sprint running performance monitoring: methodological and practical considerations"
         }
       ],
       "isPartOf": {
@@ -824,9 +748,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Sports Med"
-            }
+            "value": "Sports Med"
           }
         ],
         "volumeNumber": 46,
@@ -852,9 +774,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Evaluation du rugbyman de haut niveau à partir de tests de terrain"
-          }
+          "value": "Evaluation du rugbyman de haut niveau à partir de tests de terrain"
         }
       ],
       "isPartOf": {
@@ -863,9 +783,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Edition Sauramps médical"
-            }
+            "value": "Edition Sauramps médical"
           }
         ]
       },
@@ -889,9 +807,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "An indirect continuous running multistage field test: the Universite de Montreal track test"
-          }
+          "value": "An indirect continuous running multistage field test: the Universite de Montreal track test"
         }
       ],
       "isPartOf": {
@@ -900,9 +816,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Can J Appl Sport Sci"
-            }
+            "value": "Can J Appl Sport Sci"
           }
         ],
         "volumeNumber": 5
@@ -926,9 +840,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Faculté des Sciences du Sport et de l’Éducation Physique"
-          }
+          "value": "Faculté des Sciences du Sport et de l’Éducation Physique"
         }
       ],
       "pageStart": 2
@@ -951,9 +863,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Statistical power analysis for the behavioral sciences:"
-          }
+          "value": "Statistical power analysis for the behavioral sciences:"
         }
       ]
     },
@@ -976,9 +886,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Changes in body composition, hormonal status, and physical fitness in 11-, 13-, and 15-year-old Finnish regional youth soccer players during a two-year follow-up"
-          }
+          "value": "Changes in body composition, hormonal status, and physical fitness in 11-, 13-, and 15-year-old Finnish regional youth soccer players during a two-year follow-up"
         }
       ],
       "isPartOf": {
@@ -987,9 +895,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Strength Cond Res"
-            }
+            "value": "J Strength Cond Res"
           }
         ],
         "volumeNumber": 25,
@@ -1017,9 +923,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Anthropometric and fitness characteristics of international, professional and amateur male graduate soccer players from an elite youth academy"
-          }
+          "value": "Anthropometric and fitness characteristics of international, professional and amateur male graduate soccer players from an elite youth academy"
         }
       ],
       "isPartOf": {
@@ -1028,9 +932,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Sci Med Sport"
-            }
+            "value": "J Sci Med Sport"
           }
         ],
         "volumeNumber": 13,
@@ -1057,9 +959,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Body size, skeletal maturity, and functional characteristics of elite academy soccer players on entry between 1992 and 2003"
-          }
+          "value": "Body size, skeletal maturity, and functional characteristics of elite academy soccer players on entry between 1992 and 2003"
         }
       ],
       "isPartOf": {
@@ -1068,9 +968,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Sports Sci"
-            }
+            "value": "J Sports Sci"
           }
         ],
         "volumeNumber": 30,
@@ -1097,9 +995,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Characterization of the differences in strength and power between different levels of competition in rugby union athletes"
-          }
+          "value": "Characterization of the differences in strength and power between different levels of competition in rugby union athletes"
         }
       ],
       "isPartOf": {
@@ -1108,9 +1004,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Strength Cond Res"
-            }
+            "value": "J Strength Cond Res"
           }
         ],
         "volumeNumber": 26,
@@ -1137,9 +1031,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Changes in player characteristics and match activities in Bledisloe Cup rugby union from 1972 to 2004"
-          }
+          "value": "Changes in player characteristics and match activities in Bledisloe Cup rugby union from 1972 to 2004"
         }
       ],
       "isPartOf": {
@@ -1148,9 +1040,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Sports Sci"
-            }
+            "value": "J Sports Sci"
           }
         ],
         "volumeNumber": 25,
@@ -1177,9 +1067,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Organized chaos in late specialization team sports: weekly training loads of elite adolescent rugby union players"
-          }
+          "value": "Organized chaos in late specialization team sports: weekly training loads of elite adolescent rugby union players"
         }
       ],
       "isPartOf": {
@@ -1188,9 +1076,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Strength Cond Res"
-            }
+            "value": "J Strength Cond Res"
           }
         ],
         "volumeNumber": 32,
@@ -1217,9 +1103,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The effect of body mass on the 30–15 intermittent fitness test in rugby union players"
-          }
+          "value": "The effect of body mass on the 30–15 intermittent fitness test in rugby union players"
         }
       ],
       "isPartOf": {
@@ -1228,9 +1112,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Int J Sports Physiol Perform"
-            }
+            "value": "Int J Sports Physiol Perform"
           }
         ],
         "volumeNumber": 11,
@@ -1257,9 +1139,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Player’s success prediction in rugby union: From youth performance to senior level placing"
-          }
+          "value": "Player’s success prediction in rugby union: From youth performance to senior level placing"
         }
       ],
       "isPartOf": {
@@ -1268,9 +1148,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J Sci Med Sport"
-            }
+            "value": "J Sci Med Sport"
           }
         ],
         "volumeNumber": 20,
@@ -1297,9 +1175,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The relationship between physical fitness and game behaviours in rugby union players"
-          }
+          "value": "The relationship between physical fitness and game behaviours in rugby union players"
         }
       ],
       "isPartOf": {
@@ -1308,9 +1184,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Eur J Sports Sci"
-            }
+            "value": "Eur J Sports Sci"
           }
         ],
         "volumeNumber": 14,
@@ -1337,9 +1211,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Longitudinal changes in the physical development of Elite Adolescent rugby union players: Effect of playing position and body mass change"
-          }
+          "value": "Longitudinal changes in the physical development of Elite Adolescent rugby union players: Effect of playing position and body mass change"
         }
       ],
       "isPartOf": {
@@ -1348,9 +1220,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Int J Sports Physiol Perform"
-            }
+            "value": "Int J Sports Physiol Perform"
           }
         ],
         "volumeNumber": 15,
@@ -1362,9 +1232,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Anthropometric and physical characteristics in U16, U18 and U20 elite French youth rugby union players"
-      }
+      "value": "Anthropometric and physical characteristics in U16, U18 and U20 elite French youth rugby union players"
     }
   ],
   "content": [],

@@ -8,8 +8,6 @@ import '../ui/nodes/properties/authors'
 
 import { Entity } from './entity'
 
-import '../ui/nodes/properties/provenance'
-
 /**
  * Web component representing a Stencila Schema `QuoteBlock` node
  *
@@ -36,9 +34,6 @@ export class QuoteBlock extends Entity {
       >
         <div slot="body">
           <stencila-ui-node-authors type="QuoteBlock">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
         </div>

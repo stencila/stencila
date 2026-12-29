@@ -9,7 +9,6 @@ import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/code/code'
 import '../ui/nodes/properties/execution-details'
 import '../ui/nodes/properties/execution-messages'
-import '../ui/nodes/properties/provenance'
 
 import { Executable } from './executable'
 
@@ -73,9 +72,6 @@ export class IfBlock extends Executable {
           </stencila-ui-node-execution-details>
 
           <stencila-ui-node-authors type="IfBlock">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
 

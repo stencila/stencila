@@ -104,10 +104,6 @@ impl DomCodec for MathBlock {
             context.push_slot_fn("div", "authors", |context| authors.to_dom(context));
         }
 
-        if let Some(provenance) = &self.provenance {
-            context.push_slot_fn("div", "provenance", |context| provenance.to_dom(context));
-        }
-
         if let Some(mathml) = &self.options.mathml {
             context.push_slot_fn("div", "mathml", |context| {
                 context.push_html(mathml);
@@ -202,7 +198,7 @@ impl MarkdownCodec for MathBlock {
     fn to_markdown(&self, context: &mut MarkdownEncodeContext) {
         context
             .enter_node(self.node_type(), self.node_id())
-            .merge_losses(lost_options!(self, id, label, authors, provenance))
+            .merge_losses(lost_options!(self, id, label, authors))
             .merge_losses(lost_options!(
                 self.options,
                 compilation_digest,

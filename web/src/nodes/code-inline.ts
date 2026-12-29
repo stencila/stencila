@@ -8,7 +8,6 @@ import '../ui/nodes/cards/block-in-flow'
 import '../ui/nodes/cards/inline-on-demand'
 import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/code/code'
-import '../ui/nodes/properties/provenance'
 
 import { CodeStatic } from './code-static'
 
@@ -34,9 +33,6 @@ export class CodeInline extends CodeStatic {
       >
         <div slot="body">
           <stencila-ui-node-authors type="CodeInline">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
 
@@ -44,7 +40,6 @@ export class CodeInline extends CodeStatic {
             type="CodeInline"
             node-id=${this.id}
             code=${this.code}
-            .code-authorship=${this.codeAuthorship}
             language=${this.programmingLanguage}
             read-only
           >

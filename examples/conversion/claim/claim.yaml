@@ -5,8 +5,7 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A theorem
+      value: A theorem
   claimType: Theorem
 - type: Claim
   label: Proposition 1
@@ -14,6 +13,5 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A proposition with a label
+      value: A proposition with a label
   claimType: Proposition

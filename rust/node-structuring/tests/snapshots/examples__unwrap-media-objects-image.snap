@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This paragraph contains regular text and should not be unwrapped."
-          }
+          "value": "This paragraph contains regular text and should not be unwrapped."
         }
       ]
     },
@@ -22,9 +20,7 @@ expression: node
       "caption": [
         {
           "type": "Text",
-          "value": {
-            "string": "Single image"
-          }
+          "value": "Single image"
         }
       ]
     },
@@ -33,9 +29,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This paragraph should remain as a paragraph since it has both text and an image: "
-          }
+          "value": "This paragraph should remain as a paragraph since it has both text and an image: "
         },
         {
           "type": "ImageObject",
@@ -43,17 +37,13 @@ expression: node
           "caption": [
             {
               "type": "Text",
-              "value": {
-                "string": "inline image"
-              }
+              "value": "inline image"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " with more text."
-          }
+          "value": " with more text."
         }
       ]
     },
@@ -63,9 +53,7 @@ expression: node
       "caption": [
         {
           "type": "Text",
-          "value": {
-            "string": "First image"
-          }
+          "value": "First image"
         }
       ]
     },
@@ -75,9 +63,7 @@ expression: node
       "caption": [
         {
           "type": "Text",
-          "value": {
-            "string": "Second image"
-          }
+          "value": "Second image"
         }
       ]
     },
@@ -86,9 +72,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Regular paragraph text after the images."
-          }
+          "value": "Regular paragraph text after the images."
         }
       ]
     }

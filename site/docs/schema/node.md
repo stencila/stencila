@@ -109,7 +109,6 @@ The `Node` type has these members:
 - [`Product`](./product.md)
 - [`PropertyValue`](./property-value.md)
 - [`Protocol`](./protocol.md)
-- [`ProvenanceCount`](./provenance-count.md)
 - [`PublicationIssue`](./publication-issue.md)
 - [`PublicationVolume`](./publication-volume.md)
 - [`Question`](./question.md)
@@ -153,7 +152,6 @@ The `Node` type has these members:
 - [`VideoObject`](./video-object.md)
 - [`Walkthrough`](./walkthrough.md)
 - [`WalkthroughStep`](./walkthrough-step.md)
-- [`Cord`](./cord.md)
 - [`Object`](./object.md)
 
 # Bindings

@@ -11,22 +11,11 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 8
-      characterPercent: 100
   content:
     - type: Paragraph
       content:
         - type: Text
-          value:
-            string: Caption.
-            authorship:
-              - - 1
-                - 0
-                - 0
-                - 8
+          value: Caption.
       authors:
         - type: AuthorRole
           author:
@@ -34,11 +23,6 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
     - type: ImageObject
       contentUrl: "https://example.org/cat.jpg"
       authors:
@@ -56,8 +40,7 @@ new:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Caption.
+              value: Caption.
       content:
         - type: ImageObject
           contentUrl: "https://example.org/cat.jpg"
@@ -76,11 +59,6 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 8
-      characterPercent: 100
   content:
     - type: Figure
       authors:
@@ -90,22 +68,11 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 8
-          characterPercent: 100
       caption:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Caption.
-                authorship:
-                  - - 1
-                    - 0
-                    - 0
-                    - 8
+              value: Caption.
           authors:
             - type: AuthorRole
               author:
@@ -113,11 +80,6 @@ merged:
                 givenNames:
                   - Bob
               roleName: Writer
-          provenance:
-            - type: ProvenanceCount
-              provenanceCategory: Hw
-              characterCount: 8
-              characterPercent: 100
       content:
         - type: ImageObject
           contentUrl: "https://example.org/cat.jpg"
@@ -140,8 +102,7 @@ ops:
               - type: Paragraph
                 content:
                   - type: Text
-                    value:
-                      string: Caption.
+                    value: Caption.
             content:
               - type: ImageObject
                 contentUrl: "https://example.org/cat.jpg"

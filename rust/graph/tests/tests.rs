@@ -17,9 +17,9 @@ use stencila_graph::{
     WorkspaceOptions, graph_from_node, graph_from_path, project_graph,
 };
 use stencila_schema::{
-    Article, Author, Block, Citation, CodeChunk, Cord, ExecuteAction, Figure, GraphAction,
-    GraphEvidence, GraphEvidenceKind, Inline, Link, Node, Paragraph, Reference, Section, Table,
-    Text, WorktreeStatus,
+    Article, Author, Block, Citation, CodeChunk, ExecuteAction, Figure, GraphAction, GraphEvidence,
+    GraphEvidenceKind, Inline, Link, Node, Paragraph, Reference, Section, Table, Text,
+    WorktreeStatus,
 };
 use tempfile::tempdir;
 
@@ -492,13 +492,13 @@ fn graph_from_node_preserves_source_metadata() -> Result<()> {
 #[test]
 fn graph_from_node_records_document_policy_nodes_at_any_depth() -> Result<()> {
     let nested_table = Table::new(Vec::new());
-    let nested_code = CodeChunk::new(Cord::from("plot()\n"));
+    let nested_code = CodeChunk::new(String::from("plot()\n"));
     let inner_figure = Figure::new(vec![
         Block::Table(nested_table),
         Block::CodeChunk(nested_code),
     ]);
     let outer_figure = Figure::new(vec![Block::Figure(inner_figure)]);
-    let section_code = CodeChunk::new(Cord::from("setup()\n"));
+    let section_code = CodeChunk::new(String::from("setup()\n"));
     let section = Section::new(vec![Block::CodeChunk(section_code)]);
 
     let graph = graph_from_node(
@@ -611,11 +611,11 @@ async fn escapes_delimiters_in_document_scopes() -> Result<()> {
 
 #[test]
 fn resolves_read_before_write_document_reactivity() -> Result<()> {
-    let mut setup = CodeChunk::new(Cord::from("x = 1\n"));
+    let mut setup = CodeChunk::new(String::from("x = 1\n"));
     setup.id = Some("setup".to_string());
     setup.programming_language = Some("python".to_string());
 
-    let mut update = CodeChunk::new(Cord::from("x = x + 1\n"));
+    let mut update = CodeChunk::new(String::from("x = x + 1\n"));
     update.id = Some("update".to_string());
     update.programming_language = Some("python".to_string());
 
@@ -664,11 +664,11 @@ fn resolves_read_before_write_document_reactivity() -> Result<()> {
 
 #[test]
 fn document_code_graph_keeps_only_assigned_variable_dependencies() -> Result<()> {
-    let mut setup = CodeChunk::new(Cord::from("x = 1\n"));
+    let mut setup = CodeChunk::new(String::from("x = 1\n"));
     setup.id = Some("setup".to_string());
     setup.programming_language = Some("python".to_string());
 
-    let mut analysis = CodeChunk::new(Cord::from("y = x + 1\nprint(round(y))\n"));
+    let mut analysis = CodeChunk::new(String::from("y = x + 1\nprint(round(y))\n"));
     analysis.id = Some("analysis".to_string());
     analysis.programming_language = Some("python".to_string());
 
@@ -736,11 +736,11 @@ fn document_code_graph_keeps_only_assigned_variable_dependencies() -> Result<()>
 
 #[test]
 fn document_code_graph_links_prior_function_declarations() -> Result<()> {
-    let mut setup = CodeChunk::new(Cord::from("def double(value):\n    return value * 2\n"));
+    let mut setup = CodeChunk::new(String::from("def double(value):\n    return value * 2\n"));
     setup.id = Some("setup".to_string());
     setup.programming_language = Some("python".to_string());
 
-    let mut analysis = CodeChunk::new(Cord::from("result = double(21)\n"));
+    let mut analysis = CodeChunk::new(String::from("result = double(21)\n"));
     analysis.id = Some("analysis".to_string());
     analysis.programming_language = Some("python".to_string());
 
@@ -792,7 +792,7 @@ fn document_code_graph_links_prior_function_declarations() -> Result<()> {
 
 #[test]
 fn contains_recorded_outputs_in_executable_nodes() -> Result<()> {
-    let mut chunk = CodeChunk::new(Cord::from("print('done')\n"));
+    let mut chunk = CodeChunk::new(String::from("print('done')\n"));
     chunk.id = Some("analysis".to_string());
     chunk.programming_language = Some("python".to_string());
     chunk.outputs = Some(vec![Node::String("done".to_string())]);

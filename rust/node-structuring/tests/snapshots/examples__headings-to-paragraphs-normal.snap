@@ -11,9 +11,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Proper Heading"
-          }
+          "value": "Proper Heading"
         }
       ]
     },
@@ -23,9 +21,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Another Valid Heading"
-          }
+          "value": "Another Valid Heading"
         }
       ]
     },
@@ -34,9 +30,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "These headings are properly formatted - short, in title case, no punctuation - and should remain as headings."
-          }
+          "value": "These headings are properly formatted - short, in title case, no punctuation - and should remain as headings."
         }
       ]
     }

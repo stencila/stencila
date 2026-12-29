@@ -23,9 +23,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Down the Rabbit-Hole"
-          }
+          "value": "Down the Rabbit-Hole"
         }
       ],
       "isPartOf": {
@@ -50,9 +48,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Alice's Adventures in Wonderland"
-            }
+            "value": "Alice's Adventures in Wonderland"
           }
         ],
         "publisher": {
@@ -98,9 +94,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Hidden Markov Models in Computational Biology"
-          }
+          "value": "Hidden Markov Models in Computational Biology"
         }
       ],
       "isPartOf": {
@@ -114,9 +108,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Bioinformatics: The Machine Learning Approach"
-            }
+            "value": "Bioinformatics: The Machine Learning Approach"
           }
         ],
         "editors": [
@@ -182,9 +174,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Call me Ishmael"
-          }
+          "value": "Call me Ishmael"
         }
       ],
       "isPartOf": {
@@ -209,9 +199,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Moby-Dick; or, The Whale"
-            }
+            "value": "Moby-Dick; or, The Whale"
           }
         ],
         "publisher": {
@@ -257,9 +245,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "In Which We Are Introduced to Winnie-the-Pooh and Some Bees, and the Stories Begin"
-          }
+          "value": "In Which We Are Introduced to Winnie-the-Pooh and Some Bees, and the Stories Begin"
         }
       ],
       "isPartOf": {
@@ -285,9 +271,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Winnie-the-Pooh"
-            }
+            "value": "Winnie-the-Pooh"
           }
         ],
         "publisher": {
@@ -332,9 +316,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Bash"
-          }
+          "value": "Bash"
         }
       ],
       "isPartOf": {
@@ -348,9 +330,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "The Architecture of Open Source Applications"
-            }
+            "value": "The Architecture of Open Source Applications"
           }
         ],
         "url": "http://aosabook.org/en/index.html",

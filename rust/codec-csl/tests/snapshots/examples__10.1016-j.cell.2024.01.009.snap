@@ -182,9 +182,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Molecular and clinical diversity in paraneoplastic immunity to Ma proteins"
-          }
+          "value": "Molecular and clinical diversity in paraneoplastic immunity to Ma proteins"
         }
       ],
       "isPartOf": {
@@ -193,9 +191,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Ann. Neurol."
-            }
+            "value": "Ann. Neurol."
           }
         ],
         "volumeNumber": 50
@@ -219,9 +215,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Ma1, a novel neuron- and testis-specific protein, is recognized by the serum of patients with paraneoplastic neurological disorders"
-          }
+          "value": "Ma1, a novel neuron- and testis-specific protein, is recognized by the serum of patients with paraneoplastic neurological disorders"
         }
       ],
       "isPartOf": {
@@ -230,9 +224,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Brain"
-            }
+            "value": "Brain"
           }
         ],
         "volumeNumber": 122
@@ -256,9 +248,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "A Serologic Marker of Paraneoplastic Limbic and Brain-Stem Encephalitis in Patients with Testicular Cancer"
-          }
+          "value": "A Serologic Marker of Paraneoplastic Limbic and Brain-Stem Encephalitis in Patients with Testicular Cancer"
         }
       ],
       "isPartOf": {
@@ -267,9 +257,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "N. Engl. J. Med."
-            }
+            "value": "N. Engl. J. Med."
           }
         ],
         "volumeNumber": 340
@@ -293,9 +281,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Paraneoplastic antigen-like 5 gene (PNMA5) is preferentially expressed in the association areas in a primate specific manner"
-          }
+          "value": "Paraneoplastic antigen-like 5 gene (PNMA5) is preferentially expressed in the association areas in a primate specific manner"
         }
       ],
       "isPartOf": {
@@ -304,9 +290,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Cereb. Cortex"
-            }
+            "value": "Cereb. Cortex"
           }
         ],
         "volumeNumber": 19
@@ -330,9 +314,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The human PNMA family: novel neuronal proteins implicated in paraneoplastic neurological disease"
-          }
+          "value": "The human PNMA family: novel neuronal proteins implicated in paraneoplastic neurological disease"
         }
       ],
       "isPartOf": {
@@ -341,9 +323,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J. Neuroimmunol."
-            }
+            "value": "J. Neuroimmunol."
           }
         ],
         "volumeNumber": 169
@@ -367,9 +347,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Anti-Ma and anti-Ta associated paraneoplastic neurological syndromes: 22 newly diagnosed patients and review of previous cases"
-          }
+          "value": "Anti-Ma and anti-Ta associated paraneoplastic neurological syndromes: 22 newly diagnosed patients and review of previous cases"
         }
       ],
       "isPartOf": {
@@ -378,9 +356,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J. Neurol. Neurosurg. Psychiatry"
-            }
+            "value": "J. Neurol. Neurosurg. Psychiatry"
           }
         ],
         "volumeNumber": 79
@@ -404,9 +380,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Clinical analysis of anti-Ma2-associated encephalitis"
-          }
+          "value": "Clinical analysis of anti-Ma2-associated encephalitis"
         }
       ],
       "isPartOf": {
@@ -415,9 +389,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Brain"
-            }
+            "value": "Brain"
           }
         ],
         "volumeNumber": 127
@@ -441,9 +413,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Paraneoplastic antigen Ma2 autoantibodies as specific blood biomarkers for detection of early recurrence of small intestine neuroendocrine tumors"
-          }
+          "value": "Paraneoplastic antigen Ma2 autoantibodies as specific blood biomarkers for detection of early recurrence of small intestine neuroendocrine tumors"
         }
       ],
       "isPartOf": {
@@ -452,9 +422,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "PLoS One"
-            }
+            "value": "PLoS One"
           }
         ],
         "volumeNumber": 5
@@ -477,9 +445,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Autoimmune encephalitis associated with Ma2 antibodies and immune checkpoint inhibitor therapy"
-          }
+          "value": "Autoimmune encephalitis associated with Ma2 antibodies and immune checkpoint inhibitor therapy"
         }
       ],
       "isPartOf": {
@@ -488,9 +454,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Pract. Neurol."
-            }
+            "value": "Pract. Neurol."
           }
         ],
         "volumeNumber": 20
@@ -514,9 +478,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Anti-Ma2-Associated Limbic Encephalitis after Termination of Immune Checkpoint Inhibitor Therapy for Malignant Pleural Mesothelioma"
-          }
+          "value": "Anti-Ma2-Associated Limbic Encephalitis after Termination of Immune Checkpoint Inhibitor Therapy for Malignant Pleural Mesothelioma"
         }
       ],
       "isPartOf": {
@@ -525,9 +487,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Case Rep. Neurol."
-            }
+            "value": "Case Rep. Neurol."
           }
         ],
         "volumeNumber": 13
@@ -551,9 +511,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Computational characterization of multiple Gag-like human proteins"
-          }
+          "value": "Computational characterization of multiple Gag-like human proteins"
         }
       ],
       "isPartOf": {
@@ -562,9 +520,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Trends Genet."
-            }
+            "value": "Trends Genet."
           }
         ],
         "volumeNumber": 22
@@ -588,9 +544,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Mammalian retrovirus-like protein PEG10 packages its own mRNA and can be pseudotyped for mRNA delivery"
-          }
+          "value": "Mammalian retrovirus-like protein PEG10 packages its own mRNA and can be pseudotyped for mRNA delivery"
         }
       ],
       "isPartOf": {
@@ -599,9 +553,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Science"
-            }
+            "value": "Science"
           }
         ],
         "volumeNumber": 373
@@ -625,9 +577,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Genesis and regulatory wiring of retroelement-derived domesticated genes: a phylogenomic perspective"
-          }
+          "value": "Genesis and regulatory wiring of retroelement-derived domesticated genes: a phylogenomic perspective"
         }
       ],
       "isPartOf": {
@@ -636,9 +586,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Mol. Biol. Evol."
-            }
+            "value": "Mol. Biol. Evol."
           }
         ],
         "volumeNumber": 30
@@ -662,9 +610,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "A co-opted gypsy-type LTR-retrotransposon is conserved in the genomes of humans, sheep, mice, and rats"
-          }
+          "value": "A co-opted gypsy-type LTR-retrotransposon is conserved in the genomes of humans, sheep, mice, and rats"
         }
       ],
       "isPartOf": {
@@ -673,9 +619,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Curr. Biol."
-            }
+            "value": "Curr. Biol."
           }
         ],
         "volumeNumber": 13
@@ -699,9 +643,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Retrovirus-like Gag protein Arc1 binds RNA and traffics across synaptic boutons"
-          }
+          "value": "Retrovirus-like Gag protein Arc1 binds RNA and traffics across synaptic boutons"
         }
       ],
       "isPartOf": {
@@ -710,9 +652,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Cell"
-            }
+            "value": "Cell"
           }
         ],
         "volumeNumber": 172
@@ -736,9 +676,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The neuronal gene arc encodes a repurposed retrotransposon gag protein that mediates intercellular RNA transfer"
-          }
+          "value": "The neuronal gene arc encodes a repurposed retrotransposon gag protein that mediates intercellular RNA transfer"
         }
       ],
       "isPartOf": {
@@ -747,9 +685,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Cell"
-            }
+            "value": "Cell"
           }
         ],
         "volumeNumber": 172
@@ -773,9 +709,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Structures of virus-like capsids formed by the Drosophila neuronal Arc proteins"
-          }
+          "value": "Structures of virus-like capsids formed by the Drosophila neuronal Arc proteins"
         }
       ],
       "isPartOf": {
@@ -784,9 +718,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nat. Neurosci."
-            }
+            "value": "Nat. Neurosci."
           }
         ],
         "volumeNumber": 23
@@ -810,9 +742,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "New views of Arc, a master regulator of synaptic plasticity"
-          }
+          "value": "New views of Arc, a master regulator of synaptic plasticity"
         }
       ],
       "isPartOf": {
@@ -821,9 +751,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nat. Neurosci."
-            }
+            "value": "Nat. Neurosci."
           }
         ],
         "volumeNumber": 14
@@ -847,9 +775,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Turning gold into ‘junk’: transposable elements utilize central proteins of cellular networks"
-          }
+          "value": "Turning gold into ‘junk’: transposable elements utilize central proteins of cellular networks"
         }
       ],
       "isPartOf": {
@@ -858,9 +784,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nucleic Acids Res."
-            }
+            "value": "Nucleic Acids Res."
           }
         ],
         "volumeNumber": 41
@@ -884,9 +808,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Structure of Drosophila melanogaster ARC1 reveals a repurposed molecule with characteristics of retroviral Gag"
-          }
+          "value": "Structure of Drosophila melanogaster ARC1 reveals a repurposed molecule with characteristics of retroviral Gag"
         }
       ],
       "isPartOf": {
@@ -895,9 +817,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Sci. Adv."
-            }
+            "value": "Sci. Adv."
           }
         ],
         "volumeNumber": 6
@@ -921,9 +841,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The Gag protein PEG10 binds to RNA and regulates trophoblast stem cell lineage specification"
-          }
+          "value": "The Gag protein PEG10 binds to RNA and regulates trophoblast stem cell lineage specification"
         }
       ],
       "isPartOf": {
@@ -932,9 +850,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "PLoS One"
-            }
+            "value": "PLoS One"
           }
         ],
         "volumeNumber": 14
@@ -957,9 +873,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Secreted retrovirus-like GAG-domain-containing protein PEG10 is regulated by UBE3A and is involved in Angelman syndrome pathophysiology"
-          }
+          "value": "Secreted retrovirus-like GAG-domain-containing protein PEG10 is regulated by UBE3A and is involved in Angelman syndrome pathophysiology"
         }
       ],
       "isPartOf": {
@@ -968,9 +882,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Cell Rep. Med."
-            }
+            "value": "Cell Rep. Med."
           }
         ],
         "volumeNumber": 2
@@ -994,9 +906,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Structural evidence that MOAP1 and PEG10 are derived from retrovirus/retrotransposon Gag proteins"
-          }
+          "value": "Structural evidence that MOAP1 and PEG10 are derived from retrovirus/retrotransposon Gag proteins"
         }
       ],
       "isPartOf": {
@@ -1005,9 +915,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Proteins"
-            }
+            "value": "Proteins"
           }
         ],
         "volumeNumber": 90
@@ -1031,9 +939,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "A retrotransposon-derived gene, PEG10, is a novel imprinted gene located on human chromosome 7q21"
-          }
+          "value": "A retrotransposon-derived gene, PEG10, is a novel imprinted gene located on human chromosome 7q21"
         }
       ],
       "isPartOf": {
@@ -1042,9 +948,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Genomics"
-            }
+            "value": "Genomics"
           }
         ],
         "volumeNumber": 73
@@ -1068,9 +972,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Intercellular communication in the nervous system goes viral"
-          }
+          "value": "Intercellular communication in the nervous system goes viral"
         }
       ],
       "isPartOf": {
@@ -1079,9 +981,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Trends Neurosci."
-            }
+            "value": "Trends Neurosci."
           }
         ],
         "volumeNumber": 44
@@ -1099,9 +999,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The genotype-tissue expression (GTEx) project"
-          }
+          "value": "The genotype-tissue expression (GTEx) project"
         }
       ],
       "isPartOf": {
@@ -1110,9 +1008,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nat. Genet."
-            }
+            "value": "Nat. Genet."
           }
         ],
         "volumeNumber": 45
@@ -1136,9 +1032,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Conserved cell types with divergent features in human versus mouse cortex"
-          }
+          "value": "Conserved cell types with divergent features in human versus mouse cortex"
         }
       ],
       "isPartOf": {
@@ -1147,9 +1041,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature"
-            }
+            "value": "Nature"
           }
         ],
         "volumeNumber": 573
@@ -1173,9 +1065,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Brain structure. Cell types in the mouse cortex and hippocampus revealed by single-cell RNA-seq"
-          }
+          "value": "Brain structure. Cell types in the mouse cortex and hippocampus revealed by single-cell RNA-seq"
         }
       ],
       "isPartOf": {
@@ -1184,9 +1074,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Science"
-            }
+            "value": "Science"
           }
         ],
         "volumeNumber": 347
@@ -1210,9 +1098,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The Allen Human Brain Atlas: comprehensive gene expression mapping of the human brain"
-          }
+          "value": "The Allen Human Brain Atlas: comprehensive gene expression mapping of the human brain"
         }
       ],
       "isPartOf": {
@@ -1221,9 +1107,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Trends Neurosci."
-            }
+            "value": "Trends Neurosci."
           }
         ],
         "volumeNumber": 35
@@ -1247,9 +1131,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Single-cell-resolution transcriptome map of human, chimpanzee, bonobo, and macaque brains"
-          }
+          "value": "Single-cell-resolution transcriptome map of human, chimpanzee, bonobo, and macaque brains"
         }
       ],
       "isPartOf": {
@@ -1258,9 +1140,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Genome Res."
-            }
+            "value": "Genome Res."
           }
         ],
         "volumeNumber": 30
@@ -1284,9 +1164,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Structure of the Ty3/Gypsy retrotransposon capsid and the evolution of retroviruses"
-          }
+          "value": "Structure of the Ty3/Gypsy retrotransposon capsid and the evolution of retroviruses"
         }
       ],
       "isPartOf": {
@@ -1295,9 +1173,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Proc. Natl. Acad. Sci. USA"
-            }
+            "value": "Proc. Natl. Acad. Sci. USA"
           }
         ],
         "volumeNumber": 116
@@ -1321,9 +1197,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "SCLC-CellMiner: a resource for small cell lung cancer cell line genomics and pharmacology based on genomic signatures"
-          }
+          "value": "SCLC-CellMiner: a resource for small cell lung cancer cell line genomics and pharmacology based on genomic signatures"
         }
       ],
       "isPartOf": {
@@ -1332,9 +1206,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Cell Rep."
-            }
+            "value": "Cell Rep."
           }
         ],
         "volumeNumber": 33
@@ -1358,9 +1230,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Proteomic comparison of malignant human germ cell tumor cell lines"
-          }
+          "value": "Proteomic comparison of malignant human germ cell tumor cell lines"
         }
       ],
       "isPartOf": {
@@ -1369,9 +1239,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Dis. Markers"
-            }
+            "value": "Dis. Markers"
           }
         ],
         "volumeNumber": 2019
@@ -1395,9 +1263,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The NTD-CTD intersubunit interface plays a critical role in assembly and stabilization of the HIV-1 capsid"
-          }
+          "value": "The NTD-CTD intersubunit interface plays a critical role in assembly and stabilization of the HIV-1 capsid"
         }
       ],
       "isPartOf": {
@@ -1406,9 +1272,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Retrovirology"
-            }
+            "value": "Retrovirology"
           }
         ],
         "volumeNumber": 10
@@ -1432,9 +1296,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Vaccine delivery: a matter of size, geometry, kinetics and molecular patterns"
-          }
+          "value": "Vaccine delivery: a matter of size, geometry, kinetics and molecular patterns"
         }
       ],
       "isPartOf": {
@@ -1443,9 +1305,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nat. Rev. Immunol."
-            }
+            "value": "Nat. Rev. Immunol."
           }
         ],
         "volumeNumber": 10
@@ -1469,9 +1329,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Immunological principles guiding the rational design of particles for vaccine delivery"
-          }
+          "value": "Immunological principles guiding the rational design of particles for vaccine delivery"
         }
       ],
       "isPartOf": {
@@ -1480,9 +1338,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "ACS Nano"
-            }
+            "value": "ACS Nano"
           }
         ],
         "volumeNumber": 11
@@ -1506,9 +1362,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The influence of antigen organization on B cell responsiveness"
-          }
+          "value": "The influence of antigen organization on B cell responsiveness"
         }
       ],
       "isPartOf": {
@@ -1517,9 +1371,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Science"
-            }
+            "value": "Science"
           }
         ],
         "volumeNumber": 262
@@ -1543,9 +1395,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Regulation of IgG antibody responses by epitope density and CD21-mediated costimulation"
-          }
+          "value": "Regulation of IgG antibody responses by epitope density and CD21-mediated costimulation"
         }
       ],
       "isPartOf": {
@@ -1554,9 +1404,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Eur. J. Immunol."
-            }
+            "value": "Eur. J. Immunol."
           }
         ],
         "volumeNumber": 32
@@ -1580,9 +1428,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Antibody responses to viral infections: a structural perspective across three different enveloped viruses"
-          }
+          "value": "Antibody responses to viral infections: a structural perspective across three different enveloped viruses"
         }
       ],
       "isPartOf": {
@@ -1591,9 +1437,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nat. Microbiol."
-            }
+            "value": "Nat. Microbiol."
           }
         ],
         "volumeNumber": 4
@@ -1617,9 +1461,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The astrovirus capsid: a review"
-          }
+          "value": "The astrovirus capsid: a review"
         }
       ],
       "isPartOf": {
@@ -1628,9 +1470,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Viruses"
-            }
+            "value": "Viruses"
           }
         ],
         "volumeNumber": 9
@@ -1654,9 +1494,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Dendritic cells: specialized and regulated antigen processing machines"
-          }
+          "value": "Dendritic cells: specialized and regulated antigen processing machines"
         }
       ],
       "isPartOf": {
@@ -1665,9 +1503,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Cell"
-            }
+            "value": "Cell"
           }
         ],
         "volumeNumber": 106
@@ -1691,9 +1527,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Regulation of T cell immunity by dendritic cells"
-          }
+          "value": "Regulation of T cell immunity by dendritic cells"
         }
       ],
       "isPartOf": {
@@ -1702,9 +1536,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Cell"
-            }
+            "value": "Cell"
           }
         ],
         "volumeNumber": 106
@@ -1728,9 +1560,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Dendritic cell regulation of T helper cells"
-          }
+          "value": "Dendritic cell regulation of T helper cells"
         }
       ],
       "isPartOf": {
@@ -1739,9 +1569,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Annu. Rev. Immunol."
-            }
+            "value": "Annu. Rev. Immunol."
           }
         ],
         "volumeNumber": 39
@@ -1765,9 +1593,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Anti-Ma2 antibody encephalitis manifesting as cognitive impairment and psychosis"
-          }
+          "value": "Anti-Ma2 antibody encephalitis manifesting as cognitive impairment and psychosis"
         }
       ],
       "isPartOf": {
@@ -1776,9 +1602,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J. Neuropsychiatry Clin. Neurosci."
-            }
+            "value": "J. Neuropsychiatry Clin. Neurosci."
           }
         ],
         "volumeNumber": 27
@@ -1802,9 +1626,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Neuronal ensembles in amygdala, hippocampus, and prefrontal cortex track differential components of contextual fear"
-          }
+          "value": "Neuronal ensembles in amygdala, hippocampus, and prefrontal cortex track differential components of contextual fear"
         }
       ],
       "isPartOf": {
@@ -1813,9 +1635,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J. Neurosci."
-            }
+            "value": "J. Neurosci."
           }
         ],
         "volumeNumber": 34
@@ -1839,9 +1659,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The structure and flexibility of conical HIV-1 capsids determined within intact virions"
-          }
+          "value": "The structure and flexibility of conical HIV-1 capsids determined within intact virions"
         }
       ],
       "isPartOf": {
@@ -1850,9 +1668,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Science"
-            }
+            "value": "Science"
           }
         ],
         "volumeNumber": 354
@@ -1889,9 +1705,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Secretory autophagy"
-          }
+          "value": "Secretory autophagy"
         }
       ],
       "isPartOf": {
@@ -1900,9 +1714,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Curr. Opin. Cell Biol."
-            }
+            "value": "Curr. Opin. Cell Biol."
           }
         ],
         "volumeNumber": 35
@@ -1926,9 +1738,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Secretory lysosomes"
-          }
+          "value": "Secretory lysosomes"
         }
       ],
       "isPartOf": {
@@ -1937,9 +1747,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nat. Rev. Mol. Cell Biol."
-            }
+            "value": "Nat. Rev. Mol. Cell Biol."
           }
         ],
         "volumeNumber": 3
@@ -1961,9 +1769,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The cryptic life style of adeno-associated virus"
-          }
+          "value": "The cryptic life style of adeno-associated virus"
         }
       ],
       "pageStart": 237
@@ -1985,9 +1791,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "TRIM5 is an innate immune sensor for the retrovirus capsid lattice"
-          }
+          "value": "TRIM5 is an innate immune sensor for the retrovirus capsid lattice"
         }
       ],
       "isPartOf": {
@@ -1996,9 +1800,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature"
-            }
+            "value": "Nature"
           }
         ],
         "volumeNumber": 472
@@ -2022,9 +1824,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Costimulatory molecules on immunogenic versus tolerogenic human dendritic cells"
-          }
+          "value": "Costimulatory molecules on immunogenic versus tolerogenic human dendritic cells"
         }
       ],
       "isPartOf": {
@@ -2033,9 +1833,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Front. Immunol."
-            }
+            "value": "Front. Immunol."
           }
         ],
         "volumeNumber": 4
@@ -2059,9 +1857,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Diseases of the nERVous system: retrotransposon activity in neurodegenerative disease"
-          }
+          "value": "Diseases of the nERVous system: retrotransposon activity in neurodegenerative disease"
         }
       ],
       "isPartOf": {
@@ -2070,9 +1866,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Mobile DNA"
-            }
+            "value": "Mobile DNA"
           }
         ],
         "volumeNumber": 10
@@ -2096,9 +1890,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Endogenous retroviruses in the origins and treatment of cancer"
-          }
+          "value": "Endogenous retroviruses in the origins and treatment of cancer"
         }
       ],
       "isPartOf": {
@@ -2107,9 +1899,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Genome Biol."
-            }
+            "value": "Genome Biol."
           }
         ],
         "volumeNumber": 22
@@ -2133,9 +1923,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Neuronal uptake of anti-Hu antibody, but not anti-Ri antibody, leads to cell death in brain slice cultures"
-          }
+          "value": "Neuronal uptake of anti-Hu antibody, but not anti-Ri antibody, leads to cell death in brain slice cultures"
         }
       ],
       "isPartOf": {
@@ -2144,9 +1932,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J. Neuroinflammation"
-            }
+            "value": "J. Neuroinflammation"
           }
         ],
         "volumeNumber": 11
@@ -2170,9 +1956,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Cellular and synaptic mechanisms of anti-NMDA receptor encephalitis"
-          }
+          "value": "Cellular and synaptic mechanisms of anti-NMDA receptor encephalitis"
         }
       ],
       "isPartOf": {
@@ -2181,9 +1965,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J. Neurosci."
-            }
+            "value": "J. Neurosci."
           }
         ],
         "volumeNumber": 30
@@ -2207,9 +1989,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Recommended diagnostic criteria for paraneoplastic neurological syndromes"
-          }
+          "value": "Recommended diagnostic criteria for paraneoplastic neurological syndromes"
         }
       ],
       "isPartOf": {
@@ -2218,9 +1998,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J. Neurol. Neurosurg. Psychiatry"
-            }
+            "value": "J. Neurol. Neurosurg. Psychiatry"
           }
         ],
         "volumeNumber": 75
@@ -2244,9 +2022,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Paraneoplastic and other autoimmune encephalitides: antineuronal antibodies, T lymphocytes, and questions of pathogenesis"
-          }
+          "value": "Paraneoplastic and other autoimmune encephalitides: antineuronal antibodies, T lymphocytes, and questions of pathogenesis"
         }
       ],
       "isPartOf": {
@@ -2255,9 +2031,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Front. Neurol."
-            }
+            "value": "Front. Neurol."
           }
         ],
         "volumeNumber": 12
@@ -2281,9 +2055,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Lentivirus-delivered stable gene silencing by RNAi in primary cells"
-          }
+          "value": "Lentivirus-delivered stable gene silencing by RNAi in primary cells"
         }
       ],
       "isPartOf": {
@@ -2292,9 +2064,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Rna"
-            }
+            "value": "Rna"
           }
         ],
         "volumeNumber": 9
@@ -2318,9 +2088,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Fiji: an open-source platform for biological-image analysis"
-          }
+          "value": "Fiji: an open-source platform for biological-image analysis"
         }
       ],
       "isPartOf": {
@@ -2329,9 +2097,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nat. Methods"
-            }
+            "value": "Nat. Methods"
           }
         ],
         "volumeNumber": 9
@@ -2355,9 +2121,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Highly accurate protein structure prediction with AlphaFold"
-          }
+          "value": "Highly accurate protein structure prediction with AlphaFold"
         }
       ],
       "isPartOf": {
@@ -2366,9 +2130,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature"
-            }
+            "value": "Nature"
           }
         ],
         "volumeNumber": 596
@@ -2392,9 +2154,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "New tools for automated cryo-EM single-particle analysis in RELION-4.0."
-          }
+          "value": "New tools for automated cryo-EM single-particle analysis in RELION-4.0."
         }
       ],
       "isPartOf": {
@@ -2403,9 +2163,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Biochem. J."
-            }
+            "value": "Biochem. J."
           }
         ],
         "volumeNumber": 478
@@ -2429,9 +2187,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "CTFFIND4: Fast and accurate defocus estimation from electron micrographs"
-          }
+          "value": "CTFFIND4: Fast and accurate defocus estimation from electron micrographs"
         }
       ],
       "isPartOf": {
@@ -2440,9 +2196,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J. Struct. Biol."
-            }
+            "value": "J. Struct. Biol."
           }
         ],
         "volumeNumber": 192
@@ -2466,9 +2220,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "UCSF Chimera—a visualization system for exploratory research and analysis"
-          }
+          "value": "UCSF Chimera—a visualization system for exploratory research and analysis"
         }
       ],
       "isPartOf": {
@@ -2477,9 +2229,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "J. Comput. Chem."
-            }
+            "value": "J. Comput. Chem."
           }
         ],
         "volumeNumber": 25
@@ -2503,9 +2253,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Coot: model-building tools for molecular graphics"
-          }
+          "value": "Coot: model-building tools for molecular graphics"
         }
       ],
       "isPartOf": {
@@ -2514,9 +2262,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Acta Crystallogr. D Biol. Crystallogr."
-            }
+            "value": "Acta Crystallogr. D Biol. Crystallogr."
           }
         ],
         "volumeNumber": 60
@@ -2540,9 +2286,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Macromolecular structure determination using X-rays, neutrons and electrons: recent developments in Phenix"
-          }
+          "value": "Macromolecular structure determination using X-rays, neutrons and electrons: recent developments in Phenix"
         }
       ],
       "isPartOf": {
@@ -2551,9 +2295,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Acta Crystallogr. D Struct. Biol."
-            }
+            "value": "Acta Crystallogr. D Struct. Biol."
           }
         ],
         "volumeNumber": 75
@@ -2577,9 +2319,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "ISOLDE: a physically realistic environment for model building into low-resolution electron-density maps"
-          }
+          "value": "ISOLDE: a physically realistic environment for model building into low-resolution electron-density maps"
         }
       ],
       "isPartOf": {
@@ -2588,9 +2328,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Acta Crystallogr. D Struct. Biol."
-            }
+            "value": "Acta Crystallogr. D Struct. Biol."
           }
         ],
         "volumeNumber": 74
@@ -2614,9 +2352,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Arc/Arg3.1 mediates homeostatic synaptic scaling of AMPA receptors"
-          }
+          "value": "Arc/Arg3.1 mediates homeostatic synaptic scaling of AMPA receptors"
         }
       ],
       "isPartOf": {
@@ -2625,9 +2361,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Neuron"
-            }
+            "value": "Neuron"
           }
         ],
         "volumeNumber": 52
@@ -2651,9 +2385,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Topaz-Denoise: general deep denoising models for cryoEM and cryoET"
-          }
+          "value": "Topaz-Denoise: general deep denoising models for cryoEM and cryoET"
         }
       ],
       "isPartOf": {
@@ -2662,9 +2394,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nat. Commun."
-            }
+            "value": "Nat. Commun."
           }
         ],
         "volumeNumber": 11
@@ -2688,9 +2418,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Quantifying the local resolution of cryo-EM density maps"
-          }
+          "value": "Quantifying the local resolution of cryo-EM density maps"
         }
       ],
       "isPartOf": {
@@ -2699,9 +2427,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nat. Methods"
-            }
+            "value": "Nat. Methods"
           }
         ],
         "volumeNumber": 11
@@ -2712,9 +2438,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "PNMA2 forms immunogenic non-enveloped virus-like capsids associated with paraneoplastic neurological syndrome"
-      }
+      "value": "PNMA2 forms immunogenic non-enveloped virus-like capsids associated with paraneoplastic neurological syndrome"
     }
   ],
   "content": [],

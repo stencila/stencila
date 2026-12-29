@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Article with a keywords section."
-          }
+          "value": "Article with a keywords section."
         }
       ]
     }

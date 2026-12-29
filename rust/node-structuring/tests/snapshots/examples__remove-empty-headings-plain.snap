@@ -11,9 +11,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Valid Heading"
-          }
+          "value": "Valid Heading"
         }
       ]
     },
@@ -22,9 +20,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This completely empty heading above should be removed."
-          }
+          "value": "This completely empty heading above should be removed."
         }
       ]
     },
@@ -33,9 +29,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This empty level 2 heading should also be removed."
-          }
+          "value": "This empty level 2 heading should also be removed."
         }
       ]
     }

@@ -146,16 +146,14 @@ nodes:
       type: Article
       title:
         - type: Text
-          value:
-            string: Acute degron-mediated depletion delays mitotic entry and increases apoptosis
+          value: Acute degron-mediated depletion delays mitotic entry and increases apoptosis
       content: []
       description: Test fixture with a mixed code-generated and AI-generated multi-panel figure
   - type: GraphNode
     id: "node:article.smd#cdc_content-6"
     node:
       type: CodeChunk
-      code:
-        string: "outcomes <- read.csv(\"outcomes.csv\")\n\nevent_totals <- aggregate(\n  cbind(mitotic_entries, apoptotic_cells) ~ treatment,\n  data = outcomes,\n  FUN = sum\n)\ncell_counts <- aggregate(cells_scored ~ treatment, data = outcomes, FUN = max)\n..."
+      code: "outcomes <- read.csv(\"outcomes.csv\")\n\nevent_totals <- aggregate(\n  cbind(mitotic_entries, apoptotic_cells) ~ treatment,\n  data = outcomes,\n  FUN = sum\n)\ncell_counts <- aggregate(cells_scored ~ treatment, data = outcomes, FUN = max)\n..."
       programmingLanguage: r
       label: "1"
       labelType: TableLabel
@@ -163,14 +161,12 @@ nodes:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Summary of data.
+              value: Summary of data.
   - type: GraphNode
     id: "node:article.smd#cdc_content-7-content-0"
     node:
       type: CodeChunk
-      code:
-        string: "outcome_matrix <- t(as.matrix(\n  summaries[, c(\"Mitotic entry (%)\", \"Apoptosis (%)\")]\n))\ncolnames(outcome_matrix) <- summaries$Treatment\n\nbarplot(\n  outcome_matrix,\n  beside = TRUE,\n..."
+      code: "outcome_matrix <- t(as.matrix(\n  summaries[, c(\"Mitotic entry (%)\", \"Apoptosis (%)\")]\n))\ncolnames(outcome_matrix) <- summaries$Treatment\n\nbarplot(\n  outcome_matrix,\n  beside = TRUE,\n..."
       programmingLanguage: r
       label: 1a
       labelType: FigureLabel
@@ -178,8 +174,7 @@ nodes:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Reproducible R plot with an overlay annotation.
+              value: Reproducible R plot with an overlay annotation.
   - type: GraphNode
     id: "node:article.smd#fig_content-7"
     node:
@@ -189,8 +184,7 @@ nodes:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Live-cell analysis of degron-mediated target protein perturbation. Endpoint outcomes at 12 h show reduced mitotic entry and increased apoptosis after perturbation.
+              value: Live-cell analysis of degron-mediated target protein perturbation. Endpoint outcomes at 12 h show reduced mitotic entry and increased apoptosis after perturbation.
       content: []
   - type: GraphNode
     id: "node:article.smd#fig_content-7-content-1"
@@ -201,8 +195,7 @@ nodes:
         - type: Paragraph
           content:
             - type: Text
-              value:
-                string: Static AI-generated image.
+              value: Static AI-generated image.
       content: []
   - type: GraphNode
     id: "software:image%3Aai-generated.png#gpt-image"

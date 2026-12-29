@@ -10,17 +10,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A simple for loop"
-          }
+          "value": "A simple for loop"
         }
       ]
     },
     {
       "@type": "stencila:ForBlock",
-      "stencila:code": {
-        "string": "[1,2,3]"
-      },
+      "stencila:code": "[1,2,3]",
       "stencila:variable": "item",
       "stencila:content": [
         {
@@ -28,15 +24,11 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "This paragraph will be repeated with a different value for "
-              }
+              "value": "This paragraph will be repeated with a different value for "
             },
             {
               "@type": "stencila:CodeExpression",
-              "stencila:code": {
-                "string": "item"
-              }
+              "stencila:code": "item"
             }
           ]
         }
@@ -47,17 +39,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With a programming language specified"
-          }
+          "value": "With a programming language specified"
         }
       ]
     },
     {
       "@type": "stencila:ForBlock",
-      "stencila:code": {
-        "string": "[1,2,3]"
-      },
+      "stencila:code": "[1,2,3]",
       "programmingLanguage": "python",
       "stencila:variable": "item",
       "stencila:content": [
@@ -66,9 +54,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "This content is repeated"
-              }
+              "value": "This content is repeated"
             }
           ]
         }
@@ -79,24 +65,18 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Nested for loops"
-          }
+          "value": "Nested for loops"
         }
       ]
     },
     {
       "@type": "stencila:ForBlock",
-      "stencila:code": {
-        "string": "[['a', 'b'], ['c', 'd']]"
-      },
+      "stencila:code": "[['a', 'b'], ['c', 'd']]",
       "stencila:variable": "outer",
       "stencila:content": [
         {
           "@type": "stencila:ForBlock",
-          "stencila:code": {
-            "string": "outer"
-          },
+          "stencila:code": "outer",
           "stencila:variable": "inner",
           "stencila:content": [
             {
@@ -104,15 +84,11 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "This paragraph will be repeated for each inner item "
-                  }
+                  "value": "This paragraph will be repeated for each inner item "
                 },
                 {
                   "@type": "stencila:CodeExpression",
-                  "stencila:code": {
-                    "string": "inner"
-                  }
+                  "stencila:code": "inner"
                 }
               ]
             }
@@ -125,17 +101,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With an else clause"
-          }
+          "value": "With an else clause"
         }
       ]
     },
     {
       "@type": "stencila:ForBlock",
-      "stencila:code": {
-        "string": "[]"
-      },
+      "stencila:code": "[]",
       "stencila:variable": "item",
       "stencila:content": [
         {
@@ -143,9 +115,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "This content is never shown"
-              }
+              "value": "This content is never shown"
             }
           ]
         }
@@ -156,9 +126,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "There are no items"
-              }
+              "value": "There are no items"
             }
           ]
         }
@@ -169,17 +137,13 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With no content in 'content' or 'otherwise'"
-          }
+          "value": "With no content in 'content' or 'otherwise'"
         }
       ]
     },
     {
       "@type": "stencila:ForBlock",
-      "stencila:code": {
-        "string": "[]"
-      },
+      "stencila:code": "[]",
       "stencila:variable": "item",
       "stencila:content": []
     }

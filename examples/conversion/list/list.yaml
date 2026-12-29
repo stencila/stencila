@@ -3,8 +3,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: Simple lists
+    value: Simple lists
 - type: List
   items:
   - type: ListItem
@@ -12,22 +11,19 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: apple
+        value: apple
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: pear
+        value: pear
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: orange
+        value: orange
   order: Unordered
 - type: List
   items:
@@ -36,28 +32,24 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: first
+        value: first
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: second
+        value: second
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: third
+        value: third
   order: Ascending
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: Nested lists
+    value: Nested lists
 - type: List
   items:
   - type: ListItem
@@ -65,8 +57,7 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: '1'
+        value: '1'
     - type: List
       items:
       - type: ListItem
@@ -74,8 +65,7 @@ content:
         - type: Paragraph
           content:
           - type: Text
-            value:
-              string: 2a
+            value: 2a
         - type: List
           items:
           - type: ListItem
@@ -83,23 +73,20 @@ content:
             - type: Paragraph
               content:
               - type: Text
-                value:
-                  string: 3a
+                value: 3a
           order: Unordered
       - type: ListItem
         content:
         - type: Paragraph
           content:
           - type: Text
-            value:
-              string: 2b
+            value: 2b
       - type: ListItem
         content:
         - type: Paragraph
           content:
           - type: Text
-            value:
-              string: 2c
+            value: 2c
         - type: List
           items:
           - type: ListItem
@@ -107,8 +94,7 @@ content:
             - type: Paragraph
               content:
               - type: Text
-                value:
-                  string: 3b
+                value: 3b
             - type: List
               items:
               - type: ListItem
@@ -116,8 +102,7 @@ content:
                 - type: Paragraph
                   content:
                   - type: Text
-                    value:
-                      string: 4a
+                    value: 4a
               order: Unordered
           order: Unordered
       order: Unordered
@@ -125,8 +110,7 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: Lists with check boxes
+    value: Lists with check boxes
 - type: List
   items:
   - type: ListItem
@@ -134,24 +118,21 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: first
+        value: first
     isChecked: false
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: second
+        value: second
     isChecked: true
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: third
+        value: third
     isChecked: false
   order: Ascending
 - type: List
@@ -161,31 +142,27 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: done
+        value: done
     isChecked: true
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: todo
+        value: todo
     isChecked: false
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: still todo
+        value: still todo
     isChecked: false
   order: Unordered
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A paragraph to keep the previous and following lists separate (otherwise they get merged).
+    value: A paragraph to keep the previous and following lists separate (otherwise they get merged).
 - type: List
   items:
   - type: ListItem
@@ -193,43 +170,36 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: 'an item with an image '
+        value: 'an item with an image '
       - type: ImageObject
         contentUrl: image.png
       - type: Text
-        value:
-          string: ', see!'
+        value: ', see!'
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: 'an item with '
+        value: 'an item with '
       - type: Emphasis
         content:
         - type: Text
-          value:
-            string: emphasis
+          value: emphasis
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: 'an item with HTML '
+        value: 'an item with HTML '
       - type: Underline
         content:
         - type: Text
-          value:
-            string: underlined
+          value: underlined
   order: Unordered
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A list with multiple paragraphs in each item
+    value: A list with multiple paragraphs in each item
 - type: List
   items:
   - type: ListItem
@@ -237,35 +207,29 @@ content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: para 1a
+        value: para 1a
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: para 1b
+        value: para 1b
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: para 1c
+        value: para 1c
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: para 2a
+        value: para 2a
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: para 2b
+        value: para 2b
   - type: ListItem
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: para 3
+        value: para 3
   order: Unordered

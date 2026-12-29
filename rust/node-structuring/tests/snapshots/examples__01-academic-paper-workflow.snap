@@ -7,9 +7,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Machine Learning Applications in Data Analysis"
-      }
+      "value": "Machine Learning Applications in Data Analysis"
     }
   ],
   "frontmatter": "structuring:\n- headings-to-title\n- headings-to-sections\n- remove-pre-primary",
@@ -24,9 +22,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Introduction"
-              }
+              "value": "Introduction"
             }
           ]
         },
@@ -35,9 +31,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This content should remain because it follows the title heading. The author bylines above should be removed by RemovePrePrimary, the first heading should become the document title, and this Introduction heading should be converted to a section."
-              }
+              "value": "This content should remain because it follows the title heading. The author bylines above should be removed by RemovePrePrimary, the first heading should become the document title, and this Introduction heading should be converted to a section."
             }
           ]
         }
@@ -53,9 +47,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Methods"
-              }
+              "value": "Methods"
             }
           ]
         },
@@ -64,9 +56,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This section should also be properly structured as a section element."
-              }
+              "value": "This section should also be properly structured as a section element."
             }
           ]
         }
@@ -82,9 +72,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Results"
-              }
+              "value": "Results"
             }
           ]
         },
@@ -93,9 +81,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The final section should be wrapped in a section element as well."
-              }
+              "value": "The final section should be wrapped in a section element as well."
             }
           ]
         }

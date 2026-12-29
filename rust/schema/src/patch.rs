@@ -11,9 +11,31 @@ use stencila_node_path::{NodePath, NodeSlot};
 use stencila_node_type::NodeProperty;
 
 use crate::{
-    Author, AuthorRole, AuthorRoleName, Block, CordOp, Inline, Node, ProvenanceCount,
-    SuggestionBlock, Timestamp, prelude::AuthorType, replicate,
+    Author, AuthorRole, AuthorRoleName, Block, Inline, Node, SuggestionBlock, TextOp, Timestamp,
+    replicate,
 };
+
+/// Accumulate scores in field order without allocating a vector per comparison.
+#[derive(Default)]
+pub(crate) struct Similarity {
+    sum: f32,
+    count: usize,
+}
+
+impl Similarity {
+    pub(crate) fn push(&mut self, score: f32) {
+        self.sum += score;
+        self.count += 1;
+    }
+
+    pub(crate) fn mean_or(self, fallback: f32) -> f32 {
+        if self.count == 0 {
+            fallback
+        } else {
+            self.sum / self.count as f32
+        }
+    }
+}
 
 /// Assign authorship to a node
 ///
@@ -132,14 +154,6 @@ pub struct PatchContext {
     /// Whether authorship has been "taken" already in the current application of an operation
     /// during a call to `patch`.
     authors_taken: bool,
-
-    /// The author (0-based index) which should be using when making changes to the
-    /// authorship of `Cord` nodes during a call to `patch`.
-    author_index: Option<u8>,
-
-    /// The type of the author which should be using when making changes to the
-    /// authorship of `Cord` nodes during a call to `patch`.
-    author_type: Option<AuthorType>,
 }
 
 impl PatchContext {
@@ -165,76 +179,6 @@ impl PatchContext {
             .as_ref()
             .map(|format| format.is_markdown_flavor())
             .unwrap_or(false)
-    }
-
-    /// Calculate the mean similarity
-    ///
-    /// A convenience function used in derive macros.
-    pub fn mean_similarity(values: Vec<f32>) -> Result<f32> {
-        let n = values.len() as f32;
-        let sum = values.into_iter().fold(0., |sum, v| sum + v);
-        Ok(sum / n)
-    }
-
-    /// Update the provenance of a node
-    ///
-    /// This takes care to update the counts and percentages in existing `ProvenanceCount`
-    /// objects, rather than allocating new ones (which results in new ids and a large
-    /// number of diffs when syncing to the browser)
-    pub fn update_provenance(
-        provenance: &mut Option<Vec<ProvenanceCount>>,
-        children: Vec<Option<Vec<ProvenanceCount>>>,
-    ) {
-        // Reset any existing counts to zero
-        for existing in provenance.iter_mut().flatten() {
-            existing.character_count = 0;
-        }
-
-        // Sum counts from children
-        let mut sum: u64 = 0;
-        for child in children.into_iter().flatten().flatten() {
-            sum += child.character_count;
-            if let Some(existing) = provenance
-                .iter_mut()
-                .flatten()
-                .find(|count| count.provenance_category == child.provenance_category)
-            {
-                existing.character_count += child.character_count;
-            } else if let Some(provenance) = provenance {
-                provenance.push(child);
-            } else {
-                *provenance = Some(vec![child]);
-            }
-        }
-
-        if sum == 0
-            || provenance
-                .as_ref()
-                .map(|counts| counts.is_empty())
-                .unwrap_or(true)
-        {
-            // Set provenance to None
-            *provenance = None;
-        } else if let Some(provenance) = provenance {
-            // Calculate percentages
-            for entry in provenance.iter_mut() {
-                entry.character_percent = Some(
-                    ((entry.character_count as f64) * 100.0 / (sum as f64))
-                        .round()
-                        .min(100.0) as u64,
-                );
-            }
-            // Remove any entries with zero count
-            provenance.retain(|entry| entry.character_count > 0);
-        }
-    }
-
-    /// Flatten the results from calling provenance on several fields
-    pub fn flatten_provenance(
-        children: Vec<Option<Vec<ProvenanceCount>>>,
-    ) -> Option<Vec<ProvenanceCount>> {
-        let prov: Vec<ProvenanceCount> = children.into_iter().flatten().flatten().collect();
-        (!prov.is_empty()).then_some(prov)
     }
 
     /// Run a function within a path
@@ -338,8 +282,8 @@ impl PatchContext {
     }
 
     /// Create a [`PatchOp::Apply`] operation at the current path during the diff walk
-    pub fn op_apply(&mut self, cord_ops: Vec<CordOp>) -> &mut Self {
-        self.ops.push((self.path.clone(), PatchOp::Apply(cord_ops)));
+    pub fn op_apply(&mut self, text_ops: Vec<TextOp>) -> &mut Self {
+        self.ops.push((self.path.clone(), PatchOp::Apply(text_ops)));
         self
     }
 
@@ -436,23 +380,14 @@ impl PatchContext {
                     .map(Author::AuthorRole)
                     .collect(),
             );
-
-            // Set the author id to the first author
-            self.author_index = Some(0u8);
-            self.author_type = context_authors
-                .first()
-                .map(|author| AuthorType::from(&author.author));
         } else if let Some(existing_authors) = authors {
             // The node has existing authors: if an author role is already present
             // update `last_modified`, otherwise add the author role.
-            let mut author_index = None;
-            let mut author_type = None;
             for new_author_role in context_authors.iter() {
                 let mut present = false;
 
-                for (existing_index, mut existing_author) in existing_authors.iter_mut().enumerate()
-                {
-                    if let Author::AuthorRole(existing_author_role) = &mut existing_author
+                for existing_author in existing_authors.iter_mut() {
+                    if let Author::AuthorRole(existing_author_role) = existing_author
                         && existing_author_role.author == new_author_role.author
                         && existing_author_role.role_name == new_author_role.role_name
                         && existing_author_role.format == new_author_role.format
@@ -460,33 +395,15 @@ impl PatchContext {
                         existing_author_role.last_modified = new_author_role.last_modified.clone();
 
                         present = true;
-
-                        if author_index.is_none() {
-                            author_index = Some(existing_index);
-                        };
-                        if author_type.is_none() {
-                            author_type = Some(AuthorType::from(&*existing_author));
-                        };
-
                         break;
                     }
                 }
 
                 // Add the author role to the existing authors
                 if !present {
-                    if author_index.is_none() {
-                        author_index = Some(existing_authors.len());
-                    };
-                    if author_type.is_none() {
-                        author_type = Some(AuthorType::from(&new_author_role.author));
-                    };
-
                     existing_authors.push(Author::AuthorRole(new_author_role.clone()));
                 }
             }
-
-            self.author_index = author_index.map(|index| index.min(u8::MAX as usize) as u8);
-            self.author_type = author_type;
         }
 
         if take {
@@ -499,16 +416,6 @@ impl PatchContext {
     /// Release the hold on authors taken by this node in a previous call to `update_authors`
     pub fn release_authors(&mut self) {
         self.authors_taken = false;
-    }
-
-    /// Get the current author index for the context
-    pub fn author_index(&self) -> Option<u8> {
-        self.author_index
-    }
-
-    /// Get the current author type for the context
-    pub fn author_type(&self) -> Option<AuthorType> {
-        self.author_type
     }
 
     /// Get the context authors but with a different role name
@@ -618,8 +525,8 @@ pub enum PatchOp {
     /// true to false.
     Increment,
 
-    /// Apply `CordOp`s to a `Cord`
-    Apply(Vec<CordOp>),
+    /// Apply `TextOp`s to editable text
+    Apply(Vec<TextOp>),
 
     /// Insert items into a vector
     Insert(Vec<(usize, PatchValue)>),
@@ -647,9 +554,6 @@ pub enum PatchOp {
 
     /// Clear a vector
     Clear,
-
-    /// Verify a node as correct
-    Verify,
 
     /// Accept a suggestion within an instruction
     Accept(NodeId),
@@ -712,13 +616,6 @@ pub trait PatchNode: Sized + Serialize + DeserializeOwned {
     #[allow(unused_variables)]
     fn authorship(&mut self, context: &mut PatchContext) -> Result<()> {
         Ok(())
-    }
-
-    /// Get the provenance information for the node, if any
-    ///
-    /// This default returns nothing.
-    fn provenance(&self) -> Option<Vec<ProvenanceCount>> {
-        None
     }
 
     /// Convert the node to a [`PatchValue`]
@@ -871,10 +768,6 @@ macro_rules! atom {
                 op: PatchOp,
                 _context: &mut PatchContext,
             ) -> Result<()> {
-                if matches!(op, PatchOp::Verify) {
-                    return Ok(());
-                }
-
                 if !path.is_empty() {
                     bail!("Invalid path `{path:?}` for an atom primitive");
                 }
@@ -912,7 +805,7 @@ atom!(
 );
 atom!(f64, |x: &mut f64| *x -= -1., |x: &mut f64| *x += 1.);
 
-// Implementation for `String` properties (note difference to `Cord`)
+// Implementation for `String` properties
 impl PatchNode for String {
     fn to_value(&self) -> Result<PatchValue> {
         Ok(PatchValue::String(self.clone()))
@@ -959,10 +852,6 @@ impl PatchNode for String {
         op: PatchOp,
         _context: &mut PatchContext,
     ) -> Result<()> {
-        if matches!(op, PatchOp::Verify) {
-            return Ok(());
-        }
-
         let PatchOp::Set(value) = op else {
             bail!("Invalid op for `String`");
         };
@@ -984,10 +873,6 @@ where
 {
     fn authorship(&mut self, context: &mut PatchContext) -> Result<()> {
         self.as_mut().authorship(context)
-    }
-
-    fn provenance(&self) -> Option<Vec<ProvenanceCount>> {
-        self.as_ref().provenance()
     }
 
     fn to_value(&self) -> Result<PatchValue> {
@@ -1058,10 +943,6 @@ where
         }
     }
 
-    fn provenance(&self) -> Option<Vec<ProvenanceCount>> {
-        self.as_ref().and_then(|value| value.provenance())
-    }
-
     fn similarity(&self, other: &Self, context: &mut PatchContext) -> Result<f32> {
         match (self, other) {
             (Some(me), Some(other)) => me.similarity(other, context),
@@ -1122,13 +1003,6 @@ where
         op: PatchOp,
         context: &mut PatchContext,
     ) -> Result<()> {
-        if matches!(op, PatchOp::Verify) {
-            if let Some(value) = self {
-                value.apply(path, op, context)?;
-            }
-            return Ok(());
-        }
-
         if path.is_empty() {
             if let PatchOp::Set(value) = op {
                 *self = Self::from_value(value)?;
@@ -1173,14 +1047,6 @@ where
         }
 
         Ok(())
-    }
-
-    fn provenance(&self) -> Option<Vec<ProvenanceCount>> {
-        let provenance: Vec<ProvenanceCount> = self
-            .iter()
-            .flat_map(|item| item.provenance().into_iter().flatten())
-            .collect();
-        (!provenance.is_empty()).then_some(provenance)
     }
 
     #[allow(unused_variables)]
@@ -1559,15 +1425,6 @@ where
         op: PatchOp,
         context: &mut PatchContext,
     ) -> Result<()> {
-        // Apply verify operation
-        if matches!(op, PatchOp::Verify) {
-            for (index, item) in self.iter_mut().enumerate() {
-                context.within_index(index, |context| item.apply(path, op.clone(), context))?
-            }
-
-            return Ok(());
-        }
-
         // Apply operations that are on child item
         if let Some(slot) = path.pop_front() {
             let NodeSlot::Index(index) = slot else {

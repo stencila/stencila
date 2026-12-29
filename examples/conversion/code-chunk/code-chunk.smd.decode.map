@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0     17        (0, 17)   Paragraph
     19     42       (19, 25)   CodeChunk
     44     58       (25, 16)   Paragraph
@@ -6,11 +6,11 @@ start     end        offsets   node_type+property                   authorship
    105    138       (45, 35)   Paragraph
    140    175       (35, 37)   CodeChunk
    177    188       (37, 13)   Paragraph
-   190    231       (-14, 5)   CodeChunk
+   190    231       (13, 43)   CodeChunk
    233    258       (43, 27)   Paragraph
-   299    311       (25, 14)   Paragraph
+   299    311       (66, 53)   Paragraph
    260    316       (-39, 5)   CodeChunk
    318    342       (58, 26)   Paragraph
    357    367       (39, 25)   Paragraph
-   344    400       (-25, 5)   CodeChunk
+   344    400      (-13, 33)   CodeChunk
      0    401      (-344, 1)   Article

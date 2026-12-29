@@ -9,7 +9,7 @@
   "category": "style",
   "abstract": true,
   "description": "An abstract base type for styled content.",
-  "$comment": "This is an abstract base type used in Stencila Schema for nodes with explicit style\ncode.\n\nIt exists to represent styling separately from a node's core structural or\nsemantic role, while still allowing style code, style language, authorship,\nprovenance, and compiled CSS to be stored within the document model. This\nsupports authoring, theming, and style-aware publishing workflows.\n\nKey properties include `code`, `styleLanguage`, `compilationDigest`, `css`,\nand `classList`.\n",
+  "$comment": "This is an abstract base type used in Stencila Schema for nodes with explicit style\ncode.\n\nIt exists to represent styling separately from a node's core structural or\nsemantic role, while still allowing style code, style language, authorship,\nand compiled CSS to be stored within the document model. This\nsupports authoring, theming, and style-aware publishing workflows.\n\nKey properties include `code`, `styleLanguage`, `compilationDigest`, `css`,\nand `classList`.\n",
   "status": "beta",
   "required": [
     "type",
@@ -18,8 +18,7 @@
   "core": [
     "id",
     "styleLanguage",
-    "authors",
-    "provenance"
+    "authors"
   ],
   "properties": {
     "type": {
@@ -64,28 +63,29 @@
           "qmd"
         ]
       },
+      "editable": true,
       "jats": {
         "attr": "style"
       },
       "proptest": {
         "min": {
           "description": "Generate a simple fixed string of code.",
-          "value": "Cord::from(\"code\")"
+          "value": "String::from(\"code\")"
         },
         "low": {
           "description": "Generate a random string of up to 10 alphanumeric & space characters (trimmed). Avoid keywords used to identify other node types.\n",
-          "strategy": "r\"[a-zA-Z0-9 ]{1,10}\".prop_filter(\"No keywords\", |code| ![\"include\", \"call\", \"if\", \"ifblock\", \"for\"].contains(&code.trim())).prop_map(|code| Cord::from(code.trim()))"
+          "strategy": "r\"[a-zA-Z0-9 ]{1,10}\".prop_filter(\"No keywords\", |code| ![\"include\", \"call\", \"if\", \"ifblock\", \"for\"].contains(&code.trim())).prop_map(|code| String::from(code.trim()))"
         },
         "high": {
           "description": "Generate a random string of up to 100 characters (excluding control characters).\n",
-          "strategy": "r\"[^\\p{C}]{1,100}\".prop_map(Cord::from)"
+          "strategy": "r\"[^\\p{C}]{1,100}\""
         },
         "max": {
           "description": "Generate an arbitrary string.",
-          "strategy": "String::arbitrary().prop_map(Cord::from)"
+          "strategy": "String::arbitrary()"
         }
       },
-      "$ref": "Cord.schema.json"
+      "type": "string"
     },
     "styleLanguage": {
       "@id": "stencila:styleLanguage",
@@ -140,20 +140,6 @@
       "type": "array",
       "items": {
         "$ref": "Author.schema.json"
-      }
-    },
-    "provenance": {
-      "@id": "stencila:provenance",
-      "description": "A summary of the provenance of the code and content in the styed node.",
-      "strip": [
-        "provenance"
-      ],
-      "dom": {
-        "elem": "span"
-      },
-      "type": "array",
-      "items": {
-        "$ref": "ProvenanceCount.schema.json"
       }
     },
     "compilationDigest": {

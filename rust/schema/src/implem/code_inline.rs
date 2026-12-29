@@ -17,10 +17,6 @@ impl DomCodec for CodeInline {
             context.push_slot_fn("span", "authors", |context| authors.to_dom(context));
         }
 
-        if let Some(provenance) = &self.provenance {
-            context.push_slot_fn("span", "provenance", |context| provenance.to_dom(context));
-        }
-
         // Put code in a `<code>` as well so that it is visible in static view.
         context.enter_elem("code").push_text(&self.code).exit_elem();
 

@@ -8,9 +8,7 @@ impl Section {
     pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
         use stencila_codec_html_trait::encode::{attr, elem};
 
-        context
-            .losses
-            .merge(lost_options!(self, authors, provenance));
+        context.losses.merge(lost_options!(self, authors));
         let mut id = self.id.as_deref().map(|id| attr("id", id));
         let tag = match &self.section_type {
             Some(SectionType::Main) => "main",

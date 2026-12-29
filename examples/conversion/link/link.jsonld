@@ -10,27 +10,21 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A link "
-          }
+          "value": "A link "
         },
         {
           "@type": "stencila:Link",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "example.org"
-              }
+              "value": "example.org"
             }
           ],
           "target": "https://example.org"
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -39,9 +33,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "With a title and styled content "
-          }
+          "value": "With a title and styled content "
         },
         {
           "@type": "stencila:Link",
@@ -51,9 +43,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "example.org"
-                  }
+                  "value": "example.org"
                 }
               ]
             }
@@ -63,9 +53,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }

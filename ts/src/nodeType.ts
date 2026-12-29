@@ -103,7 +103,6 @@ export type NodeType =
   | "Product"
   | "PropertyValue"
   | "Protocol"
-  | "ProvenanceCount"
   | "PublicationIssue"
   | "PublicationVolume"
   | "Question"
@@ -147,7 +146,6 @@ export type NodeType =
   | "VideoObject"
   | "Walkthrough"
   | "WalkthroughStep"
-  | "Cord"
   | "Object";
 
 export const NodeTypeList = [
@@ -253,7 +251,6 @@ export const NodeTypeList = [
   "Product",
   "PropertyValue",
   "Protocol",
-  "ProvenanceCount",
   "PublicationIssue",
   "PublicationVolume",
   "Question",
@@ -297,6 +294,5 @@ export const NodeTypeList = [
   "VideoObject",
   "Walkthrough",
   "WalkthroughStep",
-  "Cord",
   "Object",
 ];

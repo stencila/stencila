@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "This is paragraph one. It has two sentences."
-          }
+          "value": "This is paragraph one. It has two sentences."
         }
       ]
     },
@@ -21,9 +19,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Paragraph two."
-          }
+          "value": "Paragraph two."
         }
       ]
     }

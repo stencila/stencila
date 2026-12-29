@@ -8,7 +8,6 @@ use super::string::String;
 
 /// An excerpt from a `CreativeWork`.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[derive(derive_more::Display)]
@@ -27,7 +26,7 @@ pub struct Excerpt {
     /// A `Reference` to the `CreativeWork` that the excerpt was taken from.
     #[strip(metadata)]
     #[dom(elem = "div")]
-    pub source: Reference,
+    pub source: Box<Reference>,
 
     /// The path to the node that was excepted.
     #[serde(alias = "node-path", alias = "node_path")]
@@ -63,7 +62,7 @@ impl Excerpt {
         NodeId::new(&Self::NICK, &self.uid)
     }
     
-    pub fn new(source: Reference, node_path: String, node_types: String, content: Vec<Block>) -> Self {
+    pub fn new(source: Box<Reference>, node_path: String, node_types: String, content: Vec<Block>) -> Self {
         Self {
             source,
             node_path,

@@ -1,7 +1,8 @@
-cite: null
 content:
-- id: null
+- compilation_messages: null
+  id: null
   type: Text
   value: Methinks it is a weasel
 id: null
+source: null
 type: QuoteInline

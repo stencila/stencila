@@ -1,7 +1,6 @@
 // Generated file; do not edit. See https://github.com/stencila/stencila/tree/main/rust/schema-gen
 
 import { CompilationMessage } from "./CompilationMessage.js";
-import { Cord } from "./Cord.js";
 import { Entity } from "./Entity.js";
 
 /**
@@ -14,14 +13,14 @@ export class Text extends Entity {
   /**
    * The value of the text content
    */
-  value: Cord;
+  value: string;
 
   /**
    * Messages generated while compiling the text.
    */
   compilationMessages?: CompilationMessage[];
 
-  constructor(value: Cord, options?: Partial<Text>) {
+  constructor(value: string, options?: Partial<Text>) {
     super();
     this.type = "Text";
     if (options) Object.assign(this, options);
@@ -32,6 +31,6 @@ export class Text extends Entity {
 /**
 * Create a new `Text`
 */
-export function text(value: Cord, options?: Partial<Text>): Text {
+export function text(value: string, options?: Partial<Text>): Text {
   return new Text(value, options);
 }

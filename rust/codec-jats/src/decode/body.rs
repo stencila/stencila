@@ -9,7 +9,7 @@ use stencila_codec::{
     stencila_format::Format,
     stencila_schema::{
         Admonition, AudioObject, AudioObjectOptions, Block, Citation, CitationGroup,
-        CitationOptions, Claim, ClaimType, CodeBlock, CodeChunk, CodeExpression, CodeInline, Cord,
+        CitationOptions, Claim, ClaimType, CodeBlock, CodeChunk, CodeExpression, CodeInline,
         CreativeWorkType, Date, DateTime, Duration, Figure, Heading, HorizontalAlignment,
         ImageObject, ImageObjectOptions, Inline, Link, List, ListItem, ListOrder, MathBlock,
         MathBlockOptions, MathInline, MathInlineOptions, MediaObject, MediaObjectOptions, Note,
@@ -917,7 +917,7 @@ fn decode_code(path: &str, node: &Node, losses: &mut DecodeContext, depth: u8) -
 /// Concatenates all of the text within the element, so that code split by a
 /// comment, or with formatting within it, is not truncated. The text of a
 /// `<label>` or `<caption>` is not code.
-fn code_text(node: &Node) -> Cord {
+fn code_text(node: &Node) -> String {
     node.descendants()
         .filter(|descendant| {
             descendant.is_text()
@@ -930,7 +930,6 @@ fn code_text(node: &Node) -> Cord {
         })
         .filter_map(|descendant| descendant.text())
         .collect::<String>()
-        .into()
 }
 
 /// Decode a `<disp-formula>` to a Stencila [`Block::MathBlock`]
@@ -983,7 +982,7 @@ fn decode_disp_formula(path: &str, node: &Node, losses: &mut DecodeContext) -> B
 
 /// The math of a `<disp-formula>` or `<inline-formula>`
 struct FormulaMath {
-    code: Cord,
+    code: String,
     math_language: Option<String>,
     mathml: Option<String>,
 }
@@ -1147,7 +1146,7 @@ fn decode_formula_math(path: &str, node: &Node, losses: &mut DecodeContext) -> F
             mathml: None,
         },
         (None, None) => FormulaMath {
-            code: Cord::default(),
+            code: String::default(),
             math_language,
             mathml: None,
         },
@@ -2181,7 +2180,10 @@ fn decode_parameter(path: &str, node: &Node, losses: &mut DecodeContext) -> Inli
 
 /// Decode a `<styled-content>` to a [`Inline::StyledInline`]
 fn decode_styled_content(path: &str, node: &Node, losses: &mut DecodeContext) -> Inline {
-    let code = node.attribute("style").map(Cord::from).unwrap_or_default();
+    let code = node
+        .attribute("style")
+        .map(String::from)
+        .unwrap_or_default();
 
     let style_language = node.attribute("style-detail").map(String::from);
 

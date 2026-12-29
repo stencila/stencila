@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This is the abstract for the research paper. It provides a comprehensive overview of the work."
-          }
+          "value": "This is the abstract for the research paper. It provides a comprehensive overview of the work."
         }
       ]
     },
@@ -21,9 +19,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This paragraph should remain in the abstract content since it's not a keywords paragraph."
-          }
+          "value": "This paragraph should remain in the abstract content since it's not a keywords paragraph."
         }
       ]
     }
@@ -31,9 +27,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Title"
-      }
+      "value": "Title"
     }
   ],
   "frontmatter": "structuring:\n  - headings-to-title\n  - headings-primary-level1\n  - sections-to-abstract\n  - paragraphs-to-keywords",
@@ -44,9 +38,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -55,9 +47,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This section should remain in the content."
-          }
+          "value": "This section should remain in the content."
         }
       ]
     }

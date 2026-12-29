@@ -25,7 +25,6 @@ const GENERATED_COMMENT: &str = "// Generated file; do not edit. See `schema-gen
 const NO_GENERATE_MODULE: &[&str] = &[
     "Array",
     "Boolean",
-    "Cord",
     "Integer",
     "Null",
     "Number",
@@ -62,7 +61,13 @@ const BOX_PROPERTIES: &[&str] = &[
     "CallArgument.value",
     "CodeExpression.output",
     "ConstantValidator.value",
+    "Excerpt.source",
+    "GraphGap.source",
     "GraphNode.node",
+    "SuggestionBlock.execution_duration",
+    "SuggestionBlock.execution_ended",
+    "SuggestionInline.execution_duration",
+    "SuggestionInline.execution_ended",
     "ListItem.item",
     "ModifyOperation.value",
     "Parameter.default",
@@ -518,9 +523,8 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
             .to_string();
 
         let mut attrs = vec![
-            // skip_serializing_none and serde_as have to come before derives
+            // skip_serializing_none has to come before derives
             "#[skip_serializing_none]".to_string(),
-            "#[serde_as]".to_string(),
         ];
 
         // Construct list of traits to derive for the struct
@@ -621,8 +625,7 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
         }
 
         // Clone attrs for options before adding display & codec related attrs
-        let mut options_attrs = attrs.clone();
-        options_attrs.retain(|attr| attr != "PatchNode");
+        let options_attrs = attrs.clone();
 
         // Add attributes for displaying name
         attrs.push("#[derive(derive_more::Display)]".to_string());
@@ -821,7 +824,10 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
             }
 
             // Add #[serde] attribute for field if necessary
-            if let Some(serde) = &property.serde {
+            if property.editable == Some(true) {
+                attrs.push("#[editable]".to_string());
+                attrs.push(r#"#[serde(deserialize_with = "editable_string")]"#.to_string());
+            } else if let Some(serde) = &property.serde {
                 let mut args = Vec::new();
 
                 if serde.default {

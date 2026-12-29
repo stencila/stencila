@@ -32,12 +32,11 @@ The `ForBlock` type has these properties:
 | `content`             | The content to repeat for each item                                           | [`Block`](./block.md)*                            | -                                        |
 | `otherwise`           | The content to render if there are no items                                   | [`Block`](./block.md)*                            | -                                        |
 | `iterations`          | The content repeated for each iteration                                       | [`Block`](./block.md)*                            | -                                        |
-| `code`                | The code.                                                                     | [`Cord`](./cord.md)                               | [`CodeExecutable`](./code-executable.md) |
+| `code`                | The code.                                                                     | [`String`](./string.md)                           | [`CodeExecutable`](./code-executable.md) |
 | `programmingLanguage` | The programming language of the code.                                         | [`String`](./string.md)                           | [`CodeExecutable`](./code-executable.md) |
 | `executionBounds`     | The environment in which code should be executed.                             | [`ExecutionBounds`](./execution-bounds.md)        | [`CodeExecutable`](./code-executable.md) |
 | `executionBounded`    | The execution bounds, if any, on the last execution.                          | [`ExecutionBounds`](./execution-bounds.md)        | [`CodeExecutable`](./code-executable.md) |
 | `authors`             | The authors of the executable code.                                           | [`Author`](./author.md)*                          | [`CodeExecutable`](./code-executable.md) |
-| `provenance`          | A summary of the provenance of the code.                                      | [`ProvenanceCount`](./provenance-count.md)*       | [`CodeExecutable`](./code-executable.md) |
 | `executionMode`       | Under which circumstances the node should be executed.                        | [`ExecutionMode`](./execution-mode.md)            | [`Executable`](./executable.md)          |
 | `compilationDigest`   | A digest of the content, semantics and dependencies of the node.              | [`CompilationDigest`](./compilation-digest.md)    | [`Executable`](./executable.md)          |
 | `compilationMessages` | Messages generated while compiling the code.                                  | [`CompilationMessage`](./compilation-message.md)* | [`Executable`](./executable.md)          |
@@ -77,10 +76,10 @@ During property-based (a.k.a generative) testing, the properties of the `ForBloc
 
 | Property              | Complexity | Description                                                                                                                        | Strategy                                      |
 | --------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| `code`                | Min+       | Generate a simple fixed string of code.                                                                                            | `Cord::from("code")`                          |
-|                       | Low+       | Generate a random string of up to 10 alphanumeric characters (excludes whitespace which can be problematic in Markdown).           | `r"[a-zA-Z0-9]{1,10}".prop_map(Cord::from)`   |
-|                       | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                   | `r"[^\p{C}]{1,100}".prop_map(Cord::from)`     |
-|                       | Max        | Generate an arbitrary string.                                                                                                      | `String::arbitrary().prop_map(Cord::from)`    |
+| `code`                | Min+       | Generate a simple fixed string of code.                                                                                            | `String::from("code")`                        |
+|                       | Low+       | Generate a random string of up to 10 alphanumeric characters (excludes whitespace which can be problematic in Markdown).           | `r"[a-zA-Z0-9]{1,10}"`                        |
+|                       | High+      | Generate a random string of up to 100 characters (excluding control characters).                                                   | `r"[^\p{C}]{1,100}"`                          |
+|                       | Max        | Generate an arbitrary string.                                                                                                      | `String::arbitrary()`                         |
 | `programmingLanguage` | Min+       | Generate a simple fixed string.                                                                                                    | `Some(String::from("lang"))`                  |
 |                       | Low+       | Generate one of the well known programming language short names.                                                                   | `option::of(r"(cpp)\|(js)\|(py)\|(r)\|(ts)")` |
 |                       | High+      | Generate a random string of up to 10 alphanumeric characters.                                                                      | `option::of(r"[a-zA-Z0-9]{1,10}")`            |

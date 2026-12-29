@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Examples of the parameter type can be inferred from options when using Markdown."
-          }
+          "value": "Examples of the parameter type can be inferred from options when using Markdown."
         }
       ]
     },
@@ -21,9 +19,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "No options and no type, so no validator: "
-          }
+          "value": "No options and no type, so no validator: "
         },
         {
           "@type": "stencila:Parameter",
@@ -31,9 +27,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -42,9 +36,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Options only found on string parameters: "
-          }
+          "value": "Options only found on string parameters: "
         },
         {
           "@type": "stencila:Parameter",
@@ -56,9 +48,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "@type": "stencila:Parameter",
@@ -70,9 +60,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "@type": "stencila:Parameter",
@@ -84,9 +72,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -95,21 +81,15 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Option "
-          }
+          "value": "Option "
         },
         {
           "@type": "stencila:CodeInline",
-          "stencila:code": {
-            "string": "vals"
-          }
+          "stencila:code": "vals"
         },
         {
           "@type": "Text",
-          "value": {
-            "string": " is only on \"enum\" parameters: "
-          }
+          "value": " is only on \"enum\" parameters: "
         },
         {
           "@type": "stencila:Parameter",
@@ -117,9 +97,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -128,9 +106,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Options specified as bool: "
-          }
+          "value": "Options specified as bool: "
         },
         {
           "@type": "stencila:Parameter",
@@ -142,9 +118,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -153,9 +127,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Options specified as integer: "
-          }
+          "value": "Options specified as integer: "
         },
         {
           "@type": "stencila:Parameter",
@@ -167,9 +139,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "@type": "stencila:Parameter",
@@ -181,9 +151,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "@type": "stencila:Parameter",
@@ -195,9 +163,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -206,9 +172,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Options specified as number: "
-          }
+          "value": "Options specified as number: "
         },
         {
           "@type": "stencila:Parameter",
@@ -220,9 +184,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "@type": "stencila:Parameter",
@@ -234,9 +196,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "@type": "stencila:Parameter",
@@ -248,9 +208,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "@type": "stencila:Parameter",
@@ -262,9 +220,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -273,9 +229,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Options specified as date: "
-          }
+          "value": "Options specified as date: "
         },
         {
           "@type": "stencila:Parameter",
@@ -290,9 +244,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -301,9 +253,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Options specified as time: "
-          }
+          "value": "Options specified as time: "
         },
         {
           "@type": "stencila:Parameter",
@@ -318,9 +268,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -329,9 +277,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Options specified as datetime: "
-          }
+          "value": "Options specified as datetime: "
         },
         {
           "@type": "stencila:Parameter",
@@ -346,9 +292,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }

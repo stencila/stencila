@@ -11,26 +11,20 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This tests that bold paragraphs like "
-          }
+          "value": "This tests that bold paragraphs like "
         },
         {
           "type": "Strong",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Methods"
-              }
+              "value": "Methods"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " are first converted to headings with appropriate level (level 1 for primary sections), then wrapped in section elements. This interaction is important because the heading level determination affects section hierarchy and primary sections must be recognized correctly."
-          }
+          "value": " are first converted to headings with appropriate level (level 1 for primary sections), then wrapped in section elements. This interaction is important because the heading level determination affects section hierarchy and primary sections must be recognized correctly."
         }
       ]
     },
@@ -44,9 +38,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Introduction"
-              }
+              "value": "Introduction"
             }
           ]
         },
@@ -55,9 +47,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The bold paragraph above should be converted to a level 1 heading because \"Introduction\" is a primary section type, then wrapped in a section element."
-              }
+              "value": "The bold paragraph above should be converted to a level 1 heading because \"Introduction\" is a primary section type, then wrapped in a section element."
             }
           ]
         }
@@ -73,9 +63,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Methods"
-              }
+              "value": "Methods"
             }
           ]
         },
@@ -84,9 +72,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This bold paragraph should also become a level 1 heading since \"Methods\" is a primary section type, then be wrapped in a section."
-              }
+              "value": "This bold paragraph should also become a level 1 heading since \"Methods\" is a primary section type, then be wrapped in a section."
             }
           ]
         },
@@ -100,9 +86,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Data Analysis"
-                  }
+                  "value": "Data Analysis"
                 }
               ]
             },
@@ -111,9 +95,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "This bold paragraph should become a heading (level 2 since it's not a primary section type) and then be wrapped appropriately in the section hierarchy."
-                  }
+                  "value": "This bold paragraph should become a heading (level 2 since it's not a primary section type) and then be wrapped appropriately in the section hierarchy."
                 }
               ]
             }

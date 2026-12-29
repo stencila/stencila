@@ -27,9 +27,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Machine Learning Fundamentals"
-          }
+          "value": "Machine Learning Fundamentals"
         }
       ],
       "publisher": {
@@ -68,9 +66,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Data Analysis Methods"
-          }
+          "value": "Data Analysis Methods"
         }
       ],
       "publisher": {
@@ -100,9 +96,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Neural Networks in Practice"
-          }
+          "value": "Neural Networks in Practice"
         }
       ],
       "isPartOf": {
@@ -111,9 +105,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Journal of AI"
-            }
+            "value": "Journal of AI"
           }
         ],
         "volumeNumber": 15,
@@ -129,9 +121,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Article with a \"references\" section with references as an ordered list."
-          }
+          "value": "Article with a \"references\" section with references as an ordered list."
         }
       ]
     }

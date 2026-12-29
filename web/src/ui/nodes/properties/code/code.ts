@@ -24,13 +24,7 @@ import { isCSSFeatureVisible } from '../../../../utilities/cssVariables'
 import '../../../buttons/chevron'
 
 import { createTheme } from './themes'
-import { AuthorshipMarker as AuthorshipMarker, AuthorshipRun } from './types'
-import {
-  clipBoardKeyBindings,
-  createLinterDiagnostics,
-  createProvenanceDecorations,
-  provenanceTooltip,
-} from './utils'
+import { clipBoardKeyBindings, createLinterDiagnostics } from './utils'
 
 /**
  * A component for rendering the `code` property of `CodeStatic`, `CodeExecutable`
@@ -64,14 +58,6 @@ export class UINodeCode extends LitElement {
    */
   @property()
   code: string
-
-  /**
-   * The runs of authorship of the code.
-   *
-   * **IMPORTANT** this will be a stringified array, and must be parsed before using
-   */
-  @property({ attribute: 'code-authorship', type: String })
-  codeAuthorship?: string
 
   /**
    * The language of the code. Used to determine the syntax highlighting
@@ -118,11 +104,7 @@ export class UINodeCode extends LitElement {
 
   private viewReadOnly: Compartment
 
-  private viewAuthorship: Compartment
-
   private themeCompartment: Compartment
-
-  private authorshipExtensions: Extension | Extension[] = []
 
   /**
    * Whether the code is currently being edited
@@ -202,16 +184,13 @@ export class UINodeCode extends LitElement {
   }
 
   /**
-   * Update the editable and readonly extension of the `editorView`, and toggle authorship extensions
+   * Update the editable and readonly extension of the `editorView`
    */
   private updateViewEditability() {
     this.editorView.dispatch({
       effects: [
         this.viewEditable.reconfigure(EditorView.editable.of(!this.readOnly)),
         this.viewReadOnly.reconfigure(EditorState.readOnly.of(this.readOnly)),
-        this.viewAuthorship.reconfigure(
-          this.readOnly ? this.authorshipExtensions : []
-        ),
       ],
     })
   }
@@ -359,19 +338,8 @@ export class UINodeCode extends LitElement {
 
     const linterExtension = [linter(() => this.diagnostics)]
 
-    const authorshipMarkers = this.getAuthorshipMarkers()
-    this.authorshipExtensions = authorshipMarkers
-      ? [
-          EditorView.decorations.of(
-            createProvenanceDecorations(authorshipMarkers)
-          ),
-          provenanceTooltip(authorshipMarkers, this.diagnostics),
-        ]
-      : []
-
     this.viewEditable = new Compartment()
     this.viewReadOnly = new Compartment()
-    this.viewAuthorship = new Compartment()
     this.themeCompartment = new Compartment()
 
     const singleLineEditor = EditorState.transactionFilter.of((tr) =>
@@ -393,7 +361,6 @@ export class UINodeCode extends LitElement {
       this.singleLine ? singleLineEditor : [],
       ...languageExtension,
       ...linterExtension,
-      this.viewAuthorship.of(this.readOnly ? this.authorshipExtensions : []),
       this.getGutterExtensions(),
       history(),
       keymap.of(filteredKeyMap),
@@ -427,37 +394,6 @@ export class UINodeCode extends LitElement {
     }
 
     return extensions
-  }
-
-  /**
-   * Takes the string value of the `code-authorship` property and attempts to
-   * parse it as a jSoN array. If successful will convert the item of the
-   * array into `CodeAuthorshipMarker` objects
-   *
-   * Returns `null` if value is falsy, empty, or if parsing fails
-   */
-  private getAuthorshipMarkers = (): AuthorshipMarker[] | null => {
-    if (this.codeAuthorship) {
-      try {
-        const authorshipRun = JSON.parse(this.codeAuthorship) as AuthorshipRun[]
-
-        if (authorshipRun.length == 0) {
-          return null
-        }
-
-        return authorshipRun.map((run) => ({
-          from: run[0],
-          to: run[1],
-          count: run[2],
-          provenance: run[4],
-          mi: run[5],
-        }))
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      } catch (e) {
-        return null
-      }
-    }
-    return null
   }
 
   /**
@@ -612,10 +548,7 @@ export class UINodeCode extends LitElement {
     return html`
       <div class=${contentClasses}>
         <div hidden>
-          <slot
-            name="messages"
-            @slotchange=${this.onMessagesSlotChange}
-          ></slot>
+          <slot name="messages" @slotchange=${this.onMessagesSlotChange}></slot>
         </div>
         <div id="codemirror" class="bg-gray-50"></div>
       </div>

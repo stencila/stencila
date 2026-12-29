@@ -3,27 +3,21 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: A math block with no languages specified (assumed to be TeX)
+    value: A math block with no languages specified (assumed to be TeX)
 - type: MathBlock
-  code:
-    string: 2 \pi r^2
+  code: 2 \pi r^2
   mathLanguage: tex
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'An AsciiMath block:'
+    value: 'An AsciiMath block:'
 - type: MathBlock
-  code:
-    string: 2 pi r^2
+  code: 2 pi r^2
   mathLanguage: asciimath
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A MathML block:'
+    value: 'A MathML block:'
 - type: MathBlock
-  code:
-    string: <math display="block"><mrow><mn>2</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math>
+  code: <math display="block"><mrow><mn>2</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow></math>
   mathLanguage: mathml

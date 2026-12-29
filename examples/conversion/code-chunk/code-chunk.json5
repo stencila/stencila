@@ -6,26 +6,26 @@
       content: [
         {
           type: "Text",
-          value: { string: "With no language:" }
+          value: "With no language:"
         }
       ]
     },
     {
       type: "CodeChunk",
-      code: { string: "No language" }
+      code: "No language"
     },
     {
       type: "Paragraph",
       content: [
         {
           type: "Text",
-          value: { string: "With language:" }
+          value: "With language:"
         }
       ]
     },
     {
       type: "CodeChunk",
-      code: { string: "# Some python code\na = 3" },
+      code: "# Some python code\na = 3",
       programmingLanguage: "python"
     },
     {
@@ -33,14 +33,14 @@
       content: [
         {
           type: "Text",
-          value: { string: "With language and execution mode:" }
+          value: "With language and execution mode:"
         }
       ]
     },
     {
       type: "CodeChunk",
       executionMode: "Always",
-      code: { string: "// Javascript" },
+      code: "// Javascript",
       programmingLanguage: "js"
     },
     {
@@ -48,13 +48,13 @@
       content: [
         {
           type: "Text",
-          value: { string: "With label:" }
+          value: "With label:"
         }
       ]
     },
     {
       type: "CodeChunk",
-      code: { string: "# Chunk 1A" },
+      code: "# Chunk 1A",
       label: "1A",
       labelAutomatically: false
     },
@@ -63,13 +63,13 @@
       content: [
         {
           type: "Text",
-          value: { string: "Code figure with caption:" }
+          value: "Code figure with caption:"
         }
       ]
     },
     {
       type: "CodeChunk",
-      code: { string: "plot(y~x)" },
+      code: "plot(y~x)",
       programmingLanguage: "r",
       label: "1",
       labelAutomatically: false,
@@ -80,7 +80,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Y against X." }
+              value: "Y against X."
             }
           ]
         }
@@ -91,13 +91,13 @@
       content: [
         {
           type: "Text",
-          value: { string: "Code table with caption:" }
+          value: "Code table with caption:"
         }
       ]
     },
     {
       type: "CodeChunk",
-      code: { string: "head(mtcars)" },
+      code: "head(mtcars)",
       programmingLanguage: "r",
       label: "1",
       labelAutomatically: false,
@@ -108,7 +108,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Some cars." }
+              value: "Some cars."
             }
           ]
         }

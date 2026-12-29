@@ -10,60 +10,46 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "This is "
-          }
+          "value": "This is "
         },
         {
           "@type": "stencila:Emphasis",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "emphasized"
-              }
+              "value": "emphasized"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", and this is "
-          }
+          "value": ", and this is "
         },
         {
           "@type": "stencila:Strong",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "strongly emphasized"
-              }
+              "value": "strongly emphasized"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", and this is "
-          }
+          "value": ", and this is "
         },
         {
           "@type": "stencila:Underline",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "underlined"
-              }
+              "value": "underlined"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -72,60 +58,46 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "This is "
-          }
+          "value": "This is "
         },
         {
           "@type": "stencila:Subscript",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "subscripted"
-              }
+              "value": "subscripted"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", and this is "
-          }
+          "value": ", and this is "
         },
         {
           "@type": "stencila:Superscript",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "superscripted"
-              }
+              "value": "superscripted"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", and this is "
-          }
+          "value": ", and this is "
         },
         {
           "@type": "stencila:Strikeout",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "struck out"
-              }
+              "value": "struck out"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -134,43 +106,33 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "This paragraph tests escaping within marks. "
-          }
+          "value": "This paragraph tests escaping within marks. "
         },
         {
           "@type": "stencila:Emphasis",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "_ under_scores _"
-              }
+              "value": "_ under_scores _"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", and "
-          }
+          "value": ", and "
         },
         {
           "@type": "stencila:Strong",
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "* aster*isks *"
-              }
+              "value": "* aster*isks *"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }

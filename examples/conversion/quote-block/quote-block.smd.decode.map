@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0     21        (0, 21)   Paragraph
     23     24        (23, 3)   QuoteBlock
     28     49        (5, 25)   Paragraph

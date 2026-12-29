@@ -4,7 +4,6 @@ import { Author } from "./Author.js";
 import { DateTime } from "./DateTime.js";
 import { Duration } from "./Duration.js";
 import { Entity } from "./Entity.js";
-import { ProvenanceCount } from "./ProvenanceCount.js";
 import { SuggestionStatus } from "./SuggestionStatus.js";
 import { SuggestionType } from "./SuggestionType.js";
 import { Timestamp } from "./Timestamp.js";
@@ -30,11 +29,6 @@ export class Suggestion extends Entity {
    * The authors of the suggestion
    */
   authors?: Author[];
-
-  /**
-   * A summary of the provenance of the content within the suggestion.
-   */
-  provenance?: ProvenanceCount[];
 
   /**
    * Date of the suggestion was created.

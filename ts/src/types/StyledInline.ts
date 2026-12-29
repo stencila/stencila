@@ -1,6 +1,5 @@
 // Generated file; do not edit. See https://github.com/stencila/stencila/tree/main/rust/schema-gen
 
-import { Cord } from "./Cord.js";
 import { Inline } from "./Inline.js";
 import { Styled } from "./Styled.js";
 
@@ -16,7 +15,7 @@ export class StyledInline extends Styled {
    */
   content: Inline[];
 
-  constructor(code: Cord, content: Inline[], options?: Partial<StyledInline>) {
+  constructor(code: string, content: Inline[], options?: Partial<StyledInline>) {
     super(code);
     this.type = "StyledInline";
     if (options) Object.assign(this, options);
@@ -28,6 +27,6 @@ export class StyledInline extends Styled {
 /**
 * Create a new `StyledInline`
 */
-export function styledInline(code: Cord, content: Inline[], options?: Partial<StyledInline>): StyledInline {
+export function styledInline(code: string, content: Inline[], options?: Partial<StyledInline>): StyledInline {
   return new StyledInline(code, content, options);
 }

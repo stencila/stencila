@@ -8,11 +8,11 @@ This is an implementation of schema.org
 as the main base type for document-like works and publishable artifacts.
 
 In addition to broad schema.org creative-work metadata, Stencila adds support
-for structured authorship, provenance summaries, comments, richer date fields,
+for structured authorship, comments, richer date fields,
 grants, references, and document-oriented relationships between works. Many of
 the schema's concrete publishable node types inherit from this type.
 
-Key Stencila Schema properties include `workType`, `provenance`,
+Key Stencila Schema properties include `workType`,
 `dateAccepted`, and `fundedBy`. Many other metadata properties are inherited
 directly from schema.org.
 
@@ -35,7 +35,6 @@ The `CreativeWork` type has these properties:
 | `about`          | The subject matter of the content.                                                                                      | [`ThingVariant`](./thing-variant.md)*                                             | -                       |
 | `abstract`       | A short description that summarizes a `CreativeWork`.                                                                   | [`Block`](./block.md)*                                                            | -                       |
 | `authors`        | The authors of the `CreativeWork`.                                                                                      | [`Author`](./author.md)*                                                          | -                       |
-| `provenance`     | A summary of the provenance of the content within the work.                                                             | [`ProvenanceCount`](./provenance-count.md)*                                       | -                       |
 | `contributors`   | A secondary contributor to the `CreativeWork`.                                                                          | [`Author`](./author.md)*                                                          | -                       |
 | `editors`        | People who edited the `CreativeWork`.                                                                                   | [`Person`](./person.md)*                                                          | -                       |
 | `maintainers`    | The maintainers of the `CreativeWork`.                                                                                  | ([`Person`](./person.md) \| [`Organization`](./organization.md))*                 | -                       |

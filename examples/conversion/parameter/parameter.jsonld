@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A boolean parameter "
-          }
+          "value": "A boolean parameter "
         },
         {
           "@type": "stencila:Parameter",
@@ -23,9 +21,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", with a default "
-          }
+          "value": ", with a default "
         },
         {
           "@type": "stencila:Parameter",
@@ -37,9 +33,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", with a default and value "
-          }
+          "value": ", with a default and value "
         },
         {
           "@type": "stencila:Parameter",
@@ -57,9 +51,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "An integer parameter "
-          }
+          "value": "An integer parameter "
         },
         {
           "@type": "stencila:Parameter",
@@ -70,9 +62,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", with a default "
-          }
+          "value": ", with a default "
         },
         {
           "@type": "stencila:Parameter",
@@ -84,9 +74,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", with a default and value "
-          }
+          "value": ", with a default and value "
         },
         {
           "@type": "stencila:Parameter",
@@ -99,9 +87,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": ", with min, max and mult options "
-          }
+          "value": ", with min, max and mult options "
         },
         {
           "@type": "stencila:Parameter",
@@ -122,9 +108,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A number parameter "
-          }
+          "value": "A number parameter "
         },
         {
           "@type": "stencila:Parameter",
@@ -147,9 +131,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A string parameter "
-          }
+          "value": "A string parameter "
         },
         {
           "@type": "stencila:Parameter",
@@ -165,9 +147,7 @@
         },
         {
           "@type": "Text",
-          "value": {
-            "string": " with quotes in properties "
-          }
+          "value": " with quotes in properties "
         },
         {
           "@type": "stencila:Parameter",
@@ -186,9 +166,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A date parameter "
-          }
+          "value": "A date parameter "
         },
         {
           "@type": "stencila:Parameter",
@@ -214,9 +192,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A time parameter "
-          }
+          "value": "A time parameter "
         },
         {
           "@type": "stencila:Parameter",
@@ -242,9 +218,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A date-time parameter "
-          }
+          "value": "A date-time parameter "
         },
         {
           "@type": "stencila:Parameter",
@@ -270,9 +244,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "An enum parameter "
-          }
+          "value": "An enum parameter "
         },
         {
           "@type": "stencila:Parameter",

@@ -9,7 +9,7 @@
   ],
   "category": "works",
   "description": "A figure.",
-  "$comment": "This is a figure type used in Stencila Schema, analogous to figure containers in\nHTML, JATS, and scholarly publishing systems.\n\nIt extends [`CreativeWork`](./creative-work.md) so figures can carry rich\nmetadata, authorship, captions, and provenance, while also adding\ndocument-oriented support for multi-panel layout and SVG overlays. This makes\nit suitable for executable and annotated figures, not just static media\nwrappers.\n\nKey properties include `content`, `caption`, `label`, `layout`, `padding`, and\n`overlay`. Additional metadata and provenance features are inherited from\n[`CreativeWork`](./creative-work.md).\n",
+  "$comment": "This is a figure type used in Stencila Schema, analogous to figure containers in\nHTML, JATS, and scholarly publishing systems.\n\nIt extends [`CreativeWork`](./creative-work.md) so figures can carry rich\nmetadata, authorship, and captions, while also adding\ndocument-oriented support for multi-panel layout and SVG overlays. This makes\nit suitable for executable and annotated figures, not just static media\nwrappers.\n\nKey properties include `content`, `caption`, `label`, `layout`, `padding`, and\n`overlay`. Additional metadata are inherited from\n[`CreativeWork`](./creative-work.md).\n",
   "analogues": [
     {
       "id": "html:figure",
@@ -53,8 +53,7 @@
     "label",
     "labelAutomatically",
     "caption",
-    "authors",
-    "provenance"
+    "authors"
   ],
   "properties": {
     "type": {
@@ -237,20 +236,6 @@
       "type": "array",
       "items": {
         "$ref": "Author.schema.json"
-      }
-    },
-    "provenance": {
-      "@id": "stencila:provenance",
-      "description": "A summary of the provenance of the content within the work.",
-      "strip": [
-        "provenance"
-      ],
-      "dom": {
-        "elem": "div"
-      },
-      "type": "array",
-      "items": {
-        "$ref": "ProvenanceCount.schema.json"
       }
     },
     "contributors": {

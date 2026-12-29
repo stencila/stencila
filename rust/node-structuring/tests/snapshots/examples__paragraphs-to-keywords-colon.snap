@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document has keywords specified in a paragraph."
-          }
+          "value": "This document has keywords specified in a paragraph."
         }
       ]
     },
@@ -21,9 +19,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This paragraph should remain unchanged as it follows the keywords."
-          }
+          "value": "This paragraph should remain unchanged as it follows the keywords."
         }
       ]
     }

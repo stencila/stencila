@@ -100,19 +100,6 @@ function createEditorTheme(): Extension {
     '.cm-diagnostic:last-child': {
       borderBottom: '0px',
     },
-    // Tooltip styles
-    '.cm-tooltip:has(> .cm-provenance-tooltip)': {
-      minWidth: '30px',
-      border: 'none',
-      color: '#ffffff',
-      backgroundColor: 'var(--sl-tooltip-background-color)',
-      fontFamily: 'var(--sl-tooltip-font-family)',
-      borderRadius: 'var(--sl-tooltip-border-radius)',
-      fontSize: 'var(--sl-tooltip-font-size)',
-      fontWeight: 'var(--sl-tooltip-font-weight)',
-      lineHeight: 'var(--sl-tooltip-line-height)',
-      padding: 'var(--sl-tooltip-padding)',
-    },
     'div.cm-tooltip-arrow::after': {
       borderBottomColor: `var(--sl-tooltip-background-color) !important`,
     },

@@ -7,7 +7,7 @@ use pretty_assertions::assert_eq;
 use strum::IntoEnumIterator;
 
 use stencila_schema::{
-    Article, Block, Cord, Heading, Inline, InspectNode, InspectType, InspectValue, Node, NodeType,
+    Article, Block, Heading, Inline, InspectNode, InspectType, InspectValue, Node, NodeType,
     Paragraph, PropertyDecl, ScalarRef, Table, TableCell, TableRow, Text, ValueKind,
     inspect_declared_properties,
 };
@@ -186,12 +186,6 @@ fn property_shapes() -> Result<()> {
     assert!(authors.repeated);
     assert_eq!(authors.kind, ValueKind::Union);
 
-    // Optional, repeated, structured: `provenance` is an `Option<Vec<ProvenanceCount>>`
-    let provenance = decl(&heading, NodeProperty::Provenance)?;
-    assert!(!provenance.required);
-    assert!(provenance.repeated);
-    assert_eq!(provenance.kind, ValueKind::Structured);
-
     // Required, singular, structured: a `TableCell`'s `content` is repeated `Block`s,
     // but a `TableRow`'s `cells` are structured
     let row = TableRow::new(vec![TableCell::new(vec![])]);
@@ -344,31 +338,16 @@ fn schema_enums_are_scalars() -> Result<()> {
 #[test]
 fn values_are_borrowed() -> Result<()> {
     let text = Text::from("Hello");
+    assert!(decl(&text, NodeProperty::Value)?.editable);
+    assert!(!decl(&text, NodeProperty::Id)?.editable);
 
-    let InspectValue::One(cord) = value(&text, NodeProperty::Value)? else {
+    let InspectValue::One(field) = value(&text, NodeProperty::Value)? else {
         bail!("Expected a singular value")
     };
-    let Some(ScalarRef::Cord(cord)) = cord.scalar() else {
-        bail!("Expected a cord")
+    let Some(ScalarRef::String(content)) = field.scalar() else {
+        bail!("Expected a string")
     };
-    assert!(std::ptr::eq(cord, &text.value));
-
-    Ok(())
-}
-
-/// A `Cord` is reported whole: applying any string-only policy is a consumer's job
-#[test]
-fn cord_is_reported_whole() -> Result<()> {
-    let mut text = Text::from("Hello");
-    text.value = Cord::from("Hello");
-
-    let InspectValue::One(cord) = value(&text, NodeProperty::Value)? else {
-        bail!("Expected a singular value")
-    };
-    let Some(ScalarRef::Cord(cord)) = cord.scalar() else {
-        bail!("Expected a cord")
-    };
-    assert_eq!(cord.string, "Hello");
+    assert!(std::ptr::eq(content, text.value.as_str()));
 
     Ok(())
 }

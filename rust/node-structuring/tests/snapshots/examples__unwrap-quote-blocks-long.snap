@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document has a long quote block that should be unwrapped."
-          }
+          "value": "This document has a long quote block that should be unwrapped."
         }
       ]
     },
@@ -21,9 +19,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This is the first paragraph in the quote block."
-          }
+          "value": "This is the first paragraph in the quote block."
         }
       ]
     },
@@ -32,9 +28,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This is the second paragraph in the quote block."
-          }
+          "value": "This is the second paragraph in the quote block."
         }
       ]
     },
@@ -43,9 +37,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This is the third paragraph in the quote block."
-          }
+          "value": "This is the third paragraph in the quote block."
         }
       ]
     },
@@ -54,9 +46,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Since there are more than two blocks, the quote block wrapper should be removed and these paragraphs promoted to the parent level."
-          }
+          "value": "Since there are more than two blocks, the quote block wrapper should be removed and these paragraphs promoted to the parent level."
         }
       ]
     },
@@ -65,9 +55,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This is regular text after the quote block."
-          }
+          "value": "This is regular text after the quote block."
         }
       ]
     },
@@ -79,9 +67,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Short quote with one paragraph."
-              }
+              "value": "Short quote with one paragraph."
             }
           ]
         }
@@ -95,9 +81,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Another short quote."
-              }
+              "value": "Another short quote."
             }
           ]
         },
@@ -106,9 +90,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "With two paragraphs, this should NOT be unwrapped."
-              }
+              "value": "With two paragraphs, this should NOT be unwrapped."
             }
           ]
         }
@@ -119,9 +101,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Final paragraph."
-          }
+          "value": "Final paragraph."
         }
       ]
     }

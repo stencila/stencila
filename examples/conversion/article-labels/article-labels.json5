@@ -6,39 +6,39 @@
       content: [
         {
           type: "Text",
-          value: { string: "An example of an article with automatic numbering (setting the " }
+          value: "An example of an article with automatic numbering (setting the "
         },
         {
           type: "CodeInline",
-          code: { string: "label" }
+          code: "label"
         },
         {
           type: "Text",
-          value: { string: " property) for " }
+          value: " property) for "
         },
         {
           type: "CodeInline",
-          code: { string: "Table" }
+          code: "Table"
         },
         {
           type: "Text",
-          value: { string: ", " }
+          value: ", "
         },
         {
           type: "CodeInline",
-          code: { string: "Figure" }
+          code: "Figure"
         },
         {
           type: "Text",
-          value: { string: " and " }
+          value: " and "
         },
         {
           type: "CodeInline",
-          code: { string: "CodeChunk" }
+          code: "CodeChunk"
         },
         {
           type: "Text",
-          value: { string: " nodes." }
+          value: " nodes."
         }
       ]
     },
@@ -47,7 +47,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "A figure, it should be labelled as Figure one." }
+          value: "A figure, it should be labelled as Figure one."
         }
       ]
     },
@@ -59,7 +59,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Some white text on orange an background." }
+              value: "Some white text on orange an background."
             }
           ]
         }
@@ -76,13 +76,13 @@
       content: [
         {
           type: "Text",
-          value: { string: "Another figure that is actually a code chunk that produces a plot:" }
+          value: "Another figure that is actually a code chunk that produces a plot:"
         }
       ]
     },
     {
       type: "CodeChunk",
-      code: { string: "plot(1:10)" },
+      code: "plot(1:10)",
       programmingLanguage: "r",
       labelType: "FigureLabel",
       caption: [
@@ -91,7 +91,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A plot." }
+              value: "A plot."
             }
           ]
         }
@@ -102,7 +102,7 @@
       content: [
         {
           type: "Text",
-          value: { string: "A table:" }
+          value: "A table:"
         }
       ]
     },
@@ -114,7 +114,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "A little table about fish." }
+              value: "A little table about fish."
             }
           ]
         },
@@ -123,7 +123,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "This caption has two paragraphs." }
+              value: "This caption has two paragraphs."
             }
           ]
         }
@@ -141,7 +141,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "Species" }
+                      value: "Species"
                     }
                   ]
                 }
@@ -156,7 +156,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "Average Length (cm)" }
+                      value: "Average Length (cm)"
                     }
                   ]
                 }
@@ -171,7 +171,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "Average Weight (kg)" }
+                      value: "Average Weight (kg)"
                     }
                   ]
                 }
@@ -191,7 +191,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "Goldfish" }
+                      value: "Goldfish"
                     }
                   ]
                 }
@@ -205,7 +205,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "20.0" }
+                      value: "20.0"
                     }
                   ]
                 }
@@ -219,7 +219,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "0.45" }
+                      value: "0.45"
                     }
                   ]
                 }
@@ -238,7 +238,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "Clownfish" }
+                      value: "Clownfish"
                     }
                   ]
                 }
@@ -252,7 +252,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "10.0" }
+                      value: "10.0"
                     }
                   ]
                 }
@@ -266,7 +266,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "0.25" }
+                      value: "0.25"
                     }
                   ]
                 }
@@ -285,7 +285,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "Trout" }
+                      value: "Trout"
                     }
                   ]
                 }
@@ -299,7 +299,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "40.0" }
+                      value: "40.0"
                     }
                   ]
                 }
@@ -313,7 +313,7 @@
                   content: [
                     {
                       type: "Text",
-                      value: { string: "1.50" }
+                      value: "1.50"
                     }
                   ]
                 }
@@ -328,13 +328,13 @@
       content: [
         {
           type: "Text",
-          value: { string: "Another table with a caption generated by code:" }
+          value: "Another table with a caption generated by code:"
         }
       ]
     },
     {
       type: "CodeChunk",
-      code: { string: "head(mtcars)" },
+      code: "head(mtcars)",
       programmingLanguage: "r",
       labelType: "TableLabel",
       caption: [
@@ -343,7 +343,7 @@
           content: [
             {
               type: "Text",
-              value: { string: "Some cars" }
+              value: "Some cars"
             }
           ]
         }

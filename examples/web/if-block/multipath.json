@@ -19,28 +19,10 @@
       }
     }
   ],
-  "provenance": [
-    {
-      "type": "ProvenanceCount",
-      "provenanceCategory": "Hw",
-      "characterCount": 78,
-      "characterPercent": 100
-    }
-  ],
   "content": [
     {
       "type": "CodeChunk",
-      "code": {
-        "string": "x = 3",
-        "authorship": [
-          [
-            1,
-            0,
-            0,
-            5
-          ]
-        ]
-      },
+      "code": "x = 3",
       "programmingLanguage": "python",
       "authors": [
         {
@@ -75,14 +57,6 @@
           }
         }
       ],
-      "provenance": [
-        {
-          "type": "ProvenanceCount",
-          "provenanceCategory": "Hw",
-          "characterCount": 5,
-          "characterPercent": 100
-        }
-      ],
       "compilationDigest": {
         "type": "CompilationDigest",
         "stateDigest": 967882767457008460
@@ -111,17 +85,7 @@
       "clauses": [
         {
           "type": "IfBlockClause",
-          "code": {
-            "string": "x == 1",
-            "authorship": [
-              [
-                1,
-                0,
-                0,
-                6
-              ]
-            ]
-          },
+          "code": "x == 1",
           "authors": [
             {
               "type": "AuthorRole",
@@ -139,14 +103,6 @@
               }
             }
           ],
-          "provenance": [
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Hw",
-              "characterCount": 16,
-              "characterPercent": 100
-            }
-          ],
           "isActive": false,
           "content": [
             {
@@ -154,17 +110,7 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "x equals 1",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        10
-                      ]
-                    ]
-                  }
+                  "value": "x equals 1"
                 }
               ],
               "authors": [
@@ -182,14 +128,6 @@
                     "value": 1736297920919,
                     "timeUnit": "Millisecond"
                   }
-                }
-              ],
-              "provenance": [
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Hw",
-                  "characterCount": 10,
-                  "characterPercent": 100
                 }
               ]
             }
@@ -218,17 +156,7 @@
         },
         {
           "type": "IfBlockClause",
-          "code": {
-            "string": "x == 2",
-            "authorship": [
-              [
-                1,
-                0,
-                0,
-                6
-              ]
-            ]
-          },
+          "code": "x == 2",
           "authors": [
             {
               "type": "AuthorRole",
@@ -246,14 +174,6 @@
               }
             }
           ],
-          "provenance": [
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Hw",
-              "characterCount": 16,
-              "characterPercent": 100
-            }
-          ],
           "isActive": false,
           "content": [
             {
@@ -261,17 +181,7 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "x equals 2",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        10
-                      ]
-                    ]
-                  }
+                  "value": "x equals 2"
                 }
               ],
               "authors": [
@@ -289,14 +199,6 @@
                     "value": 1736297920919,
                     "timeUnit": "Millisecond"
                   }
-                }
-              ],
-              "provenance": [
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Hw",
-                  "characterCount": 10,
-                  "characterPercent": 100
                 }
               ]
             }
@@ -325,17 +227,7 @@
         },
         {
           "type": "IfBlockClause",
-          "code": {
-            "string": "x == 3",
-            "authorship": [
-              [
-                1,
-                0,
-                0,
-                6
-              ]
-            ]
-          },
+          "code": "x == 3",
           "authors": [
             {
               "type": "AuthorRole",
@@ -353,14 +245,6 @@
               }
             }
           ],
-          "provenance": [
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Hw",
-              "characterCount": 16,
-              "characterPercent": 100
-            }
-          ],
           "isActive": true,
           "content": [
             {
@@ -368,17 +252,7 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "x equals 3",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        10
-                      ]
-                    ]
-                  }
+                  "value": "x equals 3"
                 }
               ],
               "authors": [
@@ -396,14 +270,6 @@
                     "value": 1736297920919,
                     "timeUnit": "Millisecond"
                   }
-                }
-              ],
-              "provenance": [
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Hw",
-                  "characterCount": 10,
-                  "characterPercent": 100
                 }
               ]
             }
@@ -432,17 +298,7 @@
         },
         {
           "type": "IfBlockClause",
-          "code": {
-            "string": "",
-            "authorship": [
-              [
-                1,
-                0,
-                0,
-                0
-              ]
-            ]
-          },
+          "code": "",
           "authors": [
             {
               "type": "AuthorRole",
@@ -460,14 +316,6 @@
               }
             }
           ],
-          "provenance": [
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Hw",
-              "characterCount": 25,
-              "characterPercent": 100
-            }
-          ],
           "isActive": false,
           "content": [
             {
@@ -475,17 +323,7 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "x does not equal 1,2 or 3",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        25
-                      ]
-                    ]
-                  }
+                  "value": "x does not equal 1,2 or 3"
                 }
               ],
               "authors": [
@@ -503,14 +341,6 @@
                     "value": 1736297920919,
                     "timeUnit": "Millisecond"
                   }
-                }
-              ],
-              "provenance": [
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Hw",
-                  "characterCount": 25,
-                  "characterPercent": 100
                 }
               ]
             }

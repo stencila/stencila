@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document has table references that should NOT be treated as captions."
-          }
+          "value": "This document has table references that should NOT be treated as captions."
         }
       ]
     },
@@ -21,9 +19,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Table 3 shows that method B performs better. This paragraph should not be treated as a caption because it references rather than describes the table."
-          }
+          "value": "Table 3 shows that method B performs better. This paragraph should not be treated as a caption because it references rather than describes the table."
         }
       ]
     },
@@ -42,9 +38,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Method"
-                      }
+                      "value": "Method"
                     }
                   ]
                 }
@@ -59,9 +53,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Accuracy"
-                      }
+                      "value": "Accuracy"
                     }
                   ]
                 }
@@ -81,9 +73,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "A"
-                      }
+                      "value": "A"
                     }
                   ]
                 }
@@ -97,9 +87,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "85%"
-                      }
+                      "value": "85%"
                     }
                   ]
                 }
@@ -118,9 +106,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "B"
-                      }
+                      "value": "B"
                     }
                   ]
                 }
@@ -134,9 +120,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "92%"
-                      }
+                      "value": "92%"
                     }
                   ]
                 }

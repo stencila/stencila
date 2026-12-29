@@ -157,7 +157,6 @@ export class IfBlockClause extends CodeExecutable {
         <stencila-ui-node-code
           type="IfBlock"
           code=${this.code}
-          .code-authorship=${this.codeAuthorship}
           language=${this.programmingLanguage}
           execution-required=${this.executionRequired}
           ?read-only=${readOnly}

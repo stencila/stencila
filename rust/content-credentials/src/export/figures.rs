@@ -427,7 +427,7 @@ fn safe_file_stem(value: &str) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-    use stencila_schema::{CodeChunk, Cord, ImageObject};
+    use stencila_schema::{CodeChunk, ImageObject};
 
     use super::*;
 
@@ -436,7 +436,7 @@ mod tests {
         let figure = Figure {
             content: vec![
                 Block::ImageObject(ImageObject::new("image.png".to_string())),
-                Block::CodeChunk(CodeChunk::new(Cord::from("plot()"))),
+                Block::CodeChunk(CodeChunk::new(String::from("plot()"))),
             ],
             ..Default::default()
         };

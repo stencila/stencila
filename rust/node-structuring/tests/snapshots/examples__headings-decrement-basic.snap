@@ -7,9 +7,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "Document Title"
-      }
+      "value": "Document Title"
     }
   ],
   "frontmatter": "structuring:\n  - heading1-to-title\n  - headings-decrement\n  - headings-primary-level1",
@@ -19,9 +17,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The above level 1 heading should be extracted as the document title, triggering heading decrement for all remaining headings."
-          }
+          "value": "The above level 1 heading should be extracted as the document title, triggering heading decrement for all remaining headings."
         }
       ]
     },
@@ -31,9 +27,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -42,9 +36,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This level 2 heading should become level 1 after decrementing because the title was extracted."
-          }
+          "value": "This level 2 heading should become level 1 after decrementing because the title was extracted."
         }
       ]
     },
@@ -54,9 +46,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Background"
-          }
+          "value": "Background"
         }
       ]
     },
@@ -65,9 +55,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This level 3 heading should become level 2 after decrementing."
-          }
+          "value": "This level 3 heading should become level 2 after decrementing."
         }
       ]
     },
@@ -77,9 +65,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Methods"
-          }
+          "value": "Methods"
         }
       ]
     },
@@ -88,9 +74,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This level 2 heading should also become level 1 after decrementing."
-          }
+          "value": "This level 2 heading should also become level 1 after decrementing."
         }
       ]
     },
@@ -100,9 +84,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Deep Nesting"
-          }
+          "value": "Deep Nesting"
         }
       ]
     },
@@ -111,9 +93,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This level 4 heading should become level 3 after decrementing."
-          }
+          "value": "This level 4 heading should become level 3 after decrementing."
         }
       ]
     }

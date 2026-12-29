@@ -1,6 +1,6 @@
 use stencila_schema::{
-    Author, Block, DateTime, Duration, Inline, ProvenanceCount, SuggestionBlock, SuggestionInline,
-    SuggestionStatus, SuggestionType, Timestamp,
+    Author, Block, DateTime, Duration, Inline, SuggestionBlock, SuggestionInline, SuggestionStatus,
+    SuggestionType, Timestamp,
 };
 
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -8,10 +8,9 @@ struct SuggestionMetadata {
     id: Option<stencila_schema::String>,
     suggestion_status: Option<SuggestionStatus>,
     authors: Option<Vec<Author>>,
-    provenance: Option<Vec<ProvenanceCount>>,
     date_published: Option<DateTime>,
-    execution_duration: Option<Duration>,
-    execution_ended: Option<Timestamp>,
+    execution_duration: Option<Box<Duration>>,
+    execution_ended: Option<Box<Timestamp>>,
     feedback: Option<stencila_schema::String>,
 }
 
@@ -44,7 +43,6 @@ impl SuggestionNode for SuggestionInline {
             id: self.id.clone(),
             suggestion_status: self.suggestion_status,
             authors: self.authors.clone(),
-            provenance: self.provenance.clone(),
             date_published: self.date_published.clone(),
             execution_duration: self.execution_duration.clone(),
             execution_ended: self.execution_ended.clone(),
@@ -90,7 +88,6 @@ impl SuggestionNode for SuggestionInline {
         suggestion.id = metadata.id;
         suggestion.suggestion_status = metadata.suggestion_status;
         suggestion.authors = metadata.authors;
-        suggestion.provenance = metadata.provenance;
         suggestion.date_published = metadata.date_published;
         suggestion.execution_duration = metadata.execution_duration;
         suggestion.execution_ended = metadata.execution_ended;
@@ -111,7 +108,6 @@ impl SuggestionNode for SuggestionBlock {
             id: self.id.clone(),
             suggestion_status: self.suggestion_status,
             authors: self.authors.clone(),
-            provenance: self.provenance.clone(),
             date_published: self.date_published.clone(),
             execution_duration: self.execution_duration.clone(),
             execution_ended: self.execution_ended.clone(),
@@ -157,7 +153,6 @@ impl SuggestionNode for SuggestionBlock {
         suggestion.id = metadata.id;
         suggestion.suggestion_status = metadata.suggestion_status;
         suggestion.authors = metadata.authors;
-        suggestion.provenance = metadata.provenance;
         suggestion.date_published = metadata.date_published;
         suggestion.execution_duration = metadata.execution_duration;
         suggestion.execution_ended = metadata.execution_ended;

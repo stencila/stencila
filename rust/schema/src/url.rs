@@ -112,7 +112,6 @@ where
     for scope in [
         StripScope::Output,
         StripScope::Metadata,
-        StripScope::Provenance,
         StripScope::Authors,
         StripScope::Compilation,
         StripScope::Execution,

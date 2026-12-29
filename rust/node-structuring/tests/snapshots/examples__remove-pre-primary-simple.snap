@@ -11,9 +11,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -22,9 +20,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This content should remain because it follows the first primary heading. The author bylines above should be removed."
-          }
+          "value": "This content should remain because it follows the first primary heading. The author bylines above should be removed."
         }
       ]
     }

@@ -10,35 +10,25 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The equation "
-          }
+          "value": "The equation "
         },
         {
           "type": "MathInline",
-          "code": {
-            "string": "x^2 + y^2 = z^2"
-          },
+          "code": "x^2 + y^2 = z^2",
           "mathLanguage": "tex"
         },
         {
           "type": "Text",
-          "value": {
-            "string": " and "
-          }
+          "value": " and "
         },
         {
           "type": "MathInline",
-          "code": {
-            "string": "{b}^{3}"
-          },
+          "code": "{b}^{3}",
           "mathLanguage": "tex"
         },
         {
           "type": "Text",
-          "value": {
-            "string": " are not treated as citations. But this "
-          }
+          "value": " are not treated as citations. But this "
         },
         {
           "type": "Citation",
@@ -47,17 +37,13 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "1"
-              }
+              "value": "1"
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "type": "CitationGroup",
@@ -68,9 +54,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "3"
-                  }
+                  "value": "3"
                 }
               ]
             },
@@ -80,9 +64,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "7"
-                  }
+                  "value": "7"
                 }
               ]
             }
@@ -90,9 +72,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": " , and "
-          }
+          "value": " , and "
         },
         {
           "type": "CitationGroup",
@@ -103,9 +83,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "2"
-                  }
+                  "value": "2"
                 }
               ]
             },
@@ -115,9 +93,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "3"
-                  }
+                  "value": "3"
                 }
               ]
             },
@@ -127,9 +103,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "4"
-                  }
+                  "value": "4"
                 }
               ]
             }
@@ -137,9 +111,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": " are treated as superscript citations."
-          }
+          "value": " are treated as superscript citations."
         }
       ]
     }

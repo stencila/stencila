@@ -16,7 +16,7 @@
 //! - scalar wrappers and dynamic primitive values remain values.
 //!
 //! The traits live in this crate, rather than in a crate of their own beneath it,
-//! because they borrow schema types: [`Cord`], [`Array`], [`Object`] and [`Null`] all
+//! because they borrow schema types: [`Array`], [`Object`] and [`Null`] all
 //! appear in [`ScalarRef`], so a separate trait crate would have to depend on this one
 //! and the dependency would be circular. This follows [`crate::walk::WalkNode`] and
 //! [`crate::patch::PatchNode`], whose traits also live here alongside their sibling
@@ -33,14 +33,12 @@
 //! of an occurrence, and the `type` discriminator is reported
 //! structurally, as the [`NodeType`], rather than as a duplicate scalar property.
 //! Everything else the schema declares is reported, including explicit `id`,
-//! provenance, authorship, execution state and compilation messages. In particular,
-//! [`Cord`] is reported whole, as [`ScalarRef::Cord`]; deciding to compare only its
-//! string is a consumer's policy, not this seam's.
+//! authorship, execution state and compilation messages.
 
 use stencila_node_id::NodeId;
 use stencila_node_type::{NodeProperty, NodeType};
 
-use crate::{Array, Cord, Null, Object};
+use crate::{Array, Null, Object};
 
 /// The kind of value that a schema property slot holds
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -71,6 +69,9 @@ pub struct PropertyDecl {
 
     /// Whether the schema requires the property to be present
     pub required: bool,
+
+    /// Whether this string supports collaborative text editing
+    pub editable: bool,
 
     /// Whether the property holds a sequence of values, rather than a single value
     pub repeated: bool,
@@ -123,9 +124,6 @@ pub enum ScalarRef<'node> {
     UnsignedInteger(u64),
     Number(f64),
     String(&'node str),
-
-    /// A [`Cord`], reported whole: both its string and its authorship
-    Cord(&'node Cord),
 
     /// A variant of a schema enum
     ///
@@ -223,16 +221,6 @@ impl InspectType for String {
 impl InspectNode for String {
     fn scalar(&self) -> Option<ScalarRef<'_>> {
         Some(ScalarRef::String(self.as_str()))
-    }
-}
-
-impl InspectType for Cord {
-    const VALUE_KIND: ValueKind = ValueKind::Scalar;
-}
-
-impl InspectNode for Cord {
-    fn scalar(&self) -> Option<ScalarRef<'_>> {
-        Some(ScalarRef::Cord(self))
     }
 }
 

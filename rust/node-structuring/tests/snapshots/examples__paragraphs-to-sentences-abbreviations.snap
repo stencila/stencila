@@ -13,9 +13,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This paragraph tests abbreviations like Dr. Smith and Mr. Jones which should not cause sentence splits. "
-              }
+              "value": "This paragraph tests abbreviations like Dr. Smith and Mr. Jones which should not cause sentence splits. "
             }
           ]
         },
@@ -24,9 +22,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "However, this sentence ends with a period followed by whitespace. "
-              }
+              "value": "However, this sentence ends with a period followed by whitespace. "
             }
           ]
         },
@@ -35,9 +31,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This should be split as a separate sentence."
-              }
+              "value": "This should be split as a separate sentence."
             }
           ]
         }
@@ -51,9 +45,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Testing Prof. Johnson's research vs. other studies. "
-              }
+              "value": "Testing Prof. Johnson's research vs. other studies. "
             }
           ]
         },
@@ -62,9 +54,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "The period after \"vs\" should not split because it is an abbreviation. "
-              }
+              "value": "The period after \"vs\" should not split because it is an abbreviation. "
             }
           ]
         },
@@ -73,9 +63,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This final sentence should be split as separate."
-              }
+              "value": "This final sentence should be split as separate."
             }
           ]
         }
@@ -89,9 +77,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Latin abbreviations like i.e. this example and e.g. such cases should not cause sentence splits. "
-              }
+              "value": "Latin abbreviations like i.e. this example and e.g. such cases should not cause sentence splits. "
             }
           ]
         },
@@ -100,9 +86,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This sentence should be split normally."
-              }
+              "value": "This sentence should be split normally."
             }
           ]
         }

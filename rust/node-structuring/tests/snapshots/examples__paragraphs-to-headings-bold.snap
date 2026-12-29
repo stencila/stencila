@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This document has paragraphs that should be converted to headings."
-          }
+          "value": "This document has paragraphs that should be converted to headings."
         }
       ]
     },
@@ -22,9 +20,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Introduction"
-          }
+          "value": "Introduction"
         }
       ]
     },
@@ -33,9 +29,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The above paragraph contains only a single bold element and is short, so should be converted to a heading."
-          }
+          "value": "The above paragraph contains only a single bold element and is short, so should be converted to a heading."
         }
       ]
     },
@@ -47,9 +41,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This is a longer paragraph with bold text that should not be converted because it exceeds the character limit for heading conversion"
-              }
+              "value": "This is a longer paragraph with bold text that should not be converted because it exceeds the character limit for heading conversion"
             }
           ]
         }
@@ -60,9 +52,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This paragraph should remain unchanged as it has no bold formatting."
-          }
+          "value": "This paragraph should remain unchanged as it has no bold formatting."
         }
       ]
     }

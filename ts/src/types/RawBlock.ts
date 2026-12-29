@@ -3,9 +3,7 @@
 import { Author } from "./Author.js";
 import { CompilationDigest } from "./CompilationDigest.js";
 import { CompilationMessage } from "./CompilationMessage.js";
-import { Cord } from "./Cord.js";
 import { Entity } from "./Entity.js";
-import { ProvenanceCount } from "./ProvenanceCount.js";
 
 /**
  * A block of raw content in a specific format.
@@ -22,7 +20,7 @@ export class RawBlock extends Entity {
   /**
    * The raw content.
    */
-  content: Cord;
+  content: string;
 
   /**
    * A digest of the `format` and `content` properties.
@@ -44,12 +42,7 @@ export class RawBlock extends Entity {
    */
   authors?: Author[];
 
-  /**
-   * A summary of the provenance of the content.
-   */
-  provenance?: ProvenanceCount[];
-
-  constructor(format: string, content: Cord, options?: Partial<RawBlock>) {
+  constructor(format: string, content: string, options?: Partial<RawBlock>) {
     super();
     this.type = "RawBlock";
     if (options) Object.assign(this, options);
@@ -61,6 +54,6 @@ export class RawBlock extends Entity {
 /**
 * Create a new `RawBlock`
 */
-export function rawBlock(format: string, content: Cord, options?: Partial<RawBlock>): RawBlock {
+export function rawBlock(format: string, content: string, options?: Partial<RawBlock>): RawBlock {
   return new RawBlock(format, content, options);
 }

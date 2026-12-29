@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0     35        (0, 35)   Paragraph
    108    133      (108, 98)   Paragraph
    135    160       (27, 27)   Paragraph

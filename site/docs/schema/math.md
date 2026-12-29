@@ -6,7 +6,7 @@ description: An abstract base type for mathematical content.
 This is an abstract base type used in Stencila Schema for mathematical content.
 
 It exists to provide a shared representation for inline and block math,
-including source math code, math language, authorship, provenance, and
+including source math code, math language, authorship, and
 compilation-related metadata such as MathML and diagnostics. This keeps
 mathematical content aligned across authoring, rendering, and interchange
 workflows.
@@ -28,10 +28,9 @@ The `Math` type has these properties:
 
 | Name                  | Description                                                         | Type                                              | Inherited from          |
 | --------------------- | ------------------------------------------------------------------- | ------------------------------------------------- | ----------------------- |
-| `code`                | The code of the equation in the `mathLanguage`.                     | [`Cord`](./cord.md)                               | -                       |
+| `code`                | The code of the equation in the `mathLanguage`.                     | [`String`](./string.md)                           | -                       |
 | `mathLanguage`        | The language used for the equation e.g tex, mathml, asciimath.      | [`String`](./string.md)                           | -                       |
 | `authors`             | The authors of the math.                                            | [`Author`](./author.md)*                          | -                       |
-| `provenance`          | A summary of the provenance of the math.                            | [`ProvenanceCount`](./provenance-count.md)*       | -                       |
 | `compilationDigest`   | A digest of the `code` and `mathLanguage`.                          | [`CompilationDigest`](./compilation-digest.md)    | -                       |
 | `compilationMessages` | Messages generated while parsing and compiling the math expression. | [`CompilationMessage`](./compilation-message.md)* | -                       |
 | `mathml`              | The MathML transpiled from the `code`.                              | [`String`](./string.md)                           | -                       |

@@ -19,31 +19,13 @@
       }
     }
   ],
-  "provenance": [
-    {
-      "type": "ProvenanceCount",
-      "provenanceCategory": "Hw",
-      "characterCount": 32,
-      "characterPercent": 100
-    }
-  ],
   "content": [
     {
       "type": "IfBlock",
       "clauses": [
         {
           "type": "IfBlockClause",
-          "code": {
-            "string": "true",
-            "authorship": [
-              [
-                1,
-                0,
-                0,
-                4
-              ]
-            ]
-          },
+          "code": "true",
           "authors": [
             {
               "type": "AuthorRole",
@@ -61,14 +43,6 @@
               }
             }
           ],
-          "provenance": [
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Hw",
-              "characterCount": 17,
-              "characterPercent": 100
-            }
-          ],
           "isActive": true,
           "content": [
             {
@@ -76,17 +50,7 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Hello, world!",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        13
-                      ]
-                    ]
-                  }
+                  "value": "Hello, world!"
                 }
               ],
               "authors": [
@@ -104,14 +68,6 @@
                     "value": 1736297103605,
                     "timeUnit": "Millisecond"
                   }
-                }
-              ],
-              "provenance": [
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Hw",
-                  "characterCount": 13,
-                  "characterPercent": 100
                 }
               ]
             }
@@ -140,17 +96,7 @@
         },
         {
           "type": "IfBlockClause",
-          "code": {
-            "string": "",
-            "authorship": [
-              [
-                1,
-                0,
-                0,
-                0
-              ]
-            ]
-          },
+          "code": "",
           "authors": [
             {
               "type": "AuthorRole",
@@ -168,14 +114,6 @@
               }
             }
           ],
-          "provenance": [
-            {
-              "type": "ProvenanceCount",
-              "provenanceCategory": "Hw",
-              "characterCount": 15,
-              "characterPercent": 100
-            }
-          ],
           "isActive": false,
           "content": [
             {
@@ -183,17 +121,7 @@
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "Goodbye, world!",
-                    "authorship": [
-                      [
-                        1,
-                        0,
-                        0,
-                        15
-                      ]
-                    ]
-                  }
+                  "value": "Goodbye, world!"
                 }
               ],
               "authors": [
@@ -211,14 +139,6 @@
                     "value": 1736297103605,
                     "timeUnit": "Millisecond"
                   }
-                }
-              ],
-              "provenance": [
-                {
-                  "type": "ProvenanceCount",
-                  "provenanceCategory": "Hw",
-                  "characterCount": 15,
-                  "characterPercent": 100
                 }
               ]
             }

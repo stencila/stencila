@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "before "
-          }
+          "value": "before "
         },
         {
           "type": "SuggestionInline",
@@ -20,31 +18,23 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "new1 "
-              }
+              "value": "new1 "
             },
             {
               "type": "Text",
-              "value": {
-                "string": "new2"
-              }
+              "value": "new2"
             }
           ],
           "original": [
             {
               "type": "Text",
-              "value": {
-                "string": "old "
-              }
+              "value": "old "
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " after"
-          }
+          "value": " after"
         }
       ]
     }

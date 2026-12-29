@@ -10,7 +10,6 @@ import { Entity } from './entity'
 
 import '../ui/nodes/cards/block-on-demand'
 import '../ui/nodes/properties/authors'
-import '../ui/nodes/properties/provenance'
 
 /**
  * Web component representing a Stencila Schema `Supplement`

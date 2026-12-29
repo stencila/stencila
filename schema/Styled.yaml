@@ -11,7 +11,7 @@ $comment: |
 
   It exists to represent styling separately from a node's core structural or
   semantic role, while still allowing style code, style language, authorship,
-  provenance, and compiled CSS to be stored within the document model. This
+  and compiled CSS to be stored within the document model. This
   supports authoring, theming, and style-aware publishing workflows.
 
   Key properties include `code`, `styleLanguage`, `compilationDigest`, `css`,
@@ -21,12 +21,12 @@ required:
 core:
   - styleLanguage
   - authors
-  - provenance
 properties:
   code:
     '@id': stencila:code
     description: The code of the equation in the `styleLanguage`.
-    $ref: Cord
+    type: string
+    editable: true
     patch:
       formats: [md, smd, myst, ipynb, qmd]
     jats:
@@ -34,18 +34,18 @@ properties:
     proptest:
       min:
         description: Generate a simple fixed string of code.
-        value: Cord::from("code")
+        value: String::from("code")
       low:
         description: |
           Generate a random string of up to 10 alphanumeric & space characters (trimmed). Avoid keywords used to identify other node types.
-        strategy: r"[a-zA-Z0-9 ]{1,10}".prop_filter("No keywords", |code| !["include", "call", "if", "ifblock", "for"].contains(&code.trim())).prop_map(|code| Cord::from(code.trim()))
+        strategy: r"[a-zA-Z0-9 ]{1,10}".prop_filter("No keywords", |code| !["include", "call", "if", "ifblock", "for"].contains(&code.trim())).prop_map(|code| String::from(code.trim()))
       high:
         description: |
           Generate a random string of up to 100 characters (excluding control characters).
-        strategy: r"[^\p{C}]{1,100}".prop_map(Cord::from)
+        strategy: r"[^\p{C}]{1,100}"
       max:
         description: Generate an arbitrary string.
-        strategy: String::arbitrary().prop_map(Cord::from)
+        strategy: String::arbitrary()
   styleLanguage:
     '@id': stencila:styleLanguage
     description: The language used for the style specification e.g. css, tw
@@ -73,15 +73,6 @@ properties:
     strip: [authors]
     serde:
       deserializeWith: option_one_or_many_string_or_object
-    dom:
-      elem: span
-  provenance:
-    '@id': stencila:provenance
-    description: A summary of the provenance of the code and content in the styed node.
-    type: array
-    items:
-      $ref: ProvenanceCount
-    strip: [provenance]
     dom:
       elem: span
   compilationDigest:

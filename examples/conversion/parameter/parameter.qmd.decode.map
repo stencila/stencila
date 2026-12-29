@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
     20     39       (20, 39)   Parameter
     56     84       (36, 45)   Parameter
    111    140       (55, 56)   Parameter

@@ -4,12 +4,10 @@ use crate::prelude::*;
 
 use super::author::Author;
 use super::inline::Inline;
-use super::provenance_count::ProvenanceCount;
 use super::string::String;
 
 /// A paragraph.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -49,13 +47,6 @@ pub struct Paragraph {
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
     #[dom(elem = "div")]
     pub authors: Option<Vec<Author>>,
-
-    /// A summary of the provenance of content within the paragraph.
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(provenance)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[dom(elem = "div")]
-    pub provenance: Option<Vec<ProvenanceCount>>,
 
     /// A unique identifier for a node within a document
     #[serde(skip)]

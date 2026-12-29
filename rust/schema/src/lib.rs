@@ -38,11 +38,11 @@ pub use stencila_node_path::{NodePath, NodeSlot};
 pub use stencila_node_strip::{StripNode, StripScope, StripTargets, strip, strip_non_content};
 pub use stencila_node_type::{ContentType, NodeProperty, NodeType};
 
-pub mod cord_provenance;
+mod editable;
+pub use editable::TextOp;
 
 pub use implem::{
-    AuthorType, ResearchObjectFieldsMut, ResearchObjectMut, ResearchObjectRef,
-    research_relation_targets,
+    ResearchObjectFieldsMut, ResearchObjectMut, ResearchObjectRef, research_relation_targets,
 };
 
 #[cfg(feature = "proptest")]

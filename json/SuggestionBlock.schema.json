@@ -29,7 +29,6 @@
     "suggestionType",
     "suggestionStatus",
     "authors",
-    "provenance",
     "datePublished",
     "executionDuration",
     "executionEnded",
@@ -127,20 +126,6 @@
       "type": "array",
       "items": {
         "$ref": "Author.schema.json"
-      }
-    },
-    "provenance": {
-      "@id": "stencila:provenance",
-      "description": "A summary of the provenance of the content within the suggestion.",
-      "strip": [
-        "provenance"
-      ],
-      "dom": {
-        "elem": "span"
-      },
-      "type": "array",
-      "items": {
-        "$ref": "ProvenanceCount.schema.json"
       }
     },
     "datePublished": {

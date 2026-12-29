@@ -14,7 +14,6 @@ else:
 
 # Primitive types
 UnsignedInteger = int
-Cord = str
 Array = list
 Primitive = Union[
     None,
@@ -506,30 +505,6 @@ class NoteType(StrEnum):
     Sidenote = "Sidenote"
 
 
-class ProvenanceCategory(StrEnum):
-    """
-    A category of content provenance.
-    """
-
-    HwHeHv = "HwHeHv"
-    HwHe = "HwHe"
-    HwHv = "HwHv"
-    Hw = "Hw"
-    HwMv = "HwMv"
-    MwHeHv = "MwHeHv"
-    MwHe = "MwHe"
-    MwHeMv = "MwHeMv"
-    HwMeHv = "HwMeHv"
-    HwMe = "HwMe"
-    HwMeMv = "HwMeMv"
-    MwHv = "MwHv"
-    MwMeHv = "MwMeHv"
-    Mw = "Mw"
-    MwMv = "MwMv"
-    MwMe = "MwMe"
-    MwMeMv = "MwMeMv"
-
-
 class ResearchObjectRelationKind(StrEnum):
     """
     The kind of relation from one research object to another.
@@ -735,9 +710,6 @@ class CreativeWork(Thing):
     authors: list[Author] | None = None
     """The authors of the `CreativeWork`."""
 
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the content within the work."""
-
     contributors: list[Author] | None = None
     """A secondary contributor to the `CreativeWork`."""
 
@@ -870,7 +842,7 @@ class Styled(Entity):
 
     type: Literal["Styled"] = "Styled"
 
-    code: Cord
+    code: str
     """The code of the equation in the `styleLanguage`."""
 
     style_language: str | None = None
@@ -878,9 +850,6 @@ class Styled(Entity):
 
     authors: list[Author] | None = None
     """The authors of the code and content in the styled node."""
-
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the code and content in the styed node."""
 
     compilation_digest: CompilationDigest | None = None
     """A digest of the `code` and `styleLanguage`."""
@@ -948,7 +917,7 @@ class CodeExecutable(Executable):
 
     type: Literal["CodeExecutable"] = "CodeExecutable"
 
-    code: Cord
+    code: str
     """The code."""
 
     programming_language: str | None = None
@@ -963,9 +932,6 @@ class CodeExecutable(Executable):
     authors: list[Author] | None = None
     """The authors of the executable code."""
 
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the code."""
-
 
 @dataclass(kw_only=True, repr=False)
 class CodeStatic(Entity):
@@ -975,7 +941,7 @@ class CodeStatic(Entity):
 
     type: Literal["CodeStatic"] = "CodeStatic"
 
-    code: Cord
+    code: str
     """The code."""
 
     programming_language: str | None = None
@@ -983,9 +949,6 @@ class CodeStatic(Entity):
 
     authors: list[Author] | None = None
     """The authors of the code."""
-
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the code."""
 
 
 @dataclass(kw_only=True, repr=False)
@@ -1080,7 +1043,7 @@ class Math(Entity):
 
     type: Literal["Math"] = "Math"
 
-    code: Cord
+    code: str
     """The code of the equation in the `mathLanguage`."""
 
     math_language: str | None = None
@@ -1088,9 +1051,6 @@ class Math(Entity):
 
     authors: list[Author] | None = None
     """The authors of the math."""
-
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the math."""
 
     compilation_digest: CompilationDigest | None = None
     """A digest of the `code` and `mathLanguage`."""
@@ -1239,9 +1199,6 @@ class Suggestion(Entity):
     authors: list[Author] | None = None
     """The authors of the suggestion"""
 
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the content within the suggestion."""
-
     date_published: DateTime | None = None
     """Date of the suggestion was created."""
 
@@ -1277,9 +1234,6 @@ class Admonition(Entity):
 
     authors: list[Author] | None = None
     """The authors of the admonition."""
-
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the content within the admonition."""
 
 
 @dataclass(kw_only=True, repr=False)
@@ -1506,7 +1460,7 @@ class CallArgument(Parameter):
     value: Node | None = None
     """The current value of the argument."""
 
-    code: Cord
+    code: str
     """The code to be evaluated for the parameter."""
 
     programming_language: str | None = None
@@ -2433,9 +2387,6 @@ class Heading(Entity):
     authors: list[Author] | None = None
     """The authors of the heading."""
 
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the content within the heading."""
-
 
 @dataclass(kw_only=True, repr=False)
 class Icon(Entity):
@@ -2598,9 +2549,6 @@ class List(Entity):
     authors: list[Author] | None = None
     """The authors of the list."""
 
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the content within the list."""
-
 
 @dataclass(kw_only=True, repr=False)
 class ListItem(Thing):
@@ -2751,9 +2699,6 @@ class Paragraph(Entity):
     authors: list[Author] | None = None
     """The authors of the paragraph."""
 
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of content within the paragraph."""
-
 
 @dataclass(kw_only=True, repr=False)
 class Periodical(CreativeWork):
@@ -2888,24 +2833,6 @@ class Protocol(ResearchObject):
 
 
 @dataclass(kw_only=True, repr=False)
-class ProvenanceCount(Entity):
-    """
-    The count of the number of characters in a `ProvenanceCategory` within an entity.
-    """
-
-    type: Literal["ProvenanceCount"] = "ProvenanceCount"
-
-    provenance_category: ProvenanceCategory
-    """The provenance category that the character count applies to."""
-
-    character_count: UnsignedInteger
-    """The number of characters in the provenance category."""
-
-    character_percent: UnsignedInteger | None = None
-    """The percentage of characters in the provenance category."""
-
-
-@dataclass(kw_only=True, repr=False)
 class PublicationIssue(CreativeWork):
     """
     A publication issue.
@@ -2973,9 +2900,6 @@ class QuoteBlock(Entity):
     authors: list[Author] | None = None
     """The authors of the quote."""
 
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the content within the section."""
-
 
 @dataclass(kw_only=True, repr=False)
 class QuoteInline(Mark):
@@ -3000,7 +2924,7 @@ class RawBlock(Entity):
     format: str
     """The format of the raw content."""
 
-    content: Cord
+    content: str
     """The raw content."""
 
     compilation_digest: CompilationDigest | None = None
@@ -3014,9 +2938,6 @@ class RawBlock(Entity):
 
     authors: list[Author] | None = None
     """The authors of the content."""
-
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the content."""
 
 
 @dataclass(kw_only=True, repr=False)
@@ -3137,9 +3058,6 @@ class Section(Entity):
 
     authors: list[Author] | None = None
     """The authors of the section."""
-
-    provenance: list[ProvenanceCount] | None = None
-    """A summary of the provenance of the content within the section."""
 
 
 @dataclass(kw_only=True, repr=False)
@@ -3420,7 +3338,7 @@ class Text(Entity):
 
     type: Literal["Text"] = "Text"
 
-    value: Cord
+    value: str
     """The value of the text content"""
 
     compilation_messages: list[CompilationMessage] | None = None
@@ -3883,7 +3801,6 @@ Node = Union[
     Product,
     PropertyValue,
     Protocol,
-    ProvenanceCount,
     PublicationIssue,
     PublicationVolume,
     Question,
@@ -3927,7 +3844,6 @@ Node = Union[
     VideoObject,
     Walkthrough,
     WalkthroughStep,
-    Cord,
     Object,
 ]
 """
@@ -4112,7 +4028,6 @@ TYPES = [
     Product,
     PropertyValue,
     Protocol,
-    ProvenanceCount,
     PublicationIssue,
     PublicationVolume,
     Question,

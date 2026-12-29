@@ -7,13 +7,13 @@ This is a figure type used in Stencila Schema, analogous to figure containers in
 HTML, JATS, and scholarly publishing systems.
 
 It extends [`CreativeWork`](./creative-work.md) so figures can carry rich
-metadata, authorship, captions, and provenance, while also adding
+metadata, authorship, and captions, while also adding
 document-oriented support for multi-panel layout and SVG overlays. This makes
 it suitable for executable and annotated figures, not just static media
 wrappers.
 
 Key properties include `content`, `caption`, `label`, `layout`, `padding`, and
-`overlay`. Additional metadata and provenance features are inherited from
+`overlay`. Additional metadata are inherited from
 [`CreativeWork`](./creative-work.md).
 
 
@@ -45,7 +45,6 @@ The `Figure` type has these properties:
 | `about`               | The subject matter of the content.                                                                                                                                                                                                                                          | [`ThingVariant`](./thing-variant.md)*                                             | [`CreativeWork`](./creative-work.md) |
 | `abstract`            | A short description that summarizes a `CreativeWork`.                                                                                                                                                                                                                       | [`Block`](./block.md)*                                                            | [`CreativeWork`](./creative-work.md) |
 | `authors`             | The authors of the `CreativeWork`.                                                                                                                                                                                                                                          | [`Author`](./author.md)*                                                          | [`CreativeWork`](./creative-work.md) |
-| `provenance`          | A summary of the provenance of the content within the work.                                                                                                                                                                                                                 | [`ProvenanceCount`](./provenance-count.md)*                                       | [`CreativeWork`](./creative-work.md) |
 | `contributors`        | A secondary contributor to the `CreativeWork`.                                                                                                                                                                                                                              | [`Author`](./author.md)*                                                          | [`CreativeWork`](./creative-work.md) |
 | `editors`             | People who edited the `CreativeWork`.                                                                                                                                                                                                                                       | [`Person`](./person.md)*                                                          | [`CreativeWork`](./creative-work.md) |
 | `maintainers`         | The maintainers of the `CreativeWork`.                                                                                                                                                                                                                                      | ([`Person`](./person.md) \| [`Organization`](./organization.md))*                 | [`CreativeWork`](./creative-work.md) |

@@ -6,13 +6,10 @@ use super::author::Author;
 use super::block::Block;
 use super::compilation_digest::CompilationDigest;
 use super::compilation_message::CompilationMessage;
-use super::cord::Cord;
-use super::provenance_count::ProvenanceCount;
 use super::string::String;
 
 /// Styled block content.
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, JatsCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -34,13 +31,15 @@ pub struct StyledBlock {
     pub id: Option<String>,
 
     /// The code of the equation in the `styleLanguage`.
+    #[editable]
+    #[serde(deserialize_with = "editable_string")]
     #[patch(format = "md", format = "smd", format = "myst", format = "ipynb", format = "qmd")]
-    #[cfg_attr(feature = "proptest-min", proptest(value = r#"Cord::from("code")"#))]
-    #[cfg_attr(feature = "proptest-low", proptest(strategy = r#"r"[a-zA-Z0-9 ]{1,10}".prop_filter("No keywords", |code| !["include", "call", "if", "ifblock", "for"].contains(&code.trim())).prop_map(|code| Cord::from(code.trim()))"#))]
-    #[cfg_attr(feature = "proptest-high", proptest(strategy = r#"r"[^\p{C}]{1,100}".prop_map(Cord::from)"#))]
-    #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"String::arbitrary().prop_map(Cord::from)"#))]
+    #[cfg_attr(feature = "proptest-min", proptest(value = r#"String::from("code")"#))]
+    #[cfg_attr(feature = "proptest-low", proptest(strategy = r#"r"[a-zA-Z0-9 ]{1,10}".prop_filter("No keywords", |code| !["include", "call", "if", "ifblock", "for"].contains(&code.trim())).prop_map(|code| String::from(code.trim()))"#))]
+    #[cfg_attr(feature = "proptest-high", proptest(strategy = r#"r"[^\p{C}]{1,100}""#))]
+    #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"String::arbitrary()"#))]
     #[jats(attr = "style")]
-    pub code: Cord,
+    pub code: String,
 
     /// The language used for the style specification e.g. css, tw
     #[serde(alias = "style-language", alias = "style_language")]
@@ -58,12 +57,6 @@ pub struct StyledBlock {
     #[strip(authors)]
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
     pub authors: Option<Vec<Author>>,
-
-    /// A summary of the provenance of the code and content in the styed node.
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(provenance)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    pub provenance: Option<Vec<ProvenanceCount>>,
 
     /// The content within the styled block
     #[serde(deserialize_with = "one_or_many")]
@@ -85,7 +78,6 @@ pub struct StyledBlock {
 }
 
 #[skip_serializing_none]
-#[serde_as]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, JatsCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
@@ -126,7 +118,7 @@ impl StyledBlock {
         NodeId::new(&Self::NICK, &self.uid)
     }
     
-    pub fn new(code: Cord, content: Vec<Block>) -> Self {
+    pub fn new(code: String, content: Vec<Block>) -> Self {
         Self {
             code,
             content,

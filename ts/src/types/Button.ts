@@ -1,7 +1,6 @@
 // Generated file; do not edit. See https://github.com/stencila/stencila/tree/main/rust/schema-gen
 
 import { CodeExecutable } from "./CodeExecutable.js";
-import { Cord } from "./Cord.js";
 
 /**
  * An interactive button.
@@ -25,7 +24,7 @@ export class Button extends CodeExecutable {
    */
   isDisabled?: boolean;
 
-  constructor(code: Cord, name: string, options?: Partial<Button>) {
+  constructor(code: string, name: string, options?: Partial<Button>) {
     super(code);
     this.type = "Button";
     if (options) Object.assign(this, options);
@@ -37,6 +36,6 @@ export class Button extends CodeExecutable {
 /**
 * Create a new `Button`
 */
-export function button(code: Cord, name: string, options?: Partial<Button>): Button {
+export function button(code: string, name: string, options?: Partial<Button>): Button {
   return new Button(code, name, options);
 }

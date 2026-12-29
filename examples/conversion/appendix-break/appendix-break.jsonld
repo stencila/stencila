@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A paragraph before first appendix break."
-          }
+          "value": "A paragraph before first appendix break."
         }
       ]
     },
@@ -24,9 +22,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A paragraph after first appendix break."
-          }
+          "value": "A paragraph after first appendix break."
         }
       ]
     },
@@ -38,9 +34,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "Two consecutive appendix breaks follow this paragraph."
-          }
+          "value": "Two consecutive appendix breaks follow this paragraph."
         }
       ]
     },

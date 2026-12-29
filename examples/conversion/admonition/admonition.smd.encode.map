@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      4      8         (4, 8)   Admonition.admonitionType
     10     18        (6, 10)   Text.value
     10     18         (0, 0)   Text

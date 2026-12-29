@@ -3,71 +3,56 @@ content:
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'A styled block with two paragraphs:'
+    value: 'A styled block with two paragraphs:'
 - type: StyledBlock
-  code:
-    string: rounded border border-solid border-blue-200 bg-blue-100 p-2
+  code: rounded border border-solid border-blue-200 bg-blue-100 p-2
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Styled paragraph one.
+      value: Styled paragraph one.
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Styled paragraph two.
+      value: Styled paragraph two.
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'With style language specified:'
+    value: 'With style language specified:'
 - type: StyledBlock
-  code:
-    string: color:red
+  code: color:red
   styleLanguage: css
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Styled paragraph.
+      value: Styled paragraph.
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'Nested styled blocks:'
+    value: 'Nested styled blocks:'
 - type: StyledBlock
-  code:
-    string: bg-red-100 p-2
+  code: bg-red-100 p-2
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Outer paragraph.
+      value: Outer paragraph.
   - type: StyledBlock
-    code:
-      string: bg-blue-100
+    code: bg-blue-100
     content:
     - type: Paragraph
       content:
       - type: Text
-        value:
-          string: Inner paragraph.
+        value: Inner paragraph.
 - type: Paragraph
   content:
   - type: Text
-    value:
-      string: 'Containing variable interpolations:'
+    value: 'Containing variable interpolations:'
 - type: StyledBlock
-  code:
-    string: bg-red-{{var1}} p-$var2 m-$var3
+  code: bg-red-{{var1}} p-$var2 m-$var3
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Dynamically styled paragraph.
+      value: Dynamically styled paragraph.

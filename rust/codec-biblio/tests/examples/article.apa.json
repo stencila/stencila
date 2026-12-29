@@ -4,52 +4,40 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Doan, T. D., Tran Thoai, D. B., & Haug, H. (2020). Kinetics and luminescence of the excitations of a nonequilibrium polariton condensate. "
-        }
+        "value": "Doan, T. D., Tran Thoai, D. B., & Haug, H. (2020). Kinetics and luminescence of the excitations of a nonequilibrium polariton condensate. "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Physical Review B"
-            }
+            "value": "Physical Review B"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", "
-        }
+        "value": ", "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "102"
-            }
+            "value": "102"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": "(16), 165126–165139. https://doi.org/"
-        }
+        "value": "(16), 165126–165139. https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1103/PhysRevB.102.165126"
-            }
+            "value": "10.1103/PhysRevB.102.165126"
           }
         ],
         "target": "https://doi.org/10.1103/PhysRevB.102.165126"
@@ -61,52 +49,40 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Jerrentrup, A., Mueller, T., Glowalla, U., Herder, M., Henrichs, N., Neubauer, A., & Schaefer, J. R. (2018). Teaching medicine with the help of \"Dr. House\". "
-        }
+        "value": "Jerrentrup, A., Mueller, T., Glowalla, U., Herder, M., Henrichs, N., Neubauer, A., & Schaefer, J. R. (2018). Teaching medicine with the help of \"Dr. House\". "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Plos ONE"
-            }
+            "value": "Plos ONE"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", "
-        }
+        "value": ", "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "13"
-            }
+            "value": "13"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": "(3). https://doi.org/"
-        }
+        "value": "(3). https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1371/journal.pone.0193972"
-            }
+            "value": "10.1371/journal.pone.0193972"
           }
         ],
         "target": "https://doi.org/10.1371/journal.pone.0193972"
@@ -118,52 +94,40 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Nielsen, M. A., & Chuang, I. L. (2022). Quantum Computing: Progress and Prospects. "
-        }
+        "value": "Nielsen, M. A., & Chuang, I. L. (2022). Quantum Computing: Progress and Prospects. "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Physics"
-            }
+            "value": "Nature Physics"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", "
-        }
+        "value": ", "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "18"
-            }
+            "value": "18"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": "(3), 234–245. https://doi.org/"
-        }
+        "value": "(3), 234–245. https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1038/s41567-022-01234-5"
-            }
+            "value": "10.1038/s41567-022-01234-5"
           }
         ],
         "target": "https://doi.org/10.1038/s41567-022-01234-5"
@@ -175,35 +139,27 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Pedbost, M. F., Pomalgu, T., Lintott, C., Eisner, N., & Nicholson, B. (2020). "
-        }
+        "value": "Pedbost, M. F., Pomalgu, T., Lintott, C., Eisner, N., & Nicholson, B. (2020). "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Defining the Really Habitable Zone"
-            }
+            "value": "Defining the Really Habitable Zone"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ". "
-        }
+        "value": ". "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://arxiv.org/abs/2003.13722"
-            }
+            "value": "https://arxiv.org/abs/2003.13722"
           }
         ],
         "target": "https://arxiv.org/abs/2003.13722"
@@ -215,35 +171,27 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "Prekas, G., Kogias, M., & Bugnion, E. (2017). ZygOS: Achieving Low Tail Latency for Microsecond-Scale Networked Tasks. "
-        }
+        "value": "Prekas, G., Kogias, M., & Bugnion, E. (2017). ZygOS: Achieving Low Tail Latency for Microsecond-Scale Networked Tasks. "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Proceedings of the 26th Symposium on Operating Systems Principles"
-            }
+            "value": "Proceedings of the 26th Symposium on Operating Systems Principles"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", 325–341. https://doi.org/"
-        }
+        "value": ", 325–341. https://doi.org/"
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1145/3132747.3132780"
-            }
+            "value": "10.1145/3132747.3132780"
           }
         ],
         "target": "https://doi.org/10.1145/3132747.3132780"

@@ -4,44 +4,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "T. D. Doan, D. B. Tran Thoai, and H. Haug, “Kinetics and luminescence of the excitations of a nonequilibrium polariton condensate,” "
-        }
+        "value": "T. D. Doan, D. B. Tran Thoai, and H. Haug, “Kinetics and luminescence of the excitations of a nonequilibrium polariton condensate,” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Physical Review B"
-            }
+            "value": "Physical Review B"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", vol. 102, no. 16, p. 165126–165139, Oct. 2020, doi: "
-        }
+        "value": ", vol. 102, no. 16, p. 165126–165139, Oct. 2020, doi: "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1103/PhysRevB.102.165126"
-            }
+            "value": "10.1103/PhysRevB.102.165126"
           }
         ],
         "target": "https://doi.org/10.1103/PhysRevB.102.165126"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -50,61 +40,47 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "A. Jerrentrup "
-        }
+        "value": "A. Jerrentrup "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "et al."
-            }
+            "value": "et al."
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", “Teaching medicine with the help of \"Dr. House\",” "
-        }
+        "value": ", “Teaching medicine with the help of \"Dr. House\",” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "PLoS ONE"
-            }
+            "value": "PLoS ONE"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", vol. 13, no. 3, Mar. 2018, doi: "
-        }
+        "value": ", vol. 13, no. 3, Mar. 2018, doi: "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1371/journal.pone.0193972"
-            }
+            "value": "10.1371/journal.pone.0193972"
           }
         ],
         "target": "https://doi.org/10.1371/journal.pone.0193972"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -113,44 +89,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "M. A. Nielsen and I. L. Chuang, “Quantum Computing: Progress and Prospects,” "
-        }
+        "value": "M. A. Nielsen and I. L. Chuang, “Quantum Computing: Progress and Prospects,” "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Nature Physics"
-            }
+            "value": "Nature Physics"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", vol. 18, no. 3, p. 234–245, Mar. 2022, doi: "
-        }
+        "value": ", vol. 18, no. 3, p. 234–245, Mar. 2022, doi: "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1038/s41567-022-01234-5"
-            }
+            "value": "10.1038/s41567-022-01234-5"
           }
         ],
         "target": "https://doi.org/10.1038/s41567-022-01234-5"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   },
@@ -159,18 +125,14 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "M. F. Pedbost, T. Pomalgu, C. Lintott, N. Eisner, and B. Nicholson, “Defining the Really Habitable Zone,” 2020. [Online].  Available: "
-        }
+        "value": "M. F. Pedbost, T. Pomalgu, C. Lintott, N. Eisner, and B. Nicholson, “Defining the Really Habitable Zone,” 2020. [Online].  Available: "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "https://arxiv.org/abs/2003.13722"
-            }
+            "value": "https://arxiv.org/abs/2003.13722"
           }
         ],
         "target": "https://arxiv.org/abs/2003.13722"
@@ -182,44 +144,34 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "G. Prekas, M. Kogias, and E. Bugnion, “ZygOS: Achieving Low Tail Latency for Microsecond-Scale Networked Tasks,” in "
-        }
+        "value": "G. Prekas, M. Kogias, and E. Bugnion, “ZygOS: Achieving Low Tail Latency for Microsecond-Scale Networked Tasks,” in "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Proceedings of the 26th Symposium on Operating Systems Principles"
-            }
+            "value": "Proceedings of the 26th Symposium on Operating Systems Principles"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", Association for Computing Machinery,  2017, p. 325–341. doi: "
-        }
+        "value": ", Association for Computing Machinery,  2017, p. 325–341. doi: "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "10.1145/3132747.3132780"
-            }
+            "value": "10.1145/3132747.3132780"
           }
         ],
         "target": "https://doi.org/10.1145/3132747.3132780"
       },
       {
         "type": "Text",
-        "value": {
-          "string": "."
-        }
+        "value": "."
       }
     ]
   }

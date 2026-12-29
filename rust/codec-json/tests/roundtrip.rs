@@ -36,9 +36,7 @@ fn article() -> Result<()> {
             "content": [
                 {
                     "type": "Text",
-                    "value": {
-                        "string": "Some text"
-                    }
+                    "value": "Some text"
                 }
             ]
         }],
@@ -82,7 +80,7 @@ async fn compact() -> Result<()> {
         .await?;
     assert_eq!(
         json,
-        r#"{"type":"Article","content":[{"type":"Paragraph","content":[{"type":"Text","value":{"string":"Hello world"}}]}]}"#
+        r#"{"type":"Article","content":[{"type":"Paragraph","content":[{"type":"Text","value":"Hello world"}]}]}"#
     );
 
     let (doc2, ..) = codec.from_str(&json, None).await?;

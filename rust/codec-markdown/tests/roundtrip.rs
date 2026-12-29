@@ -58,7 +58,7 @@ fn hard_and_soft_breaks() -> Result<()> {
     for md in [source, &encoded] {
         let content = paragraph(md, Format::Markdown)?;
         assert!(
-            matches!(content.as_slice(), [Inline::Text(t)] if t.value.string == "One\ntwo\nthree four")
+            matches!(content.as_slice(), [Inline::Text(t)] if t.value == "One\ntwo\nthree four")
         );
     }
     Ok(())
@@ -105,7 +105,7 @@ fn quarto_options_are_emitted_once() -> Result<()> {
         for _ in 0..2 {
             let article = article(&md, Format::Qmd)?;
             assert!(
-                matches!(article.content.as_slice(), [Block::CodeChunk(c)] if c.code.string == format!("{prefix} echo: false\nx = 1\n{prefix} label: literal"))
+                matches!(article.content.as_slice(), [Block::CodeChunk(c)] if c.code == format!("{prefix} echo: false\nx = 1\n{prefix} label: literal"))
             );
             (md, _) = encode(
                 &Node::Article(article),

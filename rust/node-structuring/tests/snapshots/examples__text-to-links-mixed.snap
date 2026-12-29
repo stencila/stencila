@@ -10,81 +10,63 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Refer to "
-          }
+          "value": "Refer to "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Figure 1B"
-              }
+              "value": "Figure 1B"
             }
           ],
           "target": "#fig-1"
         },
         {
           "type": "Text",
-          "value": {
-            "string": " and visit "
-          }
+          "value": " and visit "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "https://github.com/example"
-              }
+              "value": "https://github.com/example"
             }
           ],
           "target": "https://github.com/example"
         },
         {
           "type": "Text",
-          "value": {
-            "string": ". Also see "
-          }
+          "value": ". Also see "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Table 3C"
-              }
+              "value": "Table 3C"
             }
           ],
           "target": "#tab-3"
         },
         {
           "type": "Text",
-          "value": {
-            "string": " at "
-          }
+          "value": " at "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "http://docs.example.com/tables"
-              }
+              "value": "http://docs.example.com/tables"
             }
           ],
           "target": "http://docs.example.com/tables"
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     },
@@ -93,45 +75,35 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Both internal references ("
-          }
+          "value": "Both internal references ("
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Figure 1B"
-              }
+              "value": "Figure 1B"
             }
           ],
           "target": "#fig-1"
         },
         {
           "type": "Text",
-          "value": {
-            "string": ", "
-          }
+          "value": ", "
         },
         {
           "type": "Link",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Table 3C"
-              }
+              "value": "Table 3C"
             }
           ],
           "target": "#tab-3"
         },
         {
           "type": "Text",
-          "value": {
-            "string": ") and external URLs should be converted to links. Figure/table suffixes should be stripped from targets (1B→#fig-1, 3C→#tab-3)."
-          }
+          "value": ") and external URLs should be converted to links. Figure/table suffixes should be stripped from targets (1B→#fig-1, 3C→#tab-3)."
         }
       ]
     }

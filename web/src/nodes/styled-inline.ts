@@ -5,7 +5,6 @@ import '../ui/nodes/cards/inline-on-demand'
 import '../ui/nodes/cards/block-in-flow'
 import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/code/code'
-import '../ui/nodes/properties/provenance'
 
 import { Styled } from './styled'
 
@@ -20,16 +19,12 @@ export class StyledInline extends Styled {
     return html` <stencila-ui-inline-on-demand type="StyledInline">
       <div slot="body">
         <stencila-ui-node-authors type="StyledInline">
-          <stencila-ui-node-provenance slot="provenance">
-            <slot name="provenance"></slot>
-          </stencila-ui-node-provenance>
           <slot name="authors"></slot>
         </stencila-ui-node-authors>
 
         <stencila-ui-node-code
           type="StyledInline"
           code=${this.code}
-          .code-authorship=${this.codeAuthorship}
           node-id=${this.id}
           language=${this.styleLanguage}
           read-only

@@ -10,41 +10,31 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A styled inlines containing other compound inline nodes: "
-          }
+          "value": "A styled inlines containing other compound inline nodes: "
         },
         {
           "@type": "stencila:StyledInline",
-          "stencila:code": {
-            "string": "text-blue-600"
-          },
+          "stencila:code": "text-blue-600",
           "stencila:content": [
             {
               "@type": "stencila:Emphasis",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "emphasis"
-                  }
+                  "value": "emphasis"
                 }
               ]
             },
             {
               "@type": "Text",
-              "value": {
-                "string": ", "
-              }
+              "value": ", "
             },
             {
               "@type": "stencila:Link",
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "link"
-                  }
+                  "value": "link"
                 }
               ],
               "target": "https://example.org"

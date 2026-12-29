@@ -10,9 +10,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Multiple commas "
-          }
+          "value": "Multiple commas "
         },
         {
           "type": "CitationGroup",
@@ -23,9 +21,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "1"
-                  }
+                  "value": "1"
                 }
               ]
             },
@@ -35,9 +31,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "2"
-                  }
+                  "value": "2"
                 }
               ]
             },
@@ -47,9 +41,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "3"
-                  }
+                  "value": "3"
                 }
               ]
             },
@@ -59,9 +51,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "4"
-                  }
+                  "value": "4"
                 }
               ]
             }
@@ -69,9 +59,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": " and semicolons "
-          }
+          "value": " and semicolons "
         },
         {
           "type": "CitationGroup",
@@ -82,9 +70,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "5"
-                  }
+                  "value": "5"
                 }
               ]
             },
@@ -94,9 +80,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "6"
-                  }
+                  "value": "6"
                 }
               ]
             },
@@ -106,9 +90,7 @@ expression: node
               "content": [
                 {
                   "type": "Text",
-                  "value": {
-                    "string": "7"
-                  }
+                  "value": "7"
                 }
               ]
             }
@@ -116,9 +98,7 @@ expression: node
         },
         {
           "type": "Text",
-          "value": {
-            "string": "."
-          }
+          "value": "."
         }
       ]
     }

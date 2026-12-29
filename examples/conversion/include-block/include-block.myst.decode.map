@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0     32        (0, 32)   Paragraph
     34     72       (34, 40)   IncludeBlock
     74    106       (40, 34)   Paragraph

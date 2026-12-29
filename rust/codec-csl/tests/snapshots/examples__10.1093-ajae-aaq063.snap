@@ -11,9 +11,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "We investigate the pricing of traits in the U.S. corn seed market under imperfect competition. In a multiproduct context, we examine how substitution/complementarity relationships among products can affect pricing. This is used to motivate generalizations of the Herfindahl‐Hirschman index capturing cross‐market effects of imperfect competition on pricing. The model is applied to pricing of U.S. conventional and biotech seeds from 2000 to 2007. We reject the standard component pricing in biotech traits in favor of subadditive bundle pricing. The econometric estimates show how changes in market structure (as measured by both own‐ and cross‐Herfindahl indexes) affect U.S. corn seed prices."
-          }
+          "value": "We investigate the pricing of traits in the U.S. corn seed market under imperfect competition. In a multiproduct context, we examine how substitution/complementarity relationships among products can affect pricing. This is used to motivate generalizations of the Herfindahl‐Hirschman index capturing cross‐market effects of imperfect competition on pricing. The model is applied to pricing of U.S. conventional and biotech seeds from 2000 to 2007. We reject the standard component pricing in biotech traits in favor of subadditive bundle pricing. The econometric estimates show how changes in market structure (as measured by both own‐ and cross‐Herfindahl indexes) affect U.S. corn seed prices."
         }
       ]
     }
@@ -90,9 +88,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The Hope, Hype and Reality of Genetic Engineering: Remarkable Stories from Agriculture, Industry, Medicine, and the Environment"
-          }
+          "value": "The Hope, Hype and Reality of Genetic Engineering: Remarkable Stories from Agriculture, Industry, Medicine, and the Environment"
         }
       ]
     },
@@ -111,9 +107,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Contestable Markets and the Theory of Industry Structure"
-          }
+          "value": "Contestable Markets and the Theory of Industry Structure"
         }
       ]
     },
@@ -133,9 +127,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Problems with Instrumental Variables Estimation When the Correlation Between the Instruments and the Endogenous Explanatory Variable Is Weak"
-          }
+          "value": "Problems with Instrumental Variables Estimation When the Correlation Between the Instruments and the Endogenous Explanatory Variable Is Weak"
         }
       ],
       "isPartOf": {
@@ -144,9 +136,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "Journal of the American Statistical Association"
-            }
+            "value": "Journal of the American Statistical Association"
           }
         ],
         "volumeNumber": 55,
@@ -173,9 +163,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "The Seed Industry in U.S. Agriculture: An Exploration of Data and Information on Crop Seed Markets, Regulation, Industry Structure, and Research and Development"
-          }
+          "value": "The Seed Industry in U.S. Agriculture: An Exploration of Data and Information on Crop Seed Markets, Regulation, Industry Structure, and Research and Development"
         }
       ]
     },
@@ -195,9 +183,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Agricultural Biotechnology and Industry Structure"
-          }
+          "value": "Agricultural Biotechnology and Industry Structure"
         }
       ],
       "isPartOf": {
@@ -206,9 +192,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "The Journal of Agrobiotechnology Management & Economics"
-            }
+            "value": "The Journal of Agrobiotechnology Management & Economics"
           }
         ],
         "volumeNumber": 4,
@@ -239,9 +223,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Econometrics"
-          }
+          "value": "Econometrics"
         }
       ]
     },
@@ -260,9 +242,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Value and Capital: An Inquiry into Some Fundamental Principles of Economic Theory"
-          }
+          "value": "Value and Capital: An Inquiry into Some Fundamental Principles of Economic Theory"
         }
       ]
     },
@@ -302,9 +282,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Factors Affecting the Likelihood of Corn Rootworm Bt Seed Adoption"
-          }
+          "value": "Factors Affecting the Likelihood of Corn Rootworm Bt Seed Adoption"
         }
       ],
       "isPartOf": {
@@ -313,9 +291,7 @@ expression: node
         "title": [
           {
             "type": "Text",
-            "value": {
-              "string": "The Journal of Agrobiotechnology Management & Economics"
-            }
+            "value": "The Journal of Agrobiotechnology Management & Economics"
           }
         ],
         "volumeNumber": 6
@@ -361,9 +337,7 @@ expression: node
       "title": [
         {
           "type": "Text",
-          "value": {
-            "string": "Lectures in Antitrust Economics"
-          }
+          "value": "Lectures in Antitrust Economics"
         }
       ]
     }
@@ -371,9 +345,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "An Analysis of the Pricing of Traits in the U.S. Corn Seed Market"
-      }
+      "value": "An Analysis of the Pricing of Traits in the U.S. Corn Seed Market"
     }
   ],
   "content": [],

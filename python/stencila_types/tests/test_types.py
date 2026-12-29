@@ -59,3 +59,11 @@ def test_roundtrip_wrapped():
     d1 = c.unstructure(w1)
     w2 = c.structure(d1, Wrapper)
     assert w1 == w2
+
+
+def test_legacy_editable_text():
+    node = from_json(
+        '{"type":"Text","value":{"string":"hello","authorship":[[1,0,0,5]]}}'
+    )
+    assert node == T.Text(value="hello")
+    assert "authorship" not in to_json(node)

@@ -11,20 +11,9 @@ old:
         givenNames:
           - Alice
       roleName: Importer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 5
-      characterPercent: 100
   content:
     - type: CodeChunk
-      code:
-        string: 1 + 2
-        authorship:
-          - - 1
-            - 0
-            - 0
-            - 5
+      code: 1 + 2
       programmingLanguage: python
       authors:
         - type: AuthorRole
@@ -33,17 +22,11 @@ old:
             givenNames:
               - Alice
           roleName: Importer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 5
-          characterPercent: 100
 new:
   type: Article
   content:
     - type: CodeChunk
-      code:
-        string: 1 + 3
+      code: 1 + 3
       programmingLanguage: r
 merged:
   type: Article
@@ -60,28 +43,9 @@ merged:
         givenNames:
           - Bob
       roleName: Writer
-  provenance:
-    - type: ProvenanceCount
-      provenanceCategory: Hw
-      characterCount: 4
-      characterPercent: 80
-    - type: ProvenanceCount
-      provenanceCategory: HwHe
-      characterCount: 1
-      characterPercent: 20
   content:
     - type: CodeChunk
-      code:
-        string: 1 + 3
-        authorship:
-          - - 1
-            - 0
-            - 0
-            - 4
-          - - 2
-            - 1
-            - 2
-            - 1
+      code: 1 + 3
       programmingLanguage: r
       authors:
         - type: AuthorRole
@@ -96,15 +60,6 @@ merged:
             givenNames:
               - Bob
           roleName: Writer
-      provenance:
-        - type: ProvenanceCount
-          provenanceCategory: Hw
-          characterCount: 4
-          characterPercent: 80
-        - type: ProvenanceCount
-          provenanceCategory: HwHe
-          characterCount: 1
-          characterPercent: 20
 ops:
   - - - content
       - 0

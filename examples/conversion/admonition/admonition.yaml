@@ -6,20 +6,17 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A note
+      value: A note
 - type: Admonition
   admonitionType: Warning
   title:
   - type: Text
-    value:
-      string: With a title
+    value: With a title
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: A warning
+      value: A warning
 - type: Admonition
   admonitionType: Success
   isFolded: false
@@ -27,27 +24,23 @@ content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Foldable, but unfolded
+      value: Foldable, but unfolded
 - type: Admonition
   admonitionType: Danger
   title:
   - type: Text
-    value:
-      string: Folded with a title
+    value: Folded with a title
   isFolded: true
   content:
   - type: Paragraph
     content:
     - type: Text
-      value:
-        string: Foldable
+      value: Foldable
 - type: Admonition
   admonitionType: Tip
   title:
   - type: Text
-    value:
-      string: Nested admonitions
+    value: Nested admonitions
   content:
   - type: Admonition
     admonitionType: Info
@@ -58,13 +51,11 @@ content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: This is the first inner-inner admonition
+          value: This is the first inner-inner admonition
     - type: Admonition
       admonitionType: Error
       content:
       - type: Paragraph
         content:
         - type: Text
-          value:
-            string: This is the second inner-inner admonition
+          value: This is the second inner-inner admonition

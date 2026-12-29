@@ -11,26 +11,20 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This tests that bold figure/table captions are not incorrectly converted to headings. This is important to prevent caption paragraphs like \""
-          }
+          "value": "This tests that bold figure/table captions are not incorrectly converted to headings. This is important to prevent caption paragraphs like \""
         },
         {
           "type": "Strong",
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "Figure 1."
-              }
+              "value": "Figure 1."
             }
           ]
         },
         {
           "type": "Text",
-          "value": {
-            "string": " Caption text\" from being misidentified as headings when ParagraphsToHeadings is also active."
-          }
+          "value": " Caption text\" from being misidentified as headings when ParagraphsToHeadings is also active."
         }
       ]
     },
@@ -45,9 +39,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This bold paragraph should be treated as a figure caption, not converted to a heading."
-              }
+              "value": "This bold paragraph should be treated as a figure caption, not converted to a heading."
             }
           ]
         }
@@ -59,9 +51,7 @@ expression: node
           "caption": [
             {
               "type": "Text",
-              "value": {
-                "string": "Example image"
-              }
+              "value": "Example image"
             }
           ]
         }
@@ -78,9 +68,7 @@ expression: node
           "content": [
             {
               "type": "Text",
-              "value": {
-                "string": "This bold paragraph should be treated as a table caption, not converted to a heading."
-              }
+              "value": "This bold paragraph should be treated as a table caption, not converted to a heading."
             }
           ]
         }
@@ -98,9 +86,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Data"
-                      }
+                      "value": "Data"
                     }
                   ]
                 }
@@ -115,9 +101,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "Value"
-                      }
+                      "value": "Value"
                     }
                   ]
                 }
@@ -137,9 +121,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "A"
-                      }
+                      "value": "A"
                     }
                   ]
                 }
@@ -153,9 +135,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "1"
-                      }
+                      "value": "1"
                     }
                   ]
                 }
@@ -174,9 +154,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "B"
-                      }
+                      "value": "B"
                     }
                   ]
                 }
@@ -190,9 +168,7 @@ expression: node
                   "content": [
                     {
                       "type": "Text",
-                      "value": {
-                        "string": "2"
-                      }
+                      "value": "2"
                     }
                   ]
                 }
@@ -208,9 +184,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Methods"
-          }
+          "value": "Methods"
         }
       ]
     },
@@ -219,9 +193,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This bold paragraph should be converted to a heading because it's not a caption pattern and \"Methods\" is a valid section heading."
-          }
+          "value": "This bold paragraph should be converted to a heading because it's not a caption pattern and \"Methods\" is a valid section heading."
         }
       ]
     },
@@ -230,9 +202,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "The caption detection should take precedence over heading conversion for properly formatted figure and table captions."
-          }
+          "value": "The caption detection should take precedence over heading conversion for properly formatted figure and table captions."
         }
       ]
     }

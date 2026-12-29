@@ -4,26 +4,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "L. Carroll, “Down the Rabbit-Hole,” in "
-        }
+        "value": "L. Carroll, “Down the Rabbit-Hole,” in "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Alice's Adventures in Wonderland"
-            }
+            "value": "Alice's Adventures in Wonderland"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", Macmillan, 1865, p. 1–8."
-        }
+        "value": ", Macmillan, 1865, p. 1–8."
       }
     ]
   },
@@ -32,26 +26,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "S. R. Eddy, “Hidden Markov Models in Computational Biology,” in "
-        }
+        "value": "S. R. Eddy, “Hidden Markov Models in Computational Biology,” in "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Bioinformatics: The Machine Learning Approach"
-            }
+            "value": "Bioinformatics: The Machine Learning Approach"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", 2., P. Baldi and S. Brunak, Eds., MIT Press, 2001, p. 83–106."
-        }
+        "value": ", 2., P. Baldi and S. Brunak, Eds., MIT Press, 2001, p. 83–106."
       }
     ]
   },
@@ -60,26 +48,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "H. Melville, “Call me Ishmael,” in "
-        }
+        "value": "H. Melville, “Call me Ishmael,” in "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Moby-Dick; or, The Whale"
-            }
+            "value": "Moby-Dick; or, The Whale"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", Harper & Brothers, 1851, p. 1–7."
-        }
+        "value": ", Harper & Brothers, 1851, p. 1–7."
       }
     ]
   },
@@ -88,26 +70,20 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "A. A. Milne, “In Which We Are Introduced to Winnie-the-Pooh and Some Bees, and the Stories Begin,” in "
-        }
+        "value": "A. A. Milne, “In Which We Are Introduced to Winnie-the-Pooh and Some Bees, and the Stories Begin,” in "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "Winnie-the-Pooh"
-            }
+            "value": "Winnie-the-Pooh"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", Methuen & Co., 1926, p. 3–17."
-        }
+        "value": ", Methuen & Co., 1926, p. 3–17."
       }
     ]
   },
@@ -116,35 +92,27 @@
     "content": [
       {
         "type": "Text",
-        "value": {
-          "string": "C. Ramey, “Bash,” in "
-        }
+        "value": "C. Ramey, “Bash,” in "
       },
       {
         "type": "Emphasis",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "The Architecture of Open Source Applications"
-            }
+            "value": "The Architecture of Open Source Applications"
           }
         ]
       },
       {
         "type": "Text",
-        "value": {
-          "string": ", A. Brown and G. Wilson, Eds., Lulu.com, 2011, p. 29–47. [Online].  Available: "
-        }
+        "value": ", A. Brown and G. Wilson, Eds., Lulu.com, 2011, p. 29–47. [Online].  Available: "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": {
-              "string": "http://aosabook.org/en/index.html"
-            }
+            "value": "http://aosabook.org/en/index.html"
           }
         ],
         "target": "http://aosabook.org/en/index.html"

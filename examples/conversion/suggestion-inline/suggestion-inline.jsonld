@@ -10,9 +10,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A "
-          }
+          "value": "A "
         },
         {
           "@type": "stencila:SuggestionInline",
@@ -20,17 +18,13 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "suggested insertion"
-              }
+              "value": "suggested insertion"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": " in a paragraph."
-          }
+          "value": " in a paragraph."
         }
       ]
     },
@@ -39,9 +33,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A "
-          }
+          "value": "A "
         },
         {
           "@type": "stencila:SuggestionInline",
@@ -49,17 +41,13 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "suggested deletion in a "
-              }
+              "value": "suggested deletion in a "
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": "paragraph."
-          }
+          "value": "paragraph."
         }
       ]
     },
@@ -68,9 +56,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A "
-          }
+          "value": "A "
         },
         {
           "@type": "stencila:SuggestionInline",
@@ -78,25 +64,19 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "actual replacement"
-              }
+              "value": "actual replacement"
             }
           ],
           "stencila:original": [
             {
               "@type": "Text",
-              "value": {
-                "string": "suggested replacement"
-              }
+              "value": "suggested replacement"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": " in a paragraph."
-          }
+          "value": " in a paragraph."
         }
       ]
     },
@@ -105,9 +85,7 @@
       "stencila:content": [
         {
           "@type": "Text",
-          "value": {
-            "string": "A "
-          }
+          "value": "A "
         },
         {
           "@type": "stencila:SuggestionInline",
@@ -130,17 +108,13 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "suggested insertion with metadata"
-              }
+              "value": "suggested insertion with metadata"
             }
           ]
         },
         {
           "@type": "Text",
-          "value": {
-            "string": " in a paragraph."
-          }
+          "value": " in a paragraph."
         }
       ]
     }

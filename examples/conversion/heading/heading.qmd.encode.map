@@ -1,4 +1,4 @@
-start     end        offsets   node_type+property                   authorship
+start     end        offsets   node_type+property
      0      1         (0, 1)   Heading.level
      2      9         (2, 8)   Text.value
      2      9         (0, 0)   Text

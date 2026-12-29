@@ -107,7 +107,6 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
         NodeType::Product => <Product as InspectType>::declared_properties(),
         NodeType::PropertyValue => <PropertyValue as InspectType>::declared_properties(),
         NodeType::Protocol => <Protocol as InspectType>::declared_properties(),
-        NodeType::ProvenanceCount => <ProvenanceCount as InspectType>::declared_properties(),
         NodeType::PublicationIssue => <PublicationIssue as InspectType>::declared_properties(),
         NodeType::PublicationVolume => <PublicationVolume as InspectType>::declared_properties(),
         NodeType::Question => <Question as InspectType>::declared_properties(),

@@ -4,7 +4,6 @@ import { customElement } from 'lit/decorators'
 import '../ui/nodes/cards/block-on-demand'
 import '../ui/nodes/properties/authors'
 import '../ui/nodes/properties/code/code'
-import '../ui/nodes/properties/provenance'
 
 import { withTwind } from '../twind'
 
@@ -39,9 +38,6 @@ export class StyledBlock extends Styled {
       >
         <div slot="body">
           <stencila-ui-node-authors type="StyledBlock">
-            <stencila-ui-node-provenance slot="provenance">
-              <slot name="provenance"></slot>
-            </stencila-ui-node-provenance>
             <slot name="authors"></slot>
           </stencila-ui-node-authors>
 
@@ -49,7 +45,6 @@ export class StyledBlock extends Styled {
             type="StyledBlock"
             code=${this.code}
             node-id=${this.id}
-            .code-authorship=${this.codeAuthorship}
             language=${this.styleLanguage}
             ?read-only=${!hasRoot}
           >

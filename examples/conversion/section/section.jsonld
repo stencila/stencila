@@ -15,9 +15,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Introduction"
-              }
+              "value": "Introduction"
             }
           ]
         },
@@ -26,9 +24,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Sections will usually start with a header."
-              }
+              "value": "Sections will usually start with a header."
             }
           ]
         }
@@ -43,9 +39,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "Nested sections"
-              }
+              "value": "Nested sections"
             }
           ]
         },
@@ -58,9 +52,7 @@
               "stencila:content": [
                 {
                   "@type": "Text",
-                  "value": {
-                    "string": "Inner section"
-                  }
+                  "value": "Inner section"
                 }
               ]
             },
@@ -73,9 +65,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "First inner-inner section"
-                      }
+                      "value": "First inner-inner section"
                     }
                   ]
                 },
@@ -84,9 +74,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "This is the first inner-inner section"
-                      }
+                      "value": "This is the first inner-inner section"
                     }
                   ]
                 }
@@ -101,9 +89,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "Second inner-inner section"
-                      }
+                      "value": "Second inner-inner section"
                     }
                   ]
                 },
@@ -112,9 +98,7 @@
                   "stencila:content": [
                     {
                       "@type": "Text",
-                      "value": {
-                        "string": "This is the second inner-inner section"
-                      }
+                      "value": "This is the second inner-inner section"
                     }
                   ]
                 }
@@ -133,9 +117,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "This is the header"
-              }
+              "value": "This is the header"
             }
           ]
         }
@@ -150,9 +132,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "This is the introduction"
-              }
+              "value": "This is the introduction"
             }
           ]
         }
@@ -167,9 +147,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "This is the discussion"
-              }
+              "value": "This is the discussion"
             }
           ]
         }
@@ -184,9 +162,7 @@
           "stencila:content": [
             {
               "@type": "Text",
-              "value": {
-                "string": "This is the footer"
-              }
+              "value": "This is the footer"
             }
           ]
         }

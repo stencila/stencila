@@ -26,8 +26,7 @@ async fn non_text_first_inline() -> Result<()> {
           - type: Paragraph
             content:
               - type: Text
-                value:
-                  string: A note
+                value: A note
     ");
 
     let (node, ..) = codec
@@ -48,8 +47,7 @@ async fn non_text_first_inline() -> Result<()> {
           - type: Paragraph
             content:
               - type: CodeInline
-                code:
-                  string: A note
+                code: A note
     ");
 
     Ok(())
@@ -88,15 +86,13 @@ async fn contains_lists() -> Result<()> {
         admonitionType: Info
         title:
           - type: Text
-            value:
-              string: Thinking
+            value: Thinking
         isFolded: true
         content:
           - type: Paragraph
             content:
               - type: Text
-                value:
-                  string: Para one
+                value: Para one
           - type: List
             items:
               - type: ListItem
@@ -104,21 +100,18 @@ async fn contains_lists() -> Result<()> {
                   - type: Paragraph
                     content:
                       - type: Text
-                        value:
-                          string: apple
+                        value: apple
               - type: ListItem
                 content:
                   - type: Paragraph
                     content:
                       - type: Text
-                        value:
-                          string: pear
+                        value: pear
             order: Unordered
           - type: Paragraph
             content:
               - type: Text
-                value:
-                  string: Para two
+                value: Para two
           - type: List
             items:
               - type: ListItem
@@ -126,21 +119,18 @@ async fn contains_lists() -> Result<()> {
                   - type: Paragraph
                     content:
                       - type: Text
-                        value:
-                          string: one
+                        value: one
               - type: ListItem
                 content:
                   - type: Paragraph
                     content:
                       - type: Text
-                        value:
-                          string: two
+                        value: two
             order: Ascending
           - type: Paragraph
             content:
               - type: Text
-                value:
-                  string: Para three
+                value: Para three
     ");
 
     Ok(())

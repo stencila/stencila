@@ -7,9 +7,7 @@ expression: node
   "title": [
     {
       "type": "Text",
-      "value": {
-        "string": "This heading should become the title despite having a paragraph before"
-      }
+      "value": "This heading should become the title despite having a paragraph before"
     }
   ],
   "content": [
@@ -18,9 +16,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "Paragraph before"
-          }
+          "value": "Paragraph before"
         }
       ]
     },
@@ -30,9 +26,7 @@ expression: node
       "content": [
         {
           "type": "Text",
-          "value": {
-            "string": "This heading should remain a heading"
-          }
+          "value": "This heading should remain a heading"
         }
       ]
     }

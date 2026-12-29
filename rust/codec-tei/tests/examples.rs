@@ -368,7 +368,7 @@ fn count(value: &Value, node_type: &str) -> usize {
 fn text(value: &Value) -> String {
     let mut text = String::new();
     visit(value, &mut |node| {
-        // The value of text is a cord, which is serialized as an object
+        // Accept legacy fixtures as well as plain text
         if node.get("type").and_then(Value::as_str) == Some("Text")
             && let Some(value) = node.get("value")
             && let Some(value) = value
