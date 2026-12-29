@@ -42,6 +42,9 @@ pub(super) struct PandocEncodeContext {
     /// The commit hash from the root Article (for file link URLs)
     pub commit: Option<String>,
 
+    /// Heading identifiers that need a different label in LaTeX.
+    pub latex_labels: HashMap<String, String>,
+
     /// Mapping from boundary ids to encoded Pandoc comment start inline groups.
     pub comment_start_spans: HashMap<String, Vec<pandoc::Inline>>,
 
@@ -61,6 +64,7 @@ impl PandocEncodeContext {
             node_path: NodePath::new(),
             repository: None,
             commit: None,
+            latex_labels: HashMap::new(),
             comment_start_spans: HashMap::new(),
             comment_end_spans: HashMap::new(),
         }

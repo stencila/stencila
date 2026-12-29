@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 
 use pandoc_types::definition::{self as pandoc};
 
@@ -13,8 +13,8 @@ use crate::{
     blocks::{blocks_from_pandoc, blocks_to_pandoc},
     comments::{comments_from_pending, prepare_comments_for_pandoc},
     meta::{
-        inlines_from_meta_inlines, inlines_to_meta_inlines, string_from_meta_value,
-        string_to_meta_value,
+        authors_from_meta, inlines_from_meta_inlines, inlines_to_meta_inlines,
+        string_from_meta_value, string_to_meta_value,
     },
     shared::{PandocDecodeContext, PandocEncodeContext, attrs_empty},
 };
@@ -100,6 +100,50 @@ fn node_from_pandoc(pandoc: pandoc::Pandoc, context: &mut PandocDecodeContext) -
     Ok(Node::Article(article))
 }
 
+/// Collect authored IDs before encoding links, including forward references.
+#[derive(Default)]
+struct HeadingIds(BTreeSet<String>);
+
+impl Visitor for HeadingIds {
+    fn visit_block(&mut self, block: &Block) -> WalkControl {
+        if let Block::Heading(heading) = block
+            && let Some(id) = &heading.id
+        {
+            self.0.insert(id.clone());
+        }
+        WalkControl::Continue
+    }
+}
+
+/// Pandoc escapes heading IDs but passes raw reference commands through
+/// verbatim. Give both a shared label using characters Pandoc leaves alone.
+fn latex_labels(article: &Article) -> HashMap<String, String> {
+    let mut ids = HeadingIds::default();
+    ids.walk(article);
+    let mut reserved = ids.0.clone();
+    let mut labels = HashMap::new();
+    for id in ids.0 {
+        let mut label = String::new();
+        for ch in id.chars() {
+            if ch.is_ascii_alphanumeric() || "-_:.;+=".contains(ch) {
+                label.push(ch);
+            } else {
+                label.push_str(&format!("ux{:x}", ch as u32));
+            }
+        }
+        if label != id {
+            let base = label.clone();
+            let mut suffix = 1;
+            while !reserved.insert(label.clone()) {
+                label = format!("{base}-{suffix}");
+                suffix += 1;
+            }
+            labels.insert(id, label);
+        }
+    }
+    labels
+}
+
 fn article_to_pandoc(
     article: &Article,
     context: &mut PandocEncodeContext,
@@ -108,6 +152,10 @@ fn article_to_pandoc(
     context.repository = article.options.repository.clone();
     context.commit = article.options.commit.clone();
 
+    if matches!(context.format, Format::Latex | Format::Tex) {
+        context.latex_labels = latex_labels(article);
+    }
+    prepare_comments_for_pandoc(article, context);
     let mut meta = HashMap::new();
 
     if let Some(title) = &article.title {
@@ -117,8 +165,10 @@ fn article_to_pandoc(
         );
     }
 
-    if matches!(context.format, Format::Odt | Format::Latex | Format::Tex)
-        && let Some(authors) = &article.authors
+    if matches!(
+        context.format,
+        Format::Pandoc | Format::Odt | Format::Latex | Format::Tex
+    ) && let Some(authors) = &article.authors
     {
         let names = authors
             .iter()
@@ -153,7 +203,7 @@ fn article_to_pandoc(
         );
     }
 
-    if matches!(context.format, Format::Latex | Format::Tex)
+    if context.format != Format::Odt
         && let Some(content) = &article.r#abstract
     {
         meta.insert(
@@ -164,17 +214,7 @@ fn article_to_pandoc(
                 context,
             )),
         );
-    } else if context.format != Format::Odt
-        && let Some(r#abstract) = &article.r#abstract
-        && let Some(Block::Paragraph(paragraph)) = &r#abstract.first()
-    {
-        meta.insert(
-            "abstract".into(),
-            inlines_to_meta_inlines(NodeProperty::Content, &paragraph.content, context),
-        );
     }
-
-    prepare_comments_for_pandoc(article, context);
 
     let mut blocks = blocks_to_pandoc(NodeProperty::Content, &article.content, context);
 
@@ -199,6 +239,7 @@ fn article_to_pandoc(
 
 fn article_from_pandoc(pandoc: pandoc::Pandoc, context: &mut PandocDecodeContext) -> Article {
     let mut title = None;
+    let mut authors = None;
     let mut date_published = None;
     let mut keywords = None;
     let mut r#abstract = None;
@@ -206,6 +247,10 @@ fn article_from_pandoc(pandoc: pandoc::Pandoc, context: &mut PandocDecodeContext
     for (key, value) in pandoc.meta {
         if key == "title" {
             title = Some(inlines_from_meta_inlines(value, context));
+        } else if key == "author" && context.format == Format::Pandoc {
+            // The LaTeX and ODT codecs extract authors from their original
+            // source, including name boundaries lost in Pandoc metadata.
+            authors = authors_from_meta(value, context);
         } else if key == "date" {
             date_published = string_from_meta_value(value).parse().ok();
         } else if key == "keywords" {
@@ -232,6 +277,7 @@ fn article_from_pandoc(pandoc: pandoc::Pandoc, context: &mut PandocDecodeContext
 
     Article {
         title,
+        authors,
         date_published,
         content,
         r#abstract,

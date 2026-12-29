@@ -269,11 +269,14 @@ fn media_from_pandoc(
 }
 
 fn link_to_pandoc(link: &Link, context: &mut PandocEncodeContext) -> pandoc::Inline {
+    let fragment = link.target.strip_prefix('#');
+    let label = fragment.and_then(|id| context.latex_labels.get(id));
+
     // A regular Pandoc link freezes the current section number as its text.
     // Preserve explicit references so LaTeX can resolve them after edits.
     if matches!(context.format, Format::Latex | Format::Tex)
         && let Some(label_only) = link.label_only
-        && let Some(id) = link.target.strip_prefix('#')
+        && let Some(id) = label.map(String::as_str).or(fragment)
         && !id.contains(['\\', '{', '}', '%', '#'])
     {
         let command = if label_only { "ref" } else { "autoref" };
@@ -285,7 +288,9 @@ fn link_to_pandoc(link: &Link, context: &mut PandocEncodeContext) -> pandoc::Inl
 
     // For cloud doc formats (GDocx, M365Docx), convert local file paths to stencila.link URLs
     // to preserve them through round-tripping and enable GitHub permalinks
-    let url = if matches!(context.format, Format::GDocx | Format::M365Docx)
+    let url = if let Some(label) = label {
+        format!("#{label}")
+    } else if matches!(context.format, Format::GDocx | Format::M365Docx)
         && is_file_target(&link.target)
     {
         context.file_url(&link.target)

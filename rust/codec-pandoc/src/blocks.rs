@@ -155,8 +155,10 @@ fn heading_to_pandoc(heading: &Heading, context: &mut PandocEncodeContext) -> pa
     }
 
     let mut attrs = attrs_empty();
-    if matches!(context.format, Format::Latex | Format::Tex) {
-        attrs.identifier = heading.id.clone().unwrap_or_default();
+    if matches!(context.format, Format::Latex | Format::Tex)
+        && let Some(id) = &heading.id
+    {
+        attrs.identifier = context.latex_labels.get(id).unwrap_or(id).clone();
     }
     pandoc::Block::Header(heading.level as i32, attrs, inlines)
 }
