@@ -41,7 +41,7 @@ use super::video_object::VideoObject;
 use super::walkthrough::Walkthrough;
 
 /// A union type for block content.
-#[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, SmartDefault, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
+#[derive(Debug, strum::Display, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, SmartDefault, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
 #[serde(untagged)]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 pub enum Block {
@@ -188,4 +188,49 @@ pub enum Block {
     #[cfg_attr(feature = "proptest-high", proptest(skip))]
     #[cfg_attr(feature = "proptest-max", proptest(skip))]
     Walkthrough(Walkthrough),
+}
+
+impl crate::dispatch::EntityUnion for Block {
+    fn deserialize_entity<'de, D: serde::Deserializer<'de>>(tag: &str, input: D) -> Result<Self, D::Error> {
+        match tag {
+            "Admonition" => crate::dispatch::selected(input).map(Self::Admonition),
+            "AppendixBreak" => crate::dispatch::selected(input).map(Self::AppendixBreak),
+            "AudioObject" => crate::dispatch::selected(input).map(Self::AudioObject),
+            "CallBlock" => crate::dispatch::selected(input).map(Self::CallBlock),
+            "Claim" => crate::dispatch::selected(input).map(Self::Claim),
+            "CodeBlock" => crate::dispatch::selected(input).map(Self::CodeBlock),
+            "CodeChunk" => crate::dispatch::selected(input).map(Self::CodeChunk),
+            "Datatable" => crate::dispatch::selected(input).map(Self::Datatable),
+            "Excerpt" => crate::dispatch::selected(input).map(Self::Excerpt),
+            "Evidence" => crate::dispatch::selected(input).map(Self::Evidence),
+            "Figure" => crate::dispatch::selected(input).map(Self::Figure),
+            "File" => crate::dispatch::selected(input).map(Self::File),
+            "ForBlock" => crate::dispatch::selected(input).map(Self::ForBlock),
+            "Form" => crate::dispatch::selected(input).map(Self::Form),
+            "Heading" => crate::dispatch::selected(input).map(Self::Heading),
+            "IfBlock" => crate::dispatch::selected(input).map(Self::IfBlock),
+            "ImageObject" => crate::dispatch::selected(input).map(Self::ImageObject),
+            "IncludeBlock" => crate::dispatch::selected(input).map(Self::IncludeBlock),
+            "InlinesBlock" => crate::dispatch::selected(input).map(Self::InlinesBlock),
+            "Island" => crate::dispatch::selected(input).map(Self::Island),
+            "List" => crate::dispatch::selected(input).map(Self::List),
+            "MathBlock" => crate::dispatch::selected(input).map(Self::MathBlock),
+            "Page" => crate::dispatch::selected(input).map(Self::Page),
+            "Paragraph" => crate::dispatch::selected(input).map(Self::Paragraph),
+            "Protocol" => crate::dispatch::selected(input).map(Self::Protocol),
+            "Question" => crate::dispatch::selected(input).map(Self::Question),
+            "QuoteBlock" => crate::dispatch::selected(input).map(Self::QuoteBlock),
+            "RawBlock" => crate::dispatch::selected(input).map(Self::RawBlock),
+            "Request" => crate::dispatch::selected(input).map(Self::Request),
+            "Section" => crate::dispatch::selected(input).map(Self::Section),
+            "StyledBlock" => crate::dispatch::selected(input).map(Self::StyledBlock),
+            "SuggestionBlock" => crate::dispatch::selected(input).map(Self::SuggestionBlock),
+            "Supplement" => crate::dispatch::selected(input).map(Self::Supplement),
+            "Table" => crate::dispatch::selected(input).map(Self::Table),
+            "ThematicBreak" => crate::dispatch::selected(input).map(Self::ThematicBreak),
+            "VideoObject" => crate::dispatch::selected(input).map(Self::VideoObject),
+            "Walkthrough" => crate::dispatch::selected(input).map(Self::Walkthrough),
+            _ => Err(serde::de::Error::custom(format_args!("unknown Block type {tag}"))),
+        }
+    }
 }

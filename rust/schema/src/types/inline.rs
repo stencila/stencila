@@ -41,7 +41,7 @@ use super::unsigned_integer::UnsignedInteger;
 use super::video_object::VideoObject;
 
 /// Union type for valid inline content.
-#[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, SmartDefault, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
+#[derive(Debug, strum::Display, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, SmartDefault, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
 #[serde(untagged)]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 pub enum Inline {
@@ -192,4 +192,44 @@ pub enum Inline {
     #[cfg_attr(feature = "proptest-high", proptest(skip))]
     #[cfg_attr(feature = "proptest-max", proptest(value = r#"Inline::Number(1.23)"#))]
     Number(Number),
+}
+
+impl crate::dispatch::EntityUnion for Inline {
+    fn deserialize_entity<'de, D: serde::Deserializer<'de>>(tag: &str, input: D) -> Result<Self, D::Error> {
+        match tag {
+            "Annotation" => crate::dispatch::selected(input).map(Self::Annotation),
+            "Boundary" => crate::dispatch::selected(input).map(Self::Boundary),
+            "AudioObject" => crate::dispatch::selected(input).map(Self::AudioObject),
+            "Button" => crate::dispatch::selected(input).map(Self::Button),
+            "Citation" => crate::dispatch::selected(input).map(Self::Citation),
+            "CitationGroup" => crate::dispatch::selected(input).map(Self::CitationGroup),
+            "CodeExpression" => crate::dispatch::selected(input).map(Self::CodeExpression),
+            "CodeInline" => crate::dispatch::selected(input).map(Self::CodeInline),
+            "Date" => crate::dispatch::selected(input).map(Self::Date),
+            "DateTime" => crate::dispatch::selected(input).map(Self::DateTime),
+            "Duration" => crate::dispatch::selected(input).map(Self::Duration),
+            "Emphasis" => crate::dispatch::selected(input).map(Self::Emphasis),
+            "ImageObject" => crate::dispatch::selected(input).map(Self::ImageObject),
+            "Icon" => crate::dispatch::selected(input).map(Self::Icon),
+            "Link" => crate::dispatch::selected(input).map(Self::Link),
+            "MathInline" => crate::dispatch::selected(input).map(Self::MathInline),
+            "MediaObject" => crate::dispatch::selected(input).map(Self::MediaObject),
+            "Note" => crate::dispatch::selected(input).map(Self::Note),
+            "Parameter" => crate::dispatch::selected(input).map(Self::Parameter),
+            "QuoteInline" => crate::dispatch::selected(input).map(Self::QuoteInline),
+            "Sentence" => crate::dispatch::selected(input).map(Self::Sentence),
+            "StyledInline" => crate::dispatch::selected(input).map(Self::StyledInline),
+            "Strikeout" => crate::dispatch::selected(input).map(Self::Strikeout),
+            "Strong" => crate::dispatch::selected(input).map(Self::Strong),
+            "Subscript" => crate::dispatch::selected(input).map(Self::Subscript),
+            "SuggestionInline" => crate::dispatch::selected(input).map(Self::SuggestionInline),
+            "Superscript" => crate::dispatch::selected(input).map(Self::Superscript),
+            "Text" => crate::dispatch::selected(input).map(Self::Text),
+            "Time" => crate::dispatch::selected(input).map(Self::Time),
+            "Timestamp" => crate::dispatch::selected(input).map(Self::Timestamp),
+            "Underline" => crate::dispatch::selected(input).map(Self::Underline),
+            "VideoObject" => crate::dispatch::selected(input).map(Self::VideoObject),
+            _ => Err(serde::de::Error::custom(format_args!("unknown Inline type {tag}"))),
+        }
+    }
 }

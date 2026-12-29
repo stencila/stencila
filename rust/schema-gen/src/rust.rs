@@ -1277,6 +1277,34 @@ impl {name} {{
             )
         };
 
+        // The three large unions dispatch entities by their type discriminator.
+        // Their primitive variants and object fallback are handled in dispatch.rs.
+        let dispatch = if matches!(name.as_str(), "Node" | "Block" | "Inline") {
+            let arms = variants
+                .iter()
+                .filter(|(variant, ..)| !NO_GENERATE_MODULE.contains(&variant.as_str()))
+                .map(|(variant, ..)| {
+                    format!(
+                        r#""{variant}" => crate::dispatch::selected(input).map(Self::{variant}),"#
+                    )
+                })
+                .join("\n            ");
+            format!(
+                r#"
+
+impl crate::dispatch::EntityUnion for {name} {{
+    fn deserialize_entity<'de, D: serde::Deserializer<'de>>(tag: &str, input: D) -> Result<Self, D::Error> {{
+        match tag {{
+            {arms}
+            _ => Err(serde::de::Error::custom(format_args!("unknown {name} type {{tag}}"))),
+        }}
+    }}
+}}"#
+            )
+        } else {
+            String::new()
+        };
+
         let variants = variants
             .into_iter()
             .map(|(variant, is_type, variant_schema)| {
@@ -1383,6 +1411,10 @@ impl {name} {{
             "WalkNode",
             "WriteNode",
         ];
+
+        if !dispatch.is_empty() {
+            derives.retain(|name| *name != "Deserialize");
+        }
 
         if default.is_some() {
             derives.push("SmartDefault");
@@ -1499,7 +1531,7 @@ use crate::prelude::*;
 {attrs}
 pub enum {name} {{
     {variants}
-}}{variant_metadata}
+}}{variant_metadata}{dispatch}
 "#
         );
         std::fs::write(path, rust)?;

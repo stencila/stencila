@@ -1,6 +1,7 @@
 #![recursion_limit = "256"]
 
 mod deserialize;
+mod dispatch;
 mod implem;
 mod prelude;
 
