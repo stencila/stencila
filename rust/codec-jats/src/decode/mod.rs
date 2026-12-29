@@ -1,6 +1,7 @@
 use std::path::Path;
 
-use roxmltree::{Document, NS_XML_URI, ParsingOptions};
+use quick_xml::{Reader, events::Event};
+use roxmltree::{Document, Error, NS_XML_URI, ParsingOptions};
 
 use stencila_codec::{
     DecodeInfo, DecodeOptions,
@@ -26,7 +27,7 @@ use back::decode_back;
 use body::decode_blocks;
 use front::{decode_article_meta, decode_front};
 
-use self::utilities::{extend_path, record_attrs_lost, record_node_lost};
+use self::utilities::{XLINK, extend_path, record_attrs_lost, record_node_lost};
 
 /// Decode a JATS XML string to a Stencila Schema [`Node`]
 ///
@@ -43,13 +44,35 @@ pub(super) fn decode_with_directory(
 ) -> Result<(Node, DecodeInfo)> {
     check_limits(jats)?;
 
-    let dom = Document::parse_with_options(
-        jats,
-        ParsingOptions {
-            allow_dtd: true,
-            ..Default::default()
-        },
-    )?;
+    let options = || ParsingOptions {
+        allow_dtd: true,
+        ..Default::default()
+    };
+    // Extracts and documents relying on DTD defaults sometimes use xlink:href
+    // without declaring the prefix. Supply only that missing declaration, on
+    // the root start tag, leaving explicit namespace bindings untouched.
+    let mut repaired;
+    let dom = match Document::parse_with_options(jats, options()) {
+        Err(Error::UnknownNamespace(prefix, pos)) if prefix == "xlink" => {
+            let mut reader = Reader::from_str(jats);
+            loop {
+                match reader.read_event()? {
+                    Event::Start(_) => break,
+                    Event::Empty(_) | Event::Eof => {
+                        return Err(Error::UnknownNamespace(prefix, pos).into());
+                    }
+                    _ => {}
+                }
+            }
+            repaired = jats.to_string();
+            repaired.insert_str(
+                reader.buffer_position() as usize - 1,
+                &format!(r#" xmlns:xlink="{XLINK}""#),
+            );
+            Document::parse_with_options(&repaired, options())?
+        }
+        result => result?,
+    };
 
     let mut losses = DecodeContext::new(directory, &dom.root());
 

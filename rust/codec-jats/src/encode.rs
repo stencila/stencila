@@ -175,7 +175,10 @@ fn write_xml_node<W: std::io::Write>(
 impl XmlElement {
     /// Whether indentation within this element could change its text content.
     fn has_mixed_content(&self) -> bool {
-        is_mixed_content_element(self.start.name().as_ref())
+        // The decoder preserves the entire MathML subtree as source code,
+        // including whitespace between elements, regardless of its prefix.
+        self.start.local_name().as_ref() == b"math"
+            || is_mixed_content_element(self.start.name().as_ref())
             || self.children.iter().any(|child| {
                 matches!(
                     child,

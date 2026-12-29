@@ -13,10 +13,10 @@ use stencila_codec::{
         CreativeWorkType, Date, DateTime, Duration, Figure, Heading, HorizontalAlignment,
         ImageObject, ImageObjectOptions, Inline, Link, List, ListItem, ListOrder, MathBlock,
         MathBlockOptions, MathInline, MathInlineOptions, MediaObject, MediaObjectOptions, Note,
-        NoteType, Parameter, Section, SectionType, StyledInline, Supplement, Table, TableCell,
-        TableCellOptions, TableCellType, TableOptions, TableRow, TableRowType, Text, ThematicBreak,
-        Time, Timestamp, VerticalAlignment, VideoObject, VideoObjectOptions,
-        shortcuts::{em, mi, p, qb, qi, stg, stk, sub, sup, t, u},
+        NoteType, Parameter, QuoteBlock, Section, SectionType, StyledInline, Supplement, Table,
+        TableCell, TableCellOptions, TableCellType, TableOptions, TableRow, TableRowType, Text,
+        ThematicBreak, Time, Timestamp, VerticalAlignment, VideoObject, VideoObjectOptions,
+        shortcuts::{em, mi, p, qi, stg, stk, sub, sup, t, u},
     },
 };
 use stencila_codec_jats_trait::{JatsRefType, encode::escape, has_uri_scheme};
@@ -310,9 +310,13 @@ fn decode_p(path: &str, node: &Node, losses: &mut DecodeContext, depth: u8) -> V
 
 /// Decode a `<disp-quote>` to a [`Block::QuoteBlock`]
 fn decode_disp_quote(path: &str, node: &Node, losses: &mut DecodeContext, depth: u8) -> Block {
-    record_attrs_lost(path, node, [], losses);
+    record_attrs_lost(path, node, ["id"], losses);
 
-    qb(decode_blocks(path, node.children(), losses, depth))
+    Block::QuoteBlock(QuoteBlock {
+        id: node.attribute("id").map(String::from),
+        content: decode_blocks(path, node.children(), losses, depth),
+        ..Default::default()
+    })
 }
 
 /// Decode a `<sec>` to a [`Block::Section`]
@@ -635,21 +639,39 @@ fn decode_object_id(path: &str, node: &Node, losses: &mut DecodeContext) -> Opti
     doi
 }
 
-/// Decode a `<fig>` element to a Stencila [`Block::Figure`]
-///
-/// see https://jats.nlm.nih.gov/archiving/tag-library/1.2/element/fig.html
+/// Decode a `<fig>` as a figure or an image of a table.
 fn decode_fig(path: &str, node: &Node, losses: &mut DecodeContext, depth: u8) -> Block {
+    let label = node
+        .children()
+        .find(|child| child.has_tag_name("label"))
+        .and_then(|node| non_empty_text_deep(&node));
+
+    // Some preprints supply tables as one or more page images in a <fig>.
+    // Only reinterpret image tables when doing so preserves all their content.
+    if let Some(label) = &label
+        && TABLE_PREFIXES.iter().any(|prefix| {
+            label
+                .strip_prefix(prefix)
+                .is_some_and(|rest| !rest.starts_with(char::is_alphabetic))
+        })
+        && node.children().any(|child| child.has_tag_name("graphic"))
+        && node.children().filter(Node::is_element).all(|child| {
+            matches!(
+                child.tag_name().name(),
+                "label" | "object-id" | "caption" | "graphic"
+            )
+        })
+    {
+        return decode_table_wrap(path, node, losses, depth);
+    }
+
     let id = node.attribute("id").map(String::from);
 
     record_attrs_lost(path, node, ["id"], losses);
 
     let doi = decode_object_id(path, node, losses);
 
-    let label = node
-        .children()
-        .find(|child| child.tag_name().name() == "label")
-        .and_then(|node| non_empty_text_deep(&node))
-        .map(|label| clean_label(&label, FIGURE_PREFIXES));
+    let label = label.map(|label| clean_label(&label, FIGURE_PREFIXES));
 
     let label_automatically = label.is_some().then_some(false);
 
@@ -1388,11 +1410,40 @@ fn decode_list_item(path: &str, node: &Node, losses: &mut DecodeContext, depth: 
         .attribute("is-checked")
         .and_then(|value| bool::from_str(value).ok());
 
-    record_attrs_lost(path, node, ["is-checked"], losses);
+    record_attrs_lost(path, node, ["id", "is-checked"], losses);
+
+    // ListItem has no separate marker. Keep an explicit label with the first
+    // paragraph, including when the paragraph starts with inline formatting.
+    let label = node
+        .children()
+        .find(Node::is_element)
+        .filter(|child| child.has_tag_name("label"));
+    let mut content = decode_blocks(
+        path,
+        node.children().filter(|child| Some(*child) != label),
+        losses,
+        depth,
+    );
+    if let Some(mut label) = label.and_then(|label| non_empty_text_deep(&label)) {
+        if let Some(Block::Paragraph(paragraph)) = content.first_mut() {
+            if let Some(Inline::Text(text)) = paragraph.content.first_mut() {
+                if !text.value.starts_with(char::is_whitespace) {
+                    label.push(' ');
+                }
+                text.value.insert_str(0, &label);
+            } else {
+                label.push(' ');
+                paragraph.content.insert(0, t(label));
+            }
+        } else {
+            content.insert(0, p(vec![t(label)]));
+        }
+    }
 
     ListItem {
+        id: node.attribute("id").map(String::from),
         is_checked,
-        content: decode_blocks(path, node.children(), losses, depth),
+        content,
         ..Default::default()
     }
 }

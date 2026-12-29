@@ -619,8 +619,8 @@ fn assert_mathml_preserved(mathml: &str) -> Result<()> {
     };
     assert_xml_elements_equal(mathml, &math.code)?;
 
-    // Pretty encoding can indent the MathML source. Compare expanded names
-    // and attribute values rather than requiring identical source whitespace.
+    // Pretty printing must not insert indentation into formula source.
+    let mut compact_source = None;
     let node = Node::Article(article);
     for compact in [true, false] {
         let (encoded, _) = encode(
@@ -638,6 +638,11 @@ fn assert_mathml_preserved(mathml: &str) -> Result<()> {
             bail!("expected a formula")
         };
         assert_xml_elements_equal(mathml, &math.code)?;
+        if compact {
+            compact_source = Some(math.code.clone());
+        } else {
+            assert_eq!(compact_source.as_ref(), Some(&math.code));
+        }
     }
     Ok(())
 }
@@ -1698,5 +1703,88 @@ fn abstracts_keep_their_element_and_id() -> Result<()> {
         assert!(jats.contains(r#"rid="a">Abstract</xref>"#), "{jats}");
         assert!(info.losses.is_empty(), "{:?}", labels(&info.losses));
     }
+    Ok(())
+}
+
+#[test]
+fn explicit_list_labels_and_quotes() -> Result<()> {
+    let (article, _) = article(&body(
+        r#"
+        <disp-quote id="q1"><p>Quoted.</p></disp-quote>
+        <list list-type="simple">
+          <list-item id="i1">
+            <label>1)</label><p>First</p>
+          </list-item>
+          <list-item><label>2) </label><p><italic>Next</italic></p></list-item>
+        </list>"#,
+    ))?;
+    let [Block::QuoteBlock(quote), Block::List(list)] = article.content.as_slice() else {
+        bail!("expected quote and list")
+    };
+    assert_eq!(quote.id.as_deref(), Some("q1"));
+    assert_eq!(list.items[0].id.as_deref(), Some("i1"));
+    assert_eq!(to_text(&list.items[0].content).trim(), "1) First");
+    assert_eq!(to_text(&list.items[1].content).trim(), "2) Next");
+    assert_roundtrip(&article)
+}
+
+#[test]
+fn image_tables_in_figures() -> Result<()> {
+    let (article, _) = article(&body(
+        r#"
+        <p>See <xref ref-type="fig" rid="tbl1">Table 1</xref>.</p>
+        <fig id="tbl1"><label>Table 1.</label><caption><p>Statistics.</p></caption>
+          <graphic xlink:href="tbl1.tif"/><graphic xlink:href="tbl1a.tif"/>
+        </fig>
+        <fig><label>Tablets</label><graphic xlink:href="photo.png"/></fig>"#,
+    ))?;
+    let [_, Block::Table(table), Block::Figure(_)] = article.content.as_slice() else {
+        bail!("expected a table followed by a figure")
+    };
+    assert_eq!(table.label.as_deref(), Some("1"));
+    assert_eq!(to_text(&table.caption).trim(), "Statistics.");
+    let images = table.options.images.as_ref().ok_or_eyre("missing pages")?;
+    assert_eq!(images.len(), 2);
+    assert_eq!(images[0].content_url, "tbl1.tif");
+    assert_eq!(images[1].content_url, "tbl1a.tif");
+    let (xml, _) = encode(&Node::Article(article), None)?;
+    assert!(xml.contains(r#"<table-wrap id="tbl1">"#));
+    assert!(xml.contains(r#"ref-type="table""#), "{xml}");
+    Ok(())
+}
+
+#[test]
+fn missing_xlink_declaration() -> Result<()> {
+    let (article, _) = article(
+        r#"<?xml version="1.0"?>
+      <!DOCTYPE article SYSTEM "archive.dtd">
+      <!-- <article> -->
+      <article><body>
+        <supplementary-material><media xlink:href="data.csv"/></supplementary-material>
+        <fig><graphic xlink:href="plot.jpg"/></fig>
+      </body></article>"#,
+    )?;
+    let [Block::Supplement(supplement), Block::Figure(figure)] = article.content.as_slice() else {
+        bail!("expected supplement and figure")
+    };
+    assert_eq!(supplement.target.as_deref(), Some("data.csv"));
+    assert!(
+        matches!(&figure.content[..], [Block::ImageObject(image)] if image.content_url == "plot.jpg")
+    );
+    assert_roundtrip(&article)?;
+    assert!(
+        decode(
+            r#"<article><body><graphic other:href="plot.jpg"/></body></article>"#,
+            None
+        )
+        .is_err()
+    );
+    assert!(
+        decode(
+            r#"<article><body><graphic xlink:href="plot.jpg"/></article>"#,
+            None
+        )
+        .is_err()
+    );
     Ok(())
 }
