@@ -7,7 +7,7 @@ WORKDIR /build
 COPY . /build
 
 # Build the web bundle to include in the binary
-RUN npm ci
+RUN npm ci --ignore-scripts
 RUN cd ts && npm run build
 RUN cd web && npm run build
 

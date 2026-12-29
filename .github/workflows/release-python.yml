@@ -80,6 +80,12 @@ jobs:
           - os: windows-latest
             architecture: x64
             target: x64
+            # Windows needs an installed interpreter for each import library.
+            python-versions: |
+              3.10
+              3.11
+              3.12
+              3.13
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout repo
@@ -92,10 +98,14 @@ jobs:
         with:
           toolchain: ${{ env.RUST_VERSION }}
 
+      - name: Setup linker
+        if: runner.os == 'Linux'
+        run: make -C rust setup-linker
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ env.PYTHON_VERSION }}
+          python-version: ${{ matrix.python-versions || env.PYTHON_VERSION }}
           architecture: ${{ matrix.architecture }}
 
       - name: Build wheel
