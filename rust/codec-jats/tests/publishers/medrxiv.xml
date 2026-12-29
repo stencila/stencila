@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD v1.2d1 20170631//EN" "JATS-archivearticle1.dtd">
+<!-- Synthetic article based on the structure of the medRxiv MECA example. -->
+<article xmlns:xlink="http://www.w3.org/1999/xlink" article-type="article" dtd-version="1.2d1" xml:lang="en">
+  <front>
+    <journal-meta>
+      <journal-id journal-id-type="publisher-id">MEDRXIV</journal-id>
+      <journal-title-group><journal-title>medRxiv</journal-title></journal-title-group>
+      <publisher><publisher-name>Cold Spring Harbor Laboratory</publisher-name></publisher>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="doi">10.1101/example</article-id>
+      <article-version>1.1</article-version>
+      <title-group><article-title>Air quality across cities</article-title></title-group>
+      <contrib-group>
+        <contrib contrib-type="author" corresp="yes">
+          <name><surname>Li</surname><given-names>Sam</given-names></name>
+          <xref ref-type="aff" rid="a1">1</xref>
+          <xref ref-type="corresp" rid="cor1">*</xref>
+        </contrib>
+      </contrib-group>
+      <aff id="a1"><label>1</label><institution>City University</institution></aff>
+      <author-notes>
+        <corresp id="cor1"><label>*</label>Corresponding author: <email>sam@example.org</email></corresp>
+      </author-notes>
+      <abstract><p>We compare records from three cities.</p></abstract>
+    </article-meta>
+  </front>
+  <body>
+    <sec id="s1">
+      <title>Results</title>
+      <p>See <xref rid="tbl1" ref-type="table">Table 1</xref> and <xref rid="c1" ref-type="bibr">Jones (2020)</xref>.</p>
+      <table-wrap id="tbl1" orientation="portrait" position="float">
+        <label>Table 1.</label>
+        <caption><p>Monthly values.</p></caption>
+        <graphic xlink:href="data_tbl1.tif"/>
+        <graphic xlink:href="data_tbl1a.tif"/>
+      </table-wrap>
+    </sec>
+    <sec sec-type="supplementary-material">
+      <title>Supporting information</title>
+      <supplementary-material>
+        <label>Supplementary material</label>
+        <media xlink:href="supplements/data.docx"/>
+      </supplementary-material>
+    </sec>
+  </body>
+  <back>
+    <ref-list><ref id="c1"><mixed-citation publication-type="journal"><string-name><surname>Jones</surname></string-name> (<year>2020</year>). <article-title>City air</article-title>. <source>Urban Studies</source>.</mixed-citation></ref></ref-list>
+  </back>
+</article>
