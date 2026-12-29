@@ -8287,5 +8287,13 @@ expression: article
   ],
   "copyrightStatement": "© 2024, Posted by Cold Spring Harbor Laboratory",
   "copyrightYear": "2024",
-  "licenseText": "This pre-print is available under a Creative Commons License (Attribution-NonCommercial 4.0 International), CC BY-NC 4.0, as described at http://creativecommons.org/licenses/by-nc/4.0/"
+  "licenseText": "This pre-print is available under a Creative Commons License (Attribution-NonCommercial 4.0 International), CC BY-NC 4.0, as described at http://creativecommons.org/licenses/by-nc/4.0/",
+  "authorNotes": [
+    {
+      "element": "corresp",
+      "id": "cor1",
+      "label": "*",
+      "text": "Correspondence: Tamar Licht – tamarli@ekmd.huji.ac.il Dan Rokni – dan.rokni@mail.huji.ac.il"
+    }
+  ]
 }

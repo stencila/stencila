@@ -120,6 +120,9 @@ expression: jats
           <addr-line>Princeton, United States</addr-line>
         </aff>
       </contrib-group>
+      <author-notes>
+        <corresp id="cor1"><label>*</label>Correspondence to: ankita.13jha@gmail.com, watermancm@nhlbi.nih.gov, National Heart, Lung and Blood Institute National Institutes of Health, Building 50 South Drive Room 4537 MSC 8019, Bethesda, Maryland 20892-8019 United States, T: (301)-435-2949</corresp>
+      </author-notes>
       <pub-date pub-type="epub-original" iso-8601-date="2025">
         <year>2025</year>
       </pub-date>

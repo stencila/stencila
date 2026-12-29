@@ -88,6 +88,9 @@ expression: jats
           <addr-line>9112102, Jerusalem, Israel</addr-line>
         </aff>
       </contrib-group>
+      <author-notes>
+        <corresp id="cor1"><label>*</label>Correspondence: Tamar Licht – tamarli@ekmd.huji.ac.il Dan Rokni – dan.rokni@mail.huji.ac.il</corresp>
+      </author-notes>
       <pub-date pub-type="epub-original" iso-8601-date="2024">
         <year>2024</year>
       </pub-date>

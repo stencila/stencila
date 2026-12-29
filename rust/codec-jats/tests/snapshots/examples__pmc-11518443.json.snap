@@ -507,5 +507,12 @@ expression: article
   ],
   "copyrightStatement": "© The Author(s) 2024. Published by Oxford University Press on behalf of the European Public Health Association.",
   "copyrightYear": "2024",
-  "licenseText": "This is an Open Access article distributed under the terms of the Creative Commons Attribution-NonCommercial License (https://creativecommons.org/licenses/by-nc/4.0/), which permits non-commercial re-use, distribution, and reproduction in any medium, provided the original work is properly cited. For commercial re-use, please contact journals.permissions@oup.com"
+  "licenseText": "This is an Open Access article distributed under the terms of the Creative Commons Attribution-NonCommercial License (https://creativecommons.org/licenses/by-nc/4.0/), which permits non-commercial re-use, distribution, and reproduction in any medium, provided the original work is properly cited. For commercial re-use, please contact journals.permissions@oup.com",
+  "authorNotes": [
+    {
+      "element": "corresp",
+      "id": "ckae144.662-cor1",
+      "text": "Contact: jmcamaro@gmail.com"
+    }
+  ]
 }

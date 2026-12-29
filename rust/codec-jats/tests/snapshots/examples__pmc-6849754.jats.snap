@@ -345,6 +345,9 @@ expression: jats
           </name>
         </contrib>
       </contrib-group>
+      <author-notes>
+        <corresp id="correspondenceTo"><label>*</label>Correspondence: E‐mail: nick.smith@ttu.edu</corresp>
+      </author-notes>
       <pub-date pub-type="epub" iso-8601-date="2019-01-04">
         <year>2019</year>
         <month>01</month>
@@ -2980,6 +2983,7 @@ expression: jats
             <name>
               <surname>Portis</surname>
               <given-names>A.R</given-names>
+              <suffix>Jr</suffix>
             </name>
             <name>
               <surname>Long</surname>

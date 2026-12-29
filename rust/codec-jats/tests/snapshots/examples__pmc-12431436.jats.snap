@@ -433,6 +433,7 @@ expression: jats
         <fn id="coi001" fn-type="COI-statement">
           <p>Competing Interests: The authors have declared that no competing interests exist.</p>
         </fn>
+        <corresp id="cor001">* E-mail: aonuma@jikei.ac.jp (HA); kanuka@jikei.ac.jp (HK)</corresp>
       </author-notes>
       <pub-date pub-type="epub" iso-8601-date="2025-09-12">
         <year>2025</year>

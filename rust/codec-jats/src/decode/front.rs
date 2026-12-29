@@ -6,12 +6,12 @@ use roxmltree::{NS_XML_URI, Node};
 use stencila_codec_text_trait::to_text;
 
 use stencila_codec::stencila_schema::{
-    Array, Article, ArticleOptions, Author, AuthorRole, AuthorRoleName, Block, CreativeWorkVariant,
-    CreativeWorkVariantOrString, DateTime, GrantOrMonetaryGrant, Heading, MonetaryGrant, Object,
-    Organization, OrganizationOptions, Periodical, Person, PersonOptions, PersonOrOrganization,
-    PostalAddressOrString, Primitive, PropertyValue, PropertyValueOptions, PropertyValueOrString,
-    PublicationIssue, PublicationVolume, Section, SectionType, StringOrNumber, ThingVariant,
-    shortcuts::p,
+    Array, Article, ArticleOptions, Author, AuthorRole, AuthorRoleName, Block, ContactPoint,
+    CreativeWorkVariant, CreativeWorkVariantOrString, DateTime, GrantOrMonetaryGrant, Heading,
+    MonetaryGrant, Object, Organization, OrganizationOptions, Periodical, Person, PersonOptions,
+    PersonOrOrganization, PostalAddressOrString, Primitive, PropertyValue, PropertyValueOptions,
+    PropertyValueOrString, PublicationIssue, PublicationVolume, Section, SectionType,
+    StringOrNumber, ThingVariant, shortcuts::p,
 };
 
 use super::{
@@ -339,7 +339,7 @@ struct ArticleMetaExtra {
     /// convey, so has to stay with the license that it is about.
     licenses: Vec<(Option<String>, Option<String>)>,
 
-    /// The `<fn>` elements of `<author-notes>`
+    /// Footnotes and correspondence in `<author-notes>`
     author_notes: Vec<Object>,
 
     /// The first `<volume>` of the article
@@ -710,10 +710,9 @@ fn affiliations(node: &Node) -> Affiliations {
 /// Decode an `<author-notes>` element
 ///
 /// Author notes are about the contributors rather than about the content of the
-/// article, and the schema has no property for them. Each `<fn>` is retained as
-/// a structured value in `Article.extra` so that its id, type, label and text
-/// survive and are emitted in the same place again. Correspondence addresses are
-/// not retained here because they are decoded onto the people they belong to.
+/// article. Retain their id, type, label and text in `Article.extra`. The
+/// contributor also receives any linked email addresses, but these alone do
+/// not capture the postal address or instructions in a correspondence note.
 fn decode_author_notes(
     path: &str,
     node: &Node,
@@ -725,8 +724,11 @@ fn decode_author_notes(
     for child in node.children().filter(Node::is_element) {
         let tag = child.tag_name().name();
         match tag {
-            "fn" => {
+            "fn" | "corresp" => {
                 let mut object = Object::new();
+                if tag == "corresp" {
+                    object.insert("element".into(), Primitive::String(tag.into()));
+                }
                 for (name, value) in [
                     ("id", child.attribute("id")),
                     ("type", child.attribute("fn-type")),
@@ -744,31 +746,25 @@ fn decode_author_notes(
                     }
                 }
 
+                // Keep punctuation next to inline text, including after an
+                // email address. Only block boundaries need inserted spaces.
                 let text = child
                     .children()
                     .filter(|grandchild| !grandchild.has_tag_name("label"))
-                    .filter_map(|grandchild| non_empty_text_deep(&grandchild))
-                    .collect::<Vec<String>>()
-                    .join(" ");
+                    .flat_map(|part| part.descendants())
+                    .filter_map(|part| match part.tag_name().name() {
+                        "break" | "p" | "list-item" => Some(" "),
+                        _ if part.is_text() => part.text(),
+                        _ => None,
+                    })
+                    .collect::<String>();
+                let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
                 if text.is_empty() {
                     continue;
                 }
                 object.insert("text".to_string(), Primitive::String(text));
 
                 extra.author_notes.push(object);
-            }
-            // The email addresses are decoded onto the contributors that refer
-            // to them, so only prose that says something more is lost
-            "corresp" => {
-                let emails = child
-                    .descendants()
-                    .filter(|descendant| descendant.has_tag_name("email"))
-                    .filter_map(|email| email.text())
-                    .collect::<String>();
-                let text = non_empty_text_deep(&child).unwrap_or_default();
-                if text.replace(&emails, "").chars().any(char::is_alphanumeric) {
-                    record_node_lost(path, &child, losses);
-                }
             }
             _ => record_node_lost(path, &child, losses),
         }
@@ -1013,6 +1009,16 @@ fn decode_title_group(path: &str, node: &Node, article: &mut Article, losses: &m
             let child_path = extend_path(path, tag);
             record_attrs_lost(&child_path, &child, ["id"], losses);
             article.title = Some(decode_inlines(&child_path, child.children(), losses));
+        } else if child.has_tag_name("fn-group")
+            && child.attribute("content-type") == Some("pub-status")
+            && let Some(status) = non_empty_text_deep(&child)
+        {
+            // F1000 puts the version and peer review status next to the title.
+            article
+                .options
+                .extra
+                .get_or_insert_default()
+                .insert("publicationStatus".into(), Primitive::String(status));
         } else {
             record_node_lost(path, &child, losses);
         }
@@ -2123,6 +2129,15 @@ fn decode_contrib(
                 options: Box::new(OrganizationOptions {
                     identifiers,
                     members,
+                    contact_points: emails.map(|emails| {
+                        emails
+                            .into_iter()
+                            .map(|email| ContactPoint {
+                                emails: Some(vec![email]),
+                                ..Default::default()
+                            })
+                            .collect()
+                    }),
                     ..Default::default()
                 }),
                 ..Default::default()
@@ -2166,6 +2181,9 @@ fn decode_collab_members(
     let mut members = Vec::new();
     for child in node.children() {
         let tag = child.tag_name().name();
+        if tag == "aff" && affiliations.is_referenced(child.attribute("id").unwrap_or_default()) {
+            continue;
+        }
         if tag != "contrib" {
             record_node_lost(path, &child, losses);
             continue;

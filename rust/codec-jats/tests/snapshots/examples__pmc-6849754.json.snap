@@ -979,7 +979,8 @@ expression: article
           ],
           "givenNames": [
             "A.R"
-          ]
+          ],
+          "honorificSuffix": "Jr"
         },
         {
           "type": "Person",
@@ -21504,5 +21505,13 @@ expression: article
     }
   ],
   "copyrightStatement": "© 2019 The Authors. Ecology Letters published by CNRS and John Wiley & Sons Ltd",
-  "licenseText": "This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited."
+  "licenseText": "This is an open access article under the terms of the http://creativecommons.org/licenses/by/4.0/ License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited.",
+  "authorNotes": [
+    {
+      "element": "corresp",
+      "id": "correspondenceTo",
+      "label": "*",
+      "text": "Correspondence: E‐mail: nick.smith@ttu.edu"
+    }
+  ]
 }

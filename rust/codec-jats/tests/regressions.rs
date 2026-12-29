@@ -1788,3 +1788,94 @@ fn missing_xlink_declaration() -> Result<()> {
     );
     Ok(())
 }
+
+#[test]
+fn collaboration_contacts_and_affiliations() -> Result<()> {
+    let (article, _) = article(&meta(
+        r#"
+      <contrib-group><contrib contrib-type="author">
+        <email>one@example.org</email><email>two@example.org</email>
+        <collab>Consortium<contrib-group>
+          <contrib><name><surname>Lee</surname><given-names>J</given-names><suffix>Jr</suffix></name>
+            <aff><institution>City University</institution></aff>
+          </contrib>
+        </contrib-group></collab>
+      </contrib></contrib-group>"#,
+    ))?;
+    let Some([Author::Organization(org)]) = article.authors.as_deref() else {
+        bail!("expected a collaboration")
+    };
+    let contacts = org
+        .options
+        .contact_points
+        .as_ref()
+        .ok_or_eyre("missing contacts")?;
+    assert_eq!(contacts.len(), 2);
+    assert_eq!(
+        contacts[0].emails,
+        Some(vec!["one@example.org".to_string()])
+    );
+    assert_eq!(
+        contacts[1].emails,
+        Some(vec!["two@example.org".to_string()])
+    );
+    let Some([PersonOrOrganization::Person(person)]) = org.options.members.as_deref() else {
+        bail!("expected one member")
+    };
+    assert_eq!(person.options.honorific_suffix.as_deref(), Some("Jr"));
+    assert_eq!(
+        person
+            .affiliations
+            .as_ref()
+            .and_then(|affs| affs[0].name.as_deref()),
+        Some("City University")
+    );
+    assert_roundtrip(&article)
+}
+
+#[test]
+fn publication_status_and_correspondence() -> Result<()> {
+    let (article, _) = article(&meta(
+        r#"
+        <title-group><article-title>Study</article-title>
+          <fn-group content-type="pub-status"><fn><p>Peer review pending</p></fn></fn-group>
+        </title-group>
+        <contrib-group><contrib><name><surname>Doe</surname></name>
+          <xref ref-type="corresp" rid="cor1">*</xref></contrib></contrib-group>
+        <author-notes><corresp id="cor1"><label>*</label>Correspondence: <email>j@example.org</email></corresp></author-notes>"#,
+    ))?;
+    let (xml, _) = encode(&Node::Article(article.clone()), None)?;
+    assert!(xml.contains(
+        r#"<fn-group content-type="pub-status"><fn><p>Peer review pending</p></fn></fn-group>"#
+    ));
+    assert!(
+        xml.contains(
+            r#"<corresp id="cor1"><label>*</label>Correspondence: j@example.org</corresp>"#
+        )
+    );
+    assert!(xml.contains("<email>j@example.org</email>"));
+    assert_roundtrip(&article)
+}
+
+#[test]
+fn publisher_reference_years_and_identifiers() -> Result<()> {
+    for (year, expected) in [
+        (r#"<year iso-8601-date="2014">2014a</year>"#, "2014a"),
+        ("<year>1998-2018</year>", "1998-2018"),
+        ("<year>n.d.</year>", "n.d."),
+        ("<year>2014-04-11</year>", "2014"),
+    ] {
+        let (article, _) = article(&refs(&format!(
+            r#"<ref id="r1"><mixed-citation publication-type="journal">
+            <name><surname>Smith</surname></name>{year}<article-title>Study</article-title>
+            <object-id pub-id-type="pmid">12345</object-id></mixed-citation></ref>"#
+        )))?;
+        let (xml, _) = encode(&Node::Article(article), None)?;
+        assert!(xml.contains(&format!("<year>{expected}</year>")), "{xml}");
+        assert!(
+            xml.contains(r#"<pub-id pub-id-type="pmid">12345</pub-id>"#),
+            "{xml}"
+        );
+    }
+    Ok(())
+}

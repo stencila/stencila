@@ -19137,5 +19137,13 @@ expression: article
   ],
   "copyrightStatement": "© 2021, Posted by Cold Spring Harbor Laboratory",
   "copyrightYear": "2021",
-  "licenseText": "This pre-print is available under a Creative Commons License (Attribution-NonCommercial-NoDerivs 4.0 International), CC BY-NC-ND 4.0, as described at http://creativecommons.org/licenses/by-nc-nd/4.0/"
+  "licenseText": "This pre-print is available under a Creative Commons License (Attribution-NonCommercial-NoDerivs 4.0 International), CC BY-NC-ND 4.0, as described at http://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "authorNotes": [
+    {
+      "element": "corresp",
+      "id": "cor1",
+      "label": "*",
+      "text": "Correspondence Corresponding author. Email: jborgeh@uoc.edu"
+    }
+  ]
 }

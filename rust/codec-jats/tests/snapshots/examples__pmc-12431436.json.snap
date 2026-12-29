@@ -11075,6 +11075,11 @@ expression: article
       "id": "coi001",
       "type": "COI-statement",
       "text": "Competing Interests: The authors have declared that no competing interests exist."
+    },
+    {
+      "element": "corresp",
+      "id": "cor001",
+      "text": "* E-mail: aonuma@jikei.ac.jp (HA); kanuka@jikei.ac.jp (HK)"
     }
   ]
 }

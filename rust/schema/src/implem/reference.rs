@@ -49,8 +49,6 @@ pub(super) fn add_person_losses(person: &Person, contrib: bool, context: &mut Ja
         images,
         url,
         funders,
-        honorific_prefix,
-        honorific_suffix,
         member_of,
         telephone_numbers
     ));
@@ -113,6 +111,12 @@ pub(super) fn encode_person_name(person: &Person, context: &mut JatsEncodeContex
                 .enter_elem("given-names")
                 .push_text(given)
                 .exit_elem();
+        }
+        if let Some(prefix) = &person.options.honorific_prefix {
+            context.enter_elem("prefix").push_text(prefix).exit_elem();
+        }
+        if let Some(suffix) = &person.options.honorific_suffix {
+            context.enter_elem("suffix").push_text(suffix).exit_elem();
         }
         context.exit_elem();
         true
@@ -228,6 +232,16 @@ fn is_whole_work(work_type: Option<CreativeWorkType>) -> bool {
 /// the same authors in the same year, so is kept.
 fn citation_year(date: &Date) -> Option<String> {
     let value = date.value.trim();
+    // A publication span is distinct from an ISO date with month and day.
+    if value == "n.d."
+        || value.split_once('-').is_some_and(|(start, end)| {
+            [start, end]
+                .iter()
+                .all(|year| year.len() == 4 && year.bytes().all(|byte| byte.is_ascii_digit()))
+        })
+    {
+        return Some(value.to_string());
+    }
     let year = value.split('-').next()?;
     let digits = year
         .chars()

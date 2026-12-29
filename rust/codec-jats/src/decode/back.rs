@@ -654,11 +654,21 @@ fn decode_citation_child(
         }
         "year" => {
             record_attrs_lost(child_path, child, ["iso-8601-date"], losses);
-            fields.date = child
-                .attribute("iso-8601-date")
-                .map(String::from)
-                .or_else(&text)
-                .map(Date::new);
+            // eLife supplies the same ISO year for distinct works cited as
+            // e.g. 2014a and 2014b. Keep that distinction in the bibliography.
+            let year = text();
+            let iso = child.attribute("iso-8601-date");
+            let disambiguated = year.as_deref().is_some_and(|value| {
+                value.len() == 5
+                    && value.as_bytes()[..4].iter().all(u8::is_ascii_digit)
+                    && value.as_bytes()[4].is_ascii_alphabetic()
+            });
+            fields.date = if disambiguated {
+                year
+            } else {
+                iso.map(String::from).or(year)
+            }
+            .map(Date::new);
         }
         "volume" | "issue" | "fpage" | "lpage" | "page-range" | "edition" | "publisher-name"
         | "publisher-loc" => {
@@ -688,7 +698,8 @@ fn decode_citation_child(
                 );
             }
         }
-        "pub-id" => {
+        // PLOS uses <object-id pub-id-type="pmid"> in mixed citations.
+        "pub-id" | "object-id" if tag == "pub-id" || child.has_attribute("pub-id-type") => {
             record_attrs_lost(child_path, child, ["pub-id-type", "specific-use"], losses);
             let Some(value) = text() else { return };
             match child.attribute("pub-id-type") {

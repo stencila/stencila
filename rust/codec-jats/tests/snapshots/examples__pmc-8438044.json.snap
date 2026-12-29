@@ -4847,7 +4847,8 @@ expression: article
           "givenNames": [
             "P",
             "M"
-          ]
+          ],
+          "honorificSuffix": "Jr"
         }
       ],
       "date": {

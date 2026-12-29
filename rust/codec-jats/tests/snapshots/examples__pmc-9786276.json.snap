@@ -1422,7 +1422,8 @@ expression: article
           "givenNames": [
             "W",
             "R"
-          ]
+          ],
+          "honorificSuffix": "Jr"
         },
         {
           "type": "Person",
@@ -1475,7 +1476,8 @@ expression: article
           "givenNames": [
             "F",
             "A"
-          ]
+          ],
+          "honorificSuffix": "Jr"
         }
       ],
       "date": {
@@ -1783,7 +1785,8 @@ expression: article
           "givenNames": [
             "T",
             "H"
-          ]
+          ],
+          "honorificSuffix": "Jr"
         }
       ],
       "date": {
@@ -20747,5 +20750,13 @@ expression: article
     }
   ],
   "copyrightStatement": "© 2021 The Authors. Integrative Zoology published by International Society of Zoological Sciences, Institute of Zoology/Chinese Academy of Sciences and John Wiley & Sons Australia, Ltd.",
-  "licenseText": "This is an open access article under the terms of the http://creativecommons.org/licenses/by-nc/4.0/ License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited and is not used for commercial purposes."
+  "licenseText": "This is an open access article under the terms of the http://creativecommons.org/licenses/by-nc/4.0/ License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited and is not used for commercial purposes.",
+  "authorNotes": [
+    {
+      "element": "corresp",
+      "id": "correspondenceTo",
+      "label": "*",
+      "text": "Correspondence: Alexander N. Kuznetsov, Borissiak Paleontological Institute, Russian Academy of Sciences, Moscow 117647, Russia. Email: sasakuzn@mail.ru"
+    }
+  ]
 }

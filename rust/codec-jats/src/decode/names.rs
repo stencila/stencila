@@ -44,8 +44,16 @@ pub(super) fn decode_person_name(
 
     let mut family_names = Vec::new();
     let mut given_names = Vec::new();
+    let mut honorific_prefix = None;
+    let mut honorific_suffix = None;
     for child in node.children() {
         match child.tag_name().name() {
+            "prefix" if honorific_prefix.is_none() => {
+                honorific_prefix = non_empty_text_deep(&child)
+            }
+            "suffix" if honorific_suffix.is_none() => {
+                honorific_suffix = non_empty_text_deep(&child)
+            }
             "surname" => family_names.extend(non_empty_text_deep(&child)),
             "given-names" => {
                 if let Some(value) = non_empty_text_deep(&child) {
@@ -83,6 +91,8 @@ pub(super) fn decode_person_name(
         given_names: (!given_names.is_empty()).then_some(given_names),
         options: Box::new(PersonOptions {
             name,
+            honorific_prefix,
+            honorific_suffix,
             ..Default::default()
         }),
         ..Default::default()

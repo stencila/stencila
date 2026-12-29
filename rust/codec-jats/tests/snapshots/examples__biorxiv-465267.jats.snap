@@ -90,6 +90,9 @@ expression: jats
           <addr-line>Zurich, Switzerland</addr-line>
         </aff>
       </contrib-group>
+      <author-notes>
+        <corresp id="cor1"><label>*</label>Correspondence Corresponding author. Email: jborgeh@uoc.edu</corresp>
+      </author-notes>
       <pub-date pub-type="epub-original" iso-8601-date="2021">
         <year>2021</year>
       </pub-date>

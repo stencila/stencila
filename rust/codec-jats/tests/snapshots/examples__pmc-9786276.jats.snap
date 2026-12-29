@@ -52,6 +52,9 @@ expression: jats
           <addr-line>Moscow, Russia</addr-line>
         </aff>
       </contrib-group>
+      <author-notes>
+        <corresp id="correspondenceTo"><label>*</label>Correspondence: Alexander N. Kuznetsov, Borissiak Paleontological Institute, Russian Academy of Sciences, Moscow 117647, Russia. Email: sasakuzn@mail.ru</corresp>
+      </author-notes>
       <pub-date pub-type="epub" iso-8601-date="2021-11-10">
         <year>2021</year>
         <month>11</month>
@@ -1152,6 +1155,7 @@ expression: jats
               <name>
                 <surname>Courtenay</surname>
                 <given-names>W R</given-names>
+                <suffix>Jr</suffix>
               </name>
               <name>
                 <surname>Williams</surname>
@@ -1177,6 +1181,7 @@ expression: jats
             <name>
               <surname>Jenkins</surname>
               <given-names>F A</given-names>
+              <suffix>Jr</suffix>
             </name>
           </person-group>
           <article-title>A Devonian tetrapod‐like fish and the evolution of the tetrapod body plan</article-title>
@@ -1271,6 +1276,7 @@ expression: jats
             <name>
               <surname>Eaton</surname>
               <given-names>T H</given-names>
+              <suffix>Jr</suffix>
             </name>
           </person-group>
           <article-title>The aquatic origin of tetrapods</article-title>

@@ -761,6 +761,7 @@ struct ArticleExtra<'a> {
     copyright_holder: Option<&'a str>,
     license_texts: Vec<LicenseText<'a>>,
     author_notes: Vec<AuthorNote<'a>>,
+    publication_status: Option<&'a str>,
 }
 
 /// A publication date of an article
@@ -783,6 +784,7 @@ enum LicenseText<'a> {
 
 /// A note about the contributors of an article
 struct AuthorNote<'a> {
+    correspondence: bool,
     id: Option<&'a str>,
     note_type: Option<&'a str>,
     label: Option<&'a str>,
@@ -878,6 +880,7 @@ fn article_extra<'a>(article: &'a Article, context: &mut JatsEncodeContext) -> A
                     }
                 }
             }
+            "publicationStatus" => extra.publication_status = string(value),
             "authorNotes" => {
                 if let Primitive::Array(values) = value {
                     for value in values.iter() {
@@ -886,6 +889,8 @@ fn article_extra<'a>(article: &'a Article, context: &mut JatsEncodeContext) -> A
                         };
                         if let Some(text) = object.get("text").and_then(string) {
                             extra.author_notes.push(AuthorNote {
+                                correspondence: object.get("element").and_then(string)
+                                    == Some("corresp"),
                                 id: object.get("id").and_then(string),
                                 note_type: object.get("type").and_then(string),
                                 label: object.get("label").and_then(string),
@@ -1167,6 +1172,37 @@ fn encode_publisher(publisher: &PersonOrOrganization, context: &mut JatsEncodeCo
     }
 }
 
+/// A collaboration can have both its own contact addresses and a nested
+/// contributor group naming its members, as in eLife articles.
+fn encode_collaboration(organization: &Organization, context: &mut JatsEncodeContext) -> bool {
+    let name = organization_name(organization);
+    let members = organization.options.members.as_deref().unwrap_or_default();
+    if name.is_none() && members.is_empty() {
+        return false;
+    }
+    context.enter_elem("collab");
+    if let Some(name) = name {
+        context.push_text(name);
+    }
+    if !members.is_empty() {
+        let authors = members
+            .iter()
+            .map(|member| match member {
+                PersonOrOrganization::Person(person) => Author::Person(person.clone()),
+                PersonOrOrganization::Organization(org) => Author::Organization(org.clone()),
+            })
+            .collect_vec();
+        encode_contrib_group(&authors, "author", "aff", context);
+    }
+    context.exit_elem();
+    for contact in organization.options.contact_points.iter().flatten() {
+        for email in contact.emails.iter().flatten() {
+            encode_text_element(context, "email", email);
+        }
+    }
+    true
+}
+
 fn encode_article_author(
     author: &Author,
     roles: &[AuthorRoleName],
@@ -1183,13 +1219,7 @@ fn encode_article_author(
             add_person_losses(person, true, context);
             (Some(person), encode_person_name(person, context))
         }
-        Author::Organization(organization) => {
-            let encoded = organization_name(organization).is_some_and(|name| {
-                context.enter_elem("collab").push_text(name).exit_elem();
-                true
-            });
-            (None, encoded)
-        }
+        Author::Organization(organization) => (None, encode_collaboration(organization, context)),
         Author::SoftwareApplication(software) => {
             let name = software.name.trim();
             let encoded = if name.is_empty() {
@@ -1206,11 +1236,7 @@ fn encode_article_author(
                 (Some(person), encode_person_name(person, context))
             }
             AuthorRoleAuthor::Organization(organization) => {
-                let encoded = organization_name(organization).is_some_and(|name| {
-                    context.enter_elem("collab").push_text(name).exit_elem();
-                    true
-                });
-                (None, encoded)
+                (None, encode_collaboration(organization, context))
             }
             AuthorRoleAuthor::SoftwareApplication(software) => {
                 let name = software.name.trim();
@@ -1334,9 +1360,6 @@ fn encode_institution_ids(organization: &Organization, context: &mut JatsEncodeC
 }
 
 /// Emit an `<author-notes>` element from the notes retained by the decoder
-///
-/// Correspondence addresses are not emitted here because they are emitted as the
-/// `<email>` of the contributor that they belong to.
 fn encode_author_notes(extra: &ArticleExtra, context: &mut JatsEncodeContext) {
     if extra.author_notes.is_empty() {
         return;
@@ -1344,7 +1367,7 @@ fn encode_author_notes(extra: &ArticleExtra, context: &mut JatsEncodeContext) {
 
     context.enter_elem("author-notes");
     for note in &extra.author_notes {
-        context.enter_elem("fn");
+        context.enter_elem(if note.correspondence { "corresp" } else { "fn" });
         if let Some(id) = note.id {
             context.push_attr("id", id);
         }
@@ -1354,7 +1377,11 @@ fn encode_author_notes(extra: &ArticleExtra, context: &mut JatsEncodeContext) {
         if let Some(label) = note.label {
             encode_text_element(context, "label", label);
         }
-        encode_text_element(context, "p", note.text);
+        if note.correspondence {
+            context.push_text(note.text);
+        } else {
+            encode_text_element(context, "p", note.text);
+        }
         context.exit_elem();
     }
     context.exit_elem_omit_empty();
@@ -2165,7 +2192,16 @@ impl JatsCodec for Article {
                 .enter_elem("title-group")
                 .enter_elem("article-title");
             title.to_jats(context);
-            context.exit_elem_omit_empty().exit_elem_omit_empty();
+            context.exit_elem_omit_empty();
+            if let Some(status) = extra.publication_status {
+                context
+                    .enter_elem("fn-group")
+                    .push_attr("content-type", "pub-status")
+                    .enter_elem("fn");
+                encode_text_element(context, "p", status);
+                context.exit_elem().exit_elem();
+            }
+            context.exit_elem_omit_empty();
         }
 
         if let Some(authors) = self.authors.as_ref().filter(|authors| !authors.is_empty()) {
