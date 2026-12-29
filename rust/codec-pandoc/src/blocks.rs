@@ -339,6 +339,7 @@ fn section_to_pandoc(section: &Section, context: &mut PandocEncodeContext) -> pa
     }
 
     let attrs = pandoc::Attr {
+        identifier: section.id.clone().unwrap_or_default(),
         classes: vec![class],
         ..attrs_empty()
     };
@@ -354,7 +355,7 @@ fn list_to_pandoc(list: &List, context: &mut PandocEncodeContext) -> pandoc::Blo
         .iter()
         .enumerate()
         .map(|(index, item)| {
-            context.within_index(index, |context| {
+            context.within_item(NodeProperty::Items, index, |context| {
                 blocks_to_pandoc(NodeProperty::Content, &item.content, context)
             })
         })
@@ -387,6 +388,29 @@ fn list_from_pandoc(
     ))
 }
 
+/// Columns occupied by cells that started in a previous row.
+/// Each entry stores the remaining row count and the cell width.
+#[derive(Default)]
+struct RowSpans(Vec<(i32, i32)>);
+
+impl RowSpans {
+    fn next_row(&mut self) -> i32 {
+        let mut width: i32 = 0;
+        self.0.retain_mut(|(remaining, columns)| {
+            width = width.saturating_add(*columns);
+            *remaining -= 1;
+            *remaining > 0
+        });
+        width
+    }
+
+    fn record(&mut self, cell: &pandoc::Cell) {
+        if cell.row_span > 1 {
+            self.0.push((cell.row_span - 1, cell.col_span.max(1)));
+        }
+    }
+}
+
 fn table_to_pandoc(table: &Table, context: &mut PandocEncodeContext) -> pandoc::Block {
     let attrs = if let Some(label) = &table.label {
         attrs_attributes(vec![("label".into(), label.into())])
@@ -404,36 +428,67 @@ fn table_to_pandoc(table: &Table, context: &mut PandocEncodeContext) -> pandoc::
     let mut body = vec![];
     let mut foot = vec![];
     let mut cols = 0;
+    let mut row_head_columns = None;
+    let mut spans = RowSpans::default();
+    let mut header_spans = RowSpans::default();
+    let mut previous_type = None;
     for (index, row) in table.rows.iter().enumerate() {
-        context.within_index(index, |context| {
-            if row.cells.len() > cols {
-                cols = row.cells.len();
-            }
-            let cells = row
-                .cells
+        let row_type = row.row_type.unwrap_or_default();
+        if previous_type != Some(row_type) {
+            // Row spans cannot cross the head, body or foot boundary.
+            spans = RowSpans::default();
+            header_spans = RowSpans::default();
+            previous_type = Some(row_type);
+        }
+        let cells = context.within_item(NodeProperty::Rows, index, |context| {
+            row.cells
                 .iter()
                 .enumerate()
                 .map(|(index, cell)| {
-                    context.within_index(index, |context| table_cell_to_pandoc(cell, context))
+                    context.within_item(NodeProperty::Cells, index, |context| {
+                        table_cell_to_pandoc(cell, context)
+                    })
                 })
-                .collect();
-            let pandoc_row = pandoc::Row {
-                attr: attrs_empty(),
-                cells,
-            };
-            match row.row_type {
-                Some(TableRowType::HeaderRow) => head.push(pandoc_row),
-                Some(TableRowType::FooterRow) => foot.push(pandoc_row),
-                _ => body.push(pandoc_row),
+                .collect::<Vec<_>>()
+        });
+        let mut width = spans.next_row();
+        let mut headers = header_spans.next_row();
+        for cell in &cells {
+            width += cell.col_span;
+            spans.record(cell);
+        }
+        for (_, cell) in row
+            .cells
+            .iter()
+            .zip(&cells)
+            .take_while(|(source, _)| source.cell_type == Some(TableCellType::HeaderCell))
+        {
+            headers += cell.col_span;
+            header_spans.record(cell);
+        }
+        cols = cols.max(width);
+        let row = pandoc::Row {
+            attr: attrs_empty(),
+            cells,
+        };
+        match row_type {
+            TableRowType::HeaderRow => head.push(row),
+            TableRowType::FooterRow => foot.push(row),
+            TableRowType::BodyRow => {
+                // Pandoc uses one header width for the entire body. Avoid
+                // forcing a boundary through a merged cell in another row.
+                if row_head_columns.is_some_and(|count| count != headers) {
+                    context.losses.add("TableCell.cellType");
+                    row_head_columns = Some(0);
+                } else {
+                    row_head_columns = Some(headers);
+                }
+                body.push(row);
             }
-        })
+        }
     }
 
-    let colspecs = (0..cols)
-        .map(|_| pandoc::ColSpec {
-            ..Default::default()
-        })
-        .collect();
+    let colspecs = vec![pandoc::ColSpec::default(); cols as usize];
 
     pandoc::Block::Table(pandoc::Table {
         attr: attrs,
@@ -448,7 +503,7 @@ fn table_to_pandoc(table: &Table, context: &mut PandocEncodeContext) -> pandoc::
         },
         bodies: vec![pandoc::TableBody {
             attr: attrs_empty(),
-            row_head_columns: 1,
+            row_head_columns: row_head_columns.unwrap_or_default(),
             head: vec![],
             body,
         }],
@@ -467,8 +522,9 @@ fn table_cell_to_pandoc(cell: &TableCell, context: &mut PandocEncodeContext) -> 
         _ => pandoc::Alignment::AlignDefault,
     };
 
-    let row_span = cell.options.row_span.unwrap_or(1).max(1) as i32;
-    let col_span = cell.options.column_span.unwrap_or(1).max(1) as i32;
+    // Apply the TableCell schema bounds before allocating column specs.
+    let row_span = cell.options.row_span.unwrap_or(1).clamp(1, 65534) as i32;
+    let col_span = cell.options.column_span.unwrap_or(1).clamp(1, 1000) as i32;
 
     let content = blocks_to_pandoc(NodeProperty::Content, &cell.content, context);
 
@@ -511,39 +567,28 @@ fn table_from_pandoc(table: pandoc::Table, context: &mut PandocDecodeContext) ->
     let caption = blocks_from_pandoc(caption, context);
     let caption = (!caption.is_empty()).then_some(caption);
 
-    let head: Vec<TableRow> = table
-        .head
-        .rows
-        .into_iter()
-        .map(|row| table_row_from_pandoc(row, context, Some(TableRowType::HeaderRow)))
-        .collect();
-
-    let body: Vec<TableRow> = table
-        .bodies
-        .into_iter()
-        .flat_map(|body| {
-            let intermediate_head: Vec<TableRow> = body
-                .head
-                .into_iter()
-                .map(|row| table_row_from_pandoc(row, context, Some(TableRowType::HeaderRow)))
-                .collect();
-            let intermediate_body: Vec<TableRow> = body
-                .body
-                .into_iter()
-                .map(|row| table_row_from_pandoc(row, context, None))
-                .collect();
-            [intermediate_head, intermediate_body].concat()
-        })
-        .collect();
-
-    let foot: Vec<TableRow> = table
-        .foot
-        .rows
-        .into_iter()
-        .map(|row| table_row_from_pandoc(row, context, Some(TableRowType::FooterRow)))
-        .collect();
-
-    let rows = [head, body, foot].concat();
+    let mut rows =
+        table_rows_from_pandoc(table.head.rows, Some(TableRowType::HeaderRow), 0, context);
+    for body in table.bodies {
+        rows.extend(table_rows_from_pandoc(
+            body.head,
+            Some(TableRowType::HeaderRow),
+            0,
+            context,
+        ));
+        rows.extend(table_rows_from_pandoc(
+            body.body,
+            None,
+            body.row_head_columns,
+            context,
+        ));
+    }
+    rows.extend(table_rows_from_pandoc(
+        table.foot.rows,
+        Some(TableRowType::FooterRow),
+        0,
+        context,
+    ));
 
     Block::Table(Table {
         id,
@@ -555,35 +600,47 @@ fn table_from_pandoc(table: pandoc::Table, context: &mut PandocDecodeContext) ->
     })
 }
 
-fn table_row_from_pandoc(
-    row: pandoc::Row,
-    context: &mut PandocDecodeContext,
+fn table_rows_from_pandoc(
+    rows: Vec<pandoc::Row>,
     row_type: Option<TableRowType>,
-) -> TableRow {
-    let cells = row
-        .cells
-        .into_iter()
-        .map(|cell| table_cell_from_pandoc(cell, &row_type, context))
-        .collect();
-
-    TableRow {
-        cells,
-        row_type,
-        ..Default::default()
-    }
+    row_head_columns: i32,
+    context: &mut PandocDecodeContext,
+) -> Vec<TableRow> {
+    let mut header_spans = RowSpans::default();
+    rows.into_iter()
+        .map(|row| {
+            let mut headers = header_spans.next_row();
+            let cells = row
+                .cells
+                .into_iter()
+                .map(|cell| {
+                    let cell_type = if row_type == Some(TableRowType::HeaderRow)
+                        || headers < row_head_columns
+                    {
+                        headers = headers.saturating_add(cell.col_span.max(1));
+                        header_spans.record(&cell);
+                        Some(TableCellType::HeaderCell)
+                    } else {
+                        None
+                    };
+                    table_cell_from_pandoc(cell, cell_type, context)
+                })
+                .collect();
+            TableRow {
+                cells,
+                row_type,
+                ..Default::default()
+            }
+        })
+        .collect()
 }
 
 fn table_cell_from_pandoc(
     cell: pandoc::Cell,
-    row_type: &Option<TableRowType>,
+    cell_type: Option<TableCellType>,
     context: &mut PandocDecodeContext,
 ) -> TableCell {
     let content = blocks_from_pandoc(cell.content, context);
-
-    let cell_type = match row_type {
-        Some(TableRowType::HeaderRow) => Some(TableCellType::HeaderCell),
-        _ => None,
-    };
 
     let horizontal_alignment = match cell.align {
         pandoc::Alignment::AlignLeft => Some(HorizontalAlignment::AlignLeft),
@@ -1155,21 +1212,30 @@ fn appendix_break_to_pandoc(
     )
 }
 
-fn appendix_break_from_pandoc(
-    _attrs: pandoc::Attr,
-    _blocks: Vec<pandoc::Block>,
-    _context: &mut PandocDecodeContext,
+fn appendix_from_pandoc(
+    attrs: pandoc::Attr,
+    blocks: Vec<pandoc::Block>,
+    context: &mut PandocDecodeContext,
 ) -> Block {
-    Block::AppendixBreak(AppendixBreak::default())
+    if blocks.is_empty() {
+        return Block::AppendixBreak(AppendixBreak::default());
+    }
+    Block::Section(Section {
+        id: (!attrs.identifier.is_empty()).then_some(attrs.identifier),
+        section_type: Some(SectionType::Appendix),
+        content: blocks_from_pandoc(blocks, context),
+        ..Default::default()
+    })
 }
 
 fn if_block_to_pandoc(block: &IfBlock, context: &mut PandocEncodeContext) -> pandoc::Block {
     if context.render {
         // In render mode, only render the active clause's content
-        if let Some(active_clause) = block
+        if let Some((index, active_clause)) = block
             .clauses
             .iter()
-            .find(|clause| clause.is_active == Some(true))
+            .enumerate()
+            .find(|(_, clause)| clause.is_active == Some(true))
         {
             let mut blocks = Vec::new();
 
@@ -1182,11 +1248,11 @@ fn if_block_to_pandoc(block: &IfBlock, context: &mut PandocEncodeContext) -> pan
                 )]));
             }
 
-            blocks.append(&mut blocks_to_pandoc(
-                NodeProperty::Content,
-                &active_clause.content,
-                context,
-            ));
+            blocks.extend(
+                context.within_item(NodeProperty::Clauses, index, |context| {
+                    blocks_to_pandoc(NodeProperty::Content, &active_clause.content, context)
+                }),
+            );
 
             if context.reproducible {
                 blocks.push(pandoc::Block::Para(vec![context.reproducible_link(
@@ -1224,7 +1290,7 @@ fn if_block_to_pandoc(block: &IfBlock, context: &mut PandocEncodeContext) -> pan
         .iter()
         .enumerate()
         .map(|(index, clause)| {
-            context.within_index(index, |context| {
+            context.within_item(NodeProperty::Clauses, index, |context| {
                 let mut attributes = vec![("code".into(), clause.code.to_string())];
                 if let Some(lang) = &clause.programming_language {
                     attributes.push(("lang".into(), lang.clone()));
@@ -1651,7 +1717,7 @@ fn div_from_pandoc(
         .iter()
         .any(|class| class == "appendix" || class == "appendix-break")
     {
-        return appendix_break_from_pandoc(attrs, blocks, context);
+        return appendix_from_pandoc(attrs, blocks, context);
     };
 
     if classes.iter().any(|class| class == "include") {
@@ -1735,9 +1801,9 @@ fn div_from_pandoc(
     {
         let section_type = SectionType::from_str(section_type).ok();
         return Block::Section(Section {
+            id: (!attrs.identifier.is_empty()).then_some(attrs.identifier),
             section_type,
             content,
-
             ..Default::default()
         });
     }

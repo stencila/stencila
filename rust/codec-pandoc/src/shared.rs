@@ -77,7 +77,7 @@ impl PandocEncodeContext {
     /// so that calls to `reproducible_link` contain the correct `path` field
     pub fn within_property<F, T>(&mut self, property: NodeProperty, func: F) -> T
     where
-        F: Fn(&mut Self) -> T,
+        F: FnOnce(&mut Self) -> T,
     {
         self.node_path.push_back(NodeSlot::from(property));
         let result = func(self);
@@ -86,14 +86,24 @@ impl PandocEncodeContext {
     }
 
     /// Run an encoding function within the scope of a node index
-    pub fn within_index<F, T>(&mut self, index: usize, mut func: F) -> T
+    pub fn within_index<F, T>(&mut self, index: usize, func: F) -> T
     where
-        F: FnMut(&mut Self) -> T,
+        F: FnOnce(&mut Self) -> T,
     {
         self.node_path.push_back(NodeSlot::from(index));
         let result = func(self);
         self.node_path.pop_back();
         result
+    }
+
+    /// Enter an element of a named collection, keeping both path components.
+    pub fn within_item<T>(
+        &mut self,
+        property: NodeProperty,
+        index: usize,
+        func: impl FnOnce(&mut Self) -> T,
+    ) -> T {
+        self.within_property(property, |context| context.within_index(index, func))
     }
 
     /// Create a [`pandoc::Inline::Link`] with a [`NodeUrl`] allowing the node to be reconstituted at a later time
