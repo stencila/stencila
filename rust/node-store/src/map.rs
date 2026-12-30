@@ -19,31 +19,27 @@ pub trait WriteMap {
     fn write_fields(&self, store: &mut WriteStore, id: &ObjId, mode: WriteMode) -> Result<()>;
 }
 
-pub fn insert_map(
+/// Reuse a map only for updates. Inserting into a list must shift the
+/// existing item at that index, even when it is itself a map.
+pub fn write_map(
     node: &dyn WriteMap,
     store: &mut WriteStore,
     parent: &ObjId,
     prop: Prop,
+    mode: WriteMode,
 ) -> Result<()> {
+    if matches!(mode, WriteMode::Sync) {
+        match store.get(parent, prop.clone())? {
+            Some((Value::Object(ObjType::Map), id)) => {
+                return node.write_fields(store, &id, WriteMode::Sync);
+            }
+            Some(_) => store.delete(parent, prop.clone())?,
+            None => {}
+        }
+    }
     let id = match prop {
         Prop::Map(key) => store.put_object(parent, key, ObjType::Map)?,
         Prop::Seq(index) => store.insert_object(parent, index, ObjType::Map)?,
     };
     node.write_fields(store, &id, WriteMode::Insert)
-}
-
-pub fn put_map(
-    node: &dyn WriteMap,
-    store: &mut WriteStore,
-    parent: &ObjId,
-    prop: Prop,
-) -> Result<()> {
-    match store.get(parent, prop.clone())? {
-        Some((Value::Object(ObjType::Map), id)) => {
-            return node.write_fields(store, &id, WriteMode::Sync);
-        }
-        Some(_) => store.delete(parent, prop.clone())?,
-        None => {}
-    }
-    insert_map(node, store, parent, prop)
 }

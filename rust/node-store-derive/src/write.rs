@@ -18,6 +18,9 @@ pub fn derive(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
 /// Derive the `WriteNode` trait for a `struct`
 pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
     let struct_name = &input.ident;
+    let properties = property_methods(quote! {
+        stencila_node_store::map::write_map(self, store, obj_id, prop, mode)
+    });
 
     let mut list_key = TokenStream::new();
     let mut fields = TokenStream::new();
@@ -79,115 +82,123 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
                 self.write_fields(store, obj_id, WriteMode::Insert)
             }
 
-            fn insert_prop(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId, prop: stencila_node_store::Prop) -> eyre::Result<()> {
-                stencila_node_store::map::insert_map(self, store, obj_id, prop)
-            }
-
-            fn put_prop(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId, prop: stencila_node_store::Prop) -> eyre::Result<()> {
-                stencila_node_store::map::put_map(self, store, obj_id, prop)
-            }
+            #properties
         }
     }
 }
 
-/// Derive the `WriteNode` trait for an `enum`
+/// Derive the `WriteNode` trait for an enum.
 pub fn derive_enum(input: &DeriveInput, data: &DataEnum) -> TokenStream {
     let enum_name = &input.ident;
 
-    let mut methods = TokenStream::new();
-
-    let keys = data.variants.iter().map(|variant| {
-        let name = &variant.ident;
-        match variant.fields {
-            Fields::Unit => quote! {
-                Self::#name => Some(stencila_node_store::ListKey::String(stringify!(#name).into())),
-            },
-            _ => quote! {
-                Self::#name(value) => value.list_key(),
-            },
-        }
-    });
-    methods.extend(quote! {
-        fn list_key(&self) -> Option<stencila_node_store::ListKey> {
-            match self {
-                #(#keys)*
+    // For string enums, share one lookup between list reconciliation, writes
+    // and the diagnostic for a unit variant used as the document root.
+    let units = data
+        .variants
+        .iter()
+        .all(|v| matches!(v.fields, Fields::Unit));
+    let names = data.variants.iter().map(|v| &v.ident);
+    let lookup = units.then(|| {
+        quote! {
+            impl #enum_name {
+                fn automerge_variant_name(&self) -> &'static str {
+                    match self {
+                        #(Self::#names => stringify!(#names),)*
+                    }
+                }
             }
         }
     });
 
-    // Derive `sync_map` method
-    let mut cases = TokenStream::new();
-    for variant in &data.variants {
-        let variant_name = &variant.ident;
-        let case = match &variant.fields {
-            Fields::Named(..) | Fields::Unnamed(..) => quote! {
-                Self::#variant_name(variant) => variant.sync_map(store, obj_id),
-            },
-            Fields::Unit => quote! {
-                Self::#variant_name => eyre::bail!(
-                    "Attempting to dump unit variant `{}::{}` as an Automerge object",
-                    stringify!(#enum_name),
-                    stringify!(#variant_name)
-                ),
-            },
-        };
-        cases.extend(case)
-    }
-    methods.extend(quote! {
-        fn sync_map(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId) -> eyre::Result<()> {
-            match self {
-                #cases
+    let (keys, sync, write) = if units {
+        (
+            quote!(self.automerge_variant_name().list_key()),
+            quote!(stencila_node_store::unit_map_error(
+                stringify!(#enum_name),
+                self.automerge_variant_name()
+            )),
+            quote!(
+                self.automerge_variant_name()
+                    .write_prop(store, obj_id, prop, mode)
+            ),
+        )
+    } else {
+        let mut keys = TokenStream::new();
+        let mut sync = TokenStream::new();
+        let mut write = TokenStream::new();
+        for variant in &data.variants {
+            let name = &variant.ident;
+            if matches!(variant.fields, Fields::Unit) {
+                keys.extend(quote!(Self::#name => stringify!(#name).list_key(),));
+                sync.extend(quote! {
+                    Self::#name => stencila_node_store::unit_map_error(
+                        stringify!(#enum_name), stringify!(#name)
+                    ),
+                });
+                write.extend(
+                    quote!(Self::#name => stringify!(#name).write_prop(store, obj_id, prop, mode),),
+                );
+            } else {
+                keys.extend(quote!(Self::#name(value) => value.list_key(),));
+                sync.extend(quote!(Self::#name(value) => value.sync_map(store, obj_id),));
+                write.extend(
+                    quote!(Self::#name(value) => value.write_prop(store, obj_id, prop, mode),),
+                );
             }
         }
-    });
+        (
+            quote!(match self { #keys }),
+            quote!(match self { #sync }),
+            quote!(match self { #write }),
+        )
+    };
 
-    // Derive `insert_prop` method
-    let mut cases = TokenStream::new();
-    for variant in &data.variants {
-        let variant_name = &variant.ident;
-        let case = match &variant.fields {
-            Fields::Named(..) | Fields::Unnamed(..) => quote! {
-                Self::#variant_name(variant) => variant.insert_prop(store, obj_id, prop),
-            },
-            Fields::Unit => quote! {
-                Self::#variant_name => stringify!(#variant_name).to_string().insert_prop(store, obj_id, prop),
-            },
-        };
-        cases.extend(case)
-    }
-    methods.extend(quote! {
-        fn insert_prop(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId, prop: stencila_node_store::Prop) -> eyre::Result<()> {
-            match self {
-                #cases
-            }
-        }
-    });
-
-    // Derive `put_prop` method
-    let mut cases = TokenStream::new();
-    for variant in &data.variants {
-        let variant_name = &variant.ident;
-        let case = match &variant.fields {
-            Fields::Named(..) | Fields::Unnamed(..) => quote! {
-                Self::#variant_name(variant) => variant.put_prop(store, obj_id, prop),
-            },
-            Fields::Unit => quote! {
-                Self::#variant_name => stringify!(#variant_name).to_string().put_prop(store, obj_id, prop),
-            },
-        };
-        cases.extend(case)
-    }
-    methods.extend(quote! {
-        fn put_prop(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId, prop: stencila_node_store::Prop) -> eyre::Result<()> {
-            match self {
-                #cases
-            }
-        }
-    });
-
+    let properties = property_methods(write);
     quote! {
+        #lookup
         impl stencila_node_store::WriteNode for #enum_name {
-            #methods
+            fn list_key(&self) -> Option<stencila_node_store::ListKey> {
+                #keys
+            }
+
+            fn sync_map(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId) -> eyre::Result<()> {
+                #sync
+            }
+
+            #properties
+        }
+    }
+}
+
+/// Both public operations enter the same generated traversal.
+fn property_methods(write: TokenStream) -> TokenStream {
+    quote! {
+        fn write_prop(
+            &self,
+            store: &mut stencila_node_store::WriteStore,
+            obj_id: &stencila_node_store::ObjId,
+            prop: stencila_node_store::Prop,
+            mode: stencila_node_store::map::WriteMode,
+        ) -> eyre::Result<()> {
+            #write
+        }
+
+        fn insert_prop(
+            &self,
+            store: &mut stencila_node_store::WriteStore,
+            obj_id: &stencila_node_store::ObjId,
+            prop: stencila_node_store::Prop,
+        ) -> eyre::Result<()> {
+            self.write_prop(store, obj_id, prop, stencila_node_store::map::WriteMode::Insert)
+        }
+
+        fn put_prop(
+            &self,
+            store: &mut stencila_node_store::WriteStore,
+            obj_id: &stencila_node_store::ObjId,
+            prop: stencila_node_store::Prop,
+        ) -> eyre::Result<()> {
+            self.write_prop(store, obj_id, prop, stencila_node_store::map::WriteMode::Sync)
         }
     }
 }

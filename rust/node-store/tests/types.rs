@@ -391,3 +391,83 @@ fn replace_scalar_then_sync_flattened_fields() -> Result<()> {
     assert_eq!(Article::load_map(&store, &id)?, article);
     Ok(())
 }
+
+#[test]
+fn enum_properties_distinguish_insert_and_update() -> Result<()> {
+    use stencila_node_store::{
+        ListKey, ObjType, ReadStore,
+        automerge::{ROOT, transaction::Transactable},
+    };
+    use stencila_schema::ListOrder;
+
+    let mut store = WriteStore::new();
+    let list = store.put_object(ROOT, "orders", ObjType::List)?;
+    ListOrder::Ascending.insert_prop(&mut store, &list, 0.into())?;
+    ListOrder::Descending.insert_prop(&mut store, &list, 0.into())?;
+    ListOrder::Unordered.put_prop(&mut store, &list, 0.into())?;
+    assert_eq!(store.length(&list), 2);
+    assert_eq!(String::load_prop(&store, &list, 0.into())?, "Unordered");
+    assert_eq!(String::load_prop(&store, &list, 1.into())?, "Ascending");
+    assert_eq!(
+        ListOrder::Unordered.list_key(),
+        Some(ListKey::String("Unordered".into()))
+    );
+
+    ListOrder::Ascending.insert_prop(&mut store, &ROOT, "order".into())?;
+    ListOrder::Descending.put_prop(&mut store, &ROOT, "order".into())?;
+    assert_eq!(
+        ListOrder::load_prop(&store, &ROOT, "order".into())?,
+        ListOrder::Descending
+    );
+    let error = ListOrder::Descending
+        .dump(&mut store)
+        .err()
+        .ok_or_else(|| eyre::eyre!("unit variant accepted as a map"))?;
+    assert!(error.to_string().contains("ListOrder::Descending"));
+    Ok(())
+}
+
+#[test]
+fn union_properties_preserve_list_positions_and_map_identity() -> Result<()> {
+    use stencila_node_store::{
+        ObjType, ReadStore,
+        automerge::{ROOT, transaction::Transactable},
+    };
+
+    let mut store = WriteStore::new();
+    let list = store.put_object(ROOT, "items", ObjType::List)?;
+    Node::Integer(42).insert_prop(&mut store, &list, 0.into())?;
+    Node::Paragraph(Paragraph::default()).insert_prop(&mut store, &list, 0.into())?;
+    let (_, id) = store
+        .get(&list, 0)?
+        .ok_or_else(|| eyre::eyre!("missing paragraph"))?;
+    let updated = Node::Paragraph(Paragraph::new(vec![Inline::Text(Text::from("updated"))]));
+    updated.put_prop(&mut store, &list, 0.into())?;
+    Node::Paragraph(Paragraph::default()).insert_prop(&mut store, &list, 0.into())?;
+    assert_eq!(store.get(&list, 1)?.map(|(_, id)| id), Some(id));
+    assert_eq!(Node::load_prop(&store, &list, 1.into())?, updated);
+    assert_eq!(i64::load_prop(&store, &list, 2.into())?, 42);
+    assert_eq!(store.length(&list), 3);
+    Ok(())
+}
+
+#[test]
+fn mixed_enum_writes_unit_and_payload_variants() -> Result<()> {
+    use stencila_node_store::automerge::ROOT;
+
+    #[derive(WriteNode)]
+    enum Choice {
+        Automatic,
+        Count(i64),
+    }
+
+    let mut store = WriteStore::new();
+    Choice::Automatic.insert_prop(&mut store, &ROOT, "choice".into())?;
+    assert_eq!(
+        String::load_prop(&store, &ROOT, "choice".into())?,
+        "Automatic"
+    );
+    Choice::Count(5).put_prop(&mut store, &ROOT, "choice".into())?;
+    assert_eq!(i64::load_prop(&store, &ROOT, "choice".into())?, 5);
+    Ok(())
+}

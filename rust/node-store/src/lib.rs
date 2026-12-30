@@ -180,6 +180,13 @@ pub trait ReadNode: StripNode + Sized {
     }
 }
 
+/// Report an invalid attempt to store a scalar enum at the document root.
+#[doc(hidden)]
+#[cold]
+pub fn unit_map_error(name: &str, variant: &str) -> Result<()> {
+    bail!("Attempting to dump unit variant `{name}::{variant}` as an Automerge object")
+}
+
 /// A trait for writing a Stencila node to an Automerge store
 #[async_trait]
 pub trait WriteNode {
@@ -246,9 +253,22 @@ pub trait WriteNode {
         name: &str,
         mode: map::WriteMode,
     ) -> Result<()> {
+        self.write_prop(store, id, name.into(), mode)
+    }
+
+    /// Forward a property write through a union without matching its variants twice.
+    /// Handwritten implementations keep their existing insert and update methods.
+    #[doc(hidden)]
+    fn write_prop(
+        &self,
+        store: &mut WriteStore,
+        id: &ObjId,
+        prop: Prop,
+        mode: map::WriteMode,
+    ) -> Result<()> {
         match mode {
-            map::WriteMode::Insert => self.insert_prop(store, id, name.into()),
-            map::WriteMode::Sync => self.put_prop(store, id, name.into()),
+            map::WriteMode::Insert => self.insert_prop(store, id, prop),
+            map::WriteMode::Sync => self.put_prop(store, id, prop),
         }
     }
 
