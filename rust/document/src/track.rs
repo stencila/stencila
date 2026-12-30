@@ -4,7 +4,6 @@ use std::{
     fs::read_dir,
     path::{Path, PathBuf},
     str::FromStr,
-    time::UNIX_EPOCH,
 };
 
 use chrono::Utc;
@@ -83,12 +82,6 @@ fn time_now() -> u64 {
     Utc::now().timestamp() as u64
 }
 
-/// Get the modification time of a path
-fn time_modified(path: &Path) -> Result<u64> {
-    let metadata = std::fs::File::open(path)?.metadata()?;
-    Ok(metadata.modified()?.duration_since(UNIX_EPOCH)?.as_secs())
-}
-
 pub type DocumentTrackingEntries = BTreeMap<PathBuf, DocumentTracking>;
 
 /// Tracking information for a tracked location
@@ -124,31 +117,7 @@ impl DocumentTracking {
     pub fn cache_path(&self, stencila_dir: &Path) -> PathBuf {
         stencila_dir.join(CACHE_DIR).join(self.store_file())
     }
-
-    pub fn status(&self, workspace_dir: &Path, path: &Path) -> (RemoteStatus, Option<u64>) {
-        let path = workspace_dir.join(path);
-
-        if !path.exists() {
-            return (RemoteStatus::Deleted, None);
-        }
-
-        let modified_at = time_modified(&path).ok();
-
-        let status = if modified_at >= self.cached_at.map(|cached_at| cached_at.saturating_add(10))
-        {
-            RemoteStatus::Ahead
-        } else if modified_at < self.cached_at {
-            RemoteStatus::Behind
-        } else {
-            RemoteStatus::Synced
-        };
-
-        (status, modified_at)
-    }
 }
-
-// Re-export types from remotes crate (moved there for better separation)
-pub use stencila_remotes::RemoteStatus;
 
 impl Document {
     /// Start, or continue, tracking the document
@@ -387,8 +356,8 @@ impl Document {
         }
 
         // Untrack all deleted paths
-        for (path, tracking) in statuses {
-            if let (RemoteStatus::Deleted, ..) = tracking.status(&workspace_dir, &path) {
+        for (path, ..) in statuses {
+            if !workspace_dir.join(&path).exists() {
                 Document::untrack_path(&path).await?;
             }
         }

@@ -43,7 +43,6 @@ stencila open document.md
 | [`new`](new.md)                       | Create a new, tracked, document                                      |
 | [`init`](init.md)                     | Initialize a workspace with stencila.toml configuration              |
 | [`config`](config/index.md)           | Manage Stencila configuration                                        |
-| [`status`](status.md)                 | Get the tracking status of documents                                 |
 | [`move`](move.md)                     | Move a tracked document                                              |
 | [`track`](track.md)                   | Start tracking a document                                            |
 | [`untrack`](untrack.md)               | Stop tracking a document                                             |

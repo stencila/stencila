@@ -22,22 +22,6 @@ exclude = ["**/*.draft.md", "_drafts/**", "node_modules/**"]
 "/{region}/report/" = { file = "reports/regional.smd", arguments = { region = ["americas", "emea", "apac"] } }
 "/{year}/{quarter}/" = { file = "quarterly.smd", spread = "zip", arguments = { year = ["2024", "2024"], quarter = ["Q1", "Q2"] } }
 
-[remotes]
-# Simple URL remotes
-"site" = "https://example.stencila.site/"
-
-# Remote with watch
-"docs/main.md" = { url = "https://docs.google.com/document/d/main123/edit", watch = "wa1234567890" }
-
-# Multiple remotes for one path
-"shared.md" = [
-  { url = "https://docs.google.com/document/d/shared1/edit", watch = "waabcdef1234" },
-  "https://backup.sharepoint.com/shared"
-]
-
-# Spread remote
-"report.smd" = { service = "gdoc", title = "Report {region}", arguments = { region = ["north", "south", "east", "west"] } }
-
 [outputs]
 # Simple rendered output
 "report.pdf" = "report.md"

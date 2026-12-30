@@ -2,7 +2,6 @@
 
 items:
   - "workspace"
-  - "remotes"
   - "outputs"
   - "site"
   - "content-credentials"

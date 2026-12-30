@@ -62,7 +62,6 @@ stencila-node-media = { path = "../node-media" }
 stencila-node-stabilize = { path = "../node-stabilize" }
 stencila-node-strip = { path = "../node-strip" }
 stencila-node-structuring = { path = "../node-structuring" }
-stencila-remotes = { path = "../remotes" }
 strum = { workspace = true }
 tempfile = { workspace = true }
 tokio = { workspace = true }

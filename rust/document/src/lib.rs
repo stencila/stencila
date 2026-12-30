@@ -47,7 +47,7 @@ pub use stencila_codecs::{self, DecodeOptions, EncodeInfo, EncodeOptions, Format
 pub use stencila_node_execute::ExecuteOptions;
 pub use stencila_schema;
 pub use sync_dom::DomPatch;
-pub use track::{DocumentTracking, DocumentTrackingEntries, RemoteStatus};
+pub use track::{DocumentTracking, DocumentTrackingEntries};
 
 /// The synchronization mode between documents and external resources
 ///

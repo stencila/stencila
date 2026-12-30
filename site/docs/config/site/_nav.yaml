@@ -9,7 +9,6 @@ items:
   - "content-credentials"
   - "reviews"
   - "uploads"
-  - "remotes"
   - "actions"
   - "auto-index"
   - "specimen"

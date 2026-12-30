@@ -12,7 +12,6 @@ use tempfile::TempDir;
 use super::{
     CONFIG_FILENAME, CONFIG_LOCAL_FILENAME, Config, ContentCredentialsProfile,
     ContentCredentialsSigner, find_config_file,
-    remotes::{RemoteTarget, RemoteValue},
     site::RedirectStatus,
     utils::{ConfigTarget, collect_paths, normalize_path, set_value, unset_value},
 };
@@ -75,13 +74,6 @@ fn config_isolated(path: &Path) -> Result<Config> {
     {
         for (path_key, target) in routes {
             target.validate(path_key)?;
-        }
-    }
-
-    // Validate all remote configurations
-    if let Some(remotes) = &config.remotes {
-        for (path_key, value) in remotes {
-            value.validate(path_key)?;
         }
     }
 
@@ -575,11 +567,6 @@ fn test_load_legacy_cloud_metadata_without_validating_ids() -> Result<()> {
 id = "archived-workspace"
 watch = "archived-watch"
 
-[remotes]
-"docs/test.md" = [
-    { url = "https://docs.google.com/document/d/abc123", watch = "old-document-watch" },
-    "https://example.org/document.md",
-]
 "#,
     )?;
 
@@ -598,17 +585,6 @@ watch = "archived-watch"
             .and_then(|workspace| workspace.watch.as_deref()),
         Some("archived-watch")
     );
-    let remotes = config
-        .remotes
-        .as_ref()
-        .and_then(|remotes| remotes.get("docs/test.md"))
-        .ok_or_else(|| eyre!("Expected legacy remote entries"))?;
-    assert_eq!(remotes.to_vec().len(), 2);
-    assert_eq!(
-        remotes.find_watch("https://docs.google.com/document/d/abc123"),
-        Some("old-document-watch")
-    );
-
     Ok(())
 }
 
@@ -743,179 +719,6 @@ fn test_config_routes_duplicate_keys_fails() -> Result<()> {
         assert_eq!(routes.len(), 1);
         let target = routes.get("/test/").expect("Expected /test/ route");
         assert_eq!(target.file().expect("Expected file").as_str(), "file2.md");
-    }
-
-    Ok(())
-}
-
-#[test]
-fn test_config_remotes_simple_url() -> Result<()> {
-    let temp_dir = TempDir::new()?;
-
-    // Create config with simple URL remotes
-    let config_content = r#"
-[remotes]
-"site" = "https://example.stencila.site/"
-"docs" = "https://docs.google.com/document/d/abc123"
-"#;
-    fs::write(temp_dir.path().join(CONFIG_FILENAME), config_content)?;
-
-    let cfg = config_isolated(temp_dir.path())?;
-
-    let remotes = cfg.remotes.as_ref().expect("Expected remotes");
-    assert_eq!(remotes.len(), 2);
-
-    // Check simple URL values
-    let site = remotes.get("site").expect("Expected site remote");
-    assert!(matches!(site, RemoteValue::Single(RemoteTarget::Url(_))));
-    if let RemoteValue::Single(RemoteTarget::Url(url)) = site {
-        assert_eq!(url.as_str(), "https://example.stencila.site/");
-    }
-
-    let docs = remotes.get("docs").expect("Expected docs remote");
-    assert!(matches!(docs, RemoteValue::Single(RemoteTarget::Url(_))));
-    if let RemoteValue::Single(RemoteTarget::Url(url)) = docs {
-        assert_eq!(url.as_str(), "https://docs.google.com/document/d/abc123");
-    }
-
-    Ok(())
-}
-
-#[test]
-fn test_config_remotes_with_watch() -> Result<()> {
-    let temp_dir = TempDir::new()?;
-
-    // Create config with watch IDs
-    let config_content = r#"
-[remotes]
-"docs/report.md" = { url = "https://docs.google.com/...", watch = "wa1234567890" }
-"#;
-    fs::write(temp_dir.path().join(CONFIG_FILENAME), config_content)?;
-
-    let cfg = config_isolated(temp_dir.path())?;
-
-    let remotes = cfg.remotes.as_ref().expect("Expected remotes");
-    assert_eq!(remotes.len(), 1);
-
-    let report = remotes
-        .get("docs/report.md")
-        .expect("Expected docs/report.md remote");
-    assert!(matches!(
-        report,
-        RemoteValue::Single(RemoteTarget::Watch(_))
-    ));
-    if let RemoteValue::Single(RemoteTarget::Watch(info)) = report {
-        assert_eq!(info.url.as_str(), "https://docs.google.com/...");
-        assert_eq!(info.watch, Some("wa1234567890".to_string()));
-    }
-
-    Ok(())
-}
-
-#[test]
-fn test_config_remotes_with_url_object_no_watch() -> Result<()> {
-    let temp_dir = TempDir::new()?;
-
-    // Create config with object format but no watch field
-    let config_content = r#"
-[remotes]
-"article.md" = { url = "https://docs.google.com/document/d/xyz789" }
-"#;
-    fs::write(temp_dir.path().join(CONFIG_FILENAME), config_content)?;
-
-    let cfg = config_isolated(temp_dir.path())?;
-
-    let remotes = cfg.remotes.as_ref().expect("Expected remotes");
-    assert_eq!(remotes.len(), 1);
-
-    let article = remotes
-        .get("article.md")
-        .expect("Expected article.md remote");
-    assert!(matches!(
-        article,
-        RemoteValue::Single(RemoteTarget::Watch(_))
-    ));
-    if let RemoteValue::Single(RemoteTarget::Watch(info)) = article {
-        assert_eq!(
-            info.url.as_str(),
-            "https://docs.google.com/document/d/xyz789"
-        );
-        assert_eq!(info.watch, None);
-    }
-
-    Ok(())
-}
-
-#[test]
-fn test_config_remotes_multiple() -> Result<()> {
-    let temp_dir = TempDir::new()?;
-
-    // Create config with multiple remotes for same path
-    let config_content = r#"
-[remotes]
-"article.md" = [
-  { url = "https://docs.google.com/...", watch = "wa4567890abc" },
-  "https://sharepoint.com/..."
-]
-"#;
-    fs::write(temp_dir.path().join(CONFIG_FILENAME), config_content)?;
-
-    let cfg = config_isolated(temp_dir.path())?;
-
-    let remotes = cfg.remotes.as_ref().expect("Expected remotes");
-    assert_eq!(remotes.len(), 1);
-
-    let article = remotes
-        .get("article.md")
-        .expect("Expected article.md remote");
-    assert!(matches!(article, RemoteValue::Multiple(_)));
-
-    if let RemoteValue::Multiple(targets) = article {
-        assert_eq!(targets.len(), 2);
-
-        // Check we have one with watch and one without
-        let with_watch = targets
-            .iter()
-            .find(|t| matches!(t, RemoteTarget::Watch(_)))
-            .expect("Expected target with watch");
-        if let RemoteTarget::Watch(info) = with_watch {
-            assert_eq!(info.url.as_str(), "https://docs.google.com/...");
-            assert_eq!(info.watch, Some("wa4567890abc".to_string()));
-        }
-
-        let without_watch = targets
-            .iter()
-            .find(|t| matches!(t, RemoteTarget::Url(_)))
-            .expect("Expected URL-only target");
-        if let RemoteTarget::Url(url) = without_watch {
-            assert_eq!(url.as_str(), "https://sharepoint.com/...");
-        }
-    }
-
-    Ok(())
-}
-
-#[test]
-fn test_config_remotes_duplicate_keys_fails() -> Result<()> {
-    let temp_dir = TempDir::new()?;
-
-    // TOML should reject duplicate keys
-    let config_content = r#"
-[remotes]
-"test.md" = "https://url1.com"
-"test.md" = "https://url2.com"
-"#;
-    fs::write(temp_dir.path().join(CONFIG_FILENAME), config_content)?;
-
-    // This should fail because TOML doesn't allow duplicate keys
-    let result = config_isolated(temp_dir.path());
-
-    // Either it errors, or the last value wins (both are acceptable TOML behavior)
-    if let Ok(cfg) = result
-        && let Some(remotes) = &cfg.remotes
-    {
-        // If parsing succeeded, verify only one entry exists
-        assert_eq!(remotes.len(), 1);
     }
 
     Ok(())

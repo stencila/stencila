@@ -20,7 +20,6 @@ mod options;
 mod outputs;
 mod render;
 mod site;
-mod status;
 mod sync;
 mod uninstall;
 pub mod upgrade;
@@ -93,7 +92,6 @@ mod tests {
             ("init", stencila_config::cli::INIT_AFTER_LONG_HELP),
             ("config", stencila_config::cli::CLI_AFTER_LONG_HELP),
             // Document module help strings
-            ("status", crate::status::CLI_AFTER_LONG_HELP),
             ("document::move", stencila_document::cli::MOVE_AFTER_LONG_HELP),
             ("document::track", stencila_document::cli::TRACK_AFTER_LONG_HELP),
             ("document::untrack", stencila_document::cli::UNTRACK_AFTER_LONG_HELP),

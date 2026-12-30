@@ -359,12 +359,6 @@ Site reviews configuration
 
 Site uploads configuration
 
-# `remotes`
-
-**Type:** [`SiteRemotesConfig`](remotes.md) (optional)
-
-Site remotes configuration
-
 # `actions`
 
 **Type:** [`SiteActionsConfig`](actions.md) (optional)

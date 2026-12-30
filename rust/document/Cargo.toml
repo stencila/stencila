@@ -35,7 +35,6 @@ stencila-node-first = { path = "../node-first" }
 stencila-node-map = { path = "../node-map" }
 stencila-node-strip = { path = "../node-strip" }
 stencila-node-suggestions = { path = "../node-suggestions" }
-stencila-remotes = { path = "../remotes" }
 stencila-schema = { path = "../schema" }
 stencila-tools = { path = "../tools" }
 strum = { workspace = true }

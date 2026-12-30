@@ -1412,8 +1412,6 @@ fn rest_of_lines(s: &str) -> String {
 fn get_source_file(page_path: &str) -> &'static str {
     if page_path.starts_with("workspace") {
         "workspace.rs"
-    } else if page_path.starts_with("remotes") {
-        "remotes.rs"
     } else if page_path.starts_with("outputs") {
         "outputs.rs"
     } else if page_path.starts_with("site/reviews") {

@@ -12,7 +12,6 @@ Stencila configuration is layered and location-aware. Configuration can come fro
 Use configuration to:
 
 - declare workspace metadata
-- define remotes for sync
 - define outputs and spreads
 - configure site structure, routes, layout, navigation, and related settings
 
@@ -93,7 +92,6 @@ After all files are merged, configuration is validated. Validation includes:
 - site configuration validation
 - navigation item validation (must be internal routes)
 - route configuration validation
-- remote configuration validation
 - output configuration validation
 
 These checks go beyond schema-level validation and enforce runtime constraints.
@@ -128,7 +126,6 @@ stencila init --yes
 | Section | Description |
 |---------|-------------|
 | [`[workspace]`](workspace) | Legacy workspace metadata. |
-| [`[remotes]`](remotes) | Remote synchronization configuration. |
 | [`[outputs]`](outputs) | Outputs configuration. |
 | [`[site]`](site) | Configuration for a site |
 | [`[content-credentials]`](content-credentials) | Content Credentials configuration. |

@@ -11,7 +11,6 @@ sitemap = true
 search = true
 #reviews = true
 #uploads = true
-#remotes = true
 
 [site.labels]
 cli = "CLI"

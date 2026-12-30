@@ -1,6 +1,6 @@
 ---
 name: workspaces
-description: Stencila workspace configuration and document tracking - stencila.toml sections, stencila init, track/status/untrack/clean, and what lives in the .stencila/ directory. Use when configuring a Stencila project, setting up remotes or outputs, interpreting stencila status, or deciding what to commit or clean.
+description: Stencila workspace configuration and document tracking - stencila.toml sections, stencila init, track/untrack/clean, and what lives in the .stencila/ directory. Use when configuring a Stencila project, setting up outputs, or deciding what to commit or clean.
 user-invocable: false
 ---
 
@@ -27,7 +27,6 @@ file), `--outputs html,pdf` (output formats for executable documents).
 | Section | Purpose |
 |---|---|
 | `[workspace]` | Workspace identity: Stencila Cloud `id` and `watch` ids (assigned automatically; rarely hand-edited) |
-| `[remotes]` | Map local paths to remote service URLs (Google Docs, Microsoft 365, a Stencila site) for push/pull/sync |
 | `[outputs]` | Output files to render and upload: `"report.pdf" = "report.smd"`, static files, glob patterns, and parameter spreads like `"{region}/report.pdf" = { source = "report.smd", arguments = { region = ["north", "south"] } }` |
 | `[site]` | Site structure: `root`, routes, layout, navigation, formats |
 | `[agents]` | Defaults for Stencila's own agents (e.g. default agent, commit attribution) |
@@ -36,9 +35,6 @@ file), `--outputs html,pdf` (output formats for executable documents).
 Example:
 
 ```toml
-[remotes]
-"report.smd" = "https://docs.google.com/document/d/..."
-
 [outputs]
 "report.pdf" = "report.smd"
 
@@ -48,21 +44,17 @@ root = "docs"
 
 ## Document tracking
 
-Tracking records the state of documents so Stencila can detect staleness
-and sync with remotes:
+Tracking records the state of documents so Stencila can detect staleness:
 
 ```sh
 NO_COLOR=1 stencila track doc.smd --yes      # start tracking
-NO_COLOR=1 stencila status --yes             # tracking status of documents
-NO_COLOR=1 stencila status --as json --yes   # machine-readable
 NO_COLOR=1 stencila untrack doc.smd --yes    # stop tracking
 NO_COLOR=1 stencila clean --yes              # clean up the workspace
 ```
 
 `stencila new doc.smd` creates a new, already-tracked document.
 `stencila move` renames a tracked document so tracking follows it — prefer
-it over plain `mv` for tracked files. `status --no-remotes` skips the
-network round-trip when you only need local status.
+it over plain `mv` for tracked files.
 
 ## The .stencila/ directory
 

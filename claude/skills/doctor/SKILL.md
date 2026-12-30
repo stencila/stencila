@@ -48,9 +48,7 @@ NO_COLOR=1 <stencila> tools list --yes          # external tools (pandoc, chrome
 ```
 
 Also check the workspace: does `stencila.toml` (or `stencila.local.toml`)
-exist in this or an ancestor directory? If yes, run
-`NO_COLOR=1 <stencila> status --no-remotes --yes` for tracked-document
-status.
+exist in this or an ancestor directory?
 
 ## 3. Report
 

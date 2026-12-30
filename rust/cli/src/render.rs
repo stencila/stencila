@@ -488,8 +488,7 @@ impl Cli {
                     Code::new(format, &content).to_stdout();
                 } else if let Some(input) = input {
                     // Render in browser
-                    // TODO: opening like this is temporary because (a) `open::Cli` might also open
-                    // remotes, (b) needs to re-open doc from file, (b) is not aware of arguments passed.
+                    // TODO: Avoid reopening the file without the render arguments.
                     open::Cli::new(input.to_path_buf()).run().await?;
                 }
 

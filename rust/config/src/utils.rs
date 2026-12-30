@@ -10,19 +10,6 @@ use figment::{
 };
 use toml_edit::{DocumentMut, Item, Table, value};
 
-/// Format a TOML array to be multi-line for better readability
-pub(crate) fn format_array_multiline(arr: &mut toml_edit::Array) {
-    // Set trailing newline on the array itself
-    arr.set_trailing("\n");
-    arr.set_trailing_comma(true);
-
-    // Add newline prefix to each item for multi-line formatting
-    for item in arr.iter_mut() {
-        let decor = item.decor_mut();
-        decor.set_prefix("\n  ");
-    }
-}
-
 /// Normalize a path, handling both files and directories
 ///
 /// If the path is a file, returns its parent directory.

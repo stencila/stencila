@@ -30,4 +30,3 @@ stencila track *.md
 # Note
 
 Tracking enables version control and change detection for documents.
-Configure remotes in stencila.toml for synchronization with external systems.

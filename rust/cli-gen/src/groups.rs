@@ -20,7 +20,7 @@ pub const COMMAND_GROUPS: &[CommandGroup] = &[
     },
     CommandGroup {
         label: "Document Management",
-        commands: &["status", "move", "track", "untrack", "clean"],
+        commands: &["move", "track", "untrack", "clean"],
     },
     CommandGroup {
         label: "Format & Sync",

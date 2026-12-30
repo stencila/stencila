@@ -9394,7 +9394,6 @@ name = "stencila-cli"
 version = "0.0.0"
 dependencies = [
  "chrono",
- "chrono-humanize",
  "clap",
  "color-eyre",
  "console-subscriber",
@@ -9429,7 +9428,6 @@ dependencies = [
  "stencila-node-suggestions",
  "stencila-node-supplements",
  "stencila-node-type",
- "stencila-remotes",
  "stencila-schema",
  "stencila-secrets",
  "stencila-server",
@@ -10321,7 +10319,6 @@ dependencies = [
  "stencila-node-stabilize",
  "stencila-node-strip",
  "stencila-node-structuring",
- "stencila-remotes",
  "strum 0.28.0",
  "tempfile",
  "tokio",
@@ -10496,7 +10493,6 @@ dependencies = [
  "stencila-node-map",
  "stencila-node-strip",
  "stencila-node-suggestions",
- "stencila-remotes",
  "stencila-schema",
  "stencila-tools",
  "strum 0.28.0",
@@ -11302,24 +11298,6 @@ dependencies = [
  "stencila-node-compare-report",
  "stencila-schema",
  "tokio",
-]
-
-[[package]]
-name = "stencila-remotes"
-version = "0.0.0"
-dependencies = [
- "clap",
- "eyre",
- "indexmap 2.14.0",
- "serde",
- "serde_json",
- "serde_with",
- "stencila-config",
- "stencila-dirs",
- "strum 0.28.0",
- "tokio",
- "tracing",
- "url",
 ]
 
 [[package]]

@@ -74,8 +74,6 @@ use stencila_codec_yaml::YamlCodec;
 //#[cfg(feature = "stencila-codec-polars")]
 //use stencila_codec_polars::PolarsCodec;
 
-use stencila_remotes::RemoteService;
-
 pub mod cli;
 mod credentials;
 
@@ -309,11 +307,13 @@ fn is_openrxiv_doi(identifier: &str) -> bool {
 }
 
 fn check_conversion_url(url: &Url) -> Result<()> {
-    if let Some(service) = RemoteService::from_url(url) {
-        return Err(service.unsupported());
-    }
-
     match url.host_str() {
+        Some("docs.google.com" | "onedrive.live.com" | "1drv.ms" | "api.stencila.cloud") => {
+            bail!("Unsupported conversion input: {url}");
+        }
+        Some(host) if host.ends_with(".sharepoint.com") => {
+            bail!("Unsupported conversion input: {url}");
+        }
         Some("zenodo.org" | "www.zenodo.org")
             if url
                 .path()
@@ -346,10 +346,10 @@ fn check_conversion_url(url: &Url) -> Result<()> {
             if url
                 .path_segments()
                 .and_then(|mut segments| segments.nth(2))
-                .is_some_and(|kind| matches!(kind, "blob" | "tree")) =>
+                .is_some_and(|kind| matches!(kind, "blob" | "tree" | "issues" | "pull")) =>
         {
             bail!(
-                "Unsupported conversion input: GitHub file page. Use a local file or a direct download URL."
+                "Unsupported conversion input: GitHub page. Use a local file or a direct download URL."
             );
         }
         _ => Ok(()),

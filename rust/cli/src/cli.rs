@@ -9,7 +9,7 @@ use stencila_version::STENCILA_VERSION;
 use crate::{
     compare, compile, convert, demo, execute, graph, init, lint,
     logging::{LoggingFormat, LoggingLevel},
-    merge, new, open, outputs, render, site, status, sync, uninstall, upgrade,
+    merge, new, open, outputs, render, site, sync, uninstall, upgrade,
 };
 
 /// CLI subcommands and global options
@@ -235,7 +235,6 @@ pub enum Command {
     Init(init::Cli),
     Config(stencila_config::cli::Cli),
 
-    Status(status::Cli),
     Move(stencila_document::cli::Move),
     Track(stencila_document::cli::Track),
     Untrack(stencila_document::cli::Untrack),
@@ -301,7 +300,6 @@ impl Cli {
             Command::Init(init) => init.run().await,
             Command::Config(config) => config.run().await,
 
-            Command::Status(status) => status.run().await,
             Command::Move(mov) => mov.run().await,
             Command::Track(track) => track.run().await,
             Command::Untrack(untrack) => untrack.run().await,

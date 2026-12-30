@@ -16,7 +16,6 @@ items:
 
   - label: "Document Management"
     items:
-      - "status"
       - "move"
       - "track"
       - "untrack"

@@ -23,12 +23,10 @@ mod content_credentials;
 mod init;
 mod layout;
 mod outputs;
-mod remotes;
 mod singleton;
 mod site;
 mod site_access;
 mod site_actions;
-mod site_remotes;
 mod site_reviews;
 mod site_uploads;
 mod utils;
@@ -51,7 +49,6 @@ pub use {
         RegionSpec, RowConfig, SocialLinkPlatform, SocialLinksStyle,
     },
     outputs::{OutputCommand, OutputConfig, OutputTarget, config_add_output, config_remove_output},
-    remotes::{RemoteSpread, RemoteValue, config_add_remote, config_set_remote_spread},
     singleton::{ConfigChangeEvent, get, load_and_validate, subscribe},
     site::{
         AuthorSpec, AutoIndexConfig, AutoIndexSpec, FeaturedContent, FeaturedCta, GlideConfig,
@@ -62,7 +59,6 @@ pub use {
     },
     site_access::{AccessLevel, SiteAccessConfig},
     site_actions::{SiteActionsConfig, SiteActionsDirection, SiteActionsMode, SiteActionsPosition},
-    site_remotes::{SiteRemoteFormat, SiteRemoteSyncDirection, SiteRemotesConfig, SiteRemotesSpec},
     site_reviews::{SiteReviewType, SiteReviewsConfig, SiteReviewsSpec},
     site_uploads::{SiteUploadsConfig, SiteUploadsSpec},
     utils::{ConfigTarget, set_value, unset_value},
@@ -128,29 +124,6 @@ pub struct Config {
 
     /// Legacy workspace metadata.
     pub workspace: Option<WorkspaceConfig>,
-
-    /// Remote synchronization configuration.
-    ///
-    /// Maps local paths to remote service URLs. The key is the local path
-    /// (file, directory, or pattern), and the value can be:
-    /// - A simple URL string: `"site" = "https://example.stencila.site/"`
-    /// - An object with watch: `"file.md" = { url = "...", watch = "w123" }`
-    /// - Multiple remotes: `"file.md" = [{ url = "...", watch = "..." }, "https://..."]`
-    ///
-    /// Directory paths are implicitly recursive, matching all files within.
-    ///
-    /// ```toml
-    /// # Remotes for a site and specific files
-    /// [remotes]
-    /// "site" = "https://example.stencila.site/"
-    /// "docs/report.md" = { url = "https://docs.google.com/...", watch = "w123" }
-    /// "article.md" = [
-    ///   { url = "https://docs.google.com/...", watch = "w456" },
-    ///   "https://sharepoint.com/..."
-    /// ]
-    /// ```
-    #[schemars(with = "Option<HashMap<String, RemoteValue>>")]
-    pub remotes: Option<HashMap<String, RemoteValue>>,
 
     /// Outputs configuration.
     ///

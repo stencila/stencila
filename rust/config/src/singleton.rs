@@ -92,13 +92,6 @@ pub fn load_and_validate(workspace_dir: &Path) -> Result<Config> {
         }
     }
 
-    // Validate all remote configurations
-    if let Some(remotes) = &config.remotes {
-        for (path_key, value) in remotes {
-            value.validate(path_key)?;
-        }
-    }
-
     // Validate all output configurations
     if let Some(outputs) = &config.outputs {
         for (path_key, target) in outputs {
