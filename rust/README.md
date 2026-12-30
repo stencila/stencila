@@ -73,7 +73,7 @@ The current crates include (but are not limited to):
 
 - [`codec`](codec): Provides the `Codec` trait for encoding/decoding between the types in the `schema` crate and other external formats (i.e. a 'converter').
 
-- [`codec-automerge-trait`](codec-automerge-trait) and [`codec-automerge-derive`](codec-automerge-derive) provide the `FromAutomerge` and `ToAutomerge` traits and derives for working with live documents.
+- [`codec-automerge`](codec-automerge) converts Stencila documents to and from binary Automerge files. [`codec-automerge-trait`](codec-automerge-trait) and [`codec-automerge-derive`](codec-automerge-derive) provide the `FromAutomerge` and `ToAutomerge` traits and derives for working with live documents.
 
 - [`codec-losses`](codec-losses): Utilities for recording encoding/decoding losses.
 

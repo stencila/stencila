@@ -5,12 +5,6 @@ edition = "2024"
 license.workspace = true
 repository.workspace = true
 
-[features]
-proptest-min = ["stencila-schema/proptest-min"]
-proptest-low = ["stencila-schema/proptest-low"]
-proptest-high = ["stencila-schema/proptest-high"]
-proptest-max = ["stencila-schema/proptest-max"]
-
 [dependencies]
 async-trait = { workspace = true }
 automerge = "0.7.4"
@@ -25,16 +19,7 @@ stencila-node-type = { path = "../node-type" }
 tokio = { workspace = true }
 
 [dev-dependencies]
-eyre = { workspace = true }
-glob = { workspace = true }
-itertools = { workspace = true }
-pretty_assertions = { workspace = true }
-proptest = { workspace = true }
-serde_json = { workspace = true }
-stencila-codec-json = { path = "../codec-json" }
-stencila-schema = { path = "../schema" }
 tempfile = { workspace = true }
-tokio = { workspace = true }
 
 [lints]
 workspace = true

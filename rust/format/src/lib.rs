@@ -83,6 +83,7 @@ pub enum Format {
     Css,
     // Data serialization formats
     AtProtoJson,
+    Automerge,
     Json,
     JsonZip,
     Json5,
@@ -157,6 +158,7 @@ impl Format {
             Arrow => "Apache Arrow",
             AtProtoJson => "AT Protocol JSON",
             AsciiMath => "AsciiMath",
+            Automerge => "Automerge",
             Avi => "AVI",
             Bash => "Bash",
             Bibtex => "BibTeX",
@@ -258,7 +260,7 @@ impl Format {
     pub fn rank(&self) -> u8 {
         use Format::*;
         match self {
-            Json | JsonZip | Json5 | JsonLd | Cbor | CborZstd | Yaml => 0,
+            Json | JsonZip | Json5 | JsonLd | Automerge | Cbor | CborZstd | Yaml => 0,
             Html | Jats | Markdown => 1,
             _ => u8::MAX,
         }
@@ -281,7 +283,7 @@ impl Format {
         use Format::*;
         matches!(
             self,
-            Cbor | CborZstd | Json | Json5 | JsonLd | JsonZip | Yaml
+            Automerge | Cbor | CborZstd | Json | Json5 | JsonLd | JsonZip | Yaml
         )
     }
 
@@ -296,6 +298,7 @@ impl Format {
         matches!(
             self,
             Arrow
+                | Automerge
                 | Cbor
                 | CborZstd
                 | Docx
@@ -424,6 +427,7 @@ impl Format {
             "arrow" => Arrow,
             "atprotojson" | "atproto.json" => AtProtoJson,
             "asciimath" => AsciiMath,
+            "automerge" => Automerge,
             "avi" => Avi,
             "bash" => Bash,
             "bibtex" | "bib" => Bibtex,
@@ -638,6 +642,7 @@ impl Format {
         use Format::*;
         match self {
             AtProtoJson => "application/json".to_string(),
+            Automerge => "application/automerge".to_string(),
             Cbor => "application/cbor".to_string(),
             CborZstd => "application/cbor+zstd".to_string(),
             Json => "application/json".to_string(),
@@ -708,6 +713,7 @@ impl Display for Format {
             Arrow => "arrow",
             AtProtoJson => "atproto.json",
             AsciiMath => "asciimath",
+            Automerge => "automerge",
             Avi => "avi",
             Bash => "bash",
             Bibtex => "bibtex",

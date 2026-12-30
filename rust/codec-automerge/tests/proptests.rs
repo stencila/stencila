@@ -7,7 +7,7 @@ use proptest::{
     prelude::{ProptestConfig, proptest},
     test_runner::TestCaseError,
 };
-use stencila_codec_automerge_trait::{AutomergeDoc, FromAutomerge, ToAutomerge};
+use stencila_codec_automerge::{AutomergeDoc, FromAutomerge, ToAutomerge};
 use stencila_schema::Article;
 
 #[cfg(any(

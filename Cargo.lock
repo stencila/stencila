@@ -9544,6 +9544,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "stencila-codec-automerge"
+version = "0.0.0"
+dependencies = [
+ "eyre",
+ "glob",
+ "pretty_assertions",
+ "proptest",
+ "serde_json",
+ "stencila-codec",
+ "stencila-codec-automerge-trait",
+ "stencila-codec-json",
+ "stencila-node-media",
+ "stencila-schema",
+ "tempfile",
+ "tokio",
+]
+
+[[package]]
 name = "stencila-codec-automerge-derive"
 version = "0.0.0"
 dependencies = [
@@ -9559,19 +9577,13 @@ dependencies = [
  "async-trait",
  "automerge",
  "eyre",
- "glob",
- "itertools 0.14.0",
- "pretty_assertions",
- "proptest",
  "serde_json",
  "similar 3.1.0",
  "smol_str",
  "stencila-codec-automerge-derive",
- "stencila-codec-json",
  "stencila-codec-utils",
  "stencila-node-strip",
  "stencila-node-type",
- "stencila-schema",
  "tempfile",
  "tokio",
 ]
@@ -10270,6 +10282,7 @@ dependencies = [
  "stencila-cli-utils",
  "stencila-codec",
  "stencila-codec-atproto",
+ "stencila-codec-automerge",
  "stencila-codec-cbor",
  "stencila-codec-cff",
  "stencila-codec-csl",

@@ -68,6 +68,7 @@ fn categorize_file(path: &Path) -> FileCategory {
             | Format::Json
             | Format::Json5
             | Format::JsonLd
+            | Format::Automerge
             | Format::Cbor
             | Format::CborZstd
             | Format::Yaml

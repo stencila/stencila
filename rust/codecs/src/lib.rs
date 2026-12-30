@@ -37,6 +37,7 @@ use stencila_node_strip::{StripNode, StripTargets};
 use stencila_node_structuring::structuring;
 
 use stencila_codec_atproto::AtProtoCodec;
+use stencila_codec_automerge::AutomergeCodec;
 use stencila_codec_cbor::CborCodec;
 use stencila_codec_cff::CffCodec;
 use stencila_codec_csl::CslCodec;
@@ -82,7 +83,8 @@ mod credentials;
 pub fn list() -> Vec<Box<dyn Codec>> {
     vec![
         Box::new(AtProtoCodec) as Box<dyn Codec>,
-        Box::new(CborCodec) as Box<dyn Codec>,
+        Box::new(AutomergeCodec),
+        Box::new(CborCodec),
         Box::new(CffCodec),
         Box::new(CslCodec),
         Box::new(CsvCodec),
@@ -630,7 +632,8 @@ pub async fn to_string_with_info(
 pub fn keeps_media_references(format: &Format) -> bool {
     matches!(
         format,
-        Format::Cbor
+        Format::Automerge
+            | Format::Cbor
             | Format::CborZstd
             | Format::Dom
             | Format::Html

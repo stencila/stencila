@@ -92,7 +92,7 @@ cover: test-setup
 	
 	cargo llvm-cov test --no-report -p stencila-codecs --features proptest-max --test proptests
 	cargo llvm-cov test --no-report -p stencila-node-compare --features proptest-max --lib --test proptests
-	cargo llvm-cov test --no-report -p stencila-codec-automerge-trait --features proptest-max --test proptests
+	cargo llvm-cov test --no-report -p stencila-codec-automerge --features proptest-max --test proptests
 	
 	cd .. && cargo llvm-cov report --lcov --output-path lcov.info --ignore-filename-regex '(test)|(rust/schema-gen)|(rust/schema/src/types)|(python/src)|(node/src)'
 
@@ -114,7 +114,7 @@ proptest-high:
 proptest-max:
 	cargo test -p stencila-codecs --features proptest-max --test proptests
 	cargo test -p stencila-node-compare --features proptest-max --lib --test proptests
-	cargo test -p stencila-codec-automerge-trait --features proptest-max --test proptests
+	cargo test -p stencila-codec-automerge --features proptest-max --test proptests
 
 # Run accessibility tests
 a11y:
