@@ -86,6 +86,7 @@ mod table_row;
 mod text;
 mod thematic_break;
 mod thing;
+mod thing_variant_or_string;
 mod time;
 mod timestamp;
 mod validators;

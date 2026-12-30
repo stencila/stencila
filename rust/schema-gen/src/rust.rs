@@ -44,6 +44,7 @@ const NO_READ_NODE: &[&str] = &[
     "PropertyValueOrString",
     "StringOrNumber",
     "StringPatchOrPrimitive",
+    "ThingVariantOrString",
 ];
 
 /// Unit variant enums for which PartialOrd, Ord should not be implement
