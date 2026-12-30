@@ -94,12 +94,6 @@ The direct callers and relevant indirect consumers are:
 - `codecs/src/lib.rs`: registers `MecaCodec` for generic path/identifier decoding.
 - `codec-meca/tests/examples.rs`: decodes with only `reproducible: false`, so its
   snapshots exercise default embedding.
-- `convert-server/src/lib.rs`, `convert_request`: uses the generic dispatcher
-  with default decode embedding options.
-- `convert-server/src/private.rs`, `convert_private_bundle`: extracts MECA itself,
-  selects the manifest manuscript, and decodes JATS with embedding explicitly
-  disabled. It does not call `MecaCodec`, and retains its own artifact policy.
-  Its MECA API tests are in `convert-server/tests/api.rs`.
 - The generic `codecs` entry points also serve the CLI, documents, and bindings.
   The tests in `cli/tests/convert_media.rs` and `codec-meca/tests/media.rs`
   distinguish CLI reference defaults from library embedding defaults.

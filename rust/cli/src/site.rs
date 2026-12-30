@@ -522,8 +522,7 @@ pub struct Render {
 
     /// Base URL for web assets (themes, views, JS, CSS)
     ///
-    /// Defaults to production CDN. Use this option for custom deployments
-    /// or to use a local development server.
+    /// Defaults to the bundled assets copied into the output directory.
     #[arg(long)]
     pub web_base: Option<String>,
 }

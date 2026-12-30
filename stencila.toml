@@ -31,7 +31,6 @@ x = "stencila"
 [site.routes]
 # Redirects for previously deployed stencila.io routes
 "/install.sh" = { redirect = "https://raw.githubusercontent.com/stencila/stencila/main/install.sh", status = 301 }
-"/web/*" = { redirect = "https://stencila.dev/web/{splat}", status = 301 }
 # Test routes
 "/tests/redirect" = { redirect = "https://github.com/stencila/stencila" }
 "/tests/file/" = "tests/file.myst"

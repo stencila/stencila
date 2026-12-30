@@ -15,7 +15,6 @@
 !ts/package.json
 !ts/tsconfig.json
 !ts/src
-!workers/convert/package.json
 !node/Cargo.toml
 !node/src
 !python/stencila/Cargo.toml
@@ -28,7 +27,6 @@
 target/*
 !target/debug
 target/debug/*
-!target/debug/stencila-convert-server
 !web
 web/node_modules
 web/dist/*

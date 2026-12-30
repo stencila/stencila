@@ -28,9 +28,6 @@ jobs:
       - name: Trigger CLI release workflow
         run: gh workflow run release-cli.yml -f tag="$RELEASE_TAG"
 
-      - name: Trigger Web distribution publishing workflow
-        run: gh workflow run release-web.yml -f tag="$RELEASE_TAG"
-
       - name: Trigger Python packages release workflow
         run: gh workflow run release-python.yml -f tag="$RELEASE_TAG"
 

@@ -56,23 +56,17 @@ use itertools::Itertools;
 use stencila_codec_utils::is_in_container;
 use stencila_themes::LengthConversion;
 use stencila_tools::{install_sync, is_installable, is_installed};
-use stencila_web_dist::{Web, web_base_cdn, web_static_path_dev};
+use stencila_web_dist::{Web, web_static_path};
 
 /// Duration in seconds to keep browser open for inspection during development.
 /// Set to 0 for normal operation (headless mode).
 /// Set to > 0 to keep browser window open for debugging.
 const BROWSER_OPEN_SECS: u64 = 0;
 
-/// Check if local development web assets should be used instead of production CDN.
-/// Set `STENCILA_DEV_LOCALHOST=1` to enable (requires running `cargo run --bin stencila serve --cors permissive`).
-fn use_localhost() -> bool {
-    std::env::var("STENCILA_DEV_LOCALHOST").is_ok()
-}
-
-/// Extract the embedded asset path from a Stencila web CDN URL.
+/// Resolve an asset requested by the capture browser.
 fn embedded_web_asset_path(url: &str) -> Option<&str> {
     let path = url
-        .strip_prefix("https://stencila.dev/web/")?
+        .strip_prefix("https://stencila.invalid/web/")?
         .split(['?', '#'])
         .next()?;
 
@@ -81,13 +75,10 @@ fn embedded_web_asset_path(url: &str) -> Option<&str> {
 
 /// Serve Stencila web assets directly from the binary during browser capture.
 ///
-/// Standalone DOM HTML uses versioned CDN URLs so that it remains portable.
-/// During capture, serving those URLs from the embedded distribution keeps the
-/// HTML unchanged while ensuring local and not-yet-published themes are
-/// available and the rendered output matches the running binary.
+/// The reserved host is intercepted locally by the capture browser.
 fn enable_embedded_web_assets(tab: &Arc<Tab>) -> Result<()> {
     let patterns = [RequestPattern {
-        url_pattern: Some("https://stencila.dev/web/*".to_string()),
+        url_pattern: Some("https://stencila.invalid/web/*".to_string()),
         resource_Type: None,
         request_stage: Some(RequestStage::Request),
     }];
@@ -101,7 +92,7 @@ fn enable_embedded_web_assets(tab: &Arc<Tab>) -> Result<()> {
             let Some(asset_path) = embedded_web_asset_path(url) else {
                 return RequestPausedDecision::Continue(None);
             };
-            let Some(file) = Web::get(asset_path) else {
+            let Ok(Some(bytes)) = Web::asset(asset_path) else {
                 return RequestPausedDecision::Continue(None);
             };
 
@@ -125,7 +116,7 @@ fn enable_embedded_web_assets(tab: &Arc<Tab>) -> Result<()> {
                 response_code: 200,
                 response_headers: Some(headers),
                 binary_response_headers: None,
-                body: Some(BASE64.encode(file.data)),
+                body: Some(BASE64.encode(bytes)),
                 response_phrase: None,
             })
         },
@@ -1191,19 +1182,15 @@ fn get_content_bounds(tab: &Arc<Tab>, padding: u32) -> Result<Option<Page::Viewp
 
 /// Wraps HTML with so that any necessary CSS and Javascript is available
 fn wrap_html(html: &str) -> String {
-    // Use a same-origin relative path for dev assets so local HTML rendered via
-    // 127.0.0.1 or localhost does not hardcode a different origin for JS/CSS
-    // fetches. Fall back to the production CDN otherwise.
-    let web_base = if cfg!(debug_assertions) && use_localhost() {
-        web_static_path_dev()
-    } else {
-        web_base_cdn()
-    };
+    let web_base = format!(
+        "https://stencila.invalid/web/{}",
+        web_static_path().trim_start_matches('/')
+    );
 
     // Add theme CSS
-    // Base theme is always needed for application of variables. Get from web dist, falling back to remote.
-    let base = if let Some(file) = Web::get("themes/base.css") {
-        let content = String::from_utf8_lossy(&file.data);
+    // Base theme is always needed for application of variables. Load it from the bundled distribution.
+    let base = if let Some(file) = Web::asset("themes/base.css").ok().flatten() {
+        let content = String::from_utf8_lossy(&file);
         format!(r#"<style>{content}</style>"#)
     } else {
         format!(r#"<link rel="stylesheet" type="text/css" href="{web_base}/themes/base.css">"#)
@@ -1677,12 +1664,12 @@ mod tests {
     fn test_embedded_web_asset_path() {
         assert_eq!(
             embedded_web_asset_path(
-                "https://stencila.dev/web/v2.15.0/themes/hhmi.css?cache=ignored"
+                "https://stencila.invalid/web/v2.15.0/themes/hhmi.css?cache=ignored"
             ),
             Some("themes/hhmi.css")
         );
         assert_eq!(
-            embedded_web_asset_path("https://stencila.dev/web/dev/views/static.js"),
+            embedded_web_asset_path("https://stencila.invalid/web/dev/views/static.js"),
             Some("views/static.js")
         );
         assert_eq!(
@@ -1700,7 +1687,7 @@ mod tests {
         let html = r#"
             <html>
                 <head>
-                    <link rel="stylesheet" href="https://stencila.dev/web/v0.0.0/themes/hhmi.css">
+                    <link rel="stylesheet" href="https://stencila.invalid/web/v0.0.0/themes/hhmi.css">
                 </head>
                 <body></body>
             </html>

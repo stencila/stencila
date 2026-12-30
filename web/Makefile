@@ -45,39 +45,8 @@ audit: install
 	cd .. && npm run audit
 
 # Build the distribution
-# If there is no VERSION or BASE_URL, vite.config.ts defaults to /~static/dev/
 build: install
-	@if [ -n "$(BASE_URL)" ]; then \
-		BASE_URL=$(BASE_URL) npm run build; \
-	elif [ "$(VERSION)" = "dev" ]; then \
-		BASE_URL=https://stencila.dev/web/dev npm run build; \
-	elif [ -n "$(VERSION)" ]; then \
-		BASE_URL=https://stencila.dev/web/v$(patsubst v%,%,$(VERSION)) npm run build; \
-	else \
-		npm run build; \
-	fi
-
-# Publish the distribution (requires rclone and relevant secrets)
-# When VERSION=dev, use rclone sync (mutable, overwrites existing files).
-# For tagged releases, use rclone copy --immutable (fails if files already exist).
-publish: build
-ifeq ($(VERSION),dev)
-	RCLONE_CONFIG_R2_TYPE=s3 \
-	RCLONE_CONFIG_R2_PROVIDER=Cloudflare \
-	RCLONE_CONFIG_R2_ENV_AUTH=false \
-	RCLONE_CONFIG_R2_ENDPOINT=https://$(CF_ACCOUNT_ID).r2.cloudflarestorage.com \
-	RCLONE_CONFIG_R2_ACCESS_KEY_ID=$(R2_ACCESS_KEY_ID) \
-	RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=$(R2_SECRET_ACCESS_KEY) \
-	rclone sync dist R2:web-dist/dev --checksum --progress
-else
-	RCLONE_CONFIG_R2_TYPE=s3 \
-	RCLONE_CONFIG_R2_PROVIDER=Cloudflare \
-	RCLONE_CONFIG_R2_ENV_AUTH=false \
-	RCLONE_CONFIG_R2_ENDPOINT=https://$(CF_ACCOUNT_ID).r2.cloudflarestorage.com \
-	RCLONE_CONFIG_R2_ACCESS_KEY_ID=$(R2_ACCESS_KEY_ID) \
-	RCLONE_CONFIG_R2_SECRET_ACCESS_KEY=$(R2_SECRET_ACCESS_KEY) \
-	rclone copy dist R2:web-dist/$(VERSION) --immutable --checksum --progress
-endif
+	npm run build
 
 # Clean up development artifacts
 clean:

@@ -279,6 +279,10 @@ where
 
     // Create output directory
     create_dir_all(output_dir).await?;
+    if web_base.is_none() {
+        let assets = stencila_web_dist::web_static_path();
+        stencila_web_dist::Web::export(&output_dir.join(assets.trim_start_matches('/')))?;
+    }
 
     // Full renders should not let stale generated media influence readable
     // filename collision handling. Incremental renders keep the directory so

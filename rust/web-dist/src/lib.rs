@@ -14,17 +14,13 @@ pub fn web_static_path_versioned() -> String {
     ["/~static/", STENCILA_VERSION].concat()
 }
 
-/// Get the production CDN base URL for web assets
-pub fn web_base_cdn() -> String {
-    ["https://stencila.dev/web/v", STENCILA_VERSION].concat()
-}
-
-/// Get the development CDN base URL for web assets
-///
-/// Points to the mutable `dev` distribution, published ad-hoc via
-/// the `release-web.yml` workflow with `VERSION=dev`.
-pub fn web_base_cdn_dev() -> String {
-    "https://stencila.dev/web/dev".to_string()
+/// The static asset path used by the local server and rendered sites.
+pub fn web_static_path() -> String {
+    if cfg!(debug_assertions) {
+        web_static_path_dev()
+    } else {
+        web_static_path_versioned()
+    }
 }
 
 /// Web interface distribution bundled into binary
@@ -50,3 +46,38 @@ pub fn web_base_cdn_dev() -> String {
 #[cfg_attr(debug_assertions, include = "*.js")]
 #[cfg_attr(debug_assertions, include = "*.map")]
 pub struct Web;
+
+impl Web {
+    /// Read an asset for a static file or browser capture. Release binaries
+    /// store scripts and styles compressed for HTTP delivery.
+    pub fn asset(path: &str) -> std::io::Result<Option<Vec<u8>>> {
+        if let Some(file) = Self::get(path) {
+            return Ok(Some(file.data.into_owned()));
+        }
+        let Some(file) = Self::get(&format!("{path}.br")) else {
+            return Ok(None);
+        };
+        let mut bytes = Vec::new();
+        brotli_decompressor::BrotliDecompress(&mut file.data.as_ref(), &mut bytes)?;
+        Ok(Some(bytes))
+    }
+
+    /// Write the distribution once per export, using ordinary files so a
+    /// static host does not need to negotiate Brotli compression.
+    pub fn export(directory: &std::path::Path) -> std::io::Result<()> {
+        for entry in Self::iter() {
+            let path = entry.strip_suffix(".br").unwrap_or(&entry);
+            if path.ends_with(".map") || (path != entry.as_ref() && Self::get(path).is_some()) {
+                continue;
+            }
+            let target = directory.join(path);
+            if let Some(parent) = target.parent() {
+                std::fs::create_dir_all(parent)?;
+            }
+            if let Some(bytes) = Self::asset(path)? {
+                std::fs::write(target, bytes)?;
+            }
+        }
+        Ok(())
+    }
+}

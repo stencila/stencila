@@ -3,8 +3,7 @@
   "workspaces": [
     "node",
     "ts",
-    "web",
-    "workers/convert"
+    "web"
   ],
   "scripts": {
     "audit": "better-npm-audit audit"
@@ -14,7 +13,6 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.2",
-    "@cloudflare/workers-types": "4.20260417.1",
     "@eslint/js": "10.0.1",
     "@prettier/plugin-xml": "3.4.2",
     "@types/benchmark": "2.1.5",
@@ -40,7 +38,6 @@
     "typescript-eslint": "8.58.2",
     "vite": "8.0.8",
     "vite-plugin-compression2": "2.5.3",
-    "vitest": "4.1.4",
-    "wrangler": "4.83.0"
+    "vitest": "4.1.4"
   }
 }

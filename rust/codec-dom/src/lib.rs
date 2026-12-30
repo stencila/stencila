@@ -17,16 +17,10 @@ use stencila_codec_dom_trait::{
 use stencila_codec_text_trait::to_text;
 use stencila_node_media::{collect_media_with_paths, embed_media, extract_media_with_paths};
 use stencila_themes::{Theme, ThemeType};
-use stencila_web_dist::{web_base_cdn, web_static_path_dev};
+use stencila_web_dist::{Web, web_static_path};
 
 // Re-export to_dom
 pub use stencila_codec_dom_trait::to_dom;
-
-/// Check if local development web assets should be used instead of production CDN.
-/// Set `STENCILA_DEV_LOCALHOST=1` to enable (requires running `cargo run --bin stencila serve --cors permissive`).
-fn use_localhost() -> bool {
-    std::env::var("STENCILA_DEV_LOCALHOST").is_ok()
-}
 
 /// A codec for DOM HTML
 pub struct DomCodec;
@@ -99,6 +93,13 @@ impl Codec for DomCodec {
         }
         if !options.embed_media.unwrap_or_default() && options.extract_media.is_none() {
             options.extract_media = Some(path.with_extension("media"));
+        }
+        if options.standalone == Some(true) && options.web_base.is_none() {
+            let directory = path.with_extension("assets");
+            Web::export(&directory)?;
+            options.web_base = directory
+                .file_name()
+                .map(|name| name.to_string_lossy().into_owned());
         }
         options.to_path = Some(path.to_path_buf());
 
@@ -185,20 +186,10 @@ pub async fn encode(
 
         let extra_head = (!extra_head.is_empty()).then_some(extra_head);
 
-        // Use web_base from options if provided, otherwise fall back to
-        // same-origin dev assets (if STENCILA_DEV_LOCALHOST env var is set)
-        // so pages opened at either 127.0.0.1 or localhost do not hardcode a
-        // different origin for JS/CSS fetches, or the production CDN.
         let web_base = options
             .as_ref()
             .and_then(|opts| opts.web_base.clone())
-            .unwrap_or_else(|| {
-                if cfg!(debug_assertions) && use_localhost() {
-                    web_static_path_dev()
-                } else {
-                    web_base_cdn()
-                }
-            });
+            .unwrap_or_else(web_static_path);
 
         // Get theme name from options
         let theme_name = options.as_ref().and_then(|options| options.theme.clone());
