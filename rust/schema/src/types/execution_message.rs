@@ -9,7 +9,7 @@ use super::string::String;
 /// An error, warning or log message generated during execution.
 #[skip_serializing_none]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[derive(FromAutomerge, ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(FromAutomerge, ToAutomerge))]
 #[serde(rename_all = "camelCase")]
 #[derive(derive_more::Display)]
 #[display("ExecutionMessage")]

@@ -61,7 +61,9 @@ mod paragraph;
 mod parameter;
 mod person;
 mod person_or_organization;
+#[cfg(feature = "automerge")]
 mod primitive;
+#[cfg(feature = "automerge")]
 mod property_value_or_string;
 mod quote_block;
 mod raw_block;
@@ -85,6 +87,7 @@ mod table_row;
 mod text;
 mod thematic_break;
 mod thing;
+#[cfg(feature = "automerge")]
 mod thing_variant_or_string;
 mod time;
 mod timestamp;

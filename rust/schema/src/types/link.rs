@@ -10,7 +10,7 @@ use super::string::String;
 /// A hyperlink to other pages, sections within the same document, resources, or any URL.
 #[skip_serializing_none]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, PatchNode, HtmlCodec, TextCodec)]
-#[derive(FromAutomerge, ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(FromAutomerge, ToAutomerge))]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 #[derive(derive_more::Display)]

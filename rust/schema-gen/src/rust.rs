@@ -51,7 +51,7 @@ fn automerge_derives(title: &str) -> String {
     } else {
         "FromAutomerge, ToAutomerge"
     };
-    format!("#[derive({derives})]")
+    format!(r#"#[cfg_attr(feature = "automerge", derive({derives}))]"#)
 }
 
 /// Unit variant enums for which PartialOrd, Ord should not be implement

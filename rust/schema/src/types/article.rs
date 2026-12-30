@@ -40,7 +40,7 @@ use super::worktree_status::WorktreeStatus;
 /// An article, including news and scholarly articles.
 #[skip_serializing_none]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, PatchNode, HtmlCodec, TextCodec)]
-#[derive(FromAutomerge, ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(FromAutomerge, ToAutomerge))]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 #[derive(DeserializeNode)]
@@ -143,7 +143,7 @@ pub struct Article {
 
 #[skip_serializing_none]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, PatchNode, HtmlCodec, TextCodec)]
-#[derive(FromAutomerge, ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(FromAutomerge, ToAutomerge))]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 #[derive(Deserialize, DeserializeOptions)]

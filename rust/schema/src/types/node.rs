@@ -151,7 +151,7 @@ use super::walkthrough_step::WalkthroughStep;
 
 /// Union type for all types in this schema, including primitives and entities
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, SmartDefault, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[derive(ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(ToAutomerge))]
 #[serde(untagged)]
 pub enum Node {
     #[default]

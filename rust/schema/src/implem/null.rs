@@ -1,3 +1,4 @@
+#[cfg(feature = "automerge")]
 use stencila_codec_automerge_trait::{
     AutomergeDoc, FromAutomerge, ListKey, ToAutomerge,
     automerge::{ObjId, Prop, ScalarValue, transaction::Transactable},
@@ -9,12 +10,14 @@ impl StripNode for Null {}
 
 impl PatchNode for Null {}
 
+#[cfg(feature = "automerge")]
 impl FromAutomerge for Null {
     fn load_null() -> Result<Self> {
         Ok(Self {})
     }
 }
 
+#[cfg(feature = "automerge")]
 impl ToAutomerge for Null {
     fn list_key(&self) -> Option<ListKey> {
         Some(ListKey::Null)

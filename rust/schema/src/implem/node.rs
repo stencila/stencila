@@ -1,4 +1,6 @@
+#[cfg(feature = "automerge")]
 use crate::{Array, Null, Object};
+#[cfg(feature = "automerge")]
 use stencila_codec_automerge_trait::{
     AutomergeRead, FromAutomerge, automerge::ObjId, get_node_type,
 };
@@ -326,6 +328,7 @@ impl Node {
     }
 }
 
+#[cfg(feature = "automerge")]
 impl FromAutomerge for Node {
     fn load_null() -> Result<Self> {
         Ok(Node::Null(Null {}))

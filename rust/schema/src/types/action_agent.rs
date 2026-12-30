@@ -8,7 +8,7 @@ use super::software_application::SoftwareApplication;
 
 /// A human, organization, or software application that performs, provides, or participates in an action.
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, SmartDefault, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[derive(FromAutomerge, ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(FromAutomerge, ToAutomerge))]
 #[serde(untagged)]
 pub enum ActionAgent {
     /// A human actor.

@@ -14,7 +14,7 @@ use super::unknown::Unknown;
 
 /// Union type for hints of the value and/or structure of data.
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, SmartDefault, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[derive(FromAutomerge, ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(FromAutomerge, ToAutomerge))]
 #[serde(untagged)]
 pub enum Hint {
     #[default]

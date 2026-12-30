@@ -42,7 +42,7 @@ use super::video_object::VideoObject;
 
 /// Union type for valid inline content.
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, SmartDefault, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[derive(ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(ToAutomerge))]
 #[serde(untagged)]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 pub enum Inline {

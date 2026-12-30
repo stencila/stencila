@@ -1,3 +1,4 @@
+#[cfg(feature = "automerge")]
 use stencila_codec_automerge_trait::{
     AutomergeRead, FromAutomerge, automerge::ObjId, get_node_type,
 };
@@ -108,6 +109,7 @@ impl Inline {
     }
 }
 
+#[cfg(feature = "automerge")]
 impl FromAutomerge for Inline {
     fn load_null() -> Result<Self> {
         Ok(Inline::Null(Null {}))

@@ -4,7 +4,7 @@ use crate::prelude::*;
 
 /// The kind of relation from one research object to another.
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, SmartDefault, Copy, EnumString, Eq, PartialOrd, Ord, Hash, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[derive(FromAutomerge, ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(FromAutomerge, ToAutomerge))]
 #[strum(ascii_case_insensitive)]
 pub enum ResearchObjectRelationKind {
     /// The source research object, typically evidence or a claim, supports the target claim.

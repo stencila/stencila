@@ -15,7 +15,7 @@ proptest-max = ["stencila-schema/proptest-max"]
 stencila-codec = { path = "../codec" }
 stencila-codec-automerge-trait = { path = "../codec-automerge-trait" }
 stencila-node-media = { path = "../node-media" }
-stencila-schema = { path = "../schema" }
+stencila-schema = { path = "../schema", features = ["automerge"] }
 tokio = { workspace = true }
 
 [dev-dependencies]

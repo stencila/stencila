@@ -29,7 +29,7 @@ use super::worktree_status::WorktreeStatus;
 /// A directed graph relating Stencila nodes, used for provenance, reactivity, and similar relationship graphs.
 #[skip_serializing_none]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[derive(FromAutomerge, ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(FromAutomerge, ToAutomerge))]
 #[serde(rename_all = "camelCase")]
 #[derive(DeserializeNode)]
 #[derive(derive_more::Display)]
@@ -79,7 +79,7 @@ pub struct Graph {
 
 #[skip_serializing_none]
 #[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[derive(FromAutomerge, ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(FromAutomerge, ToAutomerge))]
 #[serde(rename_all = "camelCase")]
 #[derive(Deserialize, DeserializeOptions)]
 pub struct GraphOptions {

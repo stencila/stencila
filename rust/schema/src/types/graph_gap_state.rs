@@ -4,7 +4,7 @@ use crate::prelude::*;
 
 /// Distinct evidence availability and coverage limitations.
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, SmartDefault, Copy, EnumString, Eq, PartialOrd, Ord, Hash, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[derive(FromAutomerge, ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(FromAutomerge, ToAutomerge))]
 #[strum(ascii_case_insensitive)]
 pub enum GraphGapState {
     /// The evidence or property is unavailable or was never recorded.

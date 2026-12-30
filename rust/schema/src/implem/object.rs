@@ -1,6 +1,9 @@
+#[cfg(feature = "automerge")]
 use crate::Primitive;
+#[cfg(feature = "automerge")]
 use std::collections::HashSet;
 
+#[cfg(feature = "automerge")]
 use stencila_codec_automerge_trait::{
     AutomergeDoc, AutomergeRead, FromAutomerge, ToAutomerge,
     automerge::{ObjId, ObjType, Prop, Value, iter::MapRangeItem, transaction::Transactable},
@@ -12,6 +15,7 @@ impl StripNode for Object {}
 
 impl PatchNode for Object {}
 
+#[cfg(feature = "automerge")]
 impl FromAutomerge for Object {
     fn load_map<S: AutomergeRead>(store: &S, obj_id: &ObjId) -> Result<Self> {
         let mut map = Self::new();
@@ -24,6 +28,7 @@ impl FromAutomerge for Object {
     }
 }
 
+#[cfg(feature = "automerge")]
 impl ToAutomerge for Object {
     fn sync_map(&self, store: &mut AutomergeDoc, obj_id: &ObjId) -> Result<()> {
         // Get all the keys for the map in the store

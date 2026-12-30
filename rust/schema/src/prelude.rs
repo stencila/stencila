@@ -7,9 +7,11 @@ pub use serde::{Deserialize, Serialize};
 pub use serde_json;
 pub use serde_with::skip_serializing_none;
 pub use smart_default::SmartDefault;
+#[cfg(feature = "automerge")]
 pub use smol_str::SmolStr;
 pub use strum::EnumString;
 
+#[cfg(feature = "automerge")]
 pub use stencila_codec_automerge_trait::{FromAutomerge, ToAutomerge};
 pub use stencila_codec_dom_trait::{DomCodec, DomEncodeContext};
 pub use stencila_codec_html_trait::{HtmlAttribute, HtmlCodec, HtmlEncodeContext};

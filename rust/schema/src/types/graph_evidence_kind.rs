@@ -4,7 +4,7 @@ use crate::prelude::*;
 
 /// The kind of evidence supporting a graph edge.
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, SmartDefault, Copy, EnumString, Eq, PartialOrd, Ord, Hash, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[derive(FromAutomerge, ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(FromAutomerge, ToAutomerge))]
 #[strum(ascii_case_insensitive)]
 pub enum GraphEvidenceKind {
     /// Evidence from an explicit authored or schema field declaration, such as a link target, citation target, include source, or media URL.

@@ -1,4 +1,6 @@
+#[cfg(feature = "automerge")]
 use crate::Primitive;
+#[cfg(feature = "automerge")]
 use stencila_codec_automerge_trait::{
     AutomergeDoc, AutomergeRead, FromAutomerge, ToAutomerge,
     automerge::{ObjId, Prop},
@@ -16,6 +18,7 @@ impl StripNode for Array {}
 
 impl PatchNode for Array {}
 
+#[cfg(feature = "automerge")]
 impl FromAutomerge for Array {
     fn load_list<S: AutomergeRead>(store: &S, obj_id: &ObjId) -> Result<Self> {
         Ok(Self(Vec::<Primitive>::load_list(store, obj_id)?))
@@ -26,6 +29,7 @@ impl FromAutomerge for Array {
     }
 }
 
+#[cfg(feature = "automerge")]
 impl ToAutomerge for Array {
     fn insert_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         self.0.insert_prop(store, obj_id, prop)

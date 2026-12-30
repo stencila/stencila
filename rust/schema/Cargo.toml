@@ -6,6 +6,7 @@ license.workspace = true
 repository.workspace = true
 
 [features]
+automerge = ["dep:stencila-codec-automerge-trait", "dep:smol_str"]
 proptest-min = ["proptest", "proptest-derive"]
 proptest-low = ["proptest", "proptest-derive"]
 proptest-high = ["proptest", "proptest-derive"]
@@ -33,8 +34,8 @@ serde_with = "3.17.0"
 serde_yaml = { workspace = true }
 similar = { workspace = true }
 smart-default = { workspace = true }
-smol_str = { workspace = true }
-stencila-codec-automerge-trait = { path = "../codec-automerge-trait" }
+smol_str = { workspace = true, optional = true }
+stencila-codec-automerge-trait = { path = "../codec-automerge-trait", optional = true }
 stencila-codec-dom-trait = { path = "../codec-dom-trait" }
 stencila-codec-html-trait = { path = "../codec-html-trait" }
 stencila-codec-info = { path = "../codec-info" }

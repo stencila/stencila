@@ -7,7 +7,7 @@ use super::string::String;
 
 /// [`PropertyValue`] or [`String`]
 #[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, SmartDefault, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[derive(ToAutomerge)]
+#[cfg_attr(feature = "automerge", derive(ToAutomerge))]
 #[serde(untagged)]
 pub enum PropertyValueOrString {
     #[default]

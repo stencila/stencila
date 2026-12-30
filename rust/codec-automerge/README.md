@@ -29,3 +29,5 @@ async fn append(path: &Path) -> eyre::Result<()> {
 ```
 
 For in-memory edits, use `Article::load(&doc)` and `article.dump(&mut doc)`. The caller can fork and merge the underlying `AutomergeDoc`.
+
+The `stencila-codec-automerge` crate enables the `automerge` feature of `stencila-schema`. Consumers using the traits directly with the schema must enable this feature themselves.
