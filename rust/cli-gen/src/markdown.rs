@@ -390,7 +390,7 @@ fn possible_values_table(names: &[&str], possible_values: &[PossibleValue]) -> V
         if i > 0 {
             header_inlines.push(t(", "));
         }
-        header_inlines.push(ci(name));
+        header_inlines.push(ci(*name));
     }
     let header = p([stg(header_inlines)]);
 
