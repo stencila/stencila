@@ -4,7 +4,7 @@ use std::{fs::Metadata, path::Path};
 
 use eyre::Result;
 use html_escape::encode_safe;
-use stencila_config::{AccessLevel, SiteConfig, SitemapFormat, SitemapVisibility};
+use stencila_config::{SiteConfig, SitemapFormat, SitemapVisibility};
 use tokio::fs::write;
 use url::Url;
 
@@ -49,18 +49,7 @@ pub async fn generate_sitemaps(
             continue;
         }
 
-        let access_level = site_config
-            .access
-            .as_ref()
-            .map(|access| access.get_access_level(&route.route))
-            .unwrap_or(AccessLevel::Public);
-        if matches!(config.visibility(), SitemapVisibility::PublicOnly)
-            && access_level != AccessLevel::Public
-        {
-            continue;
-        }
-
-        entries.push(build_entry(&base_url, route, access_level, config.include_lastmod()).await?);
+        entries.push(build_entry(&base_url, route, config.include_lastmod()).await?);
     }
 
     if matches!(config.visibility(), SitemapVisibility::All)
@@ -71,7 +60,6 @@ pub async fn generate_sitemaps(
             url: canonicalize_route(&base_url, SPECIMEN_ROUTE)?.to_string(),
             title: "Specimen".to_string(),
             route_type: SitemapRouteType::Specimen,
-            access_level: AccessLevel::Public,
             is_auto_index: false,
             is_specimen: true,
             source_path: None,
@@ -115,7 +103,6 @@ fn is_sitemap_route(route: &RouteEntry) -> bool {
 async fn build_entry(
     base_url: &Url,
     route: &RouteEntry,
-    access_level: AccessLevel,
     include_lastmod: bool,
 ) -> Result<SitemapEntry> {
     let lastmod = if include_lastmod {
@@ -134,7 +121,6 @@ async fn build_entry(
         canonicalize_route(base_url, &route.route)?.to_string(),
         route.title(),
         route.route_type,
-        access_level,
     )
     .with_source_path(route.source_path.as_ref())
     .with_spread_arguments(route.spread_arguments.as_ref())
@@ -207,7 +193,7 @@ fn render_txt(entries: &[SitemapEntry]) -> String {
 #[cfg(test)]
 mod tests {
     use indexmap::IndexMap;
-    use stencila_config::{SiteAccessConfig, SitemapConfig, SitemapSpec};
+    use stencila_config::{SitemapConfig, SitemapSpec};
     use tempfile::TempDir;
 
     use super::*;
@@ -220,7 +206,7 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn test_generate_sitemaps_public_only_filters_private_and_specimen() -> Result<()> {
+    async fn test_generate_sitemaps_includes_all_document_routes() -> Result<()> {
         let output_dir = TempDir::new()?;
         let source_dir = TempDir::new()?;
         let public_path = source_dir.path().join("public.md");
@@ -228,11 +214,7 @@ mod tests {
         tokio::fs::write(&public_path, "public").await?;
         tokio::fs::write(&private_path, "private").await?;
 
-        let mut site_config = site_config_with_sitemap();
-        site_config.access = Some(SiteAccessConfig {
-            default: AccessLevel::Public,
-            routes: std::iter::once(("/private/".to_string(), AccessLevel::Password)).collect(),
-        });
+        let site_config = site_config_with_sitemap();
 
         let routes = vec![
             RouteEntry {
@@ -261,7 +243,7 @@ mod tests {
         )
         .await?;
 
-        assert_eq!(stats.entries, 1);
+        assert_eq!(stats.entries, 2);
         assert!(output_dir.path().join("sitemap.xml").exists());
         assert!(!output_dir.path().join("sitemap.txt").exists());
         Ok(())

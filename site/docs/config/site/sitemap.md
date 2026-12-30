@@ -49,14 +49,14 @@ Default: `["xml"]`
 Visibility policy for included routes
 
 - `public-only`: only public routes, excludes specimen
-- `all`: includes restricted routes and specimen
+- `all`: includes the specimen
 
 Default: `public-only`
 
 | Value | Description |
 |-------|-------------|
 | `public-only` | Include only public routes and exclude the specimen page |
-| `all` | Include all routes, including restricted routes and the specimen page |
+| `all` | Include all routes, including the specimen page |
 
 # `exclude-routes`
 

@@ -28,8 +28,8 @@ use stencila_codec::{
 use stencila_codec_markdown::to_markdown;
 use stencila_codec_utils::git_repo_info;
 use stencila_config::{
-    AccessLevel, Config, ContentCredentialsProfile, ContentCredentialsSigner, NavItem,
-    RedirectStatus, SiteConfig, SiteFormat,
+    Config, ContentCredentialsProfile, ContentCredentialsSigner, NavItem, RedirectStatus,
+    SiteConfig, SiteFormat,
 };
 use stencila_format::Format;
 use stencila_node_stabilize::stabilize;
@@ -243,7 +243,6 @@ where
     }
 
     // Discover user-defined redirect files (per-directory _redirect.json)
-    // These are written as per-directory files and take precedence on the cloud worker
     let user_redirects = discover_user_redirects(&site_root, &config).await?;
     let user_redirect_routes: HashSet<String> = user_redirects
         .iter()
@@ -252,7 +251,6 @@ where
     user_redirects_to_render.extend(user_redirects);
 
     // Collect site-level redirects from config into root-level _redirects.json
-    // These support splat and placeholder patterns on the cloud worker
     if let Some(site) = &config.site
         && let Some(routes) = &site.routes
     {
@@ -587,7 +585,6 @@ where
     }
 
     // Write root-level _redirects.json for config-defined redirects
-    // This file supports splat and placeholder pattern matching on the cloud worker
     if !config_redirects.is_empty() {
         render_redirects_file(&config_redirects, &output_dir).await?;
     }
@@ -638,30 +635,6 @@ where
         if let Err(e) = builder.write(&output_dir).await {
             tracing::warn!("Failed to write search index: {}", e);
         }
-    }
-
-    // Generate files index if uploads are enabled
-    if let Some(uploads_spec) = site_config.uploads.as_ref()
-        && uploads_spec.is_enabled()
-    {
-        let uploads_config = uploads_spec.to_config();
-        if let Err(e) = crate::files::generate_files_index(
-            &config.workspace_dir,
-            &site_root,
-            &output_dir,
-            uploads_config.extensions.as_deref(),
-        )
-        .await
-        {
-            tracing::warn!("Failed to write files index: {}", e);
-        }
-    }
-
-    // Generate access index if access restrictions are configured
-    if let Some(access_config) = site_config.access.as_ref()
-        && let Err(e) = crate::access::generate_access_index(access_config, &output_dir).await
-    {
-        tracing::warn!("Failed to write access index: {}", e);
     }
 
     // Generate sitemap files if enabled
@@ -950,13 +923,12 @@ fn route_to_html_path(route: &str, output_dir: &Path) -> PathBuf {
     output_dir.join(relative_path)
 }
 
-/// Extract search entries from a node with access level tagging
+/// Extract search entries from a node
 ///
 /// Handles the common pattern of:
 /// 1. Checking if search is enabled
 /// 2. Getting breadcrumbs for the route
 /// 3. Extracting search entries
-/// 4. Tagging with access level
 fn extract_search_entries(
     node: &Node,
     route: &str,
@@ -972,20 +944,7 @@ fn extract_search_entries(
     }
 
     let breadcrumbs = get_breadcrumbs(route, breadcrumbs_map);
-    let entries = extract_entries_with_config(node, route, breadcrumbs, &search_spec.to_config());
-
-    // Determine access level for this route
-    let access_level = site_config
-        .access
-        .as_ref()
-        .map(|config| config.get_access_level(route))
-        .unwrap_or(AccessLevel::Public);
-
-    // Tag all entries with the route's access level
-    entries
-        .into_iter()
-        .map(|e| e.with_access_level(access_level))
-        .collect()
+    extract_entries_with_config(node, route, breadcrumbs, &search_spec.to_config())
 }
 
 fn site_credentials(config: &Config) -> Option<CredentialsOptions> {

@@ -346,7 +346,6 @@ fn render_component_spec(component: &ComponentSpec, context: &RenderContext) -> 
             "edit-source" => render_edit_source(&None, &None, &None, &None, &None, context),
             "copy-markdown" => render_copy_markdown(&None, &None, context),
             "site-search" => render_search(&None, context),
-            "edit-on:gdocs" | "edit-on:m365" => String::new(),
             _ => format!("<stencila-{name}></stencila-{name}>"),
         },
         ComponentSpec::Config(config) => render_component_config(config, context),
@@ -457,7 +456,6 @@ fn render_component_config(component: &ComponentConfig, context: &RenderContext)
             };
             nav_groups::render_nav_groups(include, exclude, depth, icons, &groups_context)
         }
-        ComponentConfig::EditOn { .. } => String::new(),
         ComponentConfig::SiteSearch { placeholder } => render_search(placeholder, context),
     }
 }

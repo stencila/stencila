@@ -2,13 +2,6 @@ import { LitElement, html, nothing } from 'lit'
 import { customElement, property, state } from 'lit/decorators'
 
 import { navigate } from '../../glide'
-import {
-  type AccessLevel,
-  getAccessBadgeIcon,
-  getAccessBadgeTitle,
-  getAccessibleLevels,
-  getSiteAccessLevel,
-} from '../../utils/access'
 
 import { SearchEngine } from './engine'
 import type { RecentSearch, SearchEntry, SearchResult } from './types'
@@ -134,8 +127,6 @@ export class StencilaSiteSearch extends LitElement {
     this.engine = new SearchEngine(this.indexPath)
     try {
       await this.engine.initialize()
-
-      this.engine.setAccessibleLevels(getAccessibleLevels(getSiteAccessLevel()))
     } catch (e) {
       console.warn('Search index not available:', e)
     }
@@ -609,7 +600,6 @@ export class StencilaSiteSearch extends LitElement {
       breadcrumbs: entry.breadcrumbs,
       text: entry.text,
       depth: entry.depth,
-      accessLevel: entry.accessLevel,
     }
 
     // Remove any existing entry with the same route + nodeId (to move it to front)
@@ -654,7 +644,6 @@ export class StencilaSiteSearch extends LitElement {
       route: string;
       breadcrumbs?: string[];
       text: string;
-      accessLevel?: AccessLevel;
     },
     index: number,
     highlights: { start: number; end: number }[],
@@ -674,17 +663,7 @@ export class StencilaSiteSearch extends LitElement {
         <span class="${this.getNodeTypeIcon(entry.nodeType)} icon"></span>
         <div class="content">
           <div class="path">
-            ${this.formatBreadcrumbs(entry.breadcrumbs)}${entry.accessLevel &&
-            entry.accessLevel !== 'public'
-              ? html`<span
-                  class="nav-access-badge"
-                  data-level=${entry.accessLevel}
-                  title=${getAccessBadgeTitle(entry.accessLevel)}
-                  ><span
-                    class="icon ${getAccessBadgeIcon(entry.accessLevel)}"
-                  ></span
-                ></span>`
-              : nothing}
+            ${this.formatBreadcrumbs(entry.breadcrumbs)}
           </div>
           <div class="text">
             ${this.renderHighlightedText(entry.text, highlights)}

@@ -5,8 +5,7 @@ description: Outputs configuration.
 
 Outputs configuration.
 
-Defines files to be rendered/converted and uploaded to Stencila Cloud
-workspace outputs. The key is the output path template, and the value can be:
+Defines files to render, convert or copy locally. The key is the output path template, and the value can be:
 - A simple source path: `"report.pdf" = "report.md"`
 - A configuration object: `"report.pdf" = { source = "report.md", command = "render" }`
 - A static file: `"data.csv" = {}` (copies file as-is)
@@ -25,8 +24,7 @@ workspace outputs. The key is the output path template, and the value can be:
 
 Target for an output - either a simple source path or a full configuration
 
-Outputs define files to be rendered/converted and uploaded to Stencila Cloud
-workspace outputs. The key is the output path template, e.g.
+Outputs define files to render, convert or copy locally. The key is the output path template, e.g.
 
 ```toml
 # Output mappings for rendered and static files

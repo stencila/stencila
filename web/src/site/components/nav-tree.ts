@@ -1,15 +1,7 @@
 import { LitElement } from 'lit'
-import { customElement, property, state } from 'lit/decorators'
+import { customElement, property } from 'lit/decorators'
 
 import { GlideEvents } from '../glide/events'
-import {
-  type AccessLevel,
-  type RouteAccessConfig,
-  addAccessBadgeToItem,
-  canAccess,
-  getAccessConfig,
-  getSiteAccessLevel,
-} from '../utils/access'
 
 /**
  * Navigation tree component
@@ -19,10 +11,9 @@ import {
  * - Active page highlighting with SPA navigation support
  * - Keyboard navigation (arrow keys)
  * - Auto-scroll to show active item
- * - Access-aware filtering (hide/show restricted items)
  *
  * The HTML structure is rendered server-side by Rust. This component
- * adds client-side interactivity and access-based filtering.
+ * adds client-side interactivity.
  */
 @customElement('stencila-nav-tree')
 export class StencilaNavTree extends LitElement {
@@ -59,33 +50,6 @@ export class StencilaNavTree extends LitElement {
   scrollToActive = true
 
   /**
-   * How to handle items requiring higher access than user has
-   * - 'hide': Hide items user cannot access (default)
-   * - 'show': Show all items (restricted items remain visible)
-   */
-  @property({ type: String, attribute: 'restricted-items' })
-  restrictedItems: 'hide' | 'show' = 'hide'
-
-  /**
-   * Whether to show access badges on items that are restricted
-   * Badges indicate the required access level (password, team, etc.)
-   */
-  @property({ type: Boolean, attribute: 'show-access-badges' })
-  showAccessBadges = true
-
-  /**
-   * Access configuration (from _access.json)
-   */
-  @state()
-  private accessConfig: RouteAccessConfig | undefined = undefined
-
-  /**
-   * User's access level from auth status
-   */
-  @state()
-  private userAccessLevel: AccessLevel = 'public'
-
-  /**
    * Use Light DOM so theme CSS can style the component
    */
   protected override createRenderRoot() {
@@ -96,9 +60,6 @@ export class StencilaNavTree extends LitElement {
     super.connectedCallback()
     this.setupToggleListeners()
 
-    // Load access configuration and apply filtering
-    this.loadAccessAndFilter()
-
     if (this.scrollToActive) {
       // Use requestAnimationFrame to ensure DOM is ready
       requestAnimationFrame(() => {
@@ -108,46 +69,6 @@ export class StencilaNavTree extends LitElement {
 
     // Listen for SPA navigation to update active state
     window.addEventListener(GlideEvents.END, this.handleGlideEnd)
-  }
-
-  /**
-   * Load access configuration and user access level, then apply filtering
-   */
-  private async loadAccessAndFilter() {
-    try {
-      this.accessConfig = await getAccessConfig()
-      this.userAccessLevel = getSiteAccessLevel()
-      this.applyAccessFiltering()
-    } catch (error) {
-      console.warn('[StencilaNavTree] Failed to load access config:', error)
-    }
-  }
-
-  /**
-   * Apply access-based filtering to nav items
-   *
-   * Hides items the user cannot access (if restrictedItems='hide')
-   * and adds badges to restricted items (if showAccessBadges=true).
-   */
-  private applyAccessFiltering() {
-    if (!this.accessConfig) {
-      return
-    }
-
-    const items = this.querySelectorAll<HTMLElement>('.item[data-access]')
-
-    for (const item of items) {
-      const requiredLevel = item.dataset.access as AccessLevel
-      const userCanAccess = canAccess(this.userAccessLevel, requiredLevel)
-
-      if (!userCanAccess && this.restrictedItems === 'hide') {
-        // Hide items user cannot access
-        item.style.display = 'none'
-      } else if (this.showAccessBadges) {
-        // Add badge to indicate access restriction
-        addAccessBadgeToItem(item, requiredLevel, 'a, .group-link, .label')
-      }
-    }
   }
 
   override disconnectedCallback() {

@@ -245,13 +245,6 @@ stencila-site-search .result .path {
     white-space: nowrap;
 }
 
-/* Override badge margin since .path uses gap, and adjust alignment */
-stencila-site-search .result .path .nav-access-badge {
-    margin-left: var(--space-1);
-    position: relative;
-    top: -1px;
-}
-
 stencila-site-search .result .text {
     font-size: var(--font-size-base);
     line-height: var(--line-height-normal);

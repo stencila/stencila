@@ -2,41 +2,26 @@
  * Search index loader
  *
  * Manages loading and caching of search index shards.
- * Shards are organized by access level at `_search/{level}/shards/{prefix}.json`.
+ * Shards are stored at `_search/shards/{prefix}.json`.
  */
-
-import type { AccessLevel } from '../../utils/access'
 
 import type {
   SearchEntry,
   SearchManifest,
-  SearchRootManifest,
   ShardData,
 } from './types'
 
 /**
  * Manages loading and caching of search index shards
- *
- * The search index is sharded by access level, with each level containing
- * only entries at that level. Call `setAccessibleLevels()` to configure
- * which levels to load from based on user authentication.
  */
 export class SearchIndexLoader {
-  /** Root manifest listing available access levels */
-  private rootManifest: SearchRootManifest | null = null
-  private rootManifestLoading: Promise<SearchRootManifest> | null = null
+  /** Index manifest */
+  private manifest: SearchManifest | null = null
+  private manifestLoading: Promise<SearchManifest> | null = null
 
-  /** Per-level manifests, keyed by level name */
-  private levelManifests: Map<string, SearchManifest> = new Map()
-  private levelManifestsLoading: Map<string, Promise<SearchManifest>> =
-    new Map()
-
-  /** Shard cache, keyed by "{level}/{prefix}" */
+  /** Shard cache, keyed by prefix */
   private shardCache: Map<string, SearchEntry[]> = new Map()
   private loadingShards: Map<string, Promise<SearchEntry[]>> = new Map()
-
-  /** Access levels the user can access (defaults to public only) */
-  private accessibleLevels: AccessLevel[] = ['public']
 
   private basePath: string
 
@@ -45,54 +30,37 @@ export class SearchIndexLoader {
   }
 
   /**
-   * Set the access levels the user can access
-   *
-   * Call this with the user's accessible levels from auth status.
-   * Example: For a team member, pass ['public', 'subscriber', 'password', 'team']
-   */
-  setAccessibleLevels(levels: AccessLevel[]): void {
-    this.accessibleLevels = levels
-  }
-
-  /**
-   * Get the currently configured accessible levels
-   */
-  getAccessibleLevels(): AccessLevel[] {
-    return this.accessibleLevels
-  }
-
-  /**
-   * Load the root manifest (call once at initialization)
+   * Load the manifest (call once at initialization)
    *
    * Safe to call concurrently - only one fetch will be made.
    */
-  async loadRootManifest(): Promise<SearchRootManifest> {
+  async loadManifest(): Promise<SearchManifest> {
     // Return cached manifest
-    if (this.rootManifest) {
-      return this.rootManifest
+    if (this.manifest) {
+      return this.manifest
     }
 
     // Return in-flight promise if already loading
-    if (this.rootManifestLoading) {
-      return this.rootManifestLoading
+    if (this.manifestLoading) {
+      return this.manifestLoading
     }
 
     // Start loading and cache the promise
-    this.rootManifestLoading = this.fetchRootManifest()
+    this.manifestLoading = this.fetchManifest()
 
     try {
-      const manifest = await this.rootManifestLoading
+      const manifest = await this.manifestLoading
       return manifest
     } finally {
       // Clear loading state (but keep manifest cached)
-      this.rootManifestLoading = null
+      this.manifestLoading = null
     }
   }
 
   /**
-   * Fetch the root manifest
+   * Fetch the manifest
    */
-  private async fetchRootManifest(): Promise<SearchRootManifest> {
+  private async fetchManifest(): Promise<SearchManifest> {
     const response = await fetch(`${this.basePath}/manifest.json`)
     if (!response.ok) {
       throw new Error(`Failed to load search manifest: ${response.status}`)
@@ -100,133 +68,34 @@ export class SearchIndexLoader {
 
     const data = await response.json()
 
-    if (!('levels' in data) || typeof data.levels !== 'object') {
-      throw new Error('Invalid search manifest format: missing "levels"')
+    if (!('shards' in data) || typeof data.shards !== 'object') {
+      throw new Error('Invalid search manifest format: missing "shards"')
     }
 
-    this.rootManifest = data as SearchRootManifest
-    return this.rootManifest
+    this.manifest = data as SearchManifest
+    return this.manifest
   }
 
   /**
-   * Load a per-level manifest
-   */
-  private async loadLevelManifest(
-    level: string,
-  ): Promise<SearchManifest | null> {
-    // Check cache
-    if (this.levelManifests.has(level)) {
-      return this.levelManifests.get(level)!
-    }
-
-    // Check if already loading
-    if (this.levelManifestsLoading.has(level)) {
-      return this.levelManifestsLoading.get(level)!
-    }
-
-    // Check if level exists in root manifest
-    if (this.rootManifest && !this.rootManifest.levels[level]) {
-      return null
-    }
-
-    // Start loading
-    const loadPromise = this.fetchLevelManifest(level)
-    this.levelManifestsLoading.set(level, loadPromise)
-
-    try {
-      const manifest = await loadPromise
-      this.levelManifests.set(level, manifest)
-      return manifest
-    } finally {
-      this.levelManifestsLoading.delete(level)
-    }
-  }
-
-  /**
-   * Fetch a per-level manifest
-   */
-  private async fetchLevelManifest(level: string): Promise<SearchManifest> {
-    const response = await fetch(`${this.basePath}/${level}/manifest.json`)
-    if (!response.ok) {
-      throw new Error(
-        `Failed to load search manifest for ${level}: ${response.status}`,
-      )
-    }
-    return response.json()
-  }
-
-  /**
-   * Check if root manifest is loaded
+   * Check if manifest is loaded
    */
   isLoaded(): boolean {
-    return this.rootManifest !== null
+    return this.manifest !== null
   }
 
-  /**
-   * Get total entry count across all accessible levels
-   */
   getTotalEntries(): number {
-    if (!this.rootManifest) {
-      return 0
-    }
-
-    let total = 0
-    for (const level of this.accessibleLevels) {
-      const levelInfo = this.rootManifest.levels[level]
-      if (levelInfo) {
-        total += levelInfo.entryCount
-      }
-    }
-    return total
+    return this.manifest?.totalEntries ?? 0
   }
 
-  /**
-   * Load entries for a specific token prefix from all accessible levels
-   */
   async loadShard(prefix: string): Promise<SearchEntry[]> {
-    // Ensure root manifest is loaded
-    if (!this.rootManifest) {
-      await this.loadRootManifest()
+    const manifest = await this.loadManifest()
+    const cacheKey = prefix
+    const cached = this.shardCache.get(cacheKey)
+    if (cached) {
+      return cached
     }
 
-    // Load manifests and shards from all accessible levels in parallel
-    const loadPromises: Promise<SearchEntry[]>[] = []
-
-    for (const level of this.accessibleLevels) {
-      // Skip if this level doesn't exist in the index
-      if (!this.rootManifest!.levels[level]) {
-        continue
-      }
-
-      loadPromises.push(this.loadShardFromLevel(level, prefix))
-    }
-
-    const results = await Promise.all(loadPromises)
-    return results.flat()
-  }
-
-  /**
-   * Load a shard from a specific access level
-   */
-  private async loadShardFromLevel(
-    level: string,
-    prefix: string,
-  ): Promise<SearchEntry[]> {
-    const cacheKey = `${level}/${prefix}`
-
-    // Check cache first
-    if (this.shardCache.has(cacheKey)) {
-      return this.shardCache.get(cacheKey)!
-    }
-
-    // Ensure level manifest is loaded
-    const levelManifest = await this.loadLevelManifest(level)
-    if (!levelManifest) {
-      return []
-    }
-
-    // Check if shard exists for this prefix in this level
-    if (!levelManifest.shards[prefix]) {
+    if (!manifest.shards[prefix]) {
       return []
     }
 
@@ -236,12 +105,12 @@ export class SearchIndexLoader {
     }
 
     // Load the shard
-    const loadPromise = this.fetchShardFromLevel(level, prefix)
+    const loadPromise = this.fetchShard(prefix)
     this.loadingShards.set(cacheKey, loadPromise)
 
     try {
       const entries = await loadPromise
-      // Cache entries for this level/prefix
+      // Cache entries for this prefix
       this.shardCache.set(cacheKey, entries)
       return entries
     } finally {
@@ -249,33 +118,18 @@ export class SearchIndexLoader {
     }
   }
 
-  /**
-   * Fetch a shard from a specific access level
-   */
-  private async fetchShardFromLevel(
-    level: string,
-    prefix: string,
-  ): Promise<SearchEntry[]> {
+  private async fetchShard(prefix: string): Promise<SearchEntry[]> {
     const response = await fetch(
-      `${this.basePath}/${level}/shards/${prefix}.json`,
+      `${this.basePath}/shards/${prefix}.json`,
     )
     if (!response.ok) {
       throw new Error(
-        `Failed to load shard ${level}/${prefix}: ${response.status}`,
+        `Failed to load shard ${prefix}: ${response.status}`,
       )
     }
     const data: unknown = await response.json()
-    const shardData = this.validateShardData(data, `${level}/${prefix}`)
-    const entries = this.expandTokens(shardData)
-
-    // Tag entries with their access level (skip for public to save memory)
-    if (level !== 'public') {
-      for (const entry of entries) {
-        entry.accessLevel = level as AccessLevel
-      }
-    }
-
-    return entries
+    const shardData = this.validateShardData(data, `${prefix}`)
+    return this.expandTokens(shardData)
   }
 
   /**
@@ -342,11 +196,10 @@ export class SearchIndexLoader {
   }
 
   /**
-   * Clear all caches (useful for memory management or after access level change)
+   * Clear all caches (useful for memory management)
    */
   clearCache(): void {
     this.shardCache.clear()
-    this.levelManifests.clear()
   }
 
   /**
@@ -354,24 +207,11 @@ export class SearchIndexLoader {
    */
   getCacheStats(): {
     cachedShards: number;
-    cachedLevels: number;
     totalShards: number;
   } {
-    // Count total shards across accessible levels
-    let totalShards = 0
-    if (this.rootManifest) {
-      for (const level of this.accessibleLevels) {
-        const levelInfo = this.rootManifest.levels[level]
-        if (levelInfo) {
-          totalShards += levelInfo.shardCount
-        }
-      }
-    }
-
     return {
       cachedShards: this.shardCache.size,
-      cachedLevels: this.levelManifests.size,
-      totalShards,
+      totalShards: Object.keys(this.manifest?.shards ?? {}).length,
     }
   }
 }

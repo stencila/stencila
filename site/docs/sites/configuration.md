@@ -61,7 +61,7 @@ From there, you can add:
 
 - **branding**: title, author, logo, icons, social links
 - **structure**: navigation, labels, descriptions, featured content
-- **publishing rules**: routes, access, exclude patterns, output formats
+- **publishing rules**: routes, exclude patterns, output formats
 - **layout**: headers, sidebars, footers, search, and responsive behavior
 - **navigation behavior**: glide navigation and search
 
@@ -119,8 +119,7 @@ Use `domain` to set the custom domain for your published site.
 domain = "docs.example.org"
 ```
 
-This should be a normal hostname. The canonical source of truth is Stencila Cloud,
-so this value is best understood as the workspace's local configuration.
+Use a hostname without a scheme or path. Stencila uses this domain for absolute links and sitemaps.
 
 ### `title`
 
@@ -359,25 +358,6 @@ formats = ["md"]
 
 The exact formats available depend on the surrounding publishing pipeline, so
 this is usually an advanced setting.
-
-### `[site.access]`
-
-Sets route visibility metadata for navigation, search, and sitemaps. Static hosting must enforce access to restricted content separately.
-
-```toml
-[site.access]
-default = "public"
-"/data/" = "password"
-"/internal/" = "team"
-```
-
-Access levels are ordered:
-
-`public` < `subscriber` < `password` < `team`
-
-Route keys must start and end with `/`, and the longest matching prefix wins.
-Access rules are cumulative, so child routes should not be less restrictive
-than their parents.
 
 ### `[site.routes]`
 
@@ -634,18 +614,12 @@ Use the detailed form when you want to control:
 In practice:
 
 - `public-only` includes only public routes and excludes the specimen page
-- `all` also includes restricted routes and the specimen page
+- `all` also includes the specimen page
 - `txt` produces a plain text sitemap, while `xml` produces the standard XML
   sitemap format used by most crawlers
 
 Use sitemaps when you want external crawlers or downstream tooling to discover
 your published routes more reliably.
-
-## Legacy hosted settings
-
-Existing configurations can retain `workspace.id`, `workspace.watch`, and the
-hosted review, upload, remote, and action settings. Local rendering omits those
-controls.
 
 ## Automatic index pages
 

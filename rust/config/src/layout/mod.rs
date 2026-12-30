@@ -30,9 +30,8 @@ mod regions;
 
 pub use components::{
     ColorModeStyle, ComponentConfig, ComponentSpec, CopyMarkdownStyle, CustomSocialLink,
-    EditOnService, EditSourceStyle, NavGroupsIcons, NavMenuDropdownStyle, NavMenuGroups,
-    NavMenuIcons, NavMenuTrigger, NavTreeIcons, PrevNextStyle, SocialLinkPlatform,
-    SocialLinksStyle,
+    EditSourceStyle, NavGroupsIcons, NavMenuDropdownStyle, NavMenuGroups, NavMenuIcons,
+    NavMenuTrigger, NavTreeIcons, PrevNextStyle, SocialLinkPlatform, SocialLinksStyle,
 };
 pub use config::LayoutConfig;
 pub use main::{ContentPadding, ContentWidth, MainConfig};

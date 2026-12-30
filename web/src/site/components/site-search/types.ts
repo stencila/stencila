@@ -4,7 +4,6 @@
  * These types mirror the Rust structures in `rust/site/src/search/`
  */
 
-import type { AccessLevel } from '../../utils/access'
 
 /**
  * A single indexed entry in the search index
@@ -32,8 +31,6 @@ export interface SearchEntry {
   tokenTrigrams?: TokenTrigrams[];
   /** Cached tokenized text (internal, populated lazily on first search) */
   _cachedTokens?: string[];
-  /** Access level (populated at load time from shard directory) */
-  accessLevel?: AccessLevel;
 }
 
 /**
@@ -90,43 +87,16 @@ export interface DatatableMetadata {
 }
 
 /**
- * Root manifest file for access-level sharded search index
+ * Manifest file describing the search index
  *
- * Lists available access levels and aggregate statistics.
- * Client loads this first, then loads per-level manifests based on user's access.
- */
-export interface SearchRootManifest {
-  /** Schema version for forward compatibility */
-  version: number;
-  /** Total number of indexed entries across all access levels */
-  totalEntries: number;
-  /** Total number of indexed documents/routes */
-  totalRoutes: number;
-  /** Available access levels with entry counts */
-  levels: Record<string, AccessLevelInfo>;
-}
-
-/**
- * Information about a single access level's index
- */
-export interface AccessLevelInfo {
-  /** Number of entries at this access level */
-  entryCount: number;
-  /** Number of shards in this level's directory */
-  shardCount: number;
-}
-
-/**
- * Manifest file describing the search index for a single access level
- *
- * Located at `_search/{level}/manifest.json`.
+ * Located at `_search/manifest.json`.
  */
 export interface SearchManifest {
   /** Schema version for forward compatibility */
   version: number;
   /** Total number of indexed entries across all shards */
   totalEntries: number;
-  /** Total number of indexed documents/routes at this level */
+  /** Total number of indexed documents/routes */
   totalRoutes: number;
   /** Information about each shard, keyed by prefix (e.g., "ab", "co") */
   shards: Record<string, ShardInfo>;
@@ -172,8 +142,6 @@ export interface RecentSearch {
   text: string;
   /** Depth in document (0=root/whole page, 1+=specific element) */
   depth: number;
-  /** Access level for badge display */
-  accessLevel?: AccessLevel;
 }
 
 /**

@@ -11,7 +11,6 @@ Stencila configuration is layered and location-aware. Configuration can come fro
 
 Use configuration to:
 
-- declare workspace metadata
 - define outputs and spreads
 - configure site structure, routes, layout, navigation, and related settings
 
@@ -88,7 +87,6 @@ Final result for `site.formats` is `["md"]`, and `site.root` remains `docs`.
 
 After all files are merged, configuration is validated. Validation includes:
 
-- workspace configuration validation
 - site configuration validation
 - navigation item validation (must be internal routes)
 - route configuration validation
@@ -125,7 +123,6 @@ stencila init --yes
 
 | Section | Description |
 |---------|-------------|
-| [`[workspace]`](workspace) | Legacy workspace metadata. |
 | [`[outputs]`](outputs) | Outputs configuration. |
 | [`[site]`](site) | Configuration for a site |
 | [`[content-credentials]`](content-credentials) | Content Credentials configuration. |

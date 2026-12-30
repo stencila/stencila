@@ -1,8 +1,5 @@
 # Comprehensive Stencila configuration using all features
 
-[workspace]
-id = "ws1234567890"
-
 [site]
 domain = "docs.example.org"
 root = "site"

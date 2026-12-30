@@ -15,9 +15,7 @@ use toml_edit::{DocumentMut, InlineTable, Item, Table, value};
 
 use crate::{
     CONFIG_FILENAME, DOMAIN_REGEX, SpreadMode, content_credentials::SiteContentCredentialsSpec,
-    find_config_file, layout::LayoutConfig, site_access::SiteAccessConfig,
-    site_actions::SiteActionsConfig, site_reviews::SiteReviewsSpec, site_uploads::SiteUploadsSpec,
-    validate_placeholders,
+    find_config_file, layout::LayoutConfig, validate_placeholders,
 };
 
 /// Additional formats to generate alongside HTML during site rendering
@@ -47,7 +45,7 @@ pub enum SitemapFormat {
 /// Route visibility policy for sitemap generation
 ///
 /// Controls whether sitemap outputs include only public routes or all routes,
-/// including restricted routes and the specimen page.
+/// including the specimen page.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(rename_all = "kebab-case")]
 #[derive(Default)]
@@ -55,7 +53,7 @@ pub enum SitemapVisibility {
     /// Include only public routes and exclude the specimen page
     #[default]
     PublicOnly,
-    /// Include all routes, including restricted routes and the specimen page
+    /// Include all routes, including the specimen page
     All,
 }
 
@@ -395,8 +393,7 @@ fn author_schema(_gen: &mut schemars::SchemaGenerator) -> schemars::Schema {
 
 /// Configuration for a site
 ///
-/// Site settings are associated with a workspace (see `WorkspaceConfig`).
-/// The workspace ID is used to identify the site in Stencila Cloud, e.g.
+/// Example:
 /// ```toml
 /// # Basic site config with domain, root, excludes, and routes
 /// [site]
@@ -412,11 +409,7 @@ fn author_schema(_gen: &mut schemars::SchemaGenerator) -> schemars::Schema {
 #[derive(Debug, Clone, Default, Deserialize, Serialize, PartialEq, JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct SiteConfig {
-    /// Custom domain for the site
-    ///
-    /// This is a cached value that is kept in sync with Stencila Cloud
-    /// when site details are fetched or the domain is modified.
-    /// The canonical source is the Stencila Cloud API.
+    /// Canonical domain for the site, used in absolute links and sitemaps.
     #[schemars(regex(pattern = r"^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$"))]
     pub domain: Option<String>,
 
@@ -626,26 +619,6 @@ pub struct SiteConfig {
     /// Example: `["**/*.draft.md", "temp/**"]`
     pub exclude: Option<Vec<String>>,
 
-    /// Route access restrictions
-    ///
-    /// Restricts access to specific routes based on user access level.
-    /// Uses path prefix matching with longest match wins.
-    ///
-    /// Access levels (cumulative hierarchy):
-    /// - `public`: Anyone can access (default)
-    /// - `subscriber`: Subscribers to the site
-    /// - `password`: Users with the site password
-    /// - `team`: Team members only
-    ///
-    /// ```toml
-    /// # Configure route access restrictions
-    /// [site.access]
-    /// default = "public"
-    /// "/data" = "password"
-    /// "/internal" = "team"
-    /// ```
-    pub access: Option<SiteAccessConfig>,
-
     /// Custom routes for serving content
     ///
     /// Routes map URL paths to files, redirects, or spread configurations.
@@ -776,72 +749,6 @@ pub struct SiteConfig {
     )]
     pub content_credentials: Option<SiteContentCredentialsSpec>,
 
-    /// Site reviews configuration
-    ///
-    /// Enables readers to submit comments and suggestions on site pages.
-    /// Requires `workspace.id` to be configured for cloud enforcement of
-    /// public/anon settings. Position is controlled via `[site.actions]`.
-    ///
-    /// Can be a simple boolean or a detailed configuration object, e.g.
-    /// ```toml
-    /// # Enable reviews with defaults
-    /// [site]
-    /// reviews = true
-    ///
-    /// # Detailed reviews configuration
-    /// [site.reviews]
-    /// enabled = true
-    /// public = true           # Non-team members can submit
-    /// anon = false            # Require GitHub auth
-    /// types = ["comment", "suggestion"]
-    /// min-selection = 10
-    /// max-selection = 5000
-    /// shortcuts = false
-    /// include = ["docs/**"]   # Only show on docs pages
-    /// exclude = ["api/**"]    # Hide from API reference
-    /// ```
-    pub reviews: Option<SiteReviewsSpec>,
-
-    /// Site uploads configuration
-    ///
-    /// Enables users to upload files (e.g., CSV data updates) to the repository
-    /// via GitHub PRs. Requires `workspace.id` to be configured for cloud
-    /// enforcement of public/anon settings. Position is controlled via `[site.actions]`.
-    ///
-    /// Can be a simple boolean or a detailed configuration object, e.g.
-    /// ```toml
-    /// # Enable uploads with defaults
-    /// [site]
-    /// uploads = true
-    ///
-    /// # Detailed uploads configuration
-    /// [site.uploads]
-    /// enabled = true
-    /// path = "data"           # Widget on /data/**, files to data/
-    /// allowed-types = ["csv", "json", "xlsx"]
-    /// max-size = 10485760     # 10MB
-    /// public = false          # Only show to authenticated users
-    /// anon = false            # Require GitHub auth
-    /// user-path = true        # Allow custom paths
-    /// allow-overwrite = true  # Can replace existing files
-    /// require-message = true  # Must provide description
-    /// ```
-    pub uploads: Option<SiteUploadsSpec>,
-
-    /// Site actions zone configuration
-    ///
-    /// Controls the position, direction, and mode of floating action buttons (FABs)
-    /// like reviews and uploads. All actions share a unified position on the page.
-    ///
-    /// ```toml
-    /// # Configure the actions zone
-    /// [site.actions]
-    /// position = "bottom-right"  # Corner position (default)
-    /// direction = "vertical"     # Stack direction (default)
-    /// mode = "collapsed"         # Display mode (default)
-    /// ```
-    pub actions: Option<SiteActionsConfig>,
-
     /// Auto-index configuration for directories without content files
     ///
     /// When enabled (default), directories that appear in navigation but lack
@@ -925,21 +832,6 @@ impl SiteConfig {
 
         if let Some(specimen) = &self.specimen {
             specimen.validate()?;
-        }
-
-        // Validate reviews configuration
-        if let Some(reviews) = &self.reviews {
-            reviews.validate()?;
-        }
-
-        // Validate uploads configuration
-        if let Some(uploads) = &self.uploads {
-            uploads.validate()?;
-        }
-
-        // Validate access configuration
-        if let Some(access) = &self.access {
-            access.validate()?;
         }
 
         // Validate featured content (icon + image conflict)
@@ -1469,7 +1361,7 @@ pub struct SitemapConfig {
     /// Visibility policy for included routes
     ///
     /// - `public-only`: only public routes, excludes specimen
-    /// - `all`: includes restricted routes and specimen
+    /// - `all`: includes the specimen
     ///
     /// Default: `public-only`
     pub visibility: Option<SitemapVisibility>,

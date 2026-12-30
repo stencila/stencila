@@ -42,7 +42,7 @@ Redirect routes are defined under `[site.routes]` in `stencila.toml`. Placeholde
 "/old-page" = { redirect = "/new-page", status = 301 }
 ```
 
-For static sites hosted on Stencila Sites, exact redirects are intended for a single route path. To avoid ambiguity, prefer writing routes with your site's canonical trailing-slash style.
+Exact redirects apply to a single route path. To avoid ambiguity, prefer writing routes with your site's canonical trailing-slash style.
 
 ### Splats (`*`)
 
@@ -120,14 +120,14 @@ Only `http:` and `https:` protocols are allowed. Query strings can be included i
 
 ## Choosing a status code
 
-For static sites on Stencila Sites, use these status codes as a guide:
+Use these status codes as a guide:
 
 | Status | Use when | Notes |
 | ------ | -------- | ----- |
 | `301` | The old URL has moved permanently and clients can update bookmarks and search indexes | Common for page renames and site restructures |
 | `302` | You need a temporary redirect with broad legacy compatibility | Some clients may change the request method |
 | `303` | You explicitly want the follow-up request to use `GET` | Most useful for form or action endpoints rather than static pages |
-| `307` | You need a temporary redirect and want to preserve the original request method | Default for Stencila Sites because it is the safest temporary redirect |
+| `307` | You need a temporary redirect and want to preserve the original request method | Preserves the original request method |
 | `308` | The move is permanent and you want to preserve the original request method | Permanent counterpart to `307` |
 
 For most static-site page moves:
@@ -176,7 +176,7 @@ A `_redirect.json` in the `old-docs/` directory:
 
 # Resolution order
 
-For static sites hosted on Stencila Sites, redirects are resolved in this order:
+A static host that supports the generated redirect files should resolve them in this order:
 
 1. **Static file** — serve the file if it exists
 2. **Per-directory `_redirect.json`** — checked for route requests when no `index.html` exists

@@ -63,21 +63,10 @@ const mockShardData: ShardData = {
   ],
 }
 
-// Root manifest with access-level sharding (single 'public' level for tests)
 const mockManifest = {
-  version: 2,
+  version: 1,
   totalEntries: mockShardData.entries.length,
   totalRoutes: 3,
-  levels: {
-    public: {
-      entryCount: mockShardData.entries.length,
-      shardCount: 4,
-    },
-  },
-}
-
-// Per-level manifest for 'public' level
-const mockLevelManifest = {
   shards: {
     ge: { entryCount: 2 },
     st: { entryCount: 3 },
@@ -87,7 +76,7 @@ const mockLevelManifest = {
 }
 
 /**
- * Helper to create a fetch mock for access-level sharded search index
+ * Helper to create a fetch mock for the search index
  * @param shards - Map of shard prefix to entry count
  * @param shardData - The shard data to return
  * @param entryCount - Optional total entry count (defaults to shardData.entries.length)
@@ -98,35 +87,20 @@ function createFetchMock(
   entryCount?: number,
 ) {
   const totalEntries = entryCount ?? shardData.entries.length
-  const rootManifest = {
-    version: 2,
-    totalEntries,
-    totalRoutes: 1,
-    levels: {
-      public: {
-        entryCount: totalEntries,
-        shardCount: Object.keys(shards).length,
-      },
-    },
-  }
-  const levelManifest = { shards }
+  const manifest = { version: 1, totalEntries, totalRoutes: 1, shards }
 
   return async (url: string | URL | Request) => {
     const urlStr = url.toString()
     // Root manifest
     if (urlStr.endsWith('/_search/manifest.json')) {
-      return new Response(JSON.stringify(rootManifest), { status: 200 })
-    }
-    // Level manifest
-    if (urlStr.match(/\/_search\/\w+\/manifest\.json$/)) {
-      return new Response(JSON.stringify(levelManifest), { status: 200 })
+      return new Response(JSON.stringify(manifest), { status: 200 })
     }
     // Shards
     return new Response(JSON.stringify(shardData), { status: 200 })
   }
 }
 
-// Setup fetch mock for access-level sharded index
+// Setup fetch mock for the search index
 const originalFetch = global.fetch
 beforeAll(() => {
   global.fetch = async (url: string | URL | Request) => {
@@ -135,12 +109,8 @@ beforeAll(() => {
     if (urlStr.endsWith('/_search/manifest.json')) {
       return new Response(JSON.stringify(mockManifest), { status: 200 })
     }
-    // Level manifest at /_search/{level}/manifest.json
-    if (urlStr.match(/\/_search\/\w+\/manifest\.json$/)) {
-      return new Response(JSON.stringify(mockLevelManifest), { status: 200 })
-    }
-    // Shards at /_search/{level}/shards/{prefix}.json
-    if (urlStr.match(/\/_search\/\w+\/shards\/\w+\.json$/)) {
+    // Shards at /_search/shards/{prefix}.json
+    if (urlStr.match(/\/_search\/shards\/\w+\.json$/)) {
       return new Response(JSON.stringify(mockShardData), { status: 200 })
     }
     // Fallback for backward compatibility with any manifest.json

@@ -1410,12 +1410,8 @@ fn rest_of_lines(s: &str) -> String {
 
 /// Get the primary Rust source file for a documentation page path
 fn get_source_file(page_path: &str) -> &'static str {
-    if page_path.starts_with("workspace") {
-        "workspace.rs"
-    } else if page_path.starts_with("outputs") {
+    if page_path.starts_with("outputs") {
         "outputs.rs"
-    } else if page_path.starts_with("site/reviews") {
-        "reviews.rs"
     } else if page_path.starts_with("site/layout/components") {
         "layout/components.rs"
     } else if page_path.starts_with("site/layout/header")

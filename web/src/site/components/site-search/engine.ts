@@ -169,7 +169,7 @@ export class SearchEngine {
    * Initialize the search engine by loading the manifest
    */
   async initialize(): Promise<void> {
-    await this.loader.loadRootManifest()
+    await this.loader.loadManifest()
   }
 
   /**
@@ -177,25 +177,6 @@ export class SearchEngine {
    */
   isReady(): boolean {
     return this.loader.isLoaded()
-  }
-
-  /**
-   * Set the access levels the user can access
-   *
-   * Call this with the user's accessible levels from auth status.
-   * Example: For a team member, pass ['public', 'subscriber', 'password', 'team']
-   */
-  setAccessibleLevels(
-    levels: import('../../utils/access').AccessLevel[],
-  ): void {
-    this.loader.setAccessibleLevels(levels)
-  }
-
-  /**
-   * Get the currently configured accessible levels
-   */
-  getAccessibleLevels(): import('../../utils/access').AccessLevel[] {
-    return this.loader.getAccessibleLevels()
   }
 
   /**
@@ -878,7 +859,6 @@ export class SearchEngine {
   getStats(): {
     totalEntries: number;
     cachedShards: number;
-    cachedLevels: number;
     totalShards: number;
   } {
     return {

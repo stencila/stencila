@@ -25,15 +25,8 @@ mod layout;
 mod outputs;
 mod singleton;
 mod site;
-mod site_access;
-mod site_actions;
-mod site_reviews;
-mod site_uploads;
 mod utils;
 mod watch;
-mod workspace;
-
-use crate::workspace::WorkspaceConfig;
 
 pub use {
     content_credentials::{
@@ -43,10 +36,10 @@ pub use {
     },
     layout::{
         ColorModeStyle, ComponentConfig, ComponentSpec, ContentPadding, ContentWidth,
-        CopyMarkdownStyle, CustomSocialLink, EditOnService, EditSourceStyle, LayoutConfig,
-        LayoutOverride, LayoutPreset, MainConfig, NavGroupsIcons, NavMenuDropdownStyle,
-        NavMenuGroups, NavMenuIcons, NavMenuTrigger, NavTreeIcons, PrevNextStyle, RegionConfig,
-        RegionSpec, RowConfig, SocialLinkPlatform, SocialLinksStyle,
+        CopyMarkdownStyle, CustomSocialLink, EditSourceStyle, LayoutConfig, LayoutOverride,
+        LayoutPreset, MainConfig, NavGroupsIcons, NavMenuDropdownStyle, NavMenuGroups,
+        NavMenuIcons, NavMenuTrigger, NavTreeIcons, PrevNextStyle, RegionConfig, RegionSpec,
+        RowConfig, SocialLinkPlatform, SocialLinksStyle,
     },
     outputs::{OutputCommand, OutputConfig, OutputTarget, config_add_output, config_remove_output},
     singleton::{ConfigChangeEvent, get, load_and_validate, subscribe},
@@ -57,10 +50,6 @@ pub use {
         SpecimenConfig, config_add_redirect_route, config_add_route, config_remove_route,
         config_set_route_spread,
     },
-    site_access::{AccessLevel, SiteAccessConfig},
-    site_actions::{SiteActionsConfig, SiteActionsDirection, SiteActionsMode, SiteActionsPosition},
-    site_reviews::{SiteReviewType, SiteReviewsConfig, SiteReviewsSpec},
-    site_uploads::{SiteUploadsConfig, SiteUploadsSpec},
     utils::{ConfigTarget, set_value, unset_value},
     watch::watch,
 };
@@ -80,36 +69,6 @@ pub const CONFIG_LOCAL_FILENAME: &str = "stencila.local.toml";
 /// Reserved placeholders that are auto-bound from git refs
 const RESERVED_PLACEHOLDERS: &[&str] = &["tag", "branch", "i"];
 
-/// A configuration key that is managed by a specific command
-///
-/// These keys should not be set directly via `stencila config set` because
-/// they require special validation, API calls, or side effects that are
-/// handled by dedicated commands.
-pub(crate) struct ManagedConfigKey {
-    /// The config key pattern (e.g., "site.id", "site.domain")
-    pub key: &'static str,
-
-    /// The command to use instead (e.g., "stencila site create")
-    pub command: &'static str,
-
-    /// Explanation of why this should use the dedicated command
-    pub reason: &'static str,
-}
-
-/// Registry of configuration keys that should be managed through specific commands
-static MANAGED_CONFIG_KEYS: &[ManagedConfigKey] = &[
-    ManagedConfigKey {
-        key: "workspace.id",
-        command: "stencila site create",
-        reason: "Workspace IDs are automatically assigned when creating a workspace and must be registered with Stencila Cloud.",
-    },
-    ManagedConfigKey {
-        key: "site.domain",
-        command: "stencila site domain set <domain>",
-        reason: "Custom domains require DNS validation, SSL provisioning, and synchronization with Stencila Cloud.",
-    },
-];
-
 /// Stencila configuration
 #[skip_serializing_none]
 #[derive(Debug, Default, Clone, Deserialize, Serialize, PartialEq, JsonSchema)]
@@ -122,13 +81,9 @@ pub struct Config {
     #[schemars(skip)]
     pub workspace_dir: PathBuf,
 
-    /// Legacy workspace metadata.
-    pub workspace: Option<WorkspaceConfig>,
-
     /// Outputs configuration.
     ///
-    /// Defines files to be rendered/converted and uploaded to Stencila Cloud
-    /// workspace outputs. The key is the output path template, and the value can be:
+    /// Defines files to render, convert or copy locally. The key is the output path template, and the value can be:
     /// - A simple source path: `"report.pdf" = "report.md"`
     /// - A configuration object: `"report.pdf" = { source = "report.md", command = "render" }`
     /// - A static file: `"data.csv" = {}` (copies file as-is)

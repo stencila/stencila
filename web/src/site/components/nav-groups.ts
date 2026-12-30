@@ -1,15 +1,7 @@
 import { LitElement } from 'lit'
-import { customElement, property, state } from 'lit/decorators'
+import { customElement } from 'lit/decorators'
 
 import { GlideEvents } from '../glide/events'
-import {
-  type AccessLevel,
-  type RouteAccessConfig,
-  addAccessBadgeToItem,
-  canAccess,
-  getAccessConfig,
-  getSiteAccessLevel,
-} from '../utils/access'
 
 /**
  * Navigation groups component
@@ -23,33 +15,6 @@ import {
 @customElement('stencila-nav-groups')
 export class StencilaNavGroups extends LitElement {
   /**
-   * How to handle items requiring higher access than user has
-   * - 'hide': Hide items user cannot access (default)
-   * - 'show': Show all items (restricted items remain visible)
-   */
-  @property({ type: String, attribute: 'restricted-items' })
-  restrictedItems: 'hide' | 'show' = 'hide'
-
-  /**
-   * Whether to show access badges on items that are restricted
-   * Badges indicate the required access level (password, team, etc.)
-   */
-  @property({ type: Boolean, attribute: 'show-access-badges' })
-  showAccessBadges = true
-
-  /**
-   * Access configuration (from _access.json)
-   */
-  @state()
-  private accessConfig: RouteAccessConfig | undefined = undefined
-
-  /**
-   * User's access level from auth status
-   */
-  @state()
-  private userAccessLevel: AccessLevel = 'public'
-
-  /**
    * Use Light DOM so theme CSS can style the component
    */
   protected override createRenderRoot() {
@@ -59,9 +24,6 @@ export class StencilaNavGroups extends LitElement {
   override connectedCallback() {
     super.connectedCallback()
 
-    // Load access configuration and apply filtering
-    this.loadAccessAndFilter()
-
     // Listen for SPA navigation to update active state
     window.addEventListener(GlideEvents.END, this.handleGlideEnd)
   }
@@ -69,68 +31,6 @@ export class StencilaNavGroups extends LitElement {
   override disconnectedCallback() {
     super.disconnectedCallback()
     window.removeEventListener(GlideEvents.END, this.handleGlideEnd)
-  }
-
-  /**
-   * Load access configuration and user access level, then apply filtering
-   */
-  private async loadAccessAndFilter() {
-    try {
-      this.accessConfig = await getAccessConfig()
-      this.userAccessLevel = getSiteAccessLevel()
-      this.applyAccessFiltering()
-    } catch (error) {
-      console.warn('[StencilaNavGroups] Failed to load access config:', error)
-    }
-  }
-
-  /**
-   * Apply access-based filtering to nav items
-   *
-   * Hides items the user cannot access (if restrictedItems='hide')
-   * and adds badges to restricted items (if showAccessBadges=true).
-   */
-  private applyAccessFiltering() {
-    if (!this.accessConfig) {
-      return
-    }
-
-    // Filter link items (.link with data-access)
-    const linkItems = this.querySelectorAll<HTMLElement>('.link[data-access]')
-
-    for (const item of linkItems) {
-      const requiredLevel = item.dataset.access as AccessLevel
-      const userCanAccess = canAccess(this.userAccessLevel, requiredLevel)
-
-      if (!userCanAccess && this.restrictedItems === 'hide') {
-        // Hide items user cannot access
-        item.style.display = 'none'
-      } else if (this.showAccessBadges) {
-        // Add badge to indicate access restriction
-        addAccessBadgeToItem(item, requiredLevel, 'a .label')
-      }
-    }
-
-    // Filter group headings (.group-heading with data-access)
-    const headingItems = this.querySelectorAll<HTMLElement>(
-      '.group-heading[data-access]'
-    )
-
-    for (const item of headingItems) {
-      const requiredLevel = item.dataset.access as AccessLevel
-      const userCanAccess = canAccess(this.userAccessLevel, requiredLevel)
-
-      if (!userCanAccess && this.restrictedItems === 'hide') {
-        // Hide the entire group when heading is restricted
-        const group = item.closest('.group')
-        if (group) {
-          ;(group as HTMLElement).style.display = 'none'
-        }
-      } else if (this.showAccessBadges) {
-        // Add badge to group heading
-        addAccessBadgeToItem(item, requiredLevel, 'a')
-      }
-    }
   }
 
   /**

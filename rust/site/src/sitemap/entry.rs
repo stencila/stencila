@@ -4,7 +4,6 @@ use std::path::PathBuf;
 
 use indexmap::IndexMap;
 use serde::Serialize;
-use stencila_config::AccessLevel;
 
 use crate::RouteType;
 
@@ -25,9 +24,6 @@ pub struct SitemapEntry {
 
     /// The source type of the route
     pub route_type: SitemapRouteType,
-
-    /// The access level for the route
-    pub access_level: AccessLevel,
 
     /// Whether the route is an auto-generated index page
     pub is_auto_index: bool,
@@ -50,20 +46,13 @@ pub struct SitemapEntry {
 
 impl SitemapEntry {
     /// Create a new sitemap entry
-    pub fn new(
-        route: String,
-        url: String,
-        title: String,
-        route_type: RouteType,
-        access_level: AccessLevel,
-    ) -> Self {
+    pub fn new(route: String, url: String, title: String, route_type: RouteType) -> Self {
         let is_auto_index = matches!(route_type, RouteType::AutoIndex);
         Self {
             route,
             url,
             title,
             route_type: route_type.into(),
-            access_level,
             is_auto_index,
             is_specimen: false,
             source_path: None,

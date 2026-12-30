@@ -93,8 +93,8 @@ fn test_config_simple() -> Result<()> {
 
     // Create a simple config file
     let config_content = r#"
-[workspace]
-id = "ws1234567890"
+[site]
+title = "ws1234567890"
 "#;
     fs::write(temp_dir.path().join(CONFIG_FILENAME), config_content)?;
 
@@ -102,7 +102,7 @@ id = "ws1234567890"
     let cfg = config_isolated(temp_dir.path())?;
 
     assert_eq!(
-        cfg.workspace.and_then(|ws| ws.id),
+        cfg.site.and_then(|site| site.title),
         Some("ws1234567890".to_string())
     );
 
@@ -139,15 +139,15 @@ fn test_config_hierarchical_merge() -> Result<()> {
 
     // Parent config
     let parent_config = r#"
-[workspace]
-id = "wsparent9999"
+[site]
+title = "wsparent9999"
 "#;
     fs::write(temp_dir.path().join(CONFIG_FILENAME), parent_config)?;
 
     // Child config (should override parent)
     let child_config = r#"
-[workspace]
-id = "wschild12345"
+[site]
+title = "wschild12345"
 "#;
     fs::write(child_dir.join(CONFIG_FILENAME), child_config)?;
 
@@ -155,7 +155,7 @@ id = "wschild12345"
     let cfg = config_isolated(&child_dir)?;
 
     assert_eq!(
-        cfg.workspace.and_then(|ws| ws.id),
+        cfg.site.and_then(|site| site.title),
         Some("wschild12345".to_string()),
         "Child config should override parent"
     );
@@ -169,15 +169,15 @@ fn test_config_local_override() -> Result<()> {
 
     // Regular config
     let regular_config = r#"
-[workspace]
-id = "wsregular123"
+[site]
+title = "wsregular123"
 "#;
     fs::write(temp_dir.path().join(CONFIG_FILENAME), regular_config)?;
 
     // Local override
     let local_config = r#"
-[workspace]
-id = "wslocal99999"
+[site]
+title = "wslocal99999"
 "#;
     fs::write(temp_dir.path().join(CONFIG_LOCAL_FILENAME), local_config)?;
 
@@ -185,7 +185,7 @@ id = "wslocal99999"
     let cfg = config_isolated(temp_dir.path())?;
 
     assert_eq!(
-        cfg.workspace.and_then(|ws| ws.id),
+        cfg.site.and_then(|site| site.title),
         Some("wslocal99999".to_string()),
         "Local config should override regular"
     );
@@ -218,16 +218,16 @@ fn test_config_malformed_file_skipped() -> Result<()> {
 
     // Parent config - MALFORMED (invalid TOML syntax)
     let malformed_config = r#"
-[workspace]
-id = "wsparent9999"
+[site]
+title = "wsparent9999"
 this is not valid toml: [ { missing closing brackets
 "#;
     fs::write(temp_dir.path().join(CONFIG_FILENAME), malformed_config)?;
 
     // Child config - VALID (should still load despite parent being malformed)
     let valid_config = r#"
-[workspace]
-id = "wschild12345"
+[site]
+title = "wschild12345"
 "#;
     fs::write(child_dir.join(CONFIG_FILENAME), valid_config)?;
 
@@ -235,7 +235,7 @@ id = "wschild12345"
     let cfg = config_isolated(&child_dir)?;
 
     assert_eq!(
-        cfg.workspace.and_then(|ws| ws.id),
+        cfg.site.and_then(|site| site.title),
         Some("wschild12345".to_string()),
         "Valid child config should load despite malformed parent config"
     );
@@ -278,7 +278,7 @@ fn test_find_config_file_finds_nearest() -> Result<()> {
     // Create config in parent
     fs::write(
         temp_dir.path().join(CONFIG_FILENAME),
-        "[workspace]\nid = \"wsparent1234\"",
+        "[site]\ntitle = \"wsparent1234\"",
     )?;
 
     // Search from child should find parent's config
@@ -310,13 +310,13 @@ fn test_config_set_and_get() -> Result<()> {
     std::env::set_current_dir(&temp_path)?;
 
     // Set a simple value
-    let config_path = set_value("workspace.id", "wsnewsite123", ConfigTarget::Nearest)?;
+    let config_path = set_value("site.title", "wsnewsite123", ConfigTarget::Nearest)?;
     assert_eq!(config_path, temp_path.join(CONFIG_FILENAME));
 
     // Verify the file was created and contains the value
     let contents = fs::read_to_string(&config_path)?;
-    assert!(contents.contains("[workspace]"));
-    assert!(contents.contains("id = \"wsnewsite123\""));
+    assert!(contents.contains("[site]"));
+    assert!(contents.contains("title = \"wsnewsite123\""));
 
     // Restore original directory BEFORE temp_dir is dropped
     std::env::set_current_dir(original_dir)?;
@@ -399,7 +399,7 @@ fn test_config_set_local_target() -> Result<()> {
     std::env::set_current_dir(&temp_path)?;
 
     // Set value in local config
-    let config_path = set_value("workspace.id", "wslocal12345", ConfigTarget::Local)?;
+    let config_path = set_value("site.title", "wslocal12345", ConfigTarget::Local)?;
     assert_eq!(config_path, temp_path.join(CONFIG_LOCAL_FILENAME));
 
     // Verify the file was created
@@ -421,18 +421,18 @@ fn test_config_unset_removes_value() -> Result<()> {
     std::env::set_current_dir(&temp_path)?;
 
     // First set a value
-    set_value("workspace.id", "wstest123456", ConfigTarget::Nearest)?;
+    set_value("site.title", "wstest123456", ConfigTarget::Nearest)?;
 
     // Verify it exists
     let contents_before = fs::read_to_string(temp_path.join(CONFIG_FILENAME))?;
-    assert!(contents_before.contains("id = \"wstest123456\""));
+    assert!(contents_before.contains("title = \"wstest123456\""));
 
     // Now unset it
-    unset_value("workspace.id", ConfigTarget::Nearest)?;
+    unset_value("site.title", ConfigTarget::Nearest)?;
 
     // Verify it was removed
     let contents_after = fs::read_to_string(temp_path.join(CONFIG_FILENAME))?;
-    assert!(!contents_after.contains("id = \"wstest123456\""));
+    assert!(!contents_after.contains("title = \"wstest123456\""));
 
     // Restore directory BEFORE temp_dir is dropped
     std::env::set_current_dir(original_dir)?;
@@ -450,7 +450,7 @@ fn test_config_unset_nonexistent_key_fails() -> Result<()> {
     std::env::set_current_dir(&temp_path)?;
 
     // Create a config file
-    set_value("workspace.id", "wstest123456", ConfigTarget::Nearest)?;
+    set_value("site.title", "wstest123456", ConfigTarget::Nearest)?;
 
     // Try to unset a non-existent key
     let result = unset_value("nonexistent.key", ConfigTarget::Nearest);
@@ -471,7 +471,7 @@ fn test_config_unset_no_config_file_fails() -> Result<()> {
     std::env::set_current_dir(temp_dir.path())?;
 
     // Try to unset when no config file exists
-    let result = unset_value("workspace.id", ConfigTarget::Nearest);
+    let result = unset_value("site.title", ConfigTarget::Nearest);
     assert!(result.is_err());
 
     // Restore directory BEFORE temp_dir is dropped
@@ -554,37 +554,6 @@ fn test_user_config_includes_toml() -> Result<()> {
         assert!(yaml_pos.is_some(), "User stencila.toml should be included");
     }
 
-    Ok(())
-}
-
-#[test]
-fn test_load_legacy_cloud_metadata_without_validating_ids() -> Result<()> {
-    let workspace = TempDir::new()?;
-    fs::write(
-        workspace.path().join(CONFIG_FILENAME),
-        r#"
-[workspace]
-id = "archived-workspace"
-watch = "archived-watch"
-
-"#,
-    )?;
-
-    let config = crate::load_and_validate(workspace.path())?;
-    assert_eq!(
-        config
-            .workspace
-            .as_ref()
-            .and_then(|workspace| workspace.id.as_deref()),
-        Some("archived-workspace")
-    );
-    assert_eq!(
-        config
-            .workspace
-            .as_ref()
-            .and_then(|workspace| workspace.watch.as_deref()),
-        Some("archived-watch")
-    );
     Ok(())
 }
 
@@ -1176,14 +1145,14 @@ nav = [{ label = "Docs", children = ["/docs/", "https://example.com"] }]
 /// and figment extraction
 #[test]
 fn test_deny_unknown_fields_behavior() -> Result<()> {
-    use crate::workspace::WorkspaceConfig;
+    use crate::SiteConfig;
 
     // Direct toml deserialization SHOULD reject unknown fields
     let toml_str = r#"
-id = "ws1234567890"
+title = "ws1234567890"
 unknown_field = "test"
 "#;
-    let result: Result<WorkspaceConfig, _> = toml::from_str(toml_str);
+    let result: Result<SiteConfig, _> = toml::from_str(toml_str);
     let err = result
         .expect_err("direct toml should reject unknown fields")
         .to_string();
@@ -1196,8 +1165,8 @@ unknown_field = "test"
     // Figment extraction ALSO rejects unknown fields when deny_unknown_fields is set
     let temp_dir = TempDir::new()?;
     let config_content = r#"
-[workspace]
-id = "ws1234567890"
+[site]
+title = "ws1234567890"
 unknown_field = "test"
 "#;
     fs::write(temp_dir.path().join(CONFIG_FILENAME), config_content)?;

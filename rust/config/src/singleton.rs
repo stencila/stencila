@@ -331,7 +331,6 @@ mod tests {
 
         let config = load_and_validate(temp.path())?;
         assert_eq!(config.workspace_dir, temp.path());
-        assert!(config.workspace.is_none());
         assert!(config.site.is_none());
 
         Ok(())

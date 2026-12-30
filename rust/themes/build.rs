@@ -149,7 +149,6 @@ fn infer_token_scope_family(file: &str) -> Option<(&'static str, &'static str)> 
         "copyright.css" => Some(("Site", "copyright")),
         "edit-source.css" => Some(("Site", "edit-source")),
         "logo.css" => Some(("Site", "logo")),
-        "nav-access.css" => Some(("Site", "nav-access")),
         "nav-groups.css" => Some(("Site", "nav-groups")),
         "nav-menu.css" => Some(("Site", "nav-menu")),
         "nav-tree.css" => Some(("Site", "nav-tree")),

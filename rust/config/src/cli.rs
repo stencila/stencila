@@ -8,7 +8,7 @@ use stencila_format::Format;
 use tokio::fs::create_dir_all;
 
 use crate::{
-    MANAGED_CONFIG_KEYS, get,
+    get,
     init::{RepoAnalysis, RepoAnalyzer},
     load_and_validate,
     utils::{ConfigTarget, set_value, unset_value},
@@ -540,7 +540,7 @@ impl Get {
             let cfg = cfg;
 
             // Check if config is empty (all fields are None)
-            if cfg.site.is_none() && cfg.workspace.is_none() && cfg.outputs.is_none() {
+            if cfg.site.is_none() && cfg.outputs.is_none() {
                 message(cstr!(
                     "💡 No configuration values are currently set.\n\n\
                     Use <b>stencila config set</> <g>key</> <g>value</> to set a value, \
@@ -632,20 +632,6 @@ pub static SET_AFTER_LONG_HELP: &str = cstr!(
 
 impl Set {
     async fn run(self) -> Result<()> {
-        // Check if this key is managed by a specific command
-        for managed in MANAGED_CONFIG_KEYS {
-            if self.key == managed.key {
-                bail!(
-                    "The `{}` configuration should not be set directly.\n\n\
-                    Please use the dedicated command instead: *{}*\n\n\
-                    {}",
-                    managed.key,
-                    managed.command,
-                    managed.reason
-                );
-            }
-        }
-
         let target = if self.user {
             ConfigTarget::User
         } else if self.local {
@@ -744,12 +730,6 @@ impl Check {
                 message!("✅ Configuration is valid");
 
                 // Report what was found
-                if let Some(workspace) = &cfg.workspace
-                    && let Some(id) = &workspace.id
-                {
-                    message!("   🔗 Workspace: {}", id);
-                }
-
                 if let Some(site) = &cfg.site {
                     if let Some(root) = &site.root {
                         message!("   📁 Site root: {}", root.as_str());

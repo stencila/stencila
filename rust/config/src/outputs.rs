@@ -12,8 +12,7 @@ use crate::{RESERVED_PLACEHOLDERS, SpreadMode, find_config_file, validate_placeh
 
 /// Target for an output - either a simple source path or a full configuration
 ///
-/// Outputs define files to be rendered/converted and uploaded to Stencila Cloud
-/// workspace outputs. The key is the output path template, e.g.
+/// Outputs define files to render, convert or copy locally. The key is the output path template, e.g.
 ///
 /// ```toml
 /// # Output mappings for rendered and static files
@@ -105,7 +104,7 @@ impl OutputTarget {
 
 /// Full output configuration
 ///
-/// Provides detailed control over how an output is processed and uploaded, e.g.
+/// Provides detailed control over how an output is processed, e.g.
 ///
 /// ```toml
 /// # Configure render, spread, and pattern outputs
@@ -150,7 +149,7 @@ pub struct OutputConfig {
     /// values are arrays of possible values.
     pub arguments: Option<HashMap<String, Vec<String>>>,
 
-    /// Git ref patterns to filter when this output is processed and uploaded
+    /// Git ref patterns to filter when this output is processed
     ///
     /// If set, the output is only processed when the current git ref matches
     /// one of these patterns. Supports glob matching.
@@ -220,10 +219,10 @@ impl OutputConfig {
 
 /// Processing command for outputs
 ///
-/// Determines how source files are processed before upload:
+/// Determines how source files are processed:
 /// - `render`: Execute code, apply parameters, then convert to output format
 /// - `convert`: Pure format transformation (no code execution)
-/// - `none`: Copy file as-is (static upload)
+/// - `none`: Copy file as-is
 #[derive(
     Debug,
     Clone,
