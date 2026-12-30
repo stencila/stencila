@@ -1099,3 +1099,62 @@ fn required_id_alignment() -> Result<()> {
     assert_eq!(a.alignment(&b, &mut context)?, 1.0);
     Ok(())
 }
+
+#[test]
+fn vec_mixed_edits_round_trip() -> Result<()> {
+    // Exercise all pairs of short sequences, including repeated values, moves
+    // across insertions, and copies whose sources are displaced by other copies.
+    let sequences = (0..=4)
+        .flat_map(|len| (0..len).map(|_| 0..3).multi_cartesian_product())
+        .collect_vec();
+    for old in &sequences {
+        for new in &sequences {
+            let mut actual = old.clone();
+            patch(&mut actual, diff(old, new, None, None)?)?;
+            assert_eq!(&actual, new, "starting from {old:?}");
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn vec_copy_uses_original_indices() -> Result<()> {
+    let mut items = vec![1, 2, 3, 4];
+    let copies = HashMap::from([(1, vec![0, 5]), (3, vec![1, 4])]);
+    patch_anon(&mut items, vec![(NodePath::new(), PatchOp::Copy(copies))])?;
+    assert_eq!(items, vec![2, 4, 1, 2, 4, 2, 3, 4]);
+    Ok(())
+}
+
+#[test]
+fn vec_invalid_edits_return_errors() -> Result<()> {
+    let value = 3_i32.to_value()?;
+    for op in [
+        PatchOp::Insert(vec![(3, value.clone())]),
+        PatchOp::Replace(vec![(2, value.clone())]),
+        PatchOp::Move(vec![(2, 0)]),
+        PatchOp::Move(vec![(0, 2)]),
+        PatchOp::Copy(HashMap::from([(2, vec![0])])),
+        PatchOp::Wrap((0..3, value.clone(), NodeProperty::Content)),
+        PatchOp::Append(vec![value, PatchValue::String("invalid".into())]),
+    ] {
+        let mut items = vec![1, 2];
+        assert!(patch_anon(&mut items, vec![(NodePath::new(), op)]).is_err());
+        assert_eq!(items, vec![1, 2]);
+    }
+    Ok(())
+}
+
+#[test]
+fn vec_wrap_nested_range() -> Result<()> {
+    let mut article = art([p([t("a")]), p([t("b")]), p([t("c")])]);
+    let wrap = PatchOp::Wrap((
+        1..3,
+        sec(Vec::<Block>::new()).to_value()?,
+        NodeProperty::Content,
+    ));
+    patch_anon(&mut article, vec![(NodeProperty::Content.into(), wrap)])?;
+    strip(&mut article, StripTargets::scope(StripScope::Authors));
+    assert_eq!(article, art([p([t("a")]), sec([p([t("b")]), p([t("c")])])]));
+    Ok(())
+}
