@@ -590,6 +590,16 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
             }
         }
 
+        // Decode the boxed options alongside the core fields. This visitor starts
+        // from Default, so retain Serde's derive for nonstandard schema defaults.
+        let direct = schema
+            .properties
+            .values()
+            .any(|p| !p.is_required && !p.is_core)
+            && schema.properties.values().all(|p| p.default.is_none());
+        if direct {
+            derives.retain(|name| *name != "Deserialize");
+        }
         attrs.push(format!("#[derive({})]", derives.join(", ")));
 
         // Add serde related attributes
@@ -625,7 +635,12 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
         }
 
         // Clone attrs for options before adding display & codec related attrs
-        let options_attrs = attrs.clone();
+        let mut options_attrs = attrs.clone();
+        if direct {
+            attrs.push("#[derive(DeserializeNode)]".to_string());
+            // Options also support standalone deserialization.
+            options_attrs.push("#[derive(Deserialize, DeserializeOptions)]".to_string());
+        }
 
         // Add attributes for displaying name
         attrs.push("#[derive(derive_more::Display)]".to_string());

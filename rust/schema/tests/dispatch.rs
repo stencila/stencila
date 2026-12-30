@@ -5,7 +5,7 @@ use std::{hint::black_box, time::Instant};
 
 use eyre::Result;
 use serde::de::DeserializeOwned;
-use stencila_schema::{Block, Inline, Node, Text};
+use stencila_schema::{Article, Block, CodeChunk, Figure, Inline, Node, Text};
 
 #[test]
 #[ignore = "manual deserialization benchmark"]
@@ -34,6 +34,16 @@ fn benchmark() -> Result<()> {
     measure::<Node>("Node (Text)", text, 500)?;
     measure::<Block>("Block (Paragraph)", &paragraph, 500)?;
     measure::<Node>("Node (Article, 50 paragraphs)", &article, 10)?;
+    // Exercise direct field lookup, aliases, options, and extra metadata
+    // without letting nested content dominate the timings.
+    let metadata = r#"{"type":"Article","content":[],"alternate-names":"One,Two","name":"Test","page-end":2,"custom":{"x":"ok"}}"#;
+    let figure =
+        r#"{"type":"Figure","content":[],"label":"1","name":"Test","alternateNames":["a","b"]}"#;
+    let chunk = r#"{"type":"CodeChunk","code":"1+1","programmingLanguage":"python"}"#;
+    measure::<Article>("Article (metadata)", metadata, 500)?;
+    measure::<Node>("Node (Article, metadata)", metadata, 500)?;
+    measure::<Figure>("Figure", figure, 500)?;
+    measure::<CodeChunk>("CodeChunk", chunk, 500)?;
     measure::<Node>("Node (integer)", "42", 5000)
 }
 

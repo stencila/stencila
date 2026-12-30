@@ -123,3 +123,48 @@ fn ambiguous_value() -> Result<()> {
 
     Ok(())
 }
+
+#[test]
+fn flattened_fields_and_aliases() -> Result<()> {
+    use stencila_schema::{Figure, FigureOptions};
+
+    let figure: Figure = serde_json::from_str(
+        r#"{
+        "alternate-name": "One, Two", "unknown": {"x": 1},
+        "label_automatically": true, "content": [], "type": "Figure"
+    }"#,
+    )?;
+    let options: FigureOptions = serde_json::from_str(r#"{"alternateNames":["One","Two"]}"#)?;
+    assert_eq!(*figure.options, options);
+    assert_eq!(figure.label_automatically, Some(true));
+    let json = serde_json::to_value(&figure)?;
+    assert_eq!(json["alternateNames"], serde_json::json!(["One", "Two"]));
+    assert!(json.get("unknown").is_none());
+    assert_eq!(serde_json::from_value::<Figure>(json)?, figure);
+    Ok(())
+}
+
+#[test]
+fn flattened_fields_validate_input() {
+    for input in [
+        r#"{"content":[]}"#,
+        r#"{"type":"Figure","content":[]}"#,
+        r#"{"type":"Article"}"#,
+        r#"{"type":"Article","content":[],"id":null,"id":"a"}"#,
+        r#"{"type":"Article","content":[],"pageStart":null,"page-start":2}"#,
+        r#"{"type":"Article","content":[],"pageStart":{}}"#,
+    ] {
+        assert!(serde_json::from_str::<Article>(input).is_err(), "{input}");
+    }
+}
+
+#[test]
+fn flattened_empty_extra_and_editable_code() -> Result<()> {
+    let article: Article = serde_json::from_str(r#"{"type":"Article","content":[]}"#)?;
+    assert!(article.options.extra.is_none());
+    let chunk: stencila_schema::CodeChunk =
+        serde_yaml::from_str("code: {string: x}\nprogramming-language: python\ntype: CodeChunk")?;
+    assert_eq!(chunk.code, "x");
+    assert_eq!(chunk.programming_language.as_deref(), Some("python"));
+    Ok(())
+}

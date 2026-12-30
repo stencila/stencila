@@ -10930,6 +10930,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "stencila-node-deserialize-derive"
+version = "0.0.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
 name = "stencila-node-diagnostics"
 version = "0.0.0"
 dependencies = [
@@ -11345,6 +11354,7 @@ dependencies = [
  "stencila-format",
  "stencila-images",
  "stencila-layout-lang",
+ "stencila-node-deserialize-derive",
  "stencila-node-id",
  "stencila-node-inspect-derive",
  "stencila-node-patch-derive",

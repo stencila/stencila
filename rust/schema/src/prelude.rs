@@ -20,6 +20,7 @@ pub use stencila_codec_latex_trait::{LatexCodec, LatexEncodeContext};
 pub use stencila_codec_markdown_trait::{MarkdownCodec, MarkdownEncodeContext, MarkdownEncodeMode};
 pub use stencila_codec_text_trait::TextCodec;
 pub use stencila_format::Format;
+pub use stencila_node_deserialize_derive::{DeserializeNode, DeserializeOptions};
 pub use stencila_node_id::{NodeId, NodeUid};
 pub use stencila_node_inspect_derive::InspectNode;
 pub use stencila_node_patch_derive::PatchNode;

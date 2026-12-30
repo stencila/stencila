@@ -1,5 +1,7 @@
 //! Functions used in type definitions for specifying how properties can be deserialized
 
+pub(crate) mod fields;
+
 use std::str::FromStr;
 
 use serde::{
