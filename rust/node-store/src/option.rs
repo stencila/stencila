@@ -24,6 +24,20 @@ where
         self.as_ref().and_then(WriteNode::list_key)
     }
 
+    fn write_field(
+        &self,
+        store: &mut WriteStore,
+        id: &ObjId,
+        name: &str,
+        mode: crate::map::WriteMode,
+    ) -> Result<()> {
+        match self {
+            Some(value) => value.write_field(store, id, name, mode),
+            None if matches!(mode, crate::map::WriteMode::Insert) => Ok(()),
+            None => Ok(store.delete(id, name)?),
+        }
+    }
+
     fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
         match self {
             // There is a value so insert it into the store

@@ -37,6 +37,15 @@ pub trait HtmlCodec {
     /// fully formed attribute strings, and a vector of child elements.
     fn to_html_parts(&self, context: &mut HtmlEncodeContext) -> (&str, Vec<String>, Vec<String>);
 
+    /// Append a complete attribute using a precomputed kebab-case name.
+    #[doc(hidden)]
+    fn push_html_attr(&self, context: &mut HtmlEncodeContext, attrs: &mut Vec<String>, name: &str) {
+        let value = self.to_html_attr(context);
+        if !value.is_empty() {
+            attrs.push(encode::prepared_json_attr(name, &value));
+        }
+    }
+
     /// Encode a Stencila Schema node as an HTML attribute **value**
     ///
     /// Implementations should return the node represented as a JSON

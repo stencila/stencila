@@ -114,6 +114,16 @@ pub struct StripTargets {
 }
 
 impl StripTargets {
+    /// Match the scopes and both spellings of a generated property.
+    #[doc(hidden)]
+    pub fn matches_field(&self, name: &str, qualified: &str, scopes: &[StripScope]) -> bool {
+        scopes.iter().any(|scope| self.scopes.contains(scope))
+            || self
+                .properties
+                .iter()
+                .any(|prop| prop == name || prop == qualified)
+    }
+
     /// Create a new set of strip targets
     pub fn new(scopes: Vec<StripScope>, types: Vec<String>, properties: Vec<String>) -> Self {
         Self {

@@ -140,8 +140,9 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
                 field_name.to_string()
             };
 
+            let attr_name = attr_name.to_kebab_case();
             quote! {
-                attrs.push(json_attr(#attr_name, &self.#field_name.to_html_attr(context)));
+                self.#field_name.push_html_attr(context, &mut attrs, #attr_name);
             }
         };
         fields.extend(field_tokens)
@@ -152,7 +153,7 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             #special
 
             fn to_html_parts(&self, context: &mut HtmlEncodeContext) -> (&str, Vec<String>, Vec<String>) {
-                use stencila_codec_html_trait::encode::{attr, elem, json_attr};
+                use stencila_codec_html_trait::encode::{attr, elem};
 
                 let mut attrs = vec![#attrs];
                 let mut children = Vec::new();

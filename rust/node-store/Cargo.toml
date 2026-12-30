@@ -31,7 +31,7 @@ itertools = { workspace = true }
 pretty_assertions = { workspace = true }
 proptest = { workspace = true }
 serde_json = { workspace = true }
-stencila-codecs = { path = "../codecs" }
+stencila-codec-json = { path = "../codec-json" }
 stencila-schema = { path = "../schema" }
 tempfile = { workspace = true }
 tokio = { workspace = true }

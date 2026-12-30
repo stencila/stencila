@@ -6,23 +6,31 @@ use itertools::Itertools;
 
 /// Generate an attribute from a raw string, including an explicitly empty value.
 pub fn attr(name: &str, value: &str) -> String {
-    let name = name.to_kebab_case();
+    prepared_attr(&name.to_kebab_case(), value)
+}
+
+/// Generated names have already been converted to kebab case.
+pub(crate) fn prepared_attr(name: &str, value: &str) -> String {
     let value = encode_single_quoted_attribute(value);
-    [&name, "='", &value, "'"].concat()
+    [name, "='", &value, "'"].concat()
 }
 
 /// Generated fields use JSON so arrays and objects can be nested. Only
 /// unwrap JSON strings. An absent optional field produces no JSON at all.
 pub fn json_attr(name: &str, value: &str) -> String {
+    prepared_json_attr(&name.to_kebab_case(), value)
+}
+
+pub(crate) fn prepared_json_attr(name: &str, value: &str) -> String {
     if value.is_empty() {
         return String::new();
     }
     if value.starts_with('"')
         && let Ok(string) = serde_json::from_str::<String>(value)
     {
-        return attr(name, &string);
+        return prepared_attr(name, &string);
     }
-    attr(name, value)
+    prepared_attr(name, value)
 }
 
 /// Generate escaped HTML text

@@ -16,6 +16,12 @@ where
             .unwrap_or_default()
     }
 
+    fn push_html_attr(&self, context: &mut HtmlEncodeContext, attrs: &mut Vec<String>, name: &str) {
+        if let Some(value) = self {
+            value.push_html_attr(context, attrs, name);
+        }
+    }
+
     fn to_html_attr(&self, context: &mut HtmlEncodeContext) -> String {
         self.as_ref()
             .map(|value| value.to_html_attr(context))

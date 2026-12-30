@@ -262,3 +262,31 @@ async fn reports_flattened_image_formatting_and_omitted_metadata() -> Result<()>
     );
     Ok(())
 }
+
+#[test]
+fn generated_attributes_distinguish_empty_absent_and_nested_strings() {
+    use stencila_codec::stencila_schema::{Article, Link};
+    use stencila_codec_html_trait::{HtmlCodec as _, HtmlEncodeContext, encode::attr};
+
+    let mut context = HtmlEncodeContext::default();
+    let link = Link {
+        target: "a'b&c".into(),
+        title: Some(String::new()),
+        jats_ref_type: Some("fig".into()),
+        ..Default::default()
+    };
+    let (_, attributes, _) = link.to_html_parts(&mut context);
+    assert_eq!(
+        attributes,
+        [
+            attr("href", "a'b&c"),
+            attr("title", ""),
+            attr("data-jats-ref-type", "fig")
+        ]
+    );
+
+    let mut article = Article::default();
+    article.options.alternate_names = Some(vec!["A&B".into(), "C".into()]);
+    let (_, attributes, _) = article.to_html_parts(&mut context);
+    assert_eq!(attributes, [attr("alternate-names", r#"["A&B","C"]"#)]);
+}

@@ -19,150 +19,73 @@ pub fn derive(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
 pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
     let struct_name = &input.ident;
 
-    let mut methods = TokenStream::new();
-
-    // Derive `sync_map` method
+    let mut list_key = TokenStream::new();
     let mut fields = TokenStream::new();
     for field in &data.fields {
-        let field_ident = &field.ident;
-        let field_name = &field_ident
-            .as_ref()
-            .map(|ident| ident.to_string())
-            .unwrap_or_default();
+        let Some(name) = &field.ident else {
+            continue;
+        };
 
-        let field = if field
-            .attrs
-            .iter()
-            .any(|attr| attr.path().is_ident("editable"))
-        {
-            quote! { crate::editable::write(&self.#field_ident,store,obj_id,stringify!(#field_ident))?; }
-        } else if field_name == "r#type" {
-            // Always put the `type` to the Automerge map
-            quote! {
-                store.put::<_,_,&str>(obj_id, "type", stringify!(#struct_name))?;
-            }
-        } else if field_name == "uid" {
-            // ReadNode stores the object ID in the uid. Fresh nodes have no store ID.
-            methods.extend(quote! {
+        if name == "uid" {
+            list_key = quote! {
                 fn list_key(&self) -> Option<stencila_node_store::ListKey> {
                     stencila_node_store::ObjId::try_from(self.uid.as_slice())
                         .ok()
                         .map(stencila_node_store::ListKey::Object)
                 }
+            };
+        } else if name == "r#type" {
+            fields.extend(quote! {
+                use stencila_node_store::automerge::transaction::Transactable;
+                store.put(obj_id, "type", stringify!(#struct_name))?;
             });
-            continue;
-        } else if field_name == "options" {
-            // Sync options into the Automerge map (i.e. "flatten" them)
-            quote! {
-                self.options.sync_map(store, obj_id)?;
-            }
-        } else {
-            // Put other fields into the Automerge map as props
-            quote! {
-                self.#field_ident.put_prop(store, obj_id, stringify!(#field_ident).into())?;
-            }
-        };
-        fields.extend(field);
-    }
-    methods.extend(quote! {
-        fn sync_map(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId) -> eyre::Result<()> {
-            use stencila_node_store::automerge::{ReadDoc, transaction::Transactable};
-
-            #fields
-
-            Ok(())
-        }
-    });
-
-    // Derive `insert_prop` method
-    let mut fields = TokenStream::new();
-    for field in &data.fields {
-        let field_ident = &field.ident;
-        let field_name = &field_ident
-            .as_ref()
-            .map(|ident| ident.to_string())
-            .unwrap_or_default();
-
-        let field = if field
+        } else if name == "options" {
+            fields.extend(quote! {
+                stencila_node_store::map::WriteMap::write_fields(self.options.as_ref(), store, obj_id, mode)?;
+            });
+        } else if field
             .attrs
             .iter()
             .any(|attr| attr.path().is_ident("editable"))
         {
-            quote! { crate::editable::write(&self.#field_ident,store,obj_id,stringify!(#field_ident))?; }
-        } else if field_name == "r#type" {
-            // Always put the `type` to the Automerge map
-            quote! {
-                store.put::<_,_,&str>(&obj_id, "type", stringify!(#struct_name))?;
-            }
-        } else if field_name == "uid" {
-            // Never put the uid in the Automerge map (because we use the obj_id on load)
-            continue;
-        } else if field_name == "options" {
-            // Insert options into the Automerge map (i.e. "flatten" them)
-            quote! {
-                self.options.insert_into(store, obj_id)?;
-            }
+            fields.extend(quote! {
+                crate::editable::write(&self.#name, store, obj_id, stringify!(#name))?;
+            });
         } else {
-            // Insert other fields into the Automerge map as properties
-            quote! {
-                self.#field_ident.insert_prop(store, &obj_id, stringify!(#field_ident).into())?;
-            }
-        };
-        fields.extend(field);
+            fields.extend(quote! {
+                stencila_node_store::WriteNode::write_field(&self.#name, store, obj_id, stringify!(#name), mode)?;
+            });
+        }
     }
-    methods.extend(quote! {
-        fn insert_prop(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId, prop: stencila_node_store::Prop) -> eyre::Result<()> {
-            use stencila_node_store::{ObjType, Prop, automerge::{transaction::Transactable}};
 
-            let prop_obj_id = match prop.clone() {
-                Prop::Map(key) => store.put_object(obj_id, key, ObjType::Map)?,
-                Prop::Seq(index) => store.insert_object(obj_id, index, ObjType::Map)?,
-            };
-
-            self.insert_into(store, &prop_obj_id)?;
-
-            Ok(())
-        }
-
-        fn insert_into(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId) -> eyre::Result<()> {
-            use stencila_node_store::automerge::transaction::Transactable;
-
-            #fields
-
-            Ok(())
-        }
-    });
-
-    // Derive `put_prop` method
-    // Note that currently this could be made into a function
-    // to avoid code bloat
-    methods.extend(quote! {
-        fn put_prop(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId, prop: stencila_node_store::Prop) -> eyre::Result<()> {
-            use stencila_node_store::{ReadStore, ObjType, automerge::{Value, transaction::Transactable}};
-
-            // Get the existing object at the property
-            let existing = store.get(obj_id, prop.clone())?;
-
-            if let Some((Value::Object(ObjType::Map), prop_obj_id)) = existing {
-                // Existing object is a map so sync it
-                self.sync_map(store, &prop_obj_id)
-            } else {
-                // Remove any existing object of different type
-                if existing.is_some() {
-                    store.delete(obj_id, prop.clone())?;
-                }
-
-                // Insert a new map object
-                self.insert_prop(store, obj_id, prop)?;
-
+    quote! {
+        impl stencila_node_store::map::WriteMap for #struct_name {
+            fn write_fields(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId, mode: stencila_node_store::map::WriteMode) -> eyre::Result<()> {
+                #fields
                 Ok(())
             }
         }
-    });
 
-    quote! {
         impl stencila_node_store::WriteNode for #struct_name {
-            #methods
+            #list_key
+
+            fn sync_map(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId) -> eyre::Result<()> {
+                use stencila_node_store::map::{WriteMap, WriteMode};
+                self.write_fields(store, obj_id, WriteMode::Sync)
+            }
+
+            fn insert_into(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId) -> eyre::Result<()> {
+                use stencila_node_store::map::{WriteMap, WriteMode};
+                self.write_fields(store, obj_id, WriteMode::Insert)
+            }
+
+            fn insert_prop(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId, prop: stencila_node_store::Prop) -> eyre::Result<()> {
+                stencila_node_store::map::insert_map(self, store, obj_id, prop)
+            }
+
+            fn put_prop(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId, prop: stencila_node_store::Prop) -> eyre::Result<()> {
+                stencila_node_store::map::put_map(self, store, obj_id, prop)
+            }
         }
     }
 }

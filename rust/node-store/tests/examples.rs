@@ -15,9 +15,9 @@ use stencila_schema::Node;
 /// For each `examples/**/*.json` file, read it from JSON as a `Node`, dump
 /// it to an Automerge store, read it back from the store, and finally assert it
 /// is equal to the original.
-#[tokio::test]
+#[test]
 #[allow(clippy::print_stderr)]
-async fn examples() -> Result<()> {
+fn examples() -> Result<()> {
     let pattern = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../examples/conversion")
         .canonicalize()?
@@ -39,7 +39,7 @@ async fn examples() -> Result<()> {
 
         eprintln!("> {name}");
 
-        let node = stencila_codecs::from_path(&path, None).await?;
+        let (node, _) = stencila_codec_json::from_path(&path, None)?;
 
         let mut store = WriteStore::default();
         node.dump(&mut store)?;

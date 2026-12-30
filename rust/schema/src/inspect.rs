@@ -112,6 +112,23 @@ pub enum InspectValue<'node> {
     Many(Vec<&'node dyn InspectNode>),
 }
 
+impl<'node> InspectValue<'node> {
+    pub(crate) fn optional<T: InspectNode>(value: Option<&'node T>) -> Self {
+        match value {
+            Some(value) => Self::One(value),
+            None => Self::Absent,
+        }
+    }
+
+    pub(crate) fn many<T: InspectNode>(values: &'node [T]) -> Self {
+        Self::Many(values.iter().map(|item| item as &dyn InspectNode).collect())
+    }
+
+    pub(crate) fn optional_many<T: InspectNode>(values: Option<&'node [T]>) -> Self {
+        values.map_or(Self::Absent, Self::many)
+    }
+}
+
 /// A borrowed scalar value
 ///
 /// Scalars are borrowed, not cloned: a consumer builds its own representation from
@@ -146,12 +163,18 @@ pub trait InspectType {
     /// The kind of value this type is when it appears in a property slot
     const VALUE_KIND: ValueKind;
 
+    /// Declarations in field order, shared by type and value inspection.
+    const DIRECT_PROPERTIES: &'static [PropertyDecl] = &[];
+
+    /// Declarations flattened from the options struct.
+    const OPTION_PROPERTIES: &'static [PropertyDecl] = &[];
+
     /// The properties the schema declares for this type
     ///
     /// Empty for scalars and for union enums; for a union, the properties depend on
     /// the selected branch, so use [`InspectNode::properties`] instead.
     fn declared_properties() -> Vec<PropertyDecl> {
-        Vec::new()
+        [Self::DIRECT_PROPERTIES, Self::OPTION_PROPERTIES].concat()
     }
 }
 
@@ -249,6 +272,8 @@ where
     T: InspectType,
 {
     const VALUE_KIND: ValueKind = T::VALUE_KIND;
+    const DIRECT_PROPERTIES: &'static [PropertyDecl] = T::DIRECT_PROPERTIES;
+    const OPTION_PROPERTIES: &'static [PropertyDecl] = T::OPTION_PROPERTIES;
 
     fn declared_properties() -> Vec<PropertyDecl> {
         T::declared_properties()

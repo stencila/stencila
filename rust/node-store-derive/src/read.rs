@@ -48,7 +48,7 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
             // Load options from the current object (ie. options are "flattened")
             let options_name = format_ident!("{struct_name}Options");
             quote! {
-                node.options = Box::new(#options_name::load_map(store, &obj_id)?);
+                *node.options = #options_name::load_map(store, obj_id)?;
             }
         } else {
             quote! {

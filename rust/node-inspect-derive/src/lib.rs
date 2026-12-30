@@ -140,7 +140,7 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
     // of their own and their properties are reported by their owning type
     let is_options = name.ends_with("Options");
 
-    let mut decls = TokenStream::new();
+    let mut decls = Vec::new();
     let mut props = TokenStream::new();
     let mut has_options_field = false;
     let mut has_uid_field = false;
@@ -187,51 +187,47 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         };
 
         let value = match (required, repeated) {
-            (true, false) => quote! {
-                InspectValue::One(&self.#field_name)
-            },
-            (true, true) => quote! {
-                InspectValue::Many(
-                    self.#field_name.iter().map(|item| item as &dyn InspectNode).collect()
-                )
-            },
-            (false, false) => quote! {
-                match &self.#field_name {
-                    Some(value) => InspectValue::One(value),
-                    None => InspectValue::Absent,
-                }
-            },
-            (false, true) => quote! {
-                match &self.#field_name {
-                    Some(values) => InspectValue::Many(
-                        values.iter().map(|item| item as &dyn InspectNode).collect()
-                    ),
-                    None => InspectValue::Absent,
-                }
-            },
+            (true, false) => quote!(InspectValue::One(&self.#field_name)),
+            (true, true) => quote!(InspectValue::many(&self.#field_name)),
+            (false, false) => quote!(InspectValue::optional(self.#field_name.as_ref())),
+            (false, true) => quote!(InspectValue::optional_many(self.#field_name.as_deref())),
         };
 
-        decls.extend(quote! {
-            decls.push(#decl);
-        });
+        let index = decls.len();
+        decls.push(decl);
         props.extend(quote! {
-            props.push(InspectProperty { decl: #decl, value: #value });
+            props.push(InspectProperty {
+                decl: <Self as InspectType>::DIRECT_PROPERTIES[#index],
+                value: #value,
+            });
         });
     });
 
-    // The type of the `options` field, needed to flatten its declarations
-    let (options_decls, options_props) = if has_options_field {
+    let mut options_decls = TokenStream::new();
+    let mut options_props = TokenStream::new();
+    if has_options_field {
         let options_type = Ident::new(&format!("{name}Options"), Span::call_site());
-        (
-            quote! {
-                decls.extend(<#options_type as InspectType>::declared_properties());
-            },
-            quote! {
-                props.extend(InspectNode::properties(&self.options));
-            },
-        )
+        options_decls = quote! {
+            const OPTION_PROPERTIES: &'static [PropertyDecl] = <#options_type as InspectType>::DIRECT_PROPERTIES;
+        };
+        options_props = quote! {
+            self.options.append_properties(&mut props);
+        };
+    }
+
+    // Append flattened fields directly into the parent's preallocated vector.
+    let append = if is_options {
+        let fields = props;
+        props = quote!(self.append_properties(&mut props););
+        quote! {
+            impl #struct_name {
+                fn append_properties<'a>(&'a self, props: &mut Vec<InspectProperty<'a>>) {
+                    #fields
+                }
+            }
+        }
     } else {
-        (TokenStream::new(), TokenStream::new())
+        TokenStream::new()
     };
 
     let (value_kind, node_type) = if is_options {
@@ -268,13 +264,11 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         impl InspectType for #struct_name {
             const VALUE_KIND: ValueKind = #value_kind;
 
-            fn declared_properties() -> Vec<PropertyDecl> {
-                let mut decls = Vec::new();
-                #decls
-                #options_decls
-                decls
-            }
+            const DIRECT_PROPERTIES: &'static [PropertyDecl] = &[#(#decls),*];
+            #options_decls
         }
+
+        #append
 
         impl InspectNode for #struct_name {
             #node_type
@@ -282,7 +276,9 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             #node_id
 
             fn properties(&self) -> Vec<InspectProperty<'_>> {
-                let mut props = Vec::new();
+                let mut props = Vec::with_capacity(
+                    <Self as InspectType>::DIRECT_PROPERTIES.len() + <Self as InspectType>::OPTION_PROPERTIES.len()
+                );
                 #props
                 #options_props
                 props

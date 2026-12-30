@@ -365,3 +365,29 @@ fn node() -> Result<()> {
 
     Ok(())
 }
+
+#[test]
+fn replace_scalar_then_sync_flattened_fields() -> Result<()> {
+    use stencila_node_store::{
+        ReadStore,
+        automerge::{ROOT, transaction::Transactable},
+    };
+
+    let mut store = WriteStore::new();
+    store.put(ROOT, "doc", 42_i64)?;
+    let mut article = Article::default();
+    article.options.description = Some("first".into());
+    article.put_prop(&mut store, &ROOT, "doc".into())?;
+    let (_, id) = store
+        .get(ROOT, "doc")?
+        .ok_or_else(|| eyre::eyre!("missing doc"))?;
+    assert_eq!(Article::load_map(&store, &id)?, article);
+
+    article.options.description = None;
+    article.options.name = Some("second".into());
+    article.put_prop(&mut store, &ROOT, "doc".into())?;
+    assert_eq!(store.get(ROOT, "doc")?.map(|(_, id)| id), Some(id.clone()));
+    assert!(store.get(&id, "description")?.is_none());
+    assert_eq!(Article::load_map(&store, &id)?, article);
+    Ok(())
+}

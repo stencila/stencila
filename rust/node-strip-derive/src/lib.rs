@@ -113,103 +113,31 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             quote! { = Default::default() }
         };
 
-        if !strip.is_empty() {
-            // Strip the field if it is in targeted scopes
-            if field.authors {
-                fields.extend(quote! {
-                    if targets.scopes.contains(&StripScope::Authors) {
-                        self.#field_name #strip;
-                    }
-                })
-            }
+        let scopes = [
+            (field.authors, quote!(StripScope::Authors)),
+            (field.metadata, quote!(StripScope::Metadata)),
+            (field.content, quote!(StripScope::Content)),
+            (field.archive, quote!(StripScope::Archive)),
+            (field.temporary, quote!(StripScope::Temporary)),
+            (field.code, quote!(StripScope::Code)),
+            (field.compilation, quote!(StripScope::Compilation)),
+            (field.execution, quote!(StripScope::Execution)),
+            (field.output, quote!(StripScope::Output)),
+            (field.timestamps, quote!(StripScope::Timestamps)),
+        ]
+        .into_iter()
+        .filter_map(|(enabled, scope)| enabled.then_some(scope));
 
-            if field.metadata {
-                fields.extend(quote! {
-                    if targets.scopes.contains(&StripScope::Metadata) {
-                        self.#field_name #strip;
-                    }
-                })
-            }
-
-            if field.content {
-                fields.extend(quote! {
-                    if targets.scopes.contains(&StripScope::Content) {
-                        self.#field_name #strip;
-                    }
-                })
-            }
-
-            if field.archive {
-                fields.extend(quote! {
-                    if targets.scopes.contains(&StripScope::Archive) {
-                        self.#field_name #strip;
-                    }
-                })
-            }
-
-            if field.temporary {
-                fields.extend(quote! {
-                    if targets.scopes.contains(&StripScope::Temporary) {
-                        self.#field_name #strip;
-                    }
-                })
-            }
-
-            if field.code {
-                fields.extend(quote! {
-                    if targets.scopes.contains(&StripScope::Code) {
-                        self.#field_name #strip;
-                    }
-                })
-            }
-
-            if field.compilation {
-                fields.extend(quote! {
-                    if targets.scopes.contains(&StripScope::Compilation) {
-                        self.#field_name #strip;
-                    }
-                })
-            }
-
-            if field.execution {
-                fields.extend(quote! {
-                    if targets.scopes.contains(&StripScope::Execution) {
-                        self.#field_name #strip;
-                    }
-                })
-            }
-
-            if field.output {
-                fields.extend(quote! {
-                    if targets.scopes.contains(&StripScope::Output) {
-                        self.#field_name #strip;
-                    }
-                })
-            }
-
-            if field.timestamps {
-                fields.extend(quote! {
-                    if targets.scopes.contains(&StripScope::Timestamps) {
-                        self.#field_name #strip;
-                    }
-                })
-            }
-
-            // Strip field if it is in properties
-            fields.extend(quote! {
-                if targets.properties.iter().any(|prop|
-                    prop.as_str() == stringify!(#field_name) ||
-                    prop.as_str() == concat!(#type_name, ".", stringify!(#field_name))
-                ) {
-                    self.#field_name #strip;
-                }
-            })
-        }
-
-        // Recursively call strip
         fields.extend(quote! {
+            if targets.matches_field(
+                stringify!(#field_name),
+                concat!(#type_name, ".", stringify!(#field_name)),
+                &[#(#scopes),*],
+            ) {
+                self.#field_name #strip;
+            }
             self.#field_name.strip(targets);
-        })
+        });
     });
 
     quote! {

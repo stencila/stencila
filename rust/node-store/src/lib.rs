@@ -26,6 +26,8 @@ mod boolean;
 mod r#box;
 mod hash_map;
 mod integer;
+#[doc(hidden)]
+pub mod map;
 mod number;
 mod option;
 mod string;
@@ -233,6 +235,21 @@ pub trait WriteNode {
     /// implemented for the node type (e.g. `Number` and `Vec` nodes).
     fn dump(&self, store: &mut WriteStore) -> Result<()> {
         self.sync_map(store, &ROOT)
+    }
+
+    /// Write a field of a derived struct, delaying key allocation until needed.
+    #[doc(hidden)]
+    fn write_field(
+        &self,
+        store: &mut WriteStore,
+        id: &ObjId,
+        name: &str,
+        mode: map::WriteMode,
+    ) -> Result<()> {
+        match mode {
+            map::WriteMode::Insert => self.insert_prop(store, id, name.into()),
+            map::WriteMode::Sync => self.put_prop(store, id, name.into()),
+        }
     }
 
     /// Dump a Stencila node to a map in an Automerge store
