@@ -3,10 +3,6 @@ use std::{ops::Range, time::Duration};
 use similar::{Algorithm, DiffTag, TextDiff, TextDiffConfig};
 
 use crate::prelude::*;
-use stencila_node_store::{
-    ReadStore, WriteStore,
-    automerge::{ObjId, ObjType, Value, transaction::Transactable},
-};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum TextOp {
@@ -102,27 +98,6 @@ pub(crate) fn apply(text: &mut String, path: &NodePath, op: PatchOp) -> Result<(
             }
         }
         _ => bail!("Invalid operation for editable text"),
-    }
-    Ok(())
-}
-
-pub(crate) fn read<S: ReadStore>(store: &S, obj: &ObjId, key: &str) -> Result<String> {
-    match store.get(obj, key)? {
-        Some((Value::Object(ObjType::Text), id)) => Ok(store.text(&id)?),
-        Some((Value::Scalar(value), _)) => value
-            .to_str()
-            .map(str::to_owned)
-            .ok_or_else(|| eyre::eyre!("Expected string for {key}")),
-        _ => bail!("Expected text for {key}"),
-    }
-}
-
-pub(crate) fn write(text: &str, store: &mut WriteStore, obj: &ObjId, key: &str) -> Result<()> {
-    if let Some((Value::Object(ObjType::Text), id)) = store.get(obj, key)? {
-        store.update_text(&id, text)?;
-    } else {
-        let id = store.put_object(obj, key, ObjType::Text)?;
-        store.splice_text(id, 0, 0, text)?;
     }
     Ok(())
 }

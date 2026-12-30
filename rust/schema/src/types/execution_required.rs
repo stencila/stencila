@@ -3,7 +3,8 @@
 use crate::prelude::*;
 
 /// A reason why a node does or does not require execution.
-#[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, SmartDefault, Copy, EnumString, Eq, PartialOrd, Ord, Hash, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
+#[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, SmartDefault, Copy, EnumString, Eq, PartialOrd, Ord, Hash, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
+#[derive(FromAutomerge, ToAutomerge)]
 #[strum(ascii_case_insensitive)]
 pub enum ExecutionRequired {
     /// No re-execution is required, the semantics of the node and its dependencies has not changed since it was last executed 

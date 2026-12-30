@@ -10,6 +10,7 @@ pub use smart_default::SmartDefault;
 pub use smol_str::SmolStr;
 pub use strum::EnumString;
 
+pub use stencila_codec_automerge_trait::{FromAutomerge, ToAutomerge};
 pub use stencila_codec_dom_trait::{DomCodec, DomEncodeContext};
 pub use stencila_codec_html_trait::{HtmlAttribute, HtmlCodec, HtmlEncodeContext};
 pub use stencila_codec_info::Losses;
@@ -26,7 +27,6 @@ pub use stencila_node_inspect_derive::InspectNode;
 pub use stencila_node_patch_derive::PatchNode;
 pub use stencila_node_path::{NodePath, NodeSlot};
 pub use stencila_node_probe_derive::ProbeNode;
-pub use stencila_node_store::{ReadNode, WriteNode};
 pub use stencila_node_strip::{StripNode, StripScope, StripTargets};
 pub use stencila_node_type::{ContentType, NodeProperty, NodeType};
 pub use stencila_node_walk_derive::WalkNode;

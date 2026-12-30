@@ -3,10 +3,10 @@ use automerge::{ObjType, Prop, ScalarValue, Value};
 use eyre::{Result, bail};
 use stencila_node_type::NodeType;
 
-use crate::{ReadStore, automerge::ObjId};
+use crate::{AutomergeRead, automerge::ObjId};
 
 /// Get the type property of an object in a CRDT
-pub fn get_type<C: ReadStore>(crdt: &C, obj_id: &ObjId) -> Result<Option<String>> {
+pub fn get_type<C: AutomergeRead>(crdt: &C, obj_id: &ObjId) -> Result<Option<String>> {
     // This function is normally only be called for Stencila struct types (not for primitives)
     // However, if the Automerge object is not a `Map` the following `get` call will panic!
     // So its important to do this check, and return the closest Stencila type to the
@@ -35,7 +35,7 @@ pub fn get_type<C: ReadStore>(crdt: &C, obj_id: &ObjId) -> Result<Option<String>
 /// Get the [`NodeType`] for an object in a CRDT
 ///
 /// Returns `None` if the type can not be resolved for the object.
-pub fn get_node_type<C: ReadStore>(crdt: &C, obj_id: &ObjId) -> Result<Option<NodeType>> {
+pub fn get_node_type<C: AutomergeRead>(crdt: &C, obj_id: &ObjId) -> Result<Option<NodeType>> {
     let Some(node_type) = get_type(crdt, obj_id)? else {
         return Ok(None);
     };

@@ -1,4 +1,6 @@
-use stencila_node_store::{ReadNode, ReadStore, automerge::ObjId, get_node_type};
+use stencila_codec_automerge_trait::{
+    AutomergeRead, FromAutomerge, automerge::ObjId, get_node_type,
+};
 
 use crate::{prelude::*, transforms::blocks_to_inlines, *};
 
@@ -106,7 +108,7 @@ impl Inline {
     }
 }
 
-impl ReadNode for Inline {
+impl FromAutomerge for Inline {
     fn load_null() -> Result<Self> {
         Ok(Inline::Null(Null {}))
     }
@@ -127,7 +129,7 @@ impl ReadNode for Inline {
         Ok(Inline::Number(*value))
     }
 
-    fn load_map<S: ReadStore>(store: &S, obj_id: &ObjId) -> Result<Self> {
+    fn load_map<S: AutomergeRead>(store: &S, obj_id: &ObjId) -> Result<Self> {
         let Some(node_type) = get_node_type(store, obj_id)? else {
             bail!("Object in Automerge store is not an `Inline`");
         };

@@ -1,9 +1,10 @@
-use stencila_node_store::{
-    ReadNode, ReadStore, WriteNode, WriteStore,
+use crate::Primitive;
+use stencila_codec_automerge_trait::{
+    AutomergeDoc, AutomergeRead, FromAutomerge, ToAutomerge,
     automerge::{ObjId, Prop},
 };
 
-use crate::{Array, Primitive, prelude::*};
+use crate::{Array, prelude::*};
 
 impl std::fmt::Display for Array {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -15,8 +16,8 @@ impl StripNode for Array {}
 
 impl PatchNode for Array {}
 
-impl ReadNode for Array {
-    fn load_list<S: ReadStore>(store: &S, obj_id: &ObjId) -> Result<Self> {
+impl FromAutomerge for Array {
+    fn load_list<S: AutomergeRead>(store: &S, obj_id: &ObjId) -> Result<Self> {
         Ok(Self(Vec::<Primitive>::load_list(store, obj_id)?))
     }
 
@@ -25,12 +26,12 @@ impl ReadNode for Array {
     }
 }
 
-impl WriteNode for Array {
-    fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+impl ToAutomerge for Array {
+    fn insert_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         self.0.insert_prop(store, obj_id, prop)
     }
 
-    fn put_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn put_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         self.0.put_prop(store, obj_id, prop)
     }
 }

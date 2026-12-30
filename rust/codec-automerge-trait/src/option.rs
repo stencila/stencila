@@ -2,11 +2,11 @@ use eyre::Result;
 
 use crate::prelude::*;
 
-impl<T> ReadNode for Option<T>
+impl<T> FromAutomerge for Option<T>
 where
-    T: ReadNode,
+    T: FromAutomerge,
 {
-    fn load_prop<S: ReadStore>(store: &S, obj_id: &ObjId, prop: Prop) -> Result<Self> {
+    fn load_prop<S: AutomergeRead>(store: &S, obj_id: &ObjId, prop: Prop) -> Result<Self> {
         match store.get(obj_id, prop.clone())? {
             // There is a value in the store for the property so load using type
             Some(..) => Ok(Some(T::load_prop(store, obj_id, prop)?)),
@@ -16,17 +16,17 @@ where
     }
 }
 
-impl<T> WriteNode for Option<T>
+impl<T> ToAutomerge for Option<T>
 where
-    T: WriteNode,
+    T: ToAutomerge,
 {
     fn list_key(&self) -> Option<ListKey> {
-        self.as_ref().and_then(WriteNode::list_key)
+        self.as_ref().and_then(ToAutomerge::list_key)
     }
 
     fn write_field(
         &self,
-        store: &mut WriteStore,
+        store: &mut AutomergeDoc,
         id: &ObjId,
         name: &str,
         mode: crate::map::WriteMode,
@@ -38,7 +38,7 @@ where
         }
     }
 
-    fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn insert_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         match self {
             // There is a value so insert it into the store
             Some(value) => value.insert_prop(store, obj_id, prop),
@@ -47,7 +47,7 @@ where
         }
     }
 
-    fn put_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn put_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         match self {
             // There is a value so put it in the store
             Some(value) => value.put_prop(store, obj_id, prop),

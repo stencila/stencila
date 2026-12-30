@@ -11,7 +11,8 @@ use super::string::String;
 
 /// A supplementary creative work associated with a document.
 #[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, LatexCodec, TextCodec)]
+#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, PatchNode, HtmlCodec, LatexCodec, TextCodec)]
+#[derive(FromAutomerge, ToAutomerge)]
 #[serde(rename_all = "camelCase")]
 #[derive(DeserializeNode)]
 #[derive(derive_more::Display)]
@@ -65,7 +66,8 @@ pub struct Supplement {
 }
 
 #[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, LatexCodec, TextCodec)]
+#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, PatchNode, HtmlCodec, LatexCodec, TextCodec)]
+#[derive(FromAutomerge, ToAutomerge)]
 #[serde(rename_all = "camelCase")]
 #[derive(Deserialize, DeserializeOptions)]
 pub struct SupplementOptions {

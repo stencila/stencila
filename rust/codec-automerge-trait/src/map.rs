@@ -1,9 +1,9 @@
-//! Shared Automerge map handling for derived WriteNode implementations.
+//! Shared Automerge map handling for derived ToAutomerge implementations.
 
 use automerge::transaction::Transactable;
 use eyre::Result;
 
-use crate::{ObjId, ObjType, Prop, ReadStore, Value, WriteStore};
+use crate::{AutomergeDoc, AutomergeRead, ObjId, ObjType, Prop, Value};
 
 /// A new map needs only present fields. An existing map must also reconcile
 /// nested values and remove fields that are no longer present.
@@ -16,14 +16,14 @@ pub enum WriteMode {
 /// Only the field traversal varies between schema structs. Keep the map
 /// operations shared, with one dynamic dispatch per child map.
 pub trait WriteMap {
-    fn write_fields(&self, store: &mut WriteStore, id: &ObjId, mode: WriteMode) -> Result<()>;
+    fn write_fields(&self, store: &mut AutomergeDoc, id: &ObjId, mode: WriteMode) -> Result<()>;
 }
 
 /// Reuse a map only for updates. Inserting into a list must shift the
 /// existing item at that index, even when it is itself a map.
 pub fn write_map(
     node: &dyn WriteMap,
-    store: &mut WriteStore,
+    store: &mut AutomergeDoc,
     parent: &ObjId,
     prop: Prop,
     mode: WriteMode,

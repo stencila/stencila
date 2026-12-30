@@ -7,7 +7,7 @@ use glob::glob;
 use itertools::Itertools;
 
 use pretty_assertions::assert_eq;
-use stencila_node_store::{ReadNode, WriteNode, WriteStore};
+use stencila_codec_automerge_trait::{AutomergeDoc, FromAutomerge, ToAutomerge};
 use stencila_schema::Node;
 
 /// Test writing/reading examples to/from store
@@ -41,7 +41,7 @@ fn examples() -> Result<()> {
 
         let (node, _) = stencila_codec_json::from_path(&path, None)?;
 
-        let mut store = WriteStore::default();
+        let mut store = AutomergeDoc::default();
         node.dump(&mut store)?;
         let roundtrip = Node::load(&store)?;
 

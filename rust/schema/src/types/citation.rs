@@ -12,7 +12,8 @@ use super::string::String;
 
 /// A reference to a `CreativeWork` that is cited in another `CreativeWork`.
 #[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec)]
+#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, PatchNode, DomCodec, HtmlCodec)]
+#[derive(FromAutomerge, ToAutomerge)]
 #[serde(rename_all = "camelCase")]
 #[derive(DeserializeNode)]
 #[derive(derive_more::Display)]
@@ -47,7 +48,8 @@ pub struct Citation {
 }
 
 #[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec)]
+#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, PatchNode, DomCodec, HtmlCodec)]
+#[derive(FromAutomerge, ToAutomerge)]
 #[serde(rename_all = "camelCase")]
 #[derive(Deserialize, DeserializeOptions)]
 pub struct CitationOptions {

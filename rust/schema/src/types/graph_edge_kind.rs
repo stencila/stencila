@@ -3,7 +3,8 @@
 use crate::prelude::*;
 
 /// The kind of directed relationship represented by a graph edge.
-#[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, SmartDefault, Copy, EnumString, Eq, PartialOrd, Ord, Hash, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
+#[derive(Debug, strum::Display, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, SmartDefault, Copy, EnumString, Eq, PartialOrd, Ord, Hash, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
+#[derive(FromAutomerge, ToAutomerge)]
 #[strum(ascii_case_insensitive)]
 pub enum GraphEdgeKind {
     /// The upstream resource was available to the downstream activity, without claiming it was consumed.

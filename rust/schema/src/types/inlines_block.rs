@@ -7,7 +7,8 @@ use super::string::String;
 
 /// A block containing inlines with no other semantics.
 #[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
+#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
+#[derive(FromAutomerge, ToAutomerge)]
 #[serde(rename_all = "camelCase")]
 #[derive(derive_more::Display)]
 #[display("InlinesBlock")]

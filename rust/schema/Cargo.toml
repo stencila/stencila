@@ -34,6 +34,7 @@ serde_yaml = { workspace = true }
 similar = { workspace = true }
 smart-default = { workspace = true }
 smol_str = { workspace = true }
+stencila-codec-automerge-trait = { path = "../codec-automerge-trait" }
 stencila-codec-dom-trait = { path = "../codec-dom-trait" }
 stencila-codec-html-trait = { path = "../codec-html-trait" }
 stencila-codec-info = { path = "../codec-info" }
@@ -51,7 +52,6 @@ stencila-node-inspect-derive = { path = "../node-inspect-derive" }
 stencila-node-patch-derive = { path = "../node-patch-derive" }
 stencila-node-path = { path = "../node-path" }
 stencila-node-probe-derive = { path = "../node-probe-derive" }
-stencila-node-store = { path = "../node-store" }
 stencila-node-strip = { path = "../node-strip" }
 stencila-node-type = { path = "../node-type" }
 stencila-node-url = { path = "../node-url" }

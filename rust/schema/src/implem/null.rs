@@ -1,5 +1,5 @@
-use stencila_node_store::{
-    ListKey, ReadNode, WriteNode, WriteStore,
+use stencila_codec_automerge_trait::{
+    AutomergeDoc, FromAutomerge, ListKey, ToAutomerge,
     automerge::{ObjId, Prop, ScalarValue, transaction::Transactable},
 };
 
@@ -9,18 +9,18 @@ impl StripNode for Null {}
 
 impl PatchNode for Null {}
 
-impl ReadNode for Null {
+impl FromAutomerge for Null {
     fn load_null() -> Result<Self> {
         Ok(Self {})
     }
 }
 
-impl WriteNode for Null {
+impl ToAutomerge for Null {
     fn list_key(&self) -> Option<ListKey> {
         Some(ListKey::Null)
     }
 
-    fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn insert_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         match prop {
             Prop::Map(key) => store.put(obj_id, key, ScalarValue::Null)?,
             Prop::Seq(index) => store.insert(obj_id, index, ScalarValue::Null)?,
@@ -28,7 +28,7 @@ impl WriteNode for Null {
         Ok(())
     }
 
-    fn put_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn put_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         Ok(store.put(obj_id, prop, ScalarValue::Null)?)
     }
 }

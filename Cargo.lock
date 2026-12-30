@@ -9544,6 +9544,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "stencila-codec-automerge-derive"
+version = "0.0.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.117",
+]
+
+[[package]]
+name = "stencila-codec-automerge-trait"
+version = "0.0.0"
+dependencies = [
+ "async-trait",
+ "automerge",
+ "eyre",
+ "glob",
+ "itertools 0.14.0",
+ "pretty_assertions",
+ "proptest",
+ "serde_json",
+ "similar 3.1.0",
+ "smol_str",
+ "stencila-codec-automerge-derive",
+ "stencila-codec-json",
+ "stencila-codec-utils",
+ "stencila-node-strip",
+ "stencila-node-type",
+ "stencila-schema",
+ "tempfile",
+ "tokio",
+]
+
+[[package]]
 name = "stencila-codec-biblio"
 version = "0.0.0"
 dependencies = [
@@ -11116,40 +11149,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stencila-node-store"
-version = "0.0.0"
-dependencies = [
- "async-trait",
- "automerge",
- "eyre",
- "glob",
- "itertools 0.14.0",
- "pretty_assertions",
- "proptest",
- "serde_json",
- "similar 3.1.0",
- "smol_str",
- "stencila-codec-json",
- "stencila-codec-utils",
- "stencila-node-store-derive",
- "stencila-node-strip",
- "stencila-node-type",
- "stencila-schema",
- "tempfile",
- "tokio",
-]
-
-[[package]]
-name = "stencila-node-store-derive"
-version = "0.0.0"
-dependencies = [
- "eyre",
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
-
-[[package]]
 name = "stencila-node-strip"
 version = "0.0.0"
 dependencies = [
@@ -11341,6 +11340,7 @@ dependencies = [
  "smart-default",
  "smol_str",
  "stencila-codec",
+ "stencila-codec-automerge-trait",
  "stencila-codec-dom-trait",
  "stencila-codec-html-trait",
  "stencila-codec-info",
@@ -11359,7 +11359,6 @@ dependencies = [
  "stencila-node-patch-derive",
  "stencila-node-path",
  "stencila-node-probe-derive",
- "stencila-node-store",
  "stencila-node-strip",
  "stencila-node-type",
  "stencila-node-url",

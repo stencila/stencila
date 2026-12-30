@@ -1,6 +1,9 @@
-use stencila_node_store::{ReadNode, ReadStore, automerge::ObjId, get_node_type};
+use crate::{Array, Null, Object};
+use stencila_codec_automerge_trait::{
+    AutomergeRead, FromAutomerge, automerge::ObjId, get_node_type,
+};
 
-use crate::{Array, Block, CreativeWorkVariant, Inline, Node, Null, Object, Primitive, prelude::*};
+use crate::{Block, CreativeWorkVariant, Inline, Node, Primitive, prelude::*};
 
 impl Node {
     pub fn node_type(&self) -> NodeType {
@@ -323,7 +326,7 @@ impl Node {
     }
 }
 
-impl ReadNode for Node {
+impl FromAutomerge for Node {
     fn load_null() -> Result<Self> {
         Ok(Node::Null(Null {}))
     }
@@ -348,11 +351,11 @@ impl ReadNode for Node {
         Ok(Node::String(value.to_string()))
     }
 
-    fn load_list<S: ReadStore>(store: &S, obj_id: &ObjId) -> Result<Self> {
+    fn load_list<S: AutomergeRead>(store: &S, obj_id: &ObjId) -> Result<Self> {
         Ok(Node::Array(Array::load_list(store, obj_id)?))
     }
 
-    fn load_map<S: ReadStore>(store: &S, obj_id: &ObjId) -> Result<Self> {
+    fn load_map<S: AutomergeRead>(store: &S, obj_id: &ObjId) -> Result<Self> {
         let node_type = get_node_type(store, obj_id)?;
 
         let Some(node_type) = node_type else {

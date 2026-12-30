@@ -1,5 +1,5 @@
 [package]
-name = "stencila-node-store-derive"
+name = "stencila-codec-automerge-derive"
 version = "0.0.0"
 edition = "2024"
 license.workspace = true
@@ -9,7 +9,6 @@ repository.workspace = true
 proc-macro = true
 
 [dependencies]
-eyre = { workspace = true }
 proc-macro2 = { workspace = true }
 quote = { workspace = true }
 syn = { workspace = true }

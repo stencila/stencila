@@ -1,7 +1,7 @@
 use crate::prelude::*;
 
-impl ReadNode for u64 {
-    fn load_uint(value: &u64) -> Result<Self> {
+impl FromAutomerge for bool {
+    fn load_boolean(value: &bool) -> Result<Self> {
         Ok(*value)
     }
 
@@ -10,12 +10,12 @@ impl ReadNode for u64 {
     }
 }
 
-impl WriteNode for u64 {
+impl ToAutomerge for bool {
     fn list_key(&self) -> Option<ListKey> {
-        Some(ListKey::UnsignedInteger(*self))
+        Some(ListKey::Boolean(*self))
     }
 
-    fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn insert_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         match prop {
             Prop::Map(key) => store.put(obj_id, key, *self)?,
             Prop::Seq(index) => store.insert(obj_id, index, *self)?,
@@ -23,7 +23,7 @@ impl WriteNode for u64 {
         Ok(())
     }
 
-    fn put_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn put_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         Ok(store.put(obj_id, prop, *self)?)
     }
 }

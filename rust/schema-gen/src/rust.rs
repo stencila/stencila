@@ -33,10 +33,8 @@ const NO_GENERATE_MODULE: &[&str] = &[
     "UnsignedInteger",
 ];
 
-/// Types that should not derive `ReadNode` because they need special, manual implementations
-/// because they are union types with variants of different Automerge types
-/// (and so are not easily handled in derive macros)
-const NO_READ_NODE: &[&str] = &[
+/// Unions with multiple Automerge representations need handwritten decoders.
+const NO_FROM_AUTOMERGE: &[&str] = &[
     "Inline",
     "IntegerOrString",
     "Node",
@@ -46,6 +44,15 @@ const NO_READ_NODE: &[&str] = &[
     "StringPatchOrPrimitive",
     "ThingVariantOrString",
 ];
+
+fn automerge_derives(title: &str) -> String {
+    let derives = if NO_FROM_AUTOMERGE.contains(&title) {
+        "ToAutomerge"
+    } else {
+        "FromAutomerge, ToAutomerge"
+    };
+    format!("#[derive({derives})]")
+}
 
 /// Unit variant enums for which PartialOrd, Ord should not be implement
 /// (usually because it is manually implemented)
@@ -569,12 +576,7 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
             "ProbeNode",
             "StripNode",
             "WalkNode",
-            "WriteNode",
         ];
-
-        if !NO_READ_NODE.contains(&title.as_str()) {
-            derives.push("ReadNode");
-        }
 
         let derive_patch = schema
             .patch
@@ -638,6 +640,7 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
             derives.retain(|name| *name != "HtmlCodec");
         }
         attrs.push(format!("#[derive({})]", derives.join(", ")));
+        attrs.push(automerge_derives(title));
 
         // Add serde related attributes
         attrs.push("#[serde(rename_all = \"camelCase\")]".to_string());
@@ -1481,7 +1484,6 @@ impl crate::dispatch::EntityUnion for {name} {{
             "ProbeNode",
             "StripNode",
             "WalkNode",
-            "WriteNode",
         ];
 
         if !dispatch.is_empty() {
@@ -1505,10 +1507,6 @@ impl crate::dispatch::EntityUnion for {name} {{
 
         if unit_variants {
             derives.push("Hash");
-        }
-
-        if !NO_READ_NODE.contains(&title) {
-            derives.push("ReadNode");
         }
 
         if schema
@@ -1556,6 +1554,7 @@ impl crate::dispatch::EntityUnion for {name} {{
         }
 
         attrs.push(format!("#[derive({})]", derives.join(", ")));
+        attrs.push(automerge_derives(title));
 
         if !unit_variants {
             attrs.push("#[serde(untagged)]".into());

@@ -67,13 +67,13 @@ The current crates include (but are not limited to):
 
 #### Node traits
 
-- [`node-store`](node-store) and [`node-store-derive`](node-store-derive): Provides the `ReadNode` and `WriteNode` traits and derive macros for reading and writing document nodes from/to Automerge stores.
-
 - [`node-strip`](node-strip) and [`node-strip-derive`](node-strip-derive): Provides the `StripNode` trait and derive macro for removing properties of document nodes.
 
 #### Codecs
 
 - [`codec`](codec): Provides the `Codec` trait for encoding/decoding between the types in the `schema` crate and other external formats (i.e. a 'converter').
+
+- [`codec-automerge-trait`](codec-automerge-trait) and [`codec-automerge-derive`](codec-automerge-derive) provide the `FromAutomerge` and `ToAutomerge` traits and derives for working with live documents.
 
 - [`codec-losses`](codec-losses): Utilities for recording encoding/decoding losses.
 

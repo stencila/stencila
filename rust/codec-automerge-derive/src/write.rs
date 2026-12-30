@@ -2,7 +2,7 @@ use proc_macro2::TokenStream;
 use quote::quote;
 use syn::{Data, DataEnum, DataStruct, DeriveInput, Fields, parse_macro_input};
 
-/// Derive the `WriteNode` trait
+/// Derive the `ToAutomerge` trait
 pub fn derive(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
 
@@ -15,11 +15,11 @@ pub fn derive(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
     proc_macro::TokenStream::from(tokens)
 }
 
-/// Derive the `WriteNode` trait for a `struct`
+/// Derive the `ToAutomerge` trait for a `struct`
 pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
     let struct_name = &input.ident;
     let properties = property_methods(quote! {
-        stencila_node_store::map::write_map(self, store, obj_id, prop, mode)
+        stencila_codec_automerge_trait::map::write_map(self, store, obj_id, prop, mode)
     });
 
     let mut list_key = TokenStream::new();
@@ -31,20 +31,20 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
 
         if name == "uid" {
             list_key = quote! {
-                fn list_key(&self) -> Option<stencila_node_store::ListKey> {
-                    stencila_node_store::ObjId::try_from(self.uid.as_slice())
+                fn list_key(&self) -> Option<stencila_codec_automerge_trait::ListKey> {
+                    stencila_codec_automerge_trait::ObjId::try_from(self.uid.as_slice())
                         .ok()
-                        .map(stencila_node_store::ListKey::Object)
+                        .map(stencila_codec_automerge_trait::ListKey::Object)
                 }
             };
         } else if name == "r#type" {
             fields.extend(quote! {
-                use stencila_node_store::automerge::transaction::Transactable;
+                use stencila_codec_automerge_trait::automerge::transaction::Transactable;
                 store.put(obj_id, "type", stringify!(#struct_name))?;
             });
         } else if name == "options" {
             fields.extend(quote! {
-                stencila_node_store::map::WriteMap::write_fields(self.options.as_ref(), store, obj_id, mode)?;
+                stencila_codec_automerge_trait::map::WriteMap::write_fields(self.options.as_ref(), store, obj_id, mode)?;
             });
         } else if field
             .attrs
@@ -52,33 +52,33 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
             .any(|attr| attr.path().is_ident("editable"))
         {
             fields.extend(quote! {
-                crate::editable::write(&self.#name, store, obj_id, stringify!(#name))?;
+                stencila_codec_automerge_trait::editable::write(&self.#name, store, obj_id, stringify!(#name))?;
             });
         } else {
             fields.extend(quote! {
-                stencila_node_store::WriteNode::write_field(&self.#name, store, obj_id, stringify!(#name), mode)?;
+                stencila_codec_automerge_trait::ToAutomerge::write_field(&self.#name, store, obj_id, stringify!(#name), mode)?;
             });
         }
     }
 
     quote! {
-        impl stencila_node_store::map::WriteMap for #struct_name {
-            fn write_fields(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId, mode: stencila_node_store::map::WriteMode) -> eyre::Result<()> {
+        impl stencila_codec_automerge_trait::map::WriteMap for #struct_name {
+            fn write_fields(&self, store: &mut stencila_codec_automerge_trait::AutomergeDoc, obj_id: &stencila_codec_automerge_trait::ObjId, mode: stencila_codec_automerge_trait::map::WriteMode) -> eyre::Result<()> {
                 #fields
                 Ok(())
             }
         }
 
-        impl stencila_node_store::WriteNode for #struct_name {
+        impl stencila_codec_automerge_trait::ToAutomerge for #struct_name {
             #list_key
 
-            fn sync_map(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId) -> eyre::Result<()> {
-                use stencila_node_store::map::{WriteMap, WriteMode};
+            fn sync_map(&self, store: &mut stencila_codec_automerge_trait::AutomergeDoc, obj_id: &stencila_codec_automerge_trait::ObjId) -> eyre::Result<()> {
+                use stencila_codec_automerge_trait::map::{WriteMap, WriteMode};
                 self.write_fields(store, obj_id, WriteMode::Sync)
             }
 
-            fn insert_into(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId) -> eyre::Result<()> {
-                use stencila_node_store::map::{WriteMap, WriteMode};
+            fn insert_into(&self, store: &mut stencila_codec_automerge_trait::AutomergeDoc, obj_id: &stencila_codec_automerge_trait::ObjId) -> eyre::Result<()> {
+                use stencila_codec_automerge_trait::map::{WriteMap, WriteMode};
                 self.write_fields(store, obj_id, WriteMode::Insert)
             }
 
@@ -87,7 +87,7 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
     }
 }
 
-/// Derive the `WriteNode` trait for an enum.
+/// Derive the `ToAutomerge` trait for an enum.
 pub fn derive_enum(input: &DeriveInput, data: &DataEnum) -> TokenStream {
     let enum_name = &input.ident;
 
@@ -113,7 +113,7 @@ pub fn derive_enum(input: &DeriveInput, data: &DataEnum) -> TokenStream {
     let (keys, sync, write) = if units {
         (
             quote!(self.automerge_variant_name().list_key()),
-            quote!(stencila_node_store::unit_map_error(
+            quote!(stencila_codec_automerge_trait::unit_map_error(
                 stringify!(#enum_name),
                 self.automerge_variant_name()
             )),
@@ -131,7 +131,7 @@ pub fn derive_enum(input: &DeriveInput, data: &DataEnum) -> TokenStream {
             if matches!(variant.fields, Fields::Unit) {
                 keys.extend(quote!(Self::#name => stringify!(#name).list_key(),));
                 sync.extend(quote! {
-                    Self::#name => stencila_node_store::unit_map_error(
+                    Self::#name => stencila_codec_automerge_trait::unit_map_error(
                         stringify!(#enum_name), stringify!(#name)
                     ),
                 });
@@ -156,12 +156,12 @@ pub fn derive_enum(input: &DeriveInput, data: &DataEnum) -> TokenStream {
     let properties = property_methods(write);
     quote! {
         #lookup
-        impl stencila_node_store::WriteNode for #enum_name {
-            fn list_key(&self) -> Option<stencila_node_store::ListKey> {
+        impl stencila_codec_automerge_trait::ToAutomerge for #enum_name {
+            fn list_key(&self) -> Option<stencila_codec_automerge_trait::ListKey> {
                 #keys
             }
 
-            fn sync_map(&self, store: &mut stencila_node_store::WriteStore, obj_id: &stencila_node_store::ObjId) -> eyre::Result<()> {
+            fn sync_map(&self, store: &mut stencila_codec_automerge_trait::AutomergeDoc, obj_id: &stencila_codec_automerge_trait::ObjId) -> eyre::Result<()> {
                 #sync
             }
 
@@ -175,30 +175,30 @@ fn property_methods(write: TokenStream) -> TokenStream {
     quote! {
         fn write_prop(
             &self,
-            store: &mut stencila_node_store::WriteStore,
-            obj_id: &stencila_node_store::ObjId,
-            prop: stencila_node_store::Prop,
-            mode: stencila_node_store::map::WriteMode,
+            store: &mut stencila_codec_automerge_trait::AutomergeDoc,
+            obj_id: &stencila_codec_automerge_trait::ObjId,
+            prop: stencila_codec_automerge_trait::Prop,
+            mode: stencila_codec_automerge_trait::map::WriteMode,
         ) -> eyre::Result<()> {
             #write
         }
 
         fn insert_prop(
             &self,
-            store: &mut stencila_node_store::WriteStore,
-            obj_id: &stencila_node_store::ObjId,
-            prop: stencila_node_store::Prop,
+            store: &mut stencila_codec_automerge_trait::AutomergeDoc,
+            obj_id: &stencila_codec_automerge_trait::ObjId,
+            prop: stencila_codec_automerge_trait::Prop,
         ) -> eyre::Result<()> {
-            self.write_prop(store, obj_id, prop, stencila_node_store::map::WriteMode::Insert)
+            self.write_prop(store, obj_id, prop, stencila_codec_automerge_trait::map::WriteMode::Insert)
         }
 
         fn put_prop(
             &self,
-            store: &mut stencila_node_store::WriteStore,
-            obj_id: &stencila_node_store::ObjId,
-            prop: stencila_node_store::Prop,
+            store: &mut stencila_codec_automerge_trait::AutomergeDoc,
+            obj_id: &stencila_codec_automerge_trait::ObjId,
+            prop: stencila_codec_automerge_trait::Prop,
         ) -> eyre::Result<()> {
-            self.write_prop(store, obj_id, prop, stencila_node_store::map::WriteMode::Sync)
+            self.write_prop(store, obj_id, prop, stencila_codec_automerge_trait::map::WriteMode::Sync)
         }
     }
 }

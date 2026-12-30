@@ -1,8 +1,8 @@
-use stencila_node_store::{ReadNode, ReadStore, automerge::ObjId};
+use stencila_codec_automerge_trait::{AutomergeRead, FromAutomerge, automerge::ObjId};
 
 use crate::{Array, Null, Object, Primitive, prelude::*};
 
-impl ReadNode for Primitive {
+impl FromAutomerge for Primitive {
     fn load_null() -> Result<Self> {
         Ok(Primitive::Null(Null {}))
     }
@@ -27,11 +27,11 @@ impl ReadNode for Primitive {
         Ok(Primitive::String(value.to_string()))
     }
 
-    fn load_list<S: ReadStore>(store: &S, obj: &ObjId) -> Result<Self> {
+    fn load_list<S: AutomergeRead>(store: &S, obj: &ObjId) -> Result<Self> {
         Ok(Primitive::Array(Array::load_list(store, obj)?))
     }
 
-    fn load_map<S: ReadStore>(store: &S, obj: &ObjId) -> Result<Self> {
+    fn load_map<S: AutomergeRead>(store: &S, obj: &ObjId) -> Result<Self> {
         Ok(Primitive::Object(Object::load_map(store, obj)?))
     }
 }

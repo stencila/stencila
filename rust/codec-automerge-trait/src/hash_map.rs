@@ -4,11 +4,11 @@ use automerge::iter::MapRangeItem;
 
 use crate::prelude::*;
 
-impl<T> ReadNode for HashMap<String, T>
+impl<T> FromAutomerge for HashMap<String, T>
 where
-    T: ReadNode,
+    T: FromAutomerge,
 {
-    fn load_map<S: ReadStore>(store: &S, obj_id: &ObjId) -> Result<Self> {
+    fn load_map<S: AutomergeRead>(store: &S, obj_id: &ObjId) -> Result<Self> {
         let mut map = Self::new();
         for MapRangeItem { key, .. } in store.map_range(obj_id, ..) {
             let node = T::load_prop(store, obj_id, key.clone().into())?;
@@ -23,11 +23,11 @@ where
     }
 }
 
-impl<T> WriteNode for HashMap<String, T>
+impl<T> ToAutomerge for HashMap<String, T>
 where
-    T: WriteNode,
+    T: ToAutomerge,
 {
-    fn sync_map(&self, store: &mut WriteStore, obj_id: &ObjId) -> Result<()> {
+    fn sync_map(&self, store: &mut AutomergeDoc, obj_id: &ObjId) -> Result<()> {
         // Get all the keys for the map in the store
         let mut keys: HashSet<String> = store.keys(obj_id).collect();
 
@@ -45,7 +45,7 @@ where
         Ok(())
     }
 
-    fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn insert_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         // Create the new map in the store
         let prop_obj_id = match prop {
             Prop::Map(key) => store.put_object(obj_id, key, ObjType::Map)?,
@@ -60,7 +60,7 @@ where
         Ok(())
     }
 
-    fn put_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn put_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         // Get the existing object at the property
         let existing = store.get(obj_id, prop.clone())?;
 

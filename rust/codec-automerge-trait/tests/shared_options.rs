@@ -1,7 +1,7 @@
 // Shared Rust options must stay flattened under the original node type.
 use eyre::Result;
 use serde_json::{Value, json};
-use stencila_node_store::{ReadNode, WriteNode, WriteStore};
+use stencila_codec_automerge_trait::{AutomergeDoc, FromAutomerge, ToAutomerge};
 use stencila_schema::Node;
 
 fn examples() -> Vec<Value> {
@@ -31,7 +31,7 @@ fn round_trip_shared_options() -> Result<()> {
         let node: Node = serde_json::from_value(value.clone())?;
         assert_eq!(node.node_type().to_string(), value["type"]);
         assert_eq!(serde_json::to_value(&node)?, value);
-        let mut store = WriteStore::new();
+        let mut store = AutomergeDoc::new();
         node.dump(&mut store)?;
         let loaded = Node::load(&store)?;
         assert_eq!(loaded, node);

@@ -35,11 +35,11 @@ impl ListKey {
     }
 }
 
-impl<T> ReadNode for Vec<T>
+impl<T> FromAutomerge for Vec<T>
 where
-    T: ReadNode + std::fmt::Display,
+    T: FromAutomerge + std::fmt::Display,
 {
-    fn load_list<S: ReadStore>(store: &S, obj: &ObjId) -> Result<Self> {
+    fn load_list<S: AutomergeRead>(store: &S, obj: &ObjId) -> Result<Self> {
         // Load the items into a new vec
         let mut vec = Vec::new();
         for ListRangeItem { index, .. } in store.list_range(obj, ..) {
@@ -55,11 +55,11 @@ where
     }
 }
 
-impl<T> WriteNode for Vec<T>
+impl<T> ToAutomerge for Vec<T>
 where
-    T: WriteNode + std::fmt::Debug,
+    T: ToAutomerge + std::fmt::Debug,
 {
-    fn insert_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn insert_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         // Create the new list in the store
         let prop_obj_id = match prop {
             Prop::Map(key) => store.put_object(obj_id, key, ObjType::List)?,
@@ -74,7 +74,7 @@ where
         Ok(())
     }
 
-    fn put_prop(&self, store: &mut WriteStore, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn put_prop(&self, store: &mut AutomergeDoc, obj_id: &ObjId, prop: Prop) -> Result<()> {
         // Get the existing object at the property
         let existing = store.get(obj_id, prop.clone())?;
 
@@ -83,7 +83,7 @@ where
                 .list_range(&prop_obj_id, ..)
                 .map(ListKey::from_item)
                 .collect::<Vec<_>>();
-            let new = self.iter().map(WriteNode::list_key).collect::<Vec<_>>();
+            let new = self.iter().map(ToAutomerge::list_key).collect::<Vec<_>>();
             for op in capture_diff_slices(Algorithm::Patience, &old, &new) {
                 // Earlier edits have already shifted this range to its new index.
                 let (_, before, after) = op.as_tag_tuple();

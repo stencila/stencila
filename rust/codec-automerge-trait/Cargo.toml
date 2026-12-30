@@ -1,5 +1,5 @@
 [package]
-name = "stencila-node-store"
+name = "stencila-codec-automerge-trait"
 version = "0.0.0"
 edition = "2024"
 license.workspace = true
@@ -19,7 +19,7 @@ serde_json = { workspace = true }
 similar = { workspace = true }
 smol_str = { workspace = true }
 stencila-codec-utils = { path = "../codec-utils" }
-stencila-node-store-derive = { path = "../node-store-derive" }
+stencila-codec-automerge-derive = { path = "../codec-automerge-derive" }
 stencila-node-strip = { path = "../node-strip" }
 stencila-node-type = { path = "../node-type" }
 tokio = { workspace = true }

@@ -1,6 +1,7 @@
-use stencila_node_store::ReadNode;
+use stencila_codec_automerge_trait::FromAutomerge;
 
-use crate::{StringOrNumber, prelude::*};
+use crate::StringOrNumber;
+use crate::prelude::*;
 
 impl From<&str> for StringOrNumber {
     fn from(value: &str) -> Self {
@@ -11,7 +12,7 @@ impl From<&str> for StringOrNumber {
     }
 }
 
-impl ReadNode for StringOrNumber {
+impl FromAutomerge for StringOrNumber {
     fn load_int(value: &i64) -> Result<Self> {
         Ok(StringOrNumber::Number(*value as f64))
     }

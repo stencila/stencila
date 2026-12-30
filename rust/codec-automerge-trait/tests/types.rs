@@ -1,13 +1,13 @@
 use std::collections::HashMap;
 
-use eyre::Result;
+use eyre::{OptionExt, Result};
 use pretty_assertions::assert_eq;
 
 use stencila_schema::{
     Array, Article, Block, Inline, Node, Null, Object, Paragraph, Primitive, Text,
 };
 
-use stencila_node_store::{ReadNode, WriteNode, WriteStore};
+use stencila_codec_automerge_trait::{AutomergeDoc, FromAutomerge, ToAutomerge};
 
 /// Test loading & dumping of `Primitive` nodes
 #[test]
@@ -15,7 +15,7 @@ fn primitives() -> Result<()> {
     type Root = HashMap<String, Primitive>;
 
     // Create base store with various primitives
-    let mut base = WriteStore::new();
+    let mut base = AutomergeDoc::new();
     let root = Root::from([
         ("null".to_string(), Primitive::Null(Null {})),
         ("bool".to_string(), Primitive::Boolean(true)),
@@ -82,7 +82,7 @@ fn option() -> Result<()> {
     type Root = HashMap<String, Option<i64>>;
 
     // Create base store
-    let mut base = WriteStore::new();
+    let mut base = AutomergeDoc::new();
     let mut root = Root::from([("some".to_string(), Some(42)), ("none".to_string(), None)]);
     root.dump(&mut base)?;
     assert_eq!(
@@ -109,12 +109,11 @@ fn option() -> Result<()> {
 
 /// Test loading & dumping of `Text` nodes
 #[test]
-#[allow(clippy::unwrap_used)]
 fn text() -> Result<()> {
     type Root = HashMap<String, Text>;
 
     // Create base store with a few text nodes
-    let mut base = WriteStore::new();
+    let mut base = AutomergeDoc::new();
     let root = Root::from([
         ("insert".to_string(), Text::from("abcd")),
         ("delete".to_string(), Text::from("abcd")),
@@ -132,10 +131,10 @@ fn text() -> Result<()> {
     // Make modifications, merge changes back into
     // store and check both stores for consistency
 
-    root.get_mut("insert").unwrap().value = String::from("a_bcd");
-    root.get_mut("delete").unwrap().value = String::from("acd");
-    root.get_mut("replace").unwrap().value = String::from("a_cd");
-    root.get_mut("varied").unwrap().value = String::from("_ace");
+    root.get_mut("insert").ok_or_eyre("missing insert")?.value = String::from("a_bcd");
+    root.get_mut("delete").ok_or_eyre("missing delete")?.value = String::from("acd");
+    root.get_mut("replace").ok_or_eyre("missing replace")?.value = String::from("a_cd");
+    root.get_mut("varied").ok_or_eyre("missing varied")?.value = String::from("_ace");
 
     root.dump(&mut fork)?;
     assert_eq!(Root::load(&fork)?, root);
@@ -145,11 +144,11 @@ fn text() -> Result<()> {
 
     // Make concurrent changes to and checked merged values are as expected
 
-    root.get_mut("varied").unwrap().value = String::from("Space");
+    root.get_mut("varied").ok_or_eyre("missing varied")?.value = String::from("Space");
     let mut fork1 = base.fork();
     root.dump(&mut fork1)?;
 
-    root.get_mut("varied").unwrap().value = String::from("ace invaders");
+    root.get_mut("varied").ok_or_eyre("missing varied")?.value = String::from("ace invaders");
     let mut fork2 = base.fork();
     root.dump(&mut fork2)?;
 
@@ -164,12 +163,11 @@ fn text() -> Result<()> {
 
 /// Test loading & dumping of `Vec`s
 #[test]
-#[allow(clippy::unwrap_used)]
 fn vec() -> Result<()> {
     type Root = HashMap<String, Vec<Text>>;
 
     // Create base store
-    let mut base = WriteStore::new();
+    let mut base = AutomergeDoc::new();
     let mut root = Root::from([(
         "vec".to_string(),
         vec![Text::from("one"), Text::from("two")],
@@ -181,12 +179,14 @@ fn vec() -> Result<()> {
     // store and check store for consistency
 
     // Add an item
-    root.get_mut("vec").unwrap().push(Text::from("three"));
+    root.get_mut("vec")
+        .ok_or_eyre("missing vec")?
+        .push(Text::from("three"));
     root.dump(&mut base)?;
     assert_eq!(Root::load(&base)?, root);
 
     // Remove an item
-    root.get_mut("vec").unwrap().remove(1);
+    root.get_mut("vec").ok_or_eyre("missing vec")?.remove(1);
     root.dump(&mut base)?;
     assert_eq!(Root::load(&base)?, root);
 
@@ -196,7 +196,7 @@ fn vec() -> Result<()> {
 #[test]
 fn resize_scalar_list() -> Result<()> {
     type Root = HashMap<String, Vec<i64>>;
-    let mut store = WriteStore::new();
+    let mut store = AutomergeDoc::new();
     for values in [
         vec![1, 2],
         vec![1, 2, 3, 4],
@@ -217,7 +217,7 @@ fn resize_scalar_list() -> Result<()> {
 fn merge_scalar_deletion_and_edit() -> Result<()> {
     type Root = HashMap<String, Vec<i64>>;
     let root = |values| Root::from([("values".into(), values)]);
-    let mut store = WriteStore::new();
+    let mut store = AutomergeDoc::new();
     root(vec![1, 2]).dump(&mut store)?;
     let mut fork = store.fork();
     root(vec![2]).dump(&mut store)?;
@@ -231,7 +231,7 @@ fn merge_scalar_deletion_and_edit() -> Result<()> {
 fn merge_list_changes_and_nested_edit() -> Result<()> {
     let text = |value: &str| Inline::Text(Text::from(value));
     for insert in [false, true] {
-        let mut store = WriteStore::new();
+        let mut store = AutomergeDoc::new();
         Paragraph::new(vec![text("one"), text("two")]).dump(&mut store)?;
         let mut fork = store.fork();
         let mut structural = Paragraph::load(&store)?;
@@ -262,10 +262,10 @@ fn merge_list_changes_and_nested_edit() -> Result<()> {
 
 #[test]
 fn update_unicode_text() -> Result<()> {
-    use stencila_node_store::automerge::TextEncoding;
+    use stencila_codec_automerge_trait::automerge::TextEncoding;
 
     for encoding in [TextEncoding::UnicodeCodePoint, TextEncoding::Utf16CodeUnit] {
-        let mut store = WriteStore::new_with_encoding(encoding);
+        let mut store = AutomergeDoc::new_with_encoding(encoding);
         for value in ["a", "é", "é🦀", "é🦀漢字", "é🦀字", "e\u{301}🦀字", ""] {
             let text = Text::from(value);
             text.dump(&mut store)?;
@@ -281,7 +281,7 @@ fn hash_map() -> Result<()> {
     type Root = HashMap<String, String>;
 
     // Create base store with map of strings
-    let mut base = WriteStore::new();
+    let mut base = AutomergeDoc::new();
     let root = Root::from([
         ("a".to_string(), "one".to_string()),
         ("b".to_string(), "two".to_string()),
@@ -325,7 +325,7 @@ fn hash_map() -> Result<()> {
 /// Test loading & dumping of `Article`s
 #[test]
 fn article() -> Result<()> {
-    let mut base = WriteStore::new();
+    let mut base = AutomergeDoc::new();
 
     // Default, empty article
     let mut article1 = Article::default();
@@ -353,7 +353,7 @@ fn article() -> Result<()> {
 fn node() -> Result<()> {
     use serde_json::json;
 
-    let mut base = WriteStore::new();
+    let mut base = AutomergeDoc::new();
 
     // Default, empty article
     let node1: Node = serde_json::from_value(json!({
@@ -368,12 +368,12 @@ fn node() -> Result<()> {
 
 #[test]
 fn replace_scalar_then_sync_flattened_fields() -> Result<()> {
-    use stencila_node_store::{
-        ReadStore,
+    use stencila_codec_automerge_trait::{
+        AutomergeRead,
         automerge::{ROOT, transaction::Transactable},
     };
 
-    let mut store = WriteStore::new();
+    let mut store = AutomergeDoc::new();
     store.put(ROOT, "doc", 42_i64)?;
     let mut article = Article::default();
     article.options.description = Some("first".into());
@@ -394,13 +394,13 @@ fn replace_scalar_then_sync_flattened_fields() -> Result<()> {
 
 #[test]
 fn enum_properties_distinguish_insert_and_update() -> Result<()> {
-    use stencila_node_store::{
-        ListKey, ObjType, ReadStore,
+    use stencila_codec_automerge_trait::{
+        AutomergeRead, ListKey, ObjType,
         automerge::{ROOT, transaction::Transactable},
     };
     use stencila_schema::ListOrder;
 
-    let mut store = WriteStore::new();
+    let mut store = AutomergeDoc::new();
     let list = store.put_object(ROOT, "orders", ObjType::List)?;
     ListOrder::Ascending.insert_prop(&mut store, &list, 0.into())?;
     ListOrder::Descending.insert_prop(&mut store, &list, 0.into())?;
@@ -429,12 +429,12 @@ fn enum_properties_distinguish_insert_and_update() -> Result<()> {
 
 #[test]
 fn union_properties_preserve_list_positions_and_map_identity() -> Result<()> {
-    use stencila_node_store::{
-        ObjType, ReadStore,
+    use stencila_codec_automerge_trait::{
+        AutomergeRead, ObjType,
         automerge::{ROOT, transaction::Transactable},
     };
 
-    let mut store = WriteStore::new();
+    let mut store = AutomergeDoc::new();
     let list = store.put_object(ROOT, "items", ObjType::List)?;
     Node::Integer(42).insert_prop(&mut store, &list, 0.into())?;
     Node::Paragraph(Paragraph::default()).insert_prop(&mut store, &list, 0.into())?;
@@ -453,15 +453,15 @@ fn union_properties_preserve_list_positions_and_map_identity() -> Result<()> {
 
 #[test]
 fn mixed_enum_writes_unit_and_payload_variants() -> Result<()> {
-    use stencila_node_store::automerge::ROOT;
+    use stencila_codec_automerge_trait::automerge::ROOT;
 
-    #[derive(WriteNode)]
+    #[derive(ToAutomerge)]
     enum Choice {
         Automatic,
         Count(i64),
     }
 
-    let mut store = WriteStore::new();
+    let mut store = AutomergeDoc::new();
     Choice::Automatic.insert_prop(&mut store, &ROOT, "choice".into())?;
     assert_eq!(
         String::load_prop(&store, &ROOT, "choice".into())?,

@@ -13,17 +13,19 @@ use stencila_node_strip::StripNode;
 use tokio::{fs::read, task::spawn_blocking};
 
 pub use automerge::{
-    self, AutoCommit as WriteStore, ChangeHash as CommitHash, ObjId, ObjType, Prop,
-    ReadDoc as ReadStore,
+    self, AutoCommit as AutomergeDoc, ChangeHash as CommitHash, ObjId, ObjType, Prop,
+    ReadDoc as AutomergeRead,
 };
 pub(crate) use automerge::{ScalarValue, Value, transaction::CommitOptions};
 
-pub use stencila_node_store_derive::{ReadNode, WriteNode};
+pub use stencila_codec_automerge_derive::{FromAutomerge, ToAutomerge};
 
 mod prelude;
 
 mod boolean;
 mod r#box;
+#[doc(hidden)]
+pub mod editable;
 mod hash_map;
 mod integer;
 #[doc(hidden)]
@@ -60,9 +62,9 @@ macro_rules! bail_load_unexpected {
 
 /// A trait for reading Stencila Schema nodes from an Automerge store
 #[async_trait]
-pub trait ReadNode: StripNode + Sized {
+pub trait FromAutomerge: StripNode + Sized {
     /// Read a Stencila Schema node from an Automerge file
-    async fn read(path: &Path) -> Result<(WriteStore, Self)> {
+    async fn read(path: &Path) -> Result<(AutomergeDoc, Self)> {
         let store = load_store(path).await?;
         let node = Self::load(&store)?;
 
@@ -74,19 +76,19 @@ pub trait ReadNode: StripNode + Sized {
     /// Because Automerge stores must have a map at the root, this method calls
     /// the `load_map` method. As such it will fail if that method is not
     /// implemented for the node type (e.g. `Number` and `Vec` nodes).
-    fn load<S: ReadStore>(store: &S) -> Result<Self> {
+    fn load<S: AutomergeRead>(store: &S) -> Result<Self> {
         Self::load_map(store, &ROOT)
     }
 
     /// Load the Stencila Schema node from a property for an object in an Automerge store
-    fn load_from<S: ReadStore>(&mut self, store: &S, obj_id: &ObjId, prop: Prop) -> Result<()> {
+    fn load_from<S: AutomergeRead>(&mut self, store: &S, obj_id: &ObjId, prop: Prop) -> Result<()> {
         *self = Self::load_prop(store, obj_id, prop)?;
 
         Ok(())
     }
 
     /// Load a new Stencila Schema node from a property for an object in an Automerge store
-    fn load_prop<S: ReadStore>(store: &S, obj_id: &ObjId, prop: Prop) -> Result<Self> {
+    fn load_prop<S: AutomergeRead>(store: &S, obj_id: &ObjId, prop: Prop) -> Result<Self> {
         match store.get(obj_id, prop)? {
             Some((Value::Scalar(scalar), ..)) => match scalar.as_ref() {
                 ScalarValue::Null => Self::load_null(),
@@ -160,17 +162,17 @@ pub trait ReadNode: StripNode + Sized {
     }
 
     /// Load a Stencila Schema node from an [`automerge::ObjType::Text`] value
-    fn load_text<S: ReadStore>(_store: &S, _obj_id: &ObjId) -> Result<Self> {
+    fn load_text<S: AutomergeRead>(_store: &S, _obj_id: &ObjId) -> Result<Self> {
         bail_load_unexpected!("Text")
     }
 
     /// Load a Stencila Schema node from an [`automerge::ObjType::List`]
-    fn load_list<S: ReadStore>(_store: &S, _obj_id: &ObjId) -> Result<Self> {
+    fn load_list<S: AutomergeRead>(_store: &S, _obj_id: &ObjId) -> Result<Self> {
         bail_load_unexpected!("List")
     }
 
     /// Load a Stencila Schema node from an [`automerge::ObjType::Map`]
-    fn load_map<S: ReadStore>(_store: &S, _obj_id: &ObjId) -> Result<Self> {
+    fn load_map<S: AutomergeRead>(_store: &S, _obj_id: &ObjId) -> Result<Self> {
         bail_load_unexpected!("Map")
     }
 
@@ -189,7 +191,7 @@ pub fn unit_map_error(name: &str, variant: &str) -> Result<()> {
 
 /// A trait for writing a Stencila node to an Automerge store
 #[async_trait]
-pub trait WriteNode {
+pub trait ToAutomerge {
     /// Identify an item when reconciling a list. Loaded nodes use their
     /// Automerge object ID, while scalars can only be matched by value.
     /// Items without a key are updated by position between matched items.
@@ -202,7 +204,7 @@ pub trait WriteNode {
     /// If saving fails, the commit remains in memory and the previous file is intact.
     async fn write(
         &self,
-        store: &mut WriteStore,
+        store: &mut AutomergeDoc,
         path: &Path,
         message: &str,
     ) -> Result<CommitHash> {
@@ -226,12 +228,7 @@ pub trait WriteNode {
             store.empty_change(options())
         });
 
-        let bytes = store.save();
-        let destination = path.to_owned();
-        spawn_blocking(move || save_store(&destination, bytes.as_slice()))
-            .await?
-            .wrap_err_with(|| format!("Unable to save file `{}`", path.display()))?;
-
+        save_bytes(path, store.save()).await?;
         Ok(change)
     }
 
@@ -240,7 +237,7 @@ pub trait WriteNode {
     /// Because Automerge stores must have a map at the root, this method calls
     /// the `sync_map` method. As such it will fail if that method is not
     /// implemented for the node type (e.g. `Number` and `Vec` nodes).
-    fn dump(&self, store: &mut WriteStore) -> Result<()> {
+    fn dump(&self, store: &mut AutomergeDoc) -> Result<()> {
         self.sync_map(store, &ROOT)
     }
 
@@ -248,7 +245,7 @@ pub trait WriteNode {
     #[doc(hidden)]
     fn write_field(
         &self,
-        store: &mut WriteStore,
+        store: &mut AutomergeDoc,
         id: &ObjId,
         name: &str,
         mode: map::WriteMode,
@@ -261,7 +258,7 @@ pub trait WriteNode {
     #[doc(hidden)]
     fn write_prop(
         &self,
-        store: &mut WriteStore,
+        store: &mut AutomergeDoc,
         id: &ObjId,
         prop: Prop,
         mode: map::WriteMode,
@@ -277,24 +274,33 @@ pub trait WriteNode {
     /// This method is used to dump a node to an existing object in an Automerge
     /// store. It only needs to be implemented for node types that are represented
     /// as maps in an Automerge store.
-    fn sync_map(&self, _store: &mut WriteStore, _obj_id: &ObjId) -> Result<()> {
-        bail_type!("method `Write::sync_map` not implemented for type `{type}`")
+    fn sync_map(&self, _store: &mut AutomergeDoc, _obj_id: &ObjId) -> Result<()> {
+        bail_type!("method `ToAutomerge::sync_map` not implemented for type `{type}`")
     }
 
     /// Insert a node into a new property of an Automerge store
-    fn insert_prop(&self, _store: &mut WriteStore, _obj_id: &ObjId, _prop: Prop) -> Result<()> {
-        bail_type!("method `Write::insert_prop` not implemented for type `{type}`")
+    fn insert_prop(&self, _store: &mut AutomergeDoc, _obj_id: &ObjId, _prop: Prop) -> Result<()> {
+        bail_type!("method `ToAutomerge::insert_prop` not implemented for type `{type}`")
     }
 
     /// Insert a node into an existing object of an Automerge store
-    fn insert_into(&self, _store: &mut WriteStore, _obj_id: &ObjId) -> Result<()> {
-        bail_type!("method `Write::insert_into` not implemented for type `{type}`")
+    fn insert_into(&self, _store: &mut AutomergeDoc, _obj_id: &ObjId) -> Result<()> {
+        bail_type!("method `ToAutomerge::insert_into` not implemented for type `{type}`")
     }
 
     /// Put a node into an existing property of an Automerge store
-    fn put_prop(&self, _store: &mut WriteStore, _obj_id: &ObjId, _prop: Prop) -> Result<()> {
-        bail_type!("method `Write::put_prop` not implemented for type `{type}`")
+    fn put_prop(&self, _store: &mut AutomergeDoc, _obj_id: &ObjId, _prop: Prop) -> Result<()> {
+        bail_type!("method `ToAutomerge::put_prop` not implemented for type `{type}`")
     }
+}
+
+/// Atomically persist a serialized Automerge document.
+#[doc(hidden)]
+pub async fn save_bytes(path: &Path, bytes: Vec<u8>) -> Result<()> {
+    let destination = path.to_owned();
+    spawn_blocking(move || save_store(&destination, bytes.as_slice()))
+        .await?
+        .wrap_err_with(|| format!("Unable to save file `{}`", path.display()))
 }
 
 /// Stage the store beside its destination so the final rename is atomic.
@@ -324,7 +330,7 @@ fn save_store(path: &Path, mut source: impl Read) -> Result<()> {
 }
 
 /// Load an Automerge store into memory
-pub async fn load_store(path: &Path) -> Result<WriteStore> {
+pub async fn load_store(path: &Path) -> Result<AutomergeDoc> {
     if !path.exists() {
         bail!("Path `{}` does not exist", path.display());
     }
@@ -333,13 +339,13 @@ pub async fn load_store(path: &Path) -> Result<WriteStore> {
     }
 
     let bytes = read(path).await?;
-    let store = WriteStore::load(&bytes)
+    let store = AutomergeDoc::load(&bytes)
         .wrap_err_with(|| format!("Unable to open file `{}`", path.display()))?;
     Ok(store)
 }
 
 /// Inspect an Automerge store by serializing it to JSON
-pub fn inspect_store<S: ReadStore>(store: &S) -> Result<String> {
+pub fn inspect_store<S: AutomergeRead>(store: &S) -> Result<String> {
     Ok(serde_json::to_string_pretty(&automerge::AutoSerde::from(
         store,
     ))?)
@@ -355,7 +361,7 @@ mod tests {
     async fn replace_boxed_root() -> Result<()> {
         let dir = tempfile::tempdir()?;
         let path = dir.path().join("store");
-        let mut store = WriteStore::new();
+        let mut store = AutomergeDoc::new();
         let mut node = Box::new(HashMap::from([("key".to_string(), 1_i64)]));
         node.write(&mut store, &path, "first").await?;
         node.insert("key".to_string(), 2);
@@ -392,7 +398,7 @@ mod tests {
 
         let dir = tempfile::tempdir()?;
         let path = dir.path().join("store");
-        let original = WriteStore::new().save();
+        let original = AutomergeDoc::new().save();
         save_store(&path, original.as_slice())?;
         let partial = b"incomplete".as_slice().chain(FailedRead);
         assert!(save_store(&path, partial).is_err());

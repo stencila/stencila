@@ -2,11 +2,12 @@
 
 #![allow(unused_imports)]
 
-use eyre::Result;
-
 use pretty_assertions::assert_eq;
-use proptest::prelude::{ProptestConfig, proptest};
-use stencila_node_store::{ReadNode, WriteNode, WriteStore};
+use proptest::{
+    prelude::{ProptestConfig, proptest},
+    test_runner::TestCaseError,
+};
+use stencila_codec_automerge_trait::{AutomergeDoc, FromAutomerge, ToAutomerge};
 use stencila_schema::Article;
 
 #[cfg(any(
@@ -20,9 +21,9 @@ proptest! {
 
     #[test]
     fn article(node: Article) {
-        let mut store = WriteStore::default();
-        node.dump(&mut store).unwrap();
-        let roundtrip = Article::load(&store).unwrap();
+        let mut store = AutomergeDoc::default();
+        node.dump(&mut store).map_err(|error| TestCaseError::fail(error.to_string()))?;
+        let roundtrip = Article::load(&store).map_err(|error| TestCaseError::fail(error.to_string()))?;
 
         assert_eq!(roundtrip, node);
     }

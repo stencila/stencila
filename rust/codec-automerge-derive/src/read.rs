@@ -2,7 +2,7 @@ use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
 use syn::{Attribute, Data, DataEnum, DataStruct, DeriveInput, Fields, parse_macro_input};
 
-/// Derive the `ReadNode` trait
+/// Derive the `FromAutomerge` trait
 pub fn derive(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
 
@@ -15,7 +15,7 @@ pub fn derive(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
     proc_macro::TokenStream::from(tokens)
 }
 
-/// Derive the `ReadNode` trait for a `struct`
+/// Derive the `FromAutomerge` trait for a `struct`
 pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
     let struct_name = &input.ident;
 
@@ -35,7 +35,7 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
             .iter()
             .any(|attr| attr.path().is_ident("editable"))
         {
-            quote! { node.#field_ident = crate::editable::read(store,obj_id,stringify!(#field_ident))?; }
+            quote! { node.#field_ident = stencila_codec_automerge_trait::editable::read(store,obj_id,stringify!(#field_ident))?; }
         } else if field_name == "r#type" {
             // Skip reading type because it is implied
             continue;
@@ -59,7 +59,7 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
         fields.extend(field);
     }
     methods.extend(quote! {
-        fn load_map<S: stencila_node_store::ReadStore>(store: &S, obj_id: &stencila_node_store::ObjId) -> eyre::Result<Self> {
+        fn load_map<S: stencila_codec_automerge_trait::AutomergeRead>(store: &S, obj_id: &stencila_codec_automerge_trait::ObjId) -> eyre::Result<Self> {
             let mut node = Self::default();
 
             #fields
@@ -69,14 +69,14 @@ pub fn derive_struct(input: &DeriveInput, data: &DataStruct) -> TokenStream {
     });
 
     quote! {
-        impl stencila_node_store::ReadNode for #struct_name {
+        impl stencila_codec_automerge_trait::FromAutomerge for #struct_name {
             #methods
         }
     }
 }
 
-/// Derive the `ReadNode` trait for an `enum`
-pub fn derive_enum(input: &DeriveInput, data: &DataEnum, attrs: &Vec<Attribute>) -> TokenStream {
+/// Derive the `FromAutomerge` trait for an `enum`
+pub fn derive_enum(input: &DeriveInput, data: &DataEnum, attrs: &[Attribute]) -> TokenStream {
     let enum_name = &input.ident;
 
     let mut methods = TokenStream::new();
@@ -100,8 +100,8 @@ pub fn derive_enum(input: &DeriveInput, data: &DataEnum, attrs: &Vec<Attribute>)
         cases.extend(case)
     }
     methods.extend(quote! {
-        fn load_map<S: stencila_node_store::ReadStore>(store: &S, obj_id: &stencila_node_store::ObjId) -> eyre::Result<Self> {
-            let Some(node_type) = stencila_node_store::get_type(store, obj_id)? else {
+        fn load_map<S: stencila_codec_automerge_trait::AutomergeRead>(store: &S, obj_id: &stencila_codec_automerge_trait::ObjId) -> eyre::Result<Self> {
+            let Some(node_type) = stencila_codec_automerge_trait::get_type(store, obj_id)? else {
                 eyre::bail!("Automerge object has no `type` property needed for loading enum `{}`", stringify!(#enum_name));
             };
             match node_type.as_str() {
@@ -143,7 +143,7 @@ pub fn derive_enum(input: &DeriveInput, data: &DataEnum, attrs: &Vec<Attribute>)
     }
 
     quote! {
-        impl stencila_node_store::ReadNode for #enum_name {
+        impl stencila_codec_automerge_trait::FromAutomerge for #enum_name {
             #methods
         }
     }
