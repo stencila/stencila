@@ -1,3 +1,26 @@
+# [3.0.0-alpha.3](https://github.com/stencila/stencila/compare/v3.0.0-alpha.2...v3.0.0-alpha.3) (2026-12-30)
+
+This alpha adds Automerge file conversion and reduces the compiled size of the Rust schema. If you need character-level attribution, keep a copy of your original files before upgrading.
+
+### Breaking changes
+
+* **Text and code** — The schema and the TypeScript and Python bindings now use plain strings in place of `Cord`. For example, a text node now stores `"value": "Hello"`. Stencila can read older objects such as `"value": {"string": "Hello"}`, but discards character-level authorship and provenance. Node-level authors are preserved. Remove `provenance` from any `--strip-scopes` arguments.
+
+* **Rust** — The `node-store` and `node-store-derive` crates are now `codec-automerge-trait` and `codec-automerge-derive`. Use `FromAutomerge` and `ToAutomerge` in place of `ReadNode` and `WriteNode`. The new `stencila-codec-automerge` crate enables the schema’s `automerge` feature automatically.
+
+### Features
+
+* **Automerge** — Convert documents with `stencila convert document.smd document.automerge` and `stencila convert document.automerge document.json`. Each export starts a new history. To retain earlier versions and merge concurrent edits, use `FromAutomerge::read` and `ToAutomerge::write` with the same Rust `AutomergeDoc`.
+
+### Performance
+
+* **Schema and HTML** — Shared implementations reduce the amount of compiled code for document types, patching and Automerge writes. HTML export now writes into one buffer, and the JSON reader uses a node’s type to select its decoder.
+
+### Bug fixes
+
+* **Automerge** — Actions now load correctly whether their `instrument` is a string or an object.
+
+
 # [3.0.0-alpha.2](https://github.com/stencila/stencila/compare/v3.0.0-alpha.1...v3.0.0-alpha.2) (2026-12-29)
 
 This alpha improves how much of a document survives conversion and editing, especially when you save it back to its original format.

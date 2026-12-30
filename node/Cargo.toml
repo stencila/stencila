@@ -3,7 +3,7 @@ edition = "2024"
 license.workspace = true
 repository.workspace = true
 name = "stencila-node"
-version = "3.0.0-alpha.2"
+version = "3.0.0-alpha.3"
 
 [lib]
 crate-type = ["cdylib"]

@@ -10332,7 +10332,7 @@ dependencies = [
 
 [[package]]
 name = "stencila-config"
-version = "3.0.0-alpha.2"
+version = "3.0.0-alpha.3"
 dependencies = [
  "clap",
  "eyre",
@@ -10363,7 +10363,7 @@ dependencies = [
 
 [[package]]
 name = "stencila-content-credentials"
-version = "3.0.0-alpha.2"
+version = "3.0.0-alpha.3"
 dependencies = [
  "Inflector",
  "base64 0.22.1",
@@ -10905,7 +10905,7 @@ dependencies = [
 
 [[package]]
 name = "stencila-node"
-version = "3.0.0-alpha.2"
+version = "3.0.0-alpha.3"
 dependencies = [
  "eyre",
  "napi",
@@ -11289,7 +11289,7 @@ dependencies = [
 
 [[package]]
 name = "stencila-python"
-version = "3.0.0-alpha.2"
+version = "3.0.0-alpha.3"
 dependencies = [
  "eyre",
  "pyo3",
@@ -11524,7 +11524,7 @@ dependencies = [
 
 [[package]]
 name = "stencila-spread"
-version = "3.0.0-alpha.2"
+version = "3.0.0-alpha.3"
 dependencies = [
  "clap",
  "indexmap 2.14.0",
@@ -11595,7 +11595,7 @@ dependencies = [
 
 [[package]]
 name = "stencila-version"
-version = "3.0.0-alpha.2"
+version = "3.0.0-alpha.3"
 dependencies = [
  "semver",
 ]
