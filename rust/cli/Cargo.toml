@@ -50,7 +50,6 @@ stencila-node-suggestions = { path = "../node-suggestions" }
 stencila-node-supplements = { path = "../node-supplements" }
 stencila-node-type = { path = "../node-type" }
 stencila-schema = { path = "../schema" }
-stencila-secrets = { path = "../secrets" }
 stencila-server = { path = "../server" }
 stencila-site = { path = "../site" }
 stencila-snap = { path = "../snap" }

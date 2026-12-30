@@ -30,7 +30,6 @@ futures = "0.3.32"
 glob = "0.3.3"
 ignore = "0.4.25"
 headless_chrome = { version = "1.0.21", features = ["rustls"] }
-keyring = { version = "3.6.3", features = ["apple-native", "windows-native", "sync-secret-service", "vendored"] }
 jsonschema = "0.46.4"
 indexmap = { version = "2.14.0", features = ["serde"] }
 image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "tiff"] }

@@ -109,10 +109,6 @@ mod tests {
             // Codecs module help strings
             ("formats::cli", stencila_codecs::cli::CLI_AFTER_LONG_HELP),
             ("formats::list", stencila_codecs::cli::LIST_AFTER_LONG_HELP),
-            // Secrets module help strings
-            ("secrets::cli", stencila_secrets::cli::CLI_AFTER_LONG_HELP),
-            ("secrets::set", stencila_secrets::cli::SET_AFTER_LONG_HELP),
-            ("secrets::delete", stencila_secrets::cli::DELETE_AFTER_LONG_HELP),
             // Tools module help strings
             ("tools::cli", stencila_tools::cli::CLI_AFTER_LONG_HELP),
             ("tools::list", stencila_tools::cli::LIST_AFTER_LONG_HELP),

@@ -37,7 +37,7 @@ pub const COMMAND_GROUPS: &[CommandGroup] = &[
     CommandGroup {
         label: "Resources",
         commands: &[
-            "outputs", "kernels", "linters", "formats", "themes", "secrets", "tools",
+            "outputs", "kernels", "linters", "formats", "themes", "tools",
         ],
     },
     CommandGroup {

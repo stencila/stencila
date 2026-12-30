@@ -115,7 +115,7 @@ pub struct Cli {
     /// syntax such as `tokio=debug`.
     #[arg(
         long,
-        default_value = "c2pa::context=warn,globset=warn,headless_chrome=off,h2=info,hyper=info,hyper_util=info,ignore=warn,keyring=info,mio=info,notify=warn,ort=error,reqwest=info,rustls=info,sled=info,tokenizers:=info,tokio=info,tungstenite=info",
+        default_value = "c2pa::context=warn,globset=warn,headless_chrome=off,h2=info,hyper=info,hyper_util=info,ignore=warn,mio=info,notify=warn,ort=error,reqwest=info,rustls=info,sled=info,tokenizers:=info,tokio=info,tungstenite=info",
         global = true,
         hide = true
     )]
@@ -262,8 +262,6 @@ pub enum Command {
 
     Tools(stencila_tools::cli::Cli),
 
-    Secrets(stencila_secrets::cli::Cli),
-
     Credentials(stencila_content_credentials::cli::Cli),
 
     Serve(ServeOptions),
@@ -326,8 +324,6 @@ impl Cli {
             Command::Themes(themes) => themes.run().await,
 
             Command::Tools(tools) => tools.run().await,
-
-            Command::Secrets(secrets) => secrets.run().await,
 
             Command::Credentials(creds) => creds.run().await,
 

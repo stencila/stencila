@@ -79,11 +79,6 @@ items:
           - "remove"
           - "validate"
           - "tokens"
-      - name: "secrets"
-        items:
-          - "list"
-          - "set"
-          - "delete"
       - name: "tools"
         items:
           - "list"
