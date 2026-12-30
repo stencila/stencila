@@ -117,11 +117,13 @@ impl StripTargets {
     /// Match the scopes and both spellings of a generated property.
     #[doc(hidden)]
     pub fn matches_field(&self, name: &str, qualified: &str, scopes: &[StripScope]) -> bool {
-        scopes.iter().any(|scope| self.scopes.contains(scope))
-            || self
-                .properties
-                .iter()
-                .any(|prop| prop == name || prop == qualified)
+        scope_mask(&self.scopes) & scope_mask(scopes) != 0 || self.matches_property(name, qualified)
+    }
+
+    fn matches_property(&self, name: &str, qualified: &str) -> bool {
+        self.properties
+            .iter()
+            .any(|prop| prop == name || prop == qualified)
     }
 
     /// Create a new set of strip targets
@@ -150,87 +152,151 @@ impl StripTargets {
     }
 }
 
+// Both the runtime targets and the compile-time field descriptors use the
+// same mapping. Keep StripTargets editable between traversals.
+const fn scope_mask(scopes: &[StripScope]) -> u16 {
+    let mut mask = 0;
+    let mut index = 0;
+    while index < scopes.len() {
+        mask |= 1 << (scopes[index] as u8);
+        index += 1;
+    }
+    mask
+}
+
+/// One set of prepared targets shared by all descendants.
+#[doc(hidden)]
+pub struct StripContext<'a> {
+    targets: &'a StripTargets,
+    mask: u16,
+}
+
+impl<'a> StripContext<'a> {
+    pub fn new(targets: &'a StripTargets) -> Self {
+        Self {
+            targets,
+            mask: scope_mask(&targets.scopes),
+        }
+    }
+
+    pub fn matches(&self, qualified: &str, mask: u16) -> bool {
+        if self.mask & mask != 0 {
+            return true;
+        }
+        if self.targets.properties.is_empty() {
+            return false;
+        }
+        let name = qualified
+            .split_once('.')
+            .map_or(qualified, |(_, name)| name);
+        self.targets.matches_property(name, qualified)
+    }
+
+    pub fn optional<T: StripNode>(&self, qualified: &str, mask: u16, value: &mut Option<T>) {
+        if let Some(child) = value {
+            if self.matches(qualified, mask) {
+                *value = None;
+            } else if !T::IS_LEAF {
+                child.strip_with(self);
+            }
+        }
+    }
+}
+
 pub trait StripNode: Sized {
-    /// Strip a node
-    #[allow(unused_variables)]
-    fn strip(&mut self, targets: &StripTargets) -> &mut Self {
+    /// Strip a node.
+    fn strip(&mut self, _targets: &StripTargets) -> &mut Self {
         self
+    }
+
+    /// Hand-written implementations that only override strip still receive
+    /// the original targets when visited inside a generated node.
+    #[doc(hidden)]
+    fn strip_with(&mut self, context: &StripContext<'_>) {
+        self.strip(context.targets);
+    }
+
+    #[doc(hidden)]
+    const IS_LEAF: bool = false;
+}
+
+macro_rules! leaves {
+    ($($ty:ty),*) => {
+        $(impl StripNode for $ty {
+            const IS_LEAF: bool = true;
+        })*
+    };
+}
+
+leaves!(bool, i64, u64, f64, String);
+
+macro_rules! strip_root {
+    () => {
+        fn strip(&mut self, targets: &StripTargets) -> &mut Self {
+            self.strip_with(&StripContext::new(targets));
+            self
+        }
+    };
+}
+
+impl<T: StripNode> StripNode for Box<T> {
+    strip_root!();
+
+    fn strip_with(&mut self, context: &StripContext<'_>) {
+        self.as_mut().strip_with(context);
     }
 }
 
-impl StripNode for bool {}
-impl StripNode for i64 {}
-impl StripNode for u64 {}
-impl StripNode for f64 {}
-impl StripNode for String {}
+impl<T: StripNode> StripNode for Option<T> {
+    strip_root!();
 
-impl<T> StripNode for Box<T>
-where
-    T: StripNode,
-{
-    fn strip(&mut self, targets: &StripTargets) -> &mut Self {
-        self.as_mut().strip(targets);
-
-        self
-    }
-}
-
-impl<T> StripNode for Option<T>
-where
-    T: StripNode,
-{
-    fn strip(&mut self, targets: &StripTargets) -> &mut Self {
+    fn strip_with(&mut self, context: &StripContext<'_>) {
         if let Some(value) = self {
-            value.strip(targets);
+            value.strip_with(context);
         }
-
-        self
     }
 }
 
-impl<T> StripNode for Vec<T>
-where
-    T: StripNode + Display,
-{
-    fn strip(&mut self, targets: &StripTargets) -> &mut Self {
-        if !targets.types.is_empty() {
-            self.retain(|child| !targets.types.contains(&child.to_string()));
-        }
+impl<T: StripNode + Display> StripNode for Vec<T> {
+    strip_root!();
 
-        for node in self.iter_mut() {
-            node.strip(targets);
+    fn strip_with(&mut self, context: &StripContext<'_>) {
+        let types = &context.targets.types;
+        if !types.is_empty() {
+            self.retain(|child| !types.contains(&child.to_string()));
         }
-
-        self
+        if !T::IS_LEAF {
+            for node in self {
+                node.strip_with(context);
+            }
+        }
     }
 }
 
-impl<T> StripNode for HashMap<String, T>
-where
-    T: StripNode,
-{
-    fn strip(&mut self, targets: &StripTargets) -> &mut Self {
-        for node in self.values_mut() {
-            node.strip(targets);
-        }
+impl<T: StripNode> StripNode for HashMap<String, T> {
+    strip_root!();
 
-        self
+    fn strip_with(&mut self, context: &StripContext<'_>) {
+        if !T::IS_LEAF {
+            for node in self.values_mut() {
+                node.strip_with(context);
+            }
+        }
     }
 }
 
-impl<T> StripNode for IndexMap<String, T>
-where
-    T: StripNode + Display,
-{
-    fn strip(&mut self, targets: &StripTargets) -> &mut Self {
-        if !targets.types.is_empty() {
-            self.retain(|_, child| !targets.types.contains(&child.to_string()));
-        }
+impl<T: StripNode + Display> StripNode for IndexMap<String, T> {
+    strip_root!();
 
-        for node in self.values_mut() {
-            node.strip(targets);
+    fn strip_with(&mut self, context: &StripContext<'_>) {
+        let types = &context.targets.types;
+        if !types.is_empty() {
+            self.retain(|_, child| !types.contains(&child.to_string()));
         }
-
-        self
+        if !T::IS_LEAF {
+            for node in self.values_mut() {
+                node.strip_with(context);
+            }
+        }
     }
 }

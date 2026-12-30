@@ -100,19 +100,6 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             return;
         };
 
-        // The tokens used to strip the field
-        let strip = if field_type == "Option" {
-            quote! { = None }
-        } else if field_type == "String"
-            || field_type == "Vec"
-            || field_type == "HashMap"
-            || field_type == "IndexMap"
-        {
-            quote! { .clear() }
-        } else {
-            quote! { = Default::default() }
-        };
-
         let scopes = [
             (field.authors, quote!(StripScope::Authors)),
             (field.metadata, quote!(StripScope::Metadata)),
@@ -128,23 +115,47 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         .into_iter()
         .filter_map(|(enabled, scope)| enabled.then_some(scope));
 
+        let qualified = format!("{type_name}.{field_name}");
+        let mask = quote! { 0u16 #(| (1u16 << (#scopes as u8)))* };
+        if field_type == "Option" {
+            fields.extend(quote! {
+                context.optional(#qualified, #mask, &mut self.#field_name);
+            });
+            return;
+        }
+
+        let reset = if matches!(
+            field_type.to_string().as_str(),
+            "String" | "Vec" | "HashMap" | "IndexMap"
+        ) {
+            quote! { self.#field_name.clear(); }
+        } else {
+            quote! { self.#field_name = Default::default(); }
+        };
+        let ty = &type_path;
         fields.extend(quote! {
-            if targets.matches_field(
-                stringify!(#field_name),
-                concat!(#type_name, ".", stringify!(#field_name)),
-                &[#(#scopes),*],
-            ) {
-                self.#field_name #strip;
+            if context.matches(#qualified, #mask) {
+                #reset
             }
-            self.#field_name.strip(targets);
+            if !<#ty as StripNode>::IS_LEAF {
+                self.#field_name.strip_with(context);
+            }
         });
     });
 
+    implementation(struct_name, fields)
+}
+
+fn implementation(name: Ident, body: TokenStream) -> TokenStream {
     quote! {
-        impl StripNode for #struct_name {
+        impl StripNode for #name {
             fn strip(&mut self, targets: &StripTargets) -> &mut Self {
-                #fields
+                self.strip_with(&::stencila_node_strip::StripContext::new(targets));
                 self
+            }
+
+            fn strip_with(&mut self, context: &::stencila_node_strip::StripContext<'_>) {
+                #body
             }
         }
     }
@@ -159,7 +170,7 @@ fn derive_enum(type_attr: TypeAttr, data: &DataEnum) -> TokenStream {
         let variant_name = &variant.ident;
         let case = match &variant.fields {
             Fields::Named(..) | Fields::Unnamed(..) => quote! {
-                Self::#variant_name(v) => { v.strip(targets); },
+                Self::#variant_name(v) => { v.strip_with(context); },
             },
             Fields::Unit => continue,
         };
@@ -168,18 +179,11 @@ fn derive_enum(type_attr: TypeAttr, data: &DataEnum) -> TokenStream {
 
     if variants.is_empty() {
         quote! {
-            impl StripNode for #enum_name {}
-        }
-    } else {
-        quote! {
             impl StripNode for #enum_name {
-                fn strip(&mut self, targets: &StripTargets) -> &mut Self {
-                    match self {
-                        #variants
-                    }
-                    self
-                }
+                const IS_LEAF: bool = true;
             }
         }
+    } else {
+        implementation(enum_name, quote! { match self { #variants } })
     }
 }
