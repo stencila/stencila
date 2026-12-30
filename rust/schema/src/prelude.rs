@@ -11,7 +11,7 @@ pub use smol_str::SmolStr;
 pub use strum::EnumString;
 
 pub use stencila_codec_dom_trait::{DomCodec, DomEncodeContext};
-pub use stencila_codec_html_trait::{HtmlCodec, HtmlEncodeContext};
+pub use stencila_codec_html_trait::{HtmlAttribute, HtmlCodec, HtmlEncodeContext};
 pub use stencila_codec_info::Losses;
 pub use stencila_codec_jats_trait::{
     JatsCodec, JatsEncodeContext, JatsId, JatsRefType, has_uri_scheme,

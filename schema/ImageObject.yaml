@@ -25,7 +25,7 @@ dom:
   derive: false
 html:
   elem: img
-  special: true
+  derive: false
 jats:
   derive: false
 latex:

@@ -36,7 +36,7 @@
     "derive": false
   },
   "html": {
-    "special": true
+    "derive": false
   },
   "jats": {
     "derive": false

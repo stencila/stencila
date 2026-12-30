@@ -113,10 +113,10 @@ impl JatsCodec for Table {
     }
 }
 
-impl Table {
-    pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
-        use stencila_codec_html_trait::encode::{attr, elem};
+impl HtmlAttribute for Table {}
 
+impl HtmlCodec for Table {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
         context.losses.merge(lost_options!(
             self,
             work_type,
@@ -129,20 +129,18 @@ impl Table {
         context
             .losses
             .merge(super::utils::html_metadata_losses!("Table", self, title));
-        let mut children = Vec::new();
+        context.enter_elem("table");
+        context.push_id(&self.id);
         if self.label.is_some() || self.caption.is_some() {
-            let mut content = Vec::new();
+            context.enter_elem("caption");
             if let Some(label) = &self.label {
-                content.push(elem(
-                    "span",
-                    &[attr("slot", "label")],
-                    &[label.to_html(context)],
-                ));
+                context.enter_elem("span");
+                context.push_attr("slot", "label");
+                context.push_text(label);
+                context.exit_elem();
             }
-            if let Some(caption) = &self.caption {
-                content.push(caption.to_html(context));
-            }
-            children.push(elem("caption", &[], &content));
+            self.caption.to_html(context);
+            context.exit_elem();
         }
 
         let group = |row: &TableRow| match row.row_type {
@@ -155,15 +153,13 @@ impl Table {
             .chunk_by(|left, right| group(left) == group(right))
         {
             let Some(first) = rows.first() else { continue };
-            let content = rows
-                .iter()
-                .map(|row| row.to_html(context))
-                .collect::<Vec<_>>();
-            children.push(elem(group(first), &[], &content));
+            context.enter_elem(group(first));
+            for row in rows {
+                row.to_html(context);
+            }
+            context.exit_elem();
         }
-
-        let id = self.id.as_deref().map(|id| attr("id", id));
-        elem("table", id.as_slice(), &children)
+        context.exit_elem();
     }
 }
 

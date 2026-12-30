@@ -266,27 +266,63 @@ async fn reports_flattened_image_formatting_and_omitted_metadata() -> Result<()>
 #[test]
 fn generated_attributes_distinguish_empty_absent_and_nested_strings() {
     use stencila_codec::stencila_schema::{Article, Link};
-    use stencila_codec_html_trait::{HtmlCodec as _, HtmlEncodeContext, encode::attr};
+    use stencila_codec_html_trait::to_html;
 
-    let mut context = HtmlEncodeContext::default();
     let link = Link {
         target: "a'b&c".into(),
         title: Some(String::new()),
         jats_ref_type: Some("fig".into()),
         ..Default::default()
     };
-    let (_, attributes, _) = link.to_html_parts(&mut context);
     assert_eq!(
-        attributes,
-        [
-            attr("href", "a'b&c"),
-            attr("title", ""),
-            attr("data-jats-ref-type", "fig")
-        ]
+        to_html(&link).0,
+        "<a href='a&#x27;b&amp;c' title='' data-jats-ref-type='fig'></a>"
     );
 
     let mut article = Article::default();
     article.options.alternate_names = Some(vec!["A&B".into(), "C".into()]);
-    let (_, attributes, _) = article.to_html_parts(&mut context);
-    assert_eq!(attributes, [attr("alternate-names", r#"["A&B","C"]"#)]);
+    assert_eq!(
+        to_html(&article).0,
+        r#"<article alternate-names='["A&amp;B","C"]'></article>"#
+    );
+}
+
+#[test]
+fn slots_omit_empty_content_and_follow_flattened_attributes() {
+    use stencila_codec::stencila_schema::Figure;
+    use stencila_codec_html_trait::to_html;
+
+    let mut figure = Figure {
+        caption: Some(vec![]),
+        content: vec![p([t("Body")])],
+        ..Default::default()
+    };
+    figure.options.name = Some("A&B".into());
+    assert_eq!(
+        to_html(&figure).0,
+        "<figure name='A&amp;B'><p><span>Body</span></p></figure>"
+    );
+    figure.caption = Some(vec![p([t("Caption")])]);
+    assert_eq!(
+        to_html(&figure).0,
+        "<figure name='A&amp;B'><figcaption slot='caption'><p><span>Caption</span></p></figcaption><p><span>Body</span></p></figure>"
+    );
+}
+
+#[test]
+fn numeric_union_attributes_keep_display_spelling() {
+    use stencila_codec::stencila_schema::{Article, DatatableColumn, Primitive, StringOrNumber};
+    use stencila_codec_html_trait::to_html;
+
+    let mut article = Article::default();
+    article.options.version = Some(StringOrNumber::Number(1.0));
+    assert_eq!(to_html(&article).0, "<article version='1'></article>");
+    let column = DatatableColumn::new(
+        "x".into(),
+        vec![Primitive::Number(1.0), Primitive::String("1".into())],
+    );
+    assert_eq!(
+        to_html(&column).0,
+        r#"<stencila-datatable-column name='x' values='[1,"1"]'></stencila-datatable-column>"#
+    );
 }

@@ -4,12 +4,12 @@ use stencila_codec_info::lost_options;
 
 use crate::{Section, SectionType, prelude::*};
 
-impl Section {
-    pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
-        use stencila_codec_html_trait::encode::{attr, elem};
+impl HtmlAttribute for Section {}
 
+impl HtmlCodec for Section {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
         context.losses.merge(lost_options!(self, authors));
-        let mut id = self.id.as_deref().map(|id| attr("id", id));
+        let mut fallback = None;
         let tag = match &self.section_type {
             Some(SectionType::Main) => "main",
             Some(SectionType::Header) => "header",
@@ -17,13 +17,19 @@ impl Section {
             Some(typ) => {
                 if self.id.is_some() {
                     context.losses.add("Section.sectionType");
+                } else {
+                    fallback = Some(typ.to_string().to_lowercase());
                 }
-                id.get_or_insert_with(|| attr("id", &typ.to_string().to_lowercase()));
                 "section"
             }
             None => "section",
         };
-        elem(tag, id.as_slice(), &[self.content.to_html(context)])
+        context.enter_elem(tag);
+        if let Some(id) = self.id.as_ref().or(fallback.as_ref()) {
+            context.push_attr("id", id);
+        }
+        self.content.to_html(context);
+        context.exit_elem();
     }
 }
 

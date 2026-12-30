@@ -27,7 +27,7 @@ jats:
   elem: sec
 html:
   elem: section
-  special: true
+  derive: false
 latex:
   derive: false
 markdown:

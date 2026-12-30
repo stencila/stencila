@@ -21,7 +21,7 @@
   ],
   "status": "under-development",
   "html": {
-    "special": true
+    "derive": false
   },
   "jats": {
     "elem": "parameter"

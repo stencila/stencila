@@ -18,13 +18,12 @@ use super::validator::Validator;
 
 /// A document parameter.
 #[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, TextCodec)]
+#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, JatsCodec, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 #[derive(DeserializeNode)]
 #[derive(derive_more::Display)]
 #[display("Parameter")]
-#[html(special)]
 #[jats(elem = "parameter")]
 pub struct Parameter {
     /// The type of this item.
@@ -35,7 +34,6 @@ pub struct Parameter {
     #[strip(metadata)]
     #[patch(format = "md", format = "smd", format = "myst", format = "qmd", format = "tiptap")]
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[html(attr = "id")]
     #[jats(attr = "id")]
     pub id: Option<String>,
 
@@ -61,7 +59,6 @@ pub struct Parameter {
 
     /// Non-core optional fields
     #[serde(flatten)]
-    #[html(flatten)]
     #[jats(flatten)]
     pub options: Box<ParameterOptions>,
 

@@ -1,4 +1,5 @@
 use stencila_codec_dom_trait::{DomCodec, DomEncodeContext};
+use stencila_codec_html_trait::{HtmlAttribute, HtmlEncodeContext};
 use stencila_codec_info::NodeProperty;
 use stencila_codec_jats_trait::{JatsCodec, JatsEncodeContext};
 use stencila_codec_markdown_trait::{MarkdownCodec, MarkdownEncodeContext};
@@ -53,22 +54,24 @@ pub(super) use html_metadata_losses;
 
 /// Emit CSS as an inline style. Keep other style languages as source metadata.
 pub(super) fn styled_html(
-    (name, mut attrs, children): (&str, Vec<String>, Vec<String>),
+    context: &mut HtmlEncodeContext,
     code: &str,
     language: Option<&str>,
-) -> String {
-    use stencila_codec_html_trait::encode::{attr, elem};
-
+    authors: &Option<Vec<Author>>,
+    options: &crate::StyledInlineOptions,
+) {
     let css = language.is_some_and(|lang| lang.eq_ignore_ascii_case("css"));
-    if css || (code.is_empty() && language.is_none()) {
-        attrs.retain(|value| {
-            !value.starts_with("data-code=") && !value.starts_with("data-style-language=")
-        });
-        if css {
-            attrs.push(attr("style", code));
+    if !css && (!code.is_empty() || language.is_some()) {
+        context.push_attr("data-code", code);
+        if let Some(language) = language {
+            context.push_attr("data-style-language", language);
         }
     }
-    elem(name, &attrs, &children)
+    authors.push_html_attr(context, "data-authors");
+    options.to_html_attrs(context);
+    if css {
+        context.push_attr("style", code);
+    }
 }
 
 /// How to encode a present but empty JATS caption.

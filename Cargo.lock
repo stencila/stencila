@@ -9750,9 +9750,8 @@ dependencies = [
 name = "stencila-codec-html-trait"
 version = "0.0.0"
 dependencies = [
- "Inflector",
  "html-escape",
- "itertools 0.14.0",
+ "serde",
  "serde_json",
  "stencila-codec-html-derive",
  "stencila-codec-info",

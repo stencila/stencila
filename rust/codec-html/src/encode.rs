@@ -4,7 +4,7 @@ use stencila_codec::{
     eyre::Result,
     stencila_schema::{Node, Primitive},
 };
-use stencila_codec_html_trait::{HtmlCodec as _, HtmlEncodeContext};
+use stencila_codec_html_trait::to_html;
 use stencila_codec_text_trait::to_text;
 
 /// Encode a Stencila Schema [`Node`] to HTML.
@@ -15,9 +15,7 @@ pub(super) fn encode(node: &Node, options: Option<EncodeOptions>) -> Result<(Str
         ..
     } = options.unwrap_or_default();
 
-    let mut context = HtmlEncodeContext::default();
-
-    let html = node.to_html(&mut context);
+    let (html, losses) = to_html(node);
     let html = if standalone == Some(true) {
         let mut lang = String::new();
         let mut title = None;
@@ -50,7 +48,7 @@ pub(super) fn encode(node: &Node, options: Option<EncodeOptions>) -> Result<(Str
     Ok((
         html,
         EncodeInfo {
-            losses: context.losses,
+            losses,
             ..Default::default()
         },
     ))

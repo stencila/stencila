@@ -34,7 +34,7 @@
   },
   "html": {
     "elem": "span",
-    "special": true
+    "derive": false
   },
   "jats": {
     "derive": false

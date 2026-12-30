@@ -635,8 +635,8 @@
             "type": "string"
           }
         },
-        "special": {
-          "description": "Whether the node type has a special function for encoding to HTML",
+        "derive": {
+          "description": "Whether the HtmlCodec trait should be derived for the type",
           "type": "boolean"
         },
         "attr": {

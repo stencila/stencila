@@ -1,32 +1,25 @@
 use inflector::Inflector;
 
-use stencila_codec_html_trait::encode::{attr, elem};
 use stencila_codec_info::{lost_exec_options, lost_options};
 
 use crate::{Parameter, Validator, prelude::*};
 
 use super::validators::node_to_md;
 
-impl Parameter {
-    pub fn to_html_special(&self, _context: &mut HtmlEncodeContext) -> String {
-        let mut attrs = vec![];
-        let mut children = vec![];
+impl HtmlAttribute for Parameter {}
 
-        if let Some(id) = &self.id {
-            attrs.push(attr("id", id));
-        }
-
-        let label = elem(
-            "label",
-            &[attr("for", &self.name)],
-            &[self.name.to_title_case()],
-        );
-        children.push(label);
-
-        let input = elem("input", &[attr("name", &self.name)], &[]);
-        children.push(input);
-
-        elem("stencila-parameter", &attrs, &children)
+impl HtmlCodec for Parameter {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
+        context.enter_elem("stencila-parameter");
+        context.push_id(&self.id);
+        context.enter_elem("label");
+        context.push_attr("for", &self.name);
+        context.push_text(&self.name.to_title_case());
+        context.exit_elem();
+        context.enter_elem("input");
+        context.push_attr("name", &self.name);
+        context.exit_elem();
+        context.exit_elem();
     }
 }
 

@@ -1,24 +1,22 @@
-use stencila_codec_html_trait::encode::{attr, elem};
 use stencila_codec_info::lost_options;
 
 use crate::{List, ListOrder, prelude::*};
 
-impl List {
-    pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
+impl HtmlAttribute for List {}
+
+impl HtmlCodec for List {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
         context.losses.merge(lost_options!(self, authors));
-        let mut attrs = Vec::new();
-        if let Some(id) = &self.id {
-            attrs.push(attr("id", id));
-        }
-        let tag = match self.order {
-            ListOrder::Ascending => "ol",
-            ListOrder::Descending => {
-                attrs.push("reversed".to_string());
-                "ol"
-            }
+        context.enter_elem(match self.order {
+            ListOrder::Ascending | ListOrder::Descending => "ol",
             ListOrder::Unordered => "ul",
-        };
-        elem(tag, &attrs, &[self.items.to_html(context)])
+        });
+        context.push_id(&self.id);
+        if matches!(self.order, ListOrder::Descending) {
+            context.push_bool_attr("reversed");
+        }
+        self.items.to_html(context);
+        context.exit_elem();
     }
 }
 

@@ -2,19 +2,18 @@ use crate::{
     Block, HorizontalAlignment, Paragraph, TableCell, TableCellType, VerticalAlignment, prelude::*,
 };
 
-impl TableCell {
-    pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
-        use stencila_codec_html_trait::encode::{attr, elem};
+impl HtmlAttribute for TableCell {}
 
-        let name = match self.cell_type {
+impl HtmlCodec for TableCell {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
+        context.enter_elem(match self.cell_type {
             Some(TableCellType::HeaderCell) => "th",
             _ => "td",
-        };
-        let (_, mut attrs, _) = self.options.to_html_parts(context);
-        if let Some(id) = &self.id {
-            attrs.push(attr("id", id));
-        }
-        elem(name, &attrs, &[self.content.to_html(context)])
+        });
+        self.options.to_html_attrs(context);
+        context.push_id(&self.id);
+        self.content.to_html(context);
+        context.exit_elem();
     }
 }
 

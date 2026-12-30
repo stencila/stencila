@@ -724,7 +724,7 @@ pub struct DomOptions {
 
 /// Options for conversion to/from HTML
 #[skip_serializing_none]
-#[derive(Debug, Clone, Default, Deserialize, Serialize, JsonSchema)]
+#[derive(Debug, Clone, SmartDefault, Deserialize, Serialize, JsonSchema)]
 #[serde(default, rename_all = "camelCase", deny_unknown_fields)]
 pub struct HtmlOptions {
     /// The name of the HTML element to use for a type or property
@@ -734,9 +734,10 @@ pub struct HtmlOptions {
     #[serde(skip_serializing_if = "IndexMap::is_empty")]
     pub attrs: IndexMap<String, String>,
 
-    /// Whether the node type has a special function for encoding to HTML
-    #[serde(skip_serializing_if = "is_false")]
-    pub special: bool,
+    /// Whether the HtmlCodec trait should be derived for the type
+    #[serde(skip_serializing_if = "is_true")]
+    #[default = true]
+    pub derive: bool,
 
     /// The HTML attribute name for a property
     ///
@@ -782,11 +783,21 @@ pub struct JatsOptions {
 }
 
 #[cfg(test)]
-mod jats_options_tests {
-    use super::JatsOptions;
+mod codec_options_tests {
+    use super::{HtmlOptions, JatsOptions};
 
     #[test]
-    fn derive_defaults_true_and_can_be_disabled() -> Result<(), serde_yaml::Error> {
+    fn html_derive_defaults_true_and_can_be_disabled() -> Result<(), serde_yaml::Error> {
+        let default: HtmlOptions = serde_yaml::from_str("{}")?;
+        assert!(default.derive);
+        let manual: HtmlOptions = serde_yaml::from_str("derive: false")?;
+        assert!(!manual.derive);
+        assert!(serde_yaml::from_str::<HtmlOptions>("special: true").is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn jats_derive_defaults_true_and_can_be_disabled() -> Result<(), serde_yaml::Error> {
         let default: JatsOptions = serde_yaml::from_str("{}")?;
         assert!(default.derive);
 
@@ -796,7 +807,7 @@ mod jats_options_tests {
     }
 
     #[test]
-    fn special_is_no_longer_supported() {
+    fn jats_special_is_no_longer_supported() {
         let result = serde_yaml::from_str::<JatsOptions>("special: true");
         assert!(result.is_err());
     }

@@ -1,56 +1,67 @@
-//! Provides the `HtmlCodec` trait for generating  HTML for Stencila Schema nodes
-//!
-//! Note that this trait can not be in the `codec-html` crate (like, for example, the
-//! `Json` trait is in the `codec-json` crate) because `HtmlCodec` is required by
-//! the `schema` crate, which is itself a dependency of the `codec` crate (i.e. it would
-//! create a circular dependency).
+//! HTML encoding shared by the schema and HTML codec.
 
-mod boolean;
-mod r#box;
-mod integer;
-mod number;
-mod option;
-mod string;
-mod unsigned_integer;
-mod vec;
+mod attribute;
+mod encode;
 
+pub use attribute::HtmlAttribute;
+
+pub use encode::HtmlEncodeContext;
 pub use stencila_codec_html_derive::HtmlCodec;
+use stencila_codec_info::Losses;
 
-pub mod encode;
-
-#[derive(Default)]
-pub struct HtmlEncodeContext {
-    /// Properties dropped or approximated by HTML renderers.
-    pub losses: stencila_codec_info::Losses,
+/// Append HTML to the document's output buffer.
+pub trait HtmlCodec {
+    fn to_html(&self, context: &mut HtmlEncodeContext);
 }
 
-pub trait HtmlCodec {
-    /// Encode a Stencila Schema node to HTML
-    fn to_html(&self, context: &mut HtmlEncodeContext) -> String {
-        let parts = self.to_html_parts(context);
-        encode::elem(parts.0, &parts.1, &parts.2)
+/// Encode a node as an HTML fragment and report any losses.
+pub fn to_html(node: &impl HtmlCodec) -> (String, Losses) {
+    let mut context = HtmlEncodeContext::default();
+    node.to_html(&mut context);
+    context.finish()
+}
+
+impl HtmlCodec for String {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
+        context.push_text(self);
     }
+}
 
-    /// Encode a Stencila Schema node as the parts of a HTML element
-    ///
-    /// Implementations should return the element name, a vector of
-    /// fully formed attribute strings, and a vector of child elements.
-    fn to_html_parts(&self, context: &mut HtmlEncodeContext) -> (&str, Vec<String>, Vec<String>);
+impl<T: HtmlCodec> HtmlCodec for Box<T> {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
+        self.as_ref().to_html(context);
+    }
+}
 
-    /// Append a complete attribute using a precomputed kebab-case name.
-    #[doc(hidden)]
-    fn push_html_attr(&self, context: &mut HtmlEncodeContext, attrs: &mut Vec<String>, name: &str) {
-        let value = self.to_html_attr(context);
-        if !value.is_empty() {
-            attrs.push(encode::prepared_json_attr(name, &value));
+impl<T: HtmlCodec> HtmlCodec for Option<T> {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
+        if let Some(value) = self {
+            value.to_html(context);
         }
     }
-
-    /// Encode a Stencila Schema node as an HTML attribute **value**
-    ///
-    /// Implementations should return the node represented as a JSON
-    /// string (including quotes around strings) so that the `Vec`
-    /// implementation of this method can construct valid JSON. The
-    /// `encode::json_attr` function unwraps JSON strings for scalar attributes.
-    fn to_html_attr(&self, context: &mut HtmlEncodeContext) -> String;
 }
+
+impl<T: HtmlCodec> HtmlCodec for Vec<T> {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
+        for value in self {
+            value.to_html(context);
+        }
+    }
+}
+
+macro_rules! scalar {
+    ($ty:ty, $tag:literal) => {
+        impl HtmlCodec for $ty {
+            fn to_html(&self, context: &mut HtmlEncodeContext) {
+                context.enter_elem($tag);
+                context.push_text(&self.to_string());
+                context.exit_elem();
+            }
+        }
+    };
+}
+
+scalar!(bool, "stencila-boolean");
+scalar!(i64, "stencila-integer");
+scalar!(u64, "stencila-unsigned-integer");
+scalar!(f64, "stencila-number");

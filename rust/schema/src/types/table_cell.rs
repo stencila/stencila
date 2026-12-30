@@ -11,13 +11,12 @@ use super::vertical_alignment::VerticalAlignment;
 
 /// A cell within a `Table`.
 #[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, LatexCodec, MarkdownCodec, TextCodec)]
+#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, LatexCodec, MarkdownCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 #[derive(DeserializeNode)]
 #[derive(derive_more::Display)]
 #[display("TableCell")]
-#[html(elem = "td", special)]
 pub struct TableCell {
     /// The type of this item.
     #[cfg_attr(feature = "proptest", proptest(value = "Default::default()"))]
@@ -27,7 +26,6 @@ pub struct TableCell {
     #[strip(metadata)]
     #[patch(format = "md", format = "smd", format = "myst", format = "qmd", format = "tiptap")]
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[html(attr = "id")]
     pub id: Option<String>,
 
     /// The type of cell.
@@ -47,7 +45,6 @@ pub struct TableCell {
 
     /// Non-core optional fields
     #[serde(flatten)]
-    #[html(flatten)]
     pub options: Box<TableCellOptions>,
 
     /// A unique identifier for a node within a document

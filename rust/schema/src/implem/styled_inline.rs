@@ -2,13 +2,21 @@ use stencila_codec_info::lost_options;
 
 use crate::{StyledInline, prelude::*};
 
-impl StyledInline {
-    pub fn to_html_special(&self, context: &mut HtmlEncodeContext) -> String {
+impl HtmlAttribute for StyledInline {}
+
+impl HtmlCodec for StyledInline {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
+        context.enter_elem("span");
+        context.push_id(&self.id);
         super::utils::styled_html(
-            self.to_html_parts(context),
+            context,
             &self.code,
             self.style_language.as_deref(),
-        )
+            &self.authors,
+            &self.options,
+        );
+        self.content.to_html(context);
+        context.exit_elem();
     }
 }
 

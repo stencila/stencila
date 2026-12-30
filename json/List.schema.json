@@ -40,7 +40,7 @@
     "derive": false
   },
   "html": {
-    "special": true
+    "derive": false
   },
   "jats": {
     "elem": "list"

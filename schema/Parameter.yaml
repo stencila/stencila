@@ -21,7 +21,7 @@ analogues:
 jats:
   elem: parameter
 html:
-  special: true
+  derive: false
 markdown:
   derive: false
 proptest: {}

@@ -9,13 +9,12 @@ use super::string::String;
 
 /// A list of items.
 #[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, JatsCodec, TextCodec)]
+#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, Deserialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, JatsCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 #[derive(derive_more::Display)]
 #[display("List")]
 #[patch(authors_on = "self")]
-#[html(special)]
 #[jats(elem = "list")]
 pub struct List {
     /// The type of this item.
@@ -26,7 +25,6 @@ pub struct List {
     #[strip(metadata)]
     #[patch(format = "md", format = "smd", format = "myst", format = "qmd", format = "tiptap")]
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[html(attr = "id")]
     #[jats(attr = "id")]
     pub id: Option<String>,
 

@@ -23,7 +23,7 @@ dom:
   derive: false
 html:
   elem: video
-  special: true
+  derive: false
 jats:
   derive: false
 markdown:

@@ -8,14 +8,13 @@ use super::string::String;
 
 /// Styled block content.
 #[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, JatsCodec, TextCodec)]
+#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, JatsCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 #[derive(DeserializeNode)]
 #[derive(derive_more::Display)]
 #[display("StyledBlock")]
 #[patch(authors_on = "self")]
-#[html(elem = "div", special)]
 pub struct StyledBlock {
     /// The type of this item.
     #[cfg_attr(feature = "proptest", proptest(value = "Default::default()"))]
@@ -25,7 +24,6 @@ pub struct StyledBlock {
     #[strip(metadata)]
     #[patch(format = "md", format = "smd", format = "myst", format = "qmd", format = "tiptap")]
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[html(attr = "id")]
     #[jats(attr = "id")]
     pub id: Option<String>,
 
@@ -66,7 +64,6 @@ pub struct StyledBlock {
 
     /// Non-core optional fields
     #[serde(flatten)]
-    #[html(flatten)]
     #[jats(flatten)]
     pub options: Box<StyledBlockOptions>,
 

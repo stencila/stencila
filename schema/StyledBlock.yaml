@@ -19,7 +19,7 @@ dom:
   derive: false
 html:
   elem: div
-  special: true
+  derive: false
 latex:
   derive: false
 markdown:

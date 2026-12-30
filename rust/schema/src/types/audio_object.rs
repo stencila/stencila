@@ -26,14 +26,13 @@ use super::worktree_status::WorktreeStatus;
 
 /// An audio file.
 #[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, LatexCodec, TextCodec)]
+#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 #[derive(DeserializeNode)]
 #[derive(derive_more::Display)]
 #[display("AudioObject")]
 #[patch(authors_on = "options")]
-#[html(elem = "audio", special)]
 pub struct AudioObject {
     /// The type of this item.
     #[cfg_attr(feature = "proptest", proptest(value = "Default::default()"))]
@@ -43,7 +42,6 @@ pub struct AudioObject {
     #[strip(metadata)]
     #[patch(format = "md", format = "smd", format = "myst", format = "qmd", format = "tiptap")]
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[html(attr = "id")]
     pub id: Option<String>,
 
     /// The type of `CreativeWork` (e.g. article, book, software application).
@@ -71,7 +69,6 @@ pub struct AudioObject {
     #[cfg_attr(feature = "proptest-low", proptest(regex = r#"https://\w+\.\w+/\w+\.png"#))]
     #[cfg_attr(feature = "proptest-high", proptest(regex = r#"[a-zA-Z0-9]{1,100}"#))]
     #[cfg_attr(feature = "proptest-max", proptest(strategy = r#"String::arbitrary()"#))]
-    #[html(attr = "src")]
     pub content_url: String,
 
     /// IANA media type (MIME type).
@@ -83,12 +80,10 @@ pub struct AudioObject {
     #[serde(default, deserialize_with = "option_one_or_many")]
     #[patch(format = "md", format = "smd", format = "myst", format = "ipynb", format = "qmd")]
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[html(attr = "alt")]
     pub caption: Option<Vec<Inline>>,
 
     /// Non-core optional fields
     #[serde(flatten)]
-    #[html(flatten)]
     pub options: Box<AudioObjectOptions>,
 
     /// A unique identifier for a node within a document

@@ -1,6 +1,5 @@
 use std::collections::HashSet;
 
-use stencila_codec_html_trait::encode::{attr, elem};
 use stencila_node_store::{
     ReadNode, ReadStore, WriteNode, WriteStore,
     automerge::{ObjId, ObjType, Prop, Value, iter::MapRangeItem, transaction::Transactable},
@@ -95,27 +94,18 @@ impl DomCodec for Object {
     }
 }
 
-impl HtmlCodec for Object {
-    fn to_html_parts(&self, context: &mut HtmlEncodeContext) -> (&str, Vec<String>, Vec<String>) {
-        // Uses spans, rather than say <ul>/<li> because needs to be
-        // include e.g for output of a `CodeExpression`
-        (
-            "stencila-object",
-            vec![],
-            self.iter()
-                .map(|(key, value)| {
-                    elem(
-                        "stencila-object-item",
-                        &[attr("key", key)],
-                        &[value.to_html(context)],
-                    )
-                })
-                .collect_vec(),
-        )
-    }
+impl HtmlAttribute for Object {}
 
-    fn to_html_attr(&self, _context: &mut HtmlEncodeContext) -> String {
-        serde_json::to_string(self).unwrap_or_default()
+impl HtmlCodec for Object {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
+        context.enter_elem("stencila-object");
+        for (key, value) in self.iter() {
+            context.enter_elem("stencila-object-item");
+            context.push_attr("key", key);
+            value.to_html(context);
+            context.exit_elem();
+        }
+        context.exit_elem();
     }
 }
 

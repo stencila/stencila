@@ -27,14 +27,13 @@ use super::worktree_status::WorktreeStatus;
 
 /// A table.
 #[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, LatexCodec, TextCodec)]
+#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, LatexCodec, TextCodec)]
 #[serde(rename_all = "camelCase")]
 #[cfg_attr(feature = "proptest", derive(Arbitrary))]
 #[derive(DeserializeNode)]
 #[derive(derive_more::Display)]
 #[display("Table")]
 #[patch(authors_on = "self", authors_take = true)]
-#[html(special)]
 pub struct Table {
     /// The type of this item.
     #[cfg_attr(feature = "proptest", proptest(value = "Default::default()"))]
@@ -44,7 +43,6 @@ pub struct Table {
     #[strip(metadata)]
     #[patch(format = "md", format = "smd", format = "myst", format = "qmd", format = "tiptap")]
     #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[html(attr = "id")]
     pub id: Option<String>,
 
     /// The type of `CreativeWork` (e.g. article, book, software application).
@@ -117,7 +115,6 @@ pub struct Table {
 
     /// Non-core optional fields
     #[serde(flatten)]
-    #[html(flatten)]
     pub options: Box<TableOptions>,
 
     /// A unique identifier for a node within a document

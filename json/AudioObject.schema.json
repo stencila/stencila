@@ -26,7 +26,7 @@
   },
   "html": {
     "elem": "audio",
-    "special": true
+    "derive": false
   },
   "jats": {
     "derive": false

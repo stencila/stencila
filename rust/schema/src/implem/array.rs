@@ -1,4 +1,3 @@
-use stencila_codec_html_trait::encode::elem;
 use stencila_node_store::{
     ReadNode, ReadStore, WriteNode, WriteStore,
     automerge::{ObjId, Prop},
@@ -52,21 +51,17 @@ impl DomCodec for Array {
     }
 }
 
-impl HtmlCodec for Array {
-    fn to_html_parts(&self, context: &mut HtmlEncodeContext) -> (&str, Vec<String>, Vec<String>) {
-        // Uses spans, rather than say <ol>/<li> because needs to be
-        // include e.g for output of a `CodeExpression`
-        (
-            "stencila-array",
-            vec![],
-            self.iter()
-                .map(|value| elem("stencila-array-item", &[], &[value.to_html(context)]))
-                .collect_vec(),
-        )
-    }
+impl HtmlAttribute for Array {}
 
-    fn to_html_attr(&self, _context: &mut HtmlEncodeContext) -> String {
-        serde_json::to_string(self).unwrap_or_default()
+impl HtmlCodec for Array {
+    fn to_html(&self, context: &mut HtmlEncodeContext) {
+        context.enter_elem("stencila-array");
+        for value in self.iter() {
+            context.enter_elem("stencila-array-item");
+            value.to_html(context);
+            context.exit_elem();
+        }
+        context.exit_elem();
     }
 }
 

@@ -29,7 +29,7 @@
   },
   "html": {
     "elem": "td",
-    "special": true
+    "derive": false
   },
   "jats": {
     "derive": false

@@ -630,6 +630,13 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
         if direct {
             derives.retain(|name| *name != "Deserialize");
         }
+        // Options may be shared by nodes with generated and handwritten renderers.
+        let derive_html = schema.html.as_ref().is_none_or(|html| html.derive);
+        let options_derives = format!("#[derive({})]", derives.join(", "));
+        let derive_index = attrs.len();
+        if !derive_html {
+            derives.retain(|name| *name != "HtmlCodec");
+        }
         attrs.push(format!("#[derive({})]", derives.join(", ")));
 
         // Add serde related attributes
@@ -666,6 +673,7 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
 
         // Clone attrs for options before adding display & codec related attrs
         let mut options_attrs = attrs.clone();
+        options_attrs[derive_index] = options_derives;
         if direct {
             attrs.push("#[derive(DeserializeNode)]".to_string());
             // Options also support standalone deserialization.
@@ -721,7 +729,9 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
         }
 
         // Add #[html] attribute for main struct if necessary
-        if let Some(html) = &schema.html {
+        if let Some(html) = &schema.html
+            && html.derive
+        {
             let mut args = Vec::new();
 
             if let Some(elem) = &html.elem {
@@ -738,9 +748,6 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
                         ))
                         .join(", ")
                 ));
-            }
-            if html.special {
-                args.push("special".to_string());
             }
 
             attrs.push(format!("#[html({})]", args.join(", ")));
@@ -1013,7 +1020,9 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
             }
 
             // Add #[html] attribute for field if necessary
-            if let Some(html) = &property.html {
+            if let Some(html) = &property.html
+                && (derive_html || (!property.is_core && !property.is_required))
+            {
                 let mut args = Vec::new();
 
                 if let Some(attr) = &html.attr {
@@ -1124,6 +1133,11 @@ pub struct {title}Options {{
                 (*is_required || *is_core).then_some(field)
             })
             .join("\n\n    ");
+        let html_flatten = if derive_html {
+            "#[html(flatten)]\n    "
+        } else {
+            ""
+        };
         let jats_flatten = if schema.jats.as_ref().map(|jats| jats.derive).unwrap_or(true) {
             "#[jats(flatten)]\n    "
         } else {
@@ -1135,8 +1149,7 @@ pub struct {title}Options {{
 
     /// Non-core optional fields
     #[serde(flatten)]
-    #[html(flatten)]
-    {jats_flatten}pub options: Box<{title}Options>,"#
+    {html_flatten}{jats_flatten}pub options: Box<{title}Options>,"#
             );
         }
 
@@ -1513,7 +1526,9 @@ impl crate::dispatch::EntityUnion for {name} {{
                 derives.push("DomCodec");
             }
 
-            derives.push("HtmlCodec");
+            if schema.html.as_ref().is_none_or(|html| html.derive) {
+                derives.push("HtmlCodec");
+            }
 
             if schema.jats.as_ref().map(|spec| spec.derive).unwrap_or(true) {
                 derives.push("JatsCodec");

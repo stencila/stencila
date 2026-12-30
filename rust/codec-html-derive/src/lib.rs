@@ -20,9 +20,6 @@ struct TypeAttr {
 
     #[darling(default)]
     attribs: HashMap<String, String>,
-
-    #[darling(default)]
-    special: bool,
 }
 
 #[derive(FromField)]
@@ -70,159 +67,107 @@ pub fn derive(input: proc_macro::TokenStream) -> proc_macro::TokenStream {
 fn derive_struct(type_attr: TypeAttr) -> TokenStream {
     let struct_name = type_attr.ident;
 
-    // A custom renderer can reuse the derived attributes and children.
-    // The node still needs its JSON representation when nested in an attribute.
-    let special = type_attr.special.then(|| {
-        quote! {
-            fn to_html(&self, context: &mut HtmlEncodeContext) -> String {
-                self.to_html_special(context)
-            }
-        }
-    });
-
     let elem = type_attr
         .elem
         .clone()
-        .unwrap_or_else(|| ["stencila-", &struct_name.to_string().to_kebab_case()].concat());
-
+        .unwrap_or_else(|| format!("stencila-{}", struct_name.to_string().to_kebab_case()));
     let mut attrs = TokenStream::new();
+    let mut children = TokenStream::new();
 
     for (name, value) in type_attr.attribs.iter().sorted() {
         let name = name.replace("__", "-").replace('_', ":");
-        attrs.extend(quote! {
-            (#name.to_string(), #value.to_string()),
-        })
+        attrs.extend(quote! { context.push_attr(#name, #value); });
     }
 
-    let mut fields = TokenStream::new();
-    type_attr.data.map_struct_fields(|field_attr| {
-        let Some(field_name) = field_attr.ident else {
-            return;
-        };
-
-        if field_name == "r#type" || field_name == "uid" {
+    type_attr.data.map_struct_fields(|field| {
+        let Some(name) = field.ident else { return };
+        if name == "r#type" || name == "uid" {
             return;
         }
 
-        let field_tokens = if field_attr.flatten {
-            // Flatten out the attributes and children of the options field
-            quote! {
-                let mut parts = self.#field_name.to_html_parts(context);
-                attrs.append(&mut parts.1);
-                children.append(&mut parts.2);
-            }
-        } else if let Some(slot) = field_attr.slot {
-            // Wrap the field in a slot
-            quote! {
-                let slot_html = self.#field_name.to_html(context);
-                if !slot_html.is_empty() {
-                    children.push(elem(
-                        #slot,
-                        &[attr("slot", stringify!(#field_name))],
-                        &[slot_html]
-                    ));
-                }
-            }
-        } else if field_name == "content" || field_attr.content {
-            // Always add content as direct children
-            quote! {
-                children.push(self.#field_name.to_html(context));
-            }
+        if field.flatten {
+            attrs.extend(quote! { self.#name.to_html_attrs(context); });
+            children.extend(quote! { self.#name.to_html_children(context); });
+        } else if let Some(slot) = field.slot {
+            children.extend(quote! {
+                context.push_slot(#slot, stringify!(#name), &self.#name);
+            });
+        } else if name == "content" || field.content {
+            children.extend(quote! { self.#name.to_html(context); });
         } else {
-            let attr_name = if let Some(attr_name) = field_attr.attr {
-                // If `attr` defined then use that as the attr name
-                attr_name
-            } else if type_attr.elem.is_some() {
-                // If not a custom element, prefix property name with data-
-                ["data-", &field_name.to_string()].concat()
-            } else {
-                // Use the property name as the attribute name
-                field_name.to_string()
-            };
-
-            let attr_name = attr_name.to_kebab_case();
-            quote! {
-                self.#field_name.push_html_attr(context, &mut attrs, #attr_name);
-            }
-        };
-        fields.extend(field_tokens)
+            let attr = field.attr.unwrap_or_else(|| {
+                if type_attr.elem.is_some() {
+                    format!("data-{name}")
+                } else {
+                    name.to_string()
+                }
+            }).to_kebab_case();
+            attrs.extend(quote! {
+                stencila_codec_html_trait::HtmlAttribute::push_html_attr(&self.#name, context, #attr);
+            });
+        }
     });
 
-    quote! {
-        impl stencila_codec_html_trait::HtmlCodec for #struct_name {
-            #special
-
-            fn to_html_parts(&self, context: &mut HtmlEncodeContext) -> (&str, Vec<String>, Vec<String>) {
-                use stencila_codec_html_trait::encode::{attr, elem};
-
-                let mut attrs = vec![#attrs];
-                let mut children = Vec::new();
-
-                #fields
-
-                (#elem, attrs, children)
+    // Options are flattened into their parent, never wrapped in their own tag.
+    if struct_name.to_string().ends_with("Options") {
+        return quote! {
+            impl #struct_name {
+                pub fn to_html_attrs(&self, context: &mut HtmlEncodeContext) {
+                    #attrs
+                }
+                pub fn to_html_children(&self, context: &mut HtmlEncodeContext) {
+                    #children
+                }
             }
+        };
+    }
 
-            fn to_html_attr(&self, context: &mut HtmlEncodeContext) -> String {
-                serde_json::to_string(self).unwrap_or_default()
+    quote! {
+        impl stencila_codec_html_trait::HtmlAttribute for #struct_name {}
+
+        impl stencila_codec_html_trait::HtmlCodec for #struct_name {
+            fn to_html(&self, context: &mut HtmlEncodeContext) {
+                context.enter_elem(#elem);
+                #attrs
+                #children
+                context.exit_elem();
             }
         }
     }
 }
 
-/// Derive the `HtmlCodec` trait for an `enum`
 fn derive_enum(type_attr: TypeAttr, data: &DataEnum) -> TokenStream {
     let enum_name = type_attr.ident;
-
-    let mut variants_to_html = TokenStream::new();
-    let mut variants_to_parts = TokenStream::new();
-    let mut variants_to_attr = TokenStream::new();
-    for variant in &data.variants {
-        let variant_name = &variant.ident;
-
-        match &variant.fields {
-            Fields::Named(..) | Fields::Unnamed(..) => {
-                variants_to_html.extend(quote! {
-                    Self::#variant_name(v) => v.to_html(context),
-                });
-                variants_to_parts.extend(quote! {
-                    Self::#variant_name(v) => v.to_html_parts(context),
-                });
-                variants_to_attr.extend(quote! {
-                    Self::#variant_name(v) => v.to_html_attr(context),
-                });
+    // Untagged unions expose their numeric variant as a scalar, including in lists.
+    let number = data
+        .variants
+        .iter()
+        .any(|v| v.ident == "Number" && matches!(v.fields, Fields::Unnamed(_)))
+        .then(|| {
+            quote! {
+                fn write_html_json(&self, bytes: &mut Vec<u8>) -> serde_json::Result<()> {
+                    if let Self::Number(number) = self {
+                        stencila_codec_html_trait::HtmlAttribute::write_html_json(number, bytes)
+                    } else {
+                        serde_json::to_writer(bytes, self)
+                    }
+                }
             }
-            Fields::Unit => {
-                variants_to_html.extend(quote! {
-                    Self::#variant_name => stringify!(#variant_name).to_string(),
-                });
-                variants_to_parts.extend(quote! {
-                    Self::#variant_name => ("span", vec![], vec![stringify!(#variant_name).to_string()]),
-                });
-                variants_to_attr.extend(quote! {
-                    Self::#variant_name => serde_json::to_string(stringify!(#variant_name)).unwrap_or_default(),
-                });
-            }
-        };
-    }
-
+        });
+    let variants = data.variants.iter().map(|variant| {
+        let name = &variant.ident;
+        match variant.fields {
+            Fields::Unit => quote!(Self::#name => context.push_text(stringify!(#name)),),
+            _ => quote!(Self::#name(value) => value.to_html(context),),
+        }
+    });
     quote! {
+        impl stencila_codec_html_trait::HtmlAttribute for #enum_name { #number }
+
         impl stencila_codec_html_trait::HtmlCodec for #enum_name {
-            fn to_html(&self, context: &mut HtmlEncodeContext) -> String {
+            fn to_html(&self, context: &mut HtmlEncodeContext) {
                 match self {
-                    #variants_to_html
-                }
-            }
-
-            fn to_html_parts(&self, context: &mut HtmlEncodeContext) -> (&str, Vec<String>, Vec<String>) {
-                match self {
-                    #variants_to_parts
-                }
-            }
-
-            fn to_html_attr(&self, context: &mut HtmlEncodeContext) -> String {
-                match self {
-                    #variants_to_attr
+                    #(#variants)*
                 }
             }
         }
