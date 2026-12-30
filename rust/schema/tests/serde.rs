@@ -168,3 +168,20 @@ fn flattened_empty_extra_and_editable_code() -> Result<()> {
     assert_eq!(chunk.programming_language.as_deref(), Some("python"));
     Ok(())
 }
+
+#[test]
+fn shared_options_keep_distinct_node_tags_and_flattened_fields() -> Result<()> {
+    for tag in ["Claim", "Evidence", "Protocol", "Question", "Request"] {
+        let json = serde_json::json!({
+            "type": tag, "content": [], "alternate-name": "One, Two", "custom": 42
+        });
+        let node: Node = serde_json::from_value(json)?;
+        assert_eq!(node.node_type().to_string(), tag);
+        let value = serde_json::to_value(node)?;
+        assert_eq!(value["type"], tag);
+        assert_eq!(value["alternateNames"], serde_json::json!(["One", "Two"]));
+        assert_eq!(value["custom"], 42);
+        assert!(value.get("options").is_none());
+    }
+    Ok(())
+}

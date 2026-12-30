@@ -4,14 +4,9 @@ use crate::prelude::*;
 
 use super::action_agent::ActionAgent;
 use super::action_status_type::ActionStatusType;
-use super::container_image_or_string::ContainerImageOrString;
 use super::date_time::DateTime;
-use super::image_object::ImageObject;
 use super::node::Node;
-use super::property_value::PropertyValue;
-use super::property_value_or_string::PropertyValueOrString;
 use super::string::String;
-use super::thing_variant_or_string::ThingVariantOrString;
 
 /// An action that executes code or another executable node.
 #[skip_serializing_none]
@@ -69,65 +64,8 @@ pub struct ExecuteAction {
     pub uid: NodeUid
 }
 
-#[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[serde(rename_all = "camelCase")]
-#[derive(Deserialize, DeserializeOptions)]
-pub struct ExecuteActionOptions {
-    /// Alternate names (aliases) for the item.
-    #[serde(alias = "alternate-names", alias = "alternate_names", alias = "alternateName", alias = "alternate-name", alias = "alternate_name")]
-    #[serde(default, deserialize_with = "option_csv_or_array")]
-    #[strip(metadata)]
-    pub alternate_names: Option<Vec<String>>,
-
-    /// A description of the item.
-    #[strip(metadata)]
-    #[patch(format = "md", format = "smd", format = "myst", format = "ipynb", format = "qmd")]
-    pub description: Option<String>,
-
-    /// Any kind of identifier for any kind of Thing.
-    #[serde(alias = "identifier")]
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(metadata)]
-    pub identifiers: Option<Vec<PropertyValueOrString>>,
-
-    /// Images of the item.
-    #[serde(alias = "image")]
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(metadata)]
-    pub images: Option<Vec<ImageObject>>,
-
-    /// The name of the item.
-    #[strip(metadata)]
-    pub name: Option<String>,
-
-    /// The URL of the item.
-    #[strip(metadata)]
-    pub url: Option<String>,
-
-    /// Other agents that participated in the action.
-    #[serde(alias = "participant")]
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    pub participants: Option<Vec<ActionAgent>>,
-
-    /// The service provider, service operator, or performer responsible for the action.
-    pub provider: Option<ActionAgent>,
-
-    /// The object, software, or other instrument that helped perform the action.
-    pub instrument: Option<ThingVariantOrString>,
-
-    /// Environment variables or settings that affected the action.
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    pub environment: Option<Vec<PropertyValue>>,
-
-    /// Container images used by the action.
-    #[serde(alias = "containerImage", alias = "container-image", alias = "container_image", alias = "container-images", alias = "container_images")]
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    pub container_images: Option<Vec<ContainerImageOrString>>,
-
-    /// An error produced by the action.
-    pub error: Option<ThingVariantOrString>,
-}
+/// Shares its fields and implementations with ActionOptions.
+pub type ExecuteActionOptions = super::action::ActionOptions;
 
 impl ExecuteAction {
     const NICK: [u8; 3] = *b"exa";

@@ -4,8 +4,6 @@ use crate::prelude::*;
 
 use super::author::Author;
 use super::block::Block;
-use super::compilation_digest::CompilationDigest;
-use super::compilation_message::CompilationMessage;
 use super::string::String;
 
 /// Styled block content.
@@ -78,36 +76,8 @@ pub struct StyledBlock {
     pub uid: NodeUid
 }
 
-#[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, JatsCodec, TextCodec)]
-#[serde(rename_all = "camelCase")]
-#[cfg_attr(feature = "proptest", derive(Arbitrary))]
-#[derive(Deserialize, DeserializeOptions)]
-pub struct StyledBlockOptions {
-    /// A digest of the `code` and `styleLanguage`.
-    #[serde(alias = "compilation-digest", alias = "compilation_digest")]
-    #[strip(compilation)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    pub compilation_digest: Option<CompilationDigest>,
-
-    /// Messages generated while parsing and transpiling the style.
-    #[serde(alias = "compilation-messages", alias = "compilation_messages", alias = "compilationMessage", alias = "compilation-message", alias = "compilation_message")]
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(compilation)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    pub compilation_messages: Option<Vec<CompilationMessage>>,
-
-    /// A Cascading Style Sheet (CSS) transpiled from the `code` property.
-    #[strip(output)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    pub css: Option<String>,
-
-    /// A space separated list of class names associated with the node.
-    #[serde(alias = "class-list", alias = "class_list")]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[html(attr = "class")]
-    pub class_list: Option<String>,
-}
+/// Shares its fields and implementations with StyledInlineOptions.
+pub type StyledBlockOptions = super::styled_inline::StyledInlineOptions;
 
 impl StyledBlock {
     const NICK: [u8; 3] = *b"stb";

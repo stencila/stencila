@@ -2,8 +2,6 @@
 
 use crate::prelude::*;
 
-use super::image_object::ImageObject;
-use super::property_value_or_string::PropertyValueOrString;
 use super::string::String;
 
 /// Lists or enumerations, for example, a list of cuisines or music genres, etc.
@@ -35,42 +33,8 @@ pub struct Enumeration {
     pub uid: NodeUid
 }
 
-#[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, DomCodec, HtmlCodec, JatsCodec, LatexCodec, MarkdownCodec, TextCodec)]
-#[serde(rename_all = "camelCase")]
-#[derive(Deserialize, DeserializeOptions)]
-pub struct EnumerationOptions {
-    /// Alternate names (aliases) for the item.
-    #[serde(alias = "alternate-names", alias = "alternate_names", alias = "alternateName", alias = "alternate-name", alias = "alternate_name")]
-    #[serde(default, deserialize_with = "option_csv_or_array")]
-    #[strip(metadata)]
-    pub alternate_names: Option<Vec<String>>,
-
-    /// A description of the item.
-    #[strip(metadata)]
-    #[patch(format = "md", format = "smd", format = "myst", format = "ipynb", format = "qmd")]
-    pub description: Option<String>,
-
-    /// Any kind of identifier for any kind of Thing.
-    #[serde(alias = "identifier")]
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(metadata)]
-    pub identifiers: Option<Vec<PropertyValueOrString>>,
-
-    /// Images of the item.
-    #[serde(alias = "image")]
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(metadata)]
-    pub images: Option<Vec<ImageObject>>,
-
-    /// The name of the item.
-    #[strip(metadata)]
-    pub name: Option<String>,
-
-    /// The URL of the item.
-    #[strip(metadata)]
-    pub url: Option<String>,
-}
+/// Shares its fields and implementations with ThingOptions.
+pub type EnumerationOptions = super::thing::ThingOptions;
 
 impl Enumeration {
     const NICK: [u8; 3] = *b"enu";

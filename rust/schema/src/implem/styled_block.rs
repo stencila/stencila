@@ -66,8 +66,7 @@ impl MarkdownCodec for StyledBlock {
         context
             .enter_node(self.node_type(), self.node_id())
             .merge_losses(lost_options!(self, id, style_language))
-            .merge_losses(lost_options!(
-                self.options,
+            .merge_losses(lost_options!(self => self.options,
                 compilation_digest,
                 compilation_messages,
                 css,

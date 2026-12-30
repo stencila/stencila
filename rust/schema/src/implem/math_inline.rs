@@ -33,11 +33,12 @@ impl JatsCodec for MathInline {
             image.to_jats(context);
         }
 
-        context.exit_elem().merge_losses(lost_options!(
-            self.options,
-            compilation_digest,
-            compilation_messages
-        ));
+        context
+            .exit_elem()
+            .merge_losses(lost_options!(self => self.options,
+                compilation_digest,
+                compilation_messages
+            ));
     }
 }
 
@@ -82,8 +83,7 @@ impl LatexCodec for MathInline {
         context
             .enter_node(self.node_type(), self.node_id())
             .merge_losses(lost_options!(self, id, math_language))
-            .merge_losses(lost_options!(
-                self.options,
+            .merge_losses(lost_options!(self => self.options,
                 compilation_digest,
                 compilation_messages,
                 mathml
@@ -101,8 +101,7 @@ impl MarkdownCodec for MathInline {
         context
             .enter_node(self.node_type(), self.node_id())
             .merge_losses(lost_options!(self, id))
-            .merge_losses(lost_options!(
-                self.options,
+            .merge_losses(lost_options!(self => self.options,
                 compilation_digest,
                 compilation_messages,
                 mathml

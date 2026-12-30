@@ -1,7 +1,7 @@
 //! Generation of Rust types from Stencila Schema
 
 use std::{
-    collections::HashSet,
+    collections::{HashMap, HashSet},
     fs::read_dir,
     path::{Path, PathBuf},
 };
@@ -97,6 +97,17 @@ fn escape_keyword(input: &str) -> String {
     }
 }
 
+fn has_jats_element(schema: &Schema) -> bool {
+    schema
+        .jats
+        .as_ref()
+        .is_some_and(|jats| jats.derive && jats.elem.is_some())
+}
+
+// Include the derives and every rendered property attribute, including
+// aliases, custom deserializers, strip scopes, and feature-gated defaults.
+type OptionsOwners = HashMap<(String, String), String>;
+
 impl Schemas {
     /// Generate Rust modules for each schema
     #[allow(clippy::print_stderr)]
@@ -132,11 +143,20 @@ impl Schemas {
             create_dir_all(&types).await?;
         }
 
-        let futures = self
-            .schemas
-            .values()
-            .map(|schema| Self::rust_module(&types, schema));
-        try_join_all(futures).await?;
+        // Render in a deterministic order so identical options always refer to
+        // the same definition. Keep nodes that encode a JATS element distinct:
+        // their codec reports losses using the options struct's name.
+        let mut options = HashMap::new();
+        let mut writes = Vec::new();
+        for schema in self.schemas.values().sorted_by_key(|schema| {
+            let name = schema.title.as_deref().unwrap_or_default();
+            (!has_jats_element(schema), name.len(), name)
+        }) {
+            if let Some((path, source)) = Self::rust_module(&types, schema, &mut options)? {
+                writes.push(write(path, source));
+            }
+        }
+        try_join_all(writes).await?;
 
         // Create an types.rs which export types from all modules (including those
         // that are not generated)
@@ -437,24 +457,28 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
     }
 
     /// Generate a Rust module for a schema
-    async fn rust_module(dest: &Path, schema: &Schema) -> Result<()> {
+    fn rust_module(
+        dest: &Path,
+        schema: &Schema,
+        owners: &mut OptionsOwners,
+    ) -> Result<Option<(PathBuf, String)>> {
         let Some(title) = &schema.title else {
             bail!("Schema has no title");
         };
 
         if NO_GENERATE_MODULE.contains(&title.as_str()) || schema.r#abstract {
-            return Ok(());
+            return Ok(None);
         }
 
         if schema.any_of.is_some() {
             Self::rust_any_of(dest, schema)?;
         } else if schema.r#type.is_none() {
-            Self::rust_object(dest, title, schema).await?;
+            return Self::rust_object(dest, title, schema, owners);
         } else {
             bail!("Schema {title} was not translated to Rust")
         }
 
-        Ok(())
+        Ok(None)
     }
 
     /// Generate a Rust type for a schema
@@ -506,13 +530,18 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
 
     /// Generate a Rust `struct` for an object schema with `properties`
     ///
-    /// Returns the name of the generated `struct`.
-    async fn rust_object(dest: &Path, title: &String, schema: &Schema) -> Result<String> {
+    /// Returns the module path and source for a pending write.
+    fn rust_object(
+        dest: &Path,
+        title: &String,
+        schema: &Schema,
+        owners: &mut OptionsOwners,
+    ) -> Result<Option<(PathBuf, String)>> {
         let module = title.to_snake_case();
 
         let path = dest.join(format!("{module}.rs"));
         if path.exists() {
-            return Ok(title.to_string());
+            return Ok(None);
         }
 
         let description = schema
@@ -781,6 +810,7 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
 
         let mut fields = Vec::new();
         let mut used_types = HashSet::new();
+        let mut options_types = HashSet::new();
         for (name, property) in schema.properties.iter() {
             let description = property
                 .description
@@ -800,7 +830,11 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
                 (format!(r#"MustBe!("{title}")"#), false)
             } else {
                 let (typ, is_vec, ..) = Self::rust_type(dest, property)?;
-                used_types.insert(typ.clone());
+                if property.is_core || property.is_required {
+                    used_types.insert(typ.clone());
+                } else {
+                    options_types.insert(typ.clone());
+                }
                 (typ, is_vec)
             };
 
@@ -1038,6 +1072,38 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
             fields.push((property.is_required, property.is_core, name, typ, code));
         }
 
+        let optional_fields = fields
+            .iter()
+            .filter_map(|(is_required, is_core, .., field)| {
+                (!is_required && !is_core).then_some(field)
+            })
+            .join("\n\n    ");
+
+        let options = if optional_fields.is_empty() {
+            String::new()
+        } else if !has_jats_element(schema)
+            && let Some(owner) = owners.get(&(options_attrs.clone(), optional_fields.clone()))
+        {
+            let module = escape_keyword(&owner.to_snake_case());
+            format!(
+                "\n\n/// Shares its fields and implementations with {owner}Options.\npub type {title}Options = super::{module}::{owner}Options;"
+            )
+        } else {
+            used_types.extend(options_types);
+            let definition = format!(
+                r#"
+
+{options_attrs}
+pub struct {title}Options {{
+    {optional_fields}
+}}"#
+            );
+            owners
+                .entry((options_attrs, optional_fields))
+                .or_insert_with(|| title.clone());
+            definition
+        };
+
         let mut uses = used_types
             .iter()
             .filter(|used_type| *used_type != title)
@@ -1051,26 +1117,6 @@ pub fn inspect_declared_properties(node_type: NodeType) -> Option<Vec<PropertyDe
         if !uses.is_empty() {
             uses.push_str("\n\n");
         }
-
-        let optional_fields = fields
-            .iter()
-            .filter_map(|(is_required, is_core, .., field)| {
-                (!is_required && !is_core).then_some(field)
-            })
-            .join("\n\n    ");
-
-        let options = if optional_fields.is_empty() {
-            String::new()
-        } else {
-            format!(
-                r#"
-
-{options_attrs}
-pub struct {title}Options {{
-    {optional_fields}
-}}"#
-            )
-        };
 
         let mut core_fields = fields
             .iter()
@@ -1159,9 +1205,9 @@ pub struct {title}Options {{
     }}"
         );
 
-        write(
+        Ok(Some((
             path,
-            &format!(
+            format!(
                 r#"{GENERATED_COMMENT}
 
 use crate::prelude::*;
@@ -1188,10 +1234,7 @@ impl {title} {{
 }}
 "#
             ),
-        )
-        .await?;
-
-        Ok(title.to_string())
+        )))
     }
 
     /// Generate a Rust `enum` for an `anyOf` root schema or property schema.

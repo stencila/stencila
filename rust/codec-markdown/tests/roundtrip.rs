@@ -225,3 +225,41 @@ fn source_ranges() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn shared_options_report_losses_on_the_owning_node() -> Result<()> {
+    use serde_json::json;
+    use stencila_codec_markdown_trait::{MarkdownCodec, MarkdownEncodeContext};
+
+    for (input, expected) in [
+        (
+            json!({"type":"CallArgument","name":"x","code":"42","executionCount":2}),
+            "CallArgument.executionCount",
+        ),
+        (
+            json!({"type":"CallBlock","source":"demo.smd","arguments":[],"executionCount":3}),
+            "CallBlock.executionCount",
+        ),
+        (
+            json!({"type":"IncludeBlock","source":"demo.smd","executionCount":3}),
+            "IncludeBlock.executionCount",
+        ),
+        (
+            json!({"type":"MathInline","code":"x","mathml":"<math/>"}),
+            "MathInline.mathml",
+        ),
+        (
+            json!({"type":"StyledBlock","code":"x","content":[],"css":"p {}"}),
+            "StyledBlock.css",
+        ),
+    ] {
+        let node: Node = serde_json::from_value(input)?;
+        let mut context = MarkdownEncodeContext::new(None, None);
+        node.to_markdown(&mut context);
+        assert_eq!(
+            serde_json::to_value(context.losses)?,
+            json!({(expected): 1})
+        );
+    }
+    Ok(())
+}

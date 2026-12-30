@@ -223,11 +223,16 @@ macro_rules! lost_props {
 /// but not if it `is_none()`.
 #[macro_export]
 macro_rules! lost_options {
-    ($object:expr, $($field:ident),*) => {{
+    ($object:expr, $($field:ident),*) => {
+        $crate::lost_options!($object => $object, $($field),*)
+    };
+    // A flattened options type can be shared by several nodes. Report
+    // the loss on the owning node, even when the field is stored elsewhere.
+    ($owner:expr => $object:expr, $($field:ident),*) => {{
         let mut losses = Losses::none();
         $(
             if $object.$field.is_some() {
-                losses.add_prop(&$object, stringify!($field));
+                losses.add_prop(&$owner, stringify!($field));
             }
         )*
         losses
@@ -257,7 +262,7 @@ macro_rules! lost_options_of {
 macro_rules! lost_exec_options {
     ($object:expr) => {
         stencila_codec_info::lost_options!(
-            $object.options,
+            $object => $object.options,
             compilation_digest,
             compilation_messages,
             execution_digest,

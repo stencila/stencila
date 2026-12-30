@@ -3,9 +3,6 @@
 use crate::prelude::*;
 
 use super::author::Author;
-use super::compilation_digest::CompilationDigest;
-use super::compilation_message::CompilationMessage;
-use super::image_object::ImageObject;
 use super::string::String;
 
 /// A fragment of math, e.g a variable name, to be treated as inline content.
@@ -69,38 +66,8 @@ pub struct MathInline {
     pub uid: NodeUid
 }
 
-#[skip_serializing_none]
-#[derive(Debug, SmartDefault, Clone, PartialEq, Serialize, InspectNode, ProbeNode, StripNode, WalkNode, WriteNode, ReadNode, PatchNode, HtmlCodec, TextCodec)]
-#[serde(rename_all = "camelCase")]
-#[cfg_attr(feature = "proptest", derive(Arbitrary))]
-#[derive(Deserialize, DeserializeOptions)]
-pub struct MathInlineOptions {
-    /// A digest of the `code` and `mathLanguage`.
-    #[serde(alias = "compilation-digest", alias = "compilation_digest")]
-    #[strip(compilation)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    pub compilation_digest: Option<CompilationDigest>,
-
-    /// Messages generated while parsing and compiling the math expression.
-    #[serde(alias = "compilation-messages", alias = "compilation_messages", alias = "compilationMessage", alias = "compilation-message", alias = "compilation_message")]
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(compilation)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    pub compilation_messages: Option<Vec<CompilationMessage>>,
-
-    /// The MathML transpiled from the `code`.
-    #[strip(output)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    #[html(content)]
-    pub mathml: Option<String>,
-
-    /// Images of the math.
-    #[serde(alias = "image")]
-    #[serde(default, deserialize_with = "option_one_or_many")]
-    #[strip(content)]
-    #[cfg_attr(feature = "proptest", proptest(value = "None"))]
-    pub images: Option<Vec<ImageObject>>,
-}
+/// Shares its fields and implementations with MathBlockOptions.
+pub type MathInlineOptions = super::math_block::MathBlockOptions;
 
 impl MathInline {
     const NICK: [u8; 3] = *b"mti";

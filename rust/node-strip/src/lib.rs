@@ -179,22 +179,24 @@ impl<'a> StripContext<'a> {
         }
     }
 
-    pub fn matches(&self, qualified: &str, mask: u16) -> bool {
-        if self.mask & mask != 0 {
-            return true;
-        }
-        if self.targets.properties.is_empty() {
-            return false;
-        }
-        let name = qualified
-            .split_once('.')
-            .map_or(qualified, |(_, name)| name);
-        self.targets.matches_property(name, qualified)
+    pub fn matches(&self, owner: &str, name: &str, mask: u16) -> bool {
+        self.mask & mask != 0
+            || self
+                .targets
+                .properties
+                .iter()
+                .any(|target| target == name || target.split_once('.') == Some((owner, name)))
     }
 
-    pub fn optional<T: StripNode>(&self, qualified: &str, mask: u16, value: &mut Option<T>) {
+    pub fn optional<T: StripNode>(
+        &self,
+        owner: &str,
+        name: &str,
+        mask: u16,
+        value: &mut Option<T>,
+    ) {
         if let Some(child) = value {
-            if self.matches(qualified, mask) {
+            if self.matches(owner, name, mask) {
                 *value = None;
             } else if !T::IS_LEAF {
                 child.strip_with(self);

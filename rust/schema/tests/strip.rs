@@ -85,3 +85,34 @@ fn custom_strip_implementations_receive_original_targets() {
     strip(&mut nested, StripTargets::scope(StripScope::Metadata));
     assert!(nested.is_some_and(|item| item.0));
 }
+
+#[test]
+fn shared_options_use_the_containing_node_for_qualified_names() -> eyre::Result<()> {
+    use stencila_schema::{Claim, Evidence, EvidenceOptions};
+
+    let mut claim = Claim::default();
+    claim.options.description = Some("claim".into());
+    let mut evidence = Evidence {
+        options: Box::new(EvidenceOptions {
+            description: Some("evidence".into()),
+            r#abstract: Some(vec![Block::Claim(claim)]),
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    strip(
+        &mut evidence,
+        StripTargets::new(vec![], vec![], vec!["Claim.description".into()]),
+    );
+    assert_eq!(evidence.options.description.as_deref(), Some("evidence"));
+    let Some([Block::Claim(claim)]) = evidence.options.r#abstract.as_deref() else {
+        eyre::bail!("expected the nested claim");
+    };
+    assert!(claim.options.description.is_none());
+    strip(
+        &mut evidence,
+        StripTargets::new(vec![], vec![], vec!["Evidence.description".into()]),
+    );
+    assert!(evidence.options.description.is_none());
+    Ok(())
+}

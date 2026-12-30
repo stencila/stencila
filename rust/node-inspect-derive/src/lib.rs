@@ -221,7 +221,7 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         props = quote!(self.append_properties(&mut props););
         quote! {
             impl #struct_name {
-                fn append_properties<'a>(&'a self, props: &mut Vec<InspectProperty<'a>>) {
+                pub(crate) fn append_properties<'a>(&'a self, props: &mut Vec<InspectProperty<'a>>) {
                     #fields
                 }
             }

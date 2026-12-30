@@ -81,6 +81,12 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         .trim_end_matches("Options")
         .to_string();
 
+    let is_options = struct_name.to_string().ends_with("Options");
+    let owner = if is_options {
+        quote!(owner)
+    } else {
+        quote!(#type_name)
+    };
     let mut fields = TokenStream::new();
     type_attr.data.map_struct_fields(|field| {
         let Some(field_name) = field.ident else {
@@ -115,11 +121,11 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         .into_iter()
         .filter_map(|(enabled, scope)| enabled.then_some(scope));
 
-        let qualified = format!("{type_name}.{field_name}");
+        let name = field_name.to_string();
         let mask = quote! { 0u16 #(| (1u16 << (#scopes as u8)))* };
         if field_type == "Option" {
             fields.extend(quote! {
-                context.optional(#qualified, #mask, &mut self.#field_name);
+                context.optional(#owner, #name, #mask, &mut self.#field_name);
             });
             return;
         }
@@ -132,18 +138,41 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         } else {
             quote! { self.#field_name = Default::default(); }
         };
-        let ty = &type_path;
+        let visit = if field_name == "options" {
+            quote!(self.options.strip_options(context, #type_name);)
+        } else {
+            quote! {
+                if !<#type_path as StripNode>::IS_LEAF {
+                    self.#field_name.strip_with(context);
+                }
+            }
+        };
         fields.extend(quote! {
-            if context.matches(#qualified, #mask) {
+            if context.matches(#owner, #name, #mask) {
                 #reset
             }
-            if !<#ty as StripNode>::IS_LEAF {
-                self.#field_name.strip_with(context);
-            }
+            #visit
         });
     });
 
-    implementation(struct_name, fields)
+    if !is_options {
+        return implementation(struct_name, fields);
+    }
+
+    // Multiple nodes can share this options type. Qualify its fields with
+    // the containing node, without changing how nested nodes are stripped.
+    let standalone = implementation(
+        struct_name.clone(),
+        quote!(self.strip_options(context, #type_name);),
+    );
+    quote! {
+        #standalone
+        impl #struct_name {
+            pub(crate) fn strip_options(&mut self, context: &::stencila_node_strip::StripContext<'_>, owner: &str) {
+                #fields
+            }
+        }
+    }
 }
 
 fn implementation(name: Ident, body: TokenStream) -> TokenStream {
