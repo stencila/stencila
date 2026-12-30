@@ -72,138 +72,6 @@ fn is_option(ty: &Type) -> bool {
         .is_some_and(|segment| segment.ident == "Option")
 }
 
-/// Generate similarity scoring for an `id` field.
-///
-/// Matching non-empty IDs receive maximum similarity. Non-empty differing IDs
-/// receive minimum similarity. Missing, default, or one-sided IDs are ignored
-/// so ID additions/removals are treated as ordinary field diffs.
-fn id_similarity(field_name: &Ident, field_diffed: &TokenStream, ty: &Type) -> TokenStream {
-    if is_option(ty) {
-        quote! {
-            if #field_diffed {
-                match (&self.#field_name, &other.#field_name) {
-                    (Some(id), Some(other_id)) if !id.is_empty() && id == other_id => {
-                        return Ok(self.maximum_similarity());
-                    }
-                    (Some(id), Some(other_id)) if !id.is_empty() && !other_id.is_empty() => {
-                        fields.push(self.minimum_similarity());
-                    }
-                    _ => {}
-                }
-            }
-        }
-    } else {
-        quote! {
-            if #field_diffed {
-                if !self.#field_name.is_empty() && self.#field_name == other.#field_name {
-                    return Ok(self.maximum_similarity());
-                }
-                if !self.#field_name.is_empty() && !other.#field_name.is_empty() {
-                    fields.push(self.minimum_similarity());
-                }
-            }
-        }
-    }
-}
-
-/// Generate alignment scoring for an `id` field.
-///
-/// This is similar to `id_similarity`, but uses a near-maximum neutral score
-/// for one-sided real IDs. The score is high enough to let content and position
-/// resolve ordinary ID additions/removals, but below one so an actual matching
-/// ID still wins during vector alignment.
-///
-/// Missing/default IDs on both sides are ignored. That preserves exact `1.0`
-/// alignment for unchanged nodes with no usable IDs, which keeps vector
-/// alignment from scanning every possible candidate pair for common unchanged
-/// id-less nodes.
-fn id_alignment(field_name: &Ident, field_diffed: &TokenStream, ty: &Type) -> TokenStream {
-    if is_option(ty) {
-        quote! {
-            if #field_diffed {
-                match (&self.#field_name, &other.#field_name) {
-                    (Some(id), Some(other_id)) if !id.is_empty() && id == other_id => {
-                        return Ok(self.maximum_similarity());
-                    }
-                    (Some(id), Some(other_id)) if !id.is_empty() && !other_id.is_empty() => {
-                        fields.push(self.minimum_similarity());
-                    }
-                    (Some(id), Some(other_id)) if id.is_empty() && other_id.is_empty() => {}
-                    (None, None) => {}
-                    (Some(id), None) | (None, Some(id)) if id.is_empty() => {}
-                    _ => {
-                        // A one-sided non-empty ID should not make the nodes look
-                        // unrelated, but it must stay below an exact ID match.
-                        fields.push(
-                            (self.maximum_similarity() - self.minimum_similarity())
-                                .max(self.minimum_similarity())
-                        );
-                    }
-                }
-            }
-        }
-    } else {
-        quote! {
-            if #field_diffed {
-                if !self.#field_name.is_empty() && self.#field_name == other.#field_name {
-                    return Ok(self.maximum_similarity());
-                }
-                if !self.#field_name.is_empty() && !other.#field_name.is_empty() {
-                    fields.push(self.minimum_similarity());
-                } else if !self.#field_name.is_empty() || !other.#field_name.is_empty() {
-                    // A one-sided non-empty ID should not make the nodes look
-                    // unrelated, but it must stay below an exact ID match.
-                    fields.push(
-                        (self.maximum_similarity() - self.minimum_similarity())
-                            .max(self.minimum_similarity())
-                    );
-                }
-            }
-        }
-    }
-}
-
-/// Generate durable identity detection for an `id` field.
-///
-/// Only non-empty matching IDs count as identity. Missing/default IDs can still
-/// support content-based alignment, but treating them as identity would make
-/// duplicate id-less content indistinguishable from a deliberate ID match.
-fn id_alignment_is_identity(
-    field_name: &Ident,
-    field_diffed: &TokenStream,
-    ty: &Type,
-) -> TokenStream {
-    if is_option(ty) {
-        quote! {
-            if #field_diffed {
-                if let (Some(id), Some(other_id)) = (&self.#field_name, &other.#field_name) {
-                    if !id.is_empty() && id == other_id {
-                        return Ok(true);
-                    }
-                }
-            }
-        }
-    } else {
-        quote! {
-            if #field_diffed && !self.#field_name.is_empty() && self.#field_name == other.#field_name {
-                return Ok(true);
-            }
-        }
-    }
-}
-
-/// Generate whether an `id` field can participate in alignment.
-///
-/// This gates vector-specific duplicate handling to ID-capable node types, so
-/// primitive vectors keep their existing exact off-position copy/move behavior.
-fn id_alignment_has_identity(field_diffed: &TokenStream) -> TokenStream {
-    quote! {
-        if #field_diffed {
-            return Ok(true);
-        }
-    }
-}
-
 /// Derive the `PatchNode` trait for a `struct`
 fn derive_struct(type_attr: TypeAttr) -> TokenStream {
     let struct_name = type_attr.ident;
@@ -212,12 +80,9 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
     let mut has_options = false;
 
     let mut authorship_fields = TokenStream::new();
-    let mut similarity_fields = TokenStream::new();
-    let mut alignment_fields = TokenStream::new();
-    let mut alignment_identity_fields = TokenStream::new();
-    let mut alignment_has_identity_fields = TokenStream::new();
+    let mut score_fields = TokenStream::new();
+    let mut identity = TokenStream::new();
     let mut diff_fields = TokenStream::new();
-    let mut patch_fields = TokenStream::new();
     let mut apply_fields = TokenStream::new();
 
     type_attr.data.map_struct_fields(|field_attr| {
@@ -228,9 +93,7 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             return;
         }
 
-        // Authorship, similarity, and diffing are not delegated down to fields in options,
-        // but the `apply` method does. Record if has an `options` field so we can
-        // delegate `apply` to that for properties not on here.
+        // Options are flattened for lookup, but excluded from comparison and diffing.
         if field_name == "options" {
             has_options = true;
             return;
@@ -240,7 +103,6 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         if field_name == "authors" {
             return;
         }
-
 
         let property = Ident::new(
             &field_name.to_string().replace("r#", "").to_pascal_case(),
@@ -254,25 +116,9 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
             });
         }
 
-        // Application of patches is implemented for all fields
-        patch_fields.extend(quote! {
-            if context.within_property(NodeProperty::#property, |context| self.#field_name.patch(patch, context))? {
-                return Ok(true);
-            }
-        });
-        // Borrowing rules prevent the use of `within_property` here:
-        let apply_field = if editable {
-            quote!(crate::editable::apply(&mut self.#field_name, path, op))
-        } else {
-            quote!(self.#field_name.apply(path, op, context))
-        };
+        let kind = if editable { quote!(Editable) } else { quote!(Node) };
         apply_fields.extend(quote! {
-            NodeProperty::#property => {
-                context.enter_property(NodeProperty::#property);
-                let result = #apply_field;
-                context.exit_property();
-                result?;
-            },
+            NodeProperty::#property => Ok(crate::patch::fields::Field::#kind(&mut self.#field_name)),
         });
 
         // Parents only delegate patch lookup and application to flattened options.
@@ -324,46 +170,50 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         };
 
         if editable {
-            let score = quote! {
+            score_fields.extend(quote! {
                 if #field_diffed {
                     fields.push(crate::editable::similarity(&self.#field_name, &other.#field_name));
                 }
-            };
-            similarity_fields.extend(score.clone());
-            alignment_fields.extend(score);
+            });
             diff_fields.extend(quote! {
                 if #field_diffed {
-                    context.within_property(NodeProperty::#property, |context|
-                        crate::editable::diff(&self.#field_name, &other.#field_name, context))?;
+                    context.diff_text(NodeProperty::#property, &self.#field_name, &other.#field_name)?;
                 }
             });
             return;
         }
+
         if field_name == "id" {
-            similarity_fields.extend(id_similarity(&field_name, &field_diffed, &field_attr.ty));
-            alignment_fields.extend(id_alignment(&field_name, &field_diffed, &field_attr.ty));
-            alignment_identity_fields.extend(id_alignment_is_identity(
-                &field_name,
-                &field_diffed,
-                &field_attr.ty,
-            ));
-            alignment_has_identity_fields.extend(id_alignment_has_identity(&field_diffed));
-        } else {
-            similarity_fields.extend(quote! {
-                if #field_diffed {
-                    fields.push(self.#field_name.similarity(&other.#field_name, context)?);
+            let ids = if is_option(&field_attr.ty) {
+                quote!(self.id.as_deref().unwrap_or_default(), other.id.as_deref().unwrap_or_default())
+            } else {
+                quote!(self.id.as_str(), other.id.as_str())
+            };
+            score_fields.extend(quote! {
+                if (#field_diffed) && fields.score_id(#ids, mode, self.minimum_similarity(), self.maximum_similarity()) {
+                    return Ok(self.maximum_similarity());
                 }
             });
-            alignment_fields.extend(quote! {
+            identity = quote! {
+                fn alignment_is_identity(&self, other: &Self, context: &mut PatchContext) -> Result<bool> {
+                    Ok((#field_diffed) && crate::patch::same_id(#ids))
+                }
+
+                fn alignment_has_identity(&self, _other: &Self, context: &mut PatchContext) -> Result<bool> {
+                    Ok(#field_diffed)
+                }
+            };
+        } else {
+            score_fields.extend(quote! {
                 if #field_diffed {
-                    fields.push(self.#field_name.alignment(&other.#field_name, context)?);
+                    fields.push(mode.score(&self.#field_name, &other.#field_name, context)?);
                 }
             });
         }
 
         diff_fields.extend(quote! {
             if #field_diffed {
-                context.within_property(NodeProperty::#property, |context| self.#field_name.diff(&other.#field_name, context))?
+                context.diff_property(NodeProperty::#property, &self.#field_name, &other.#field_name)?;
             }
         });
     });
@@ -444,51 +294,29 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         TokenStream::new()
     };
 
-    let similarity = if !similarity_fields.is_empty() {
-        quote! {
-            fn similarity(&self, other: &Self, context: &mut PatchContext) -> Result<f32> {
-                let mut fields = crate::patch::Similarity::default();
-                #similarity_fields
-                Ok(fields.mean_or(self.minimum_similarity()))
-            }
-        }
+    let (score, comparison) = if score_fields.is_empty() {
+        (TokenStream::new(), TokenStream::new())
     } else {
-        TokenStream::new()
-    };
+        (
+            quote! {
+                impl #struct_name {
+                    fn patch_score(&self, other: &Self, context: &mut PatchContext, mode: crate::patch::Comparison) -> Result<f32> {
+                        let mut fields = crate::patch::Similarity::default();
+                        #score_fields
+                        Ok(fields.mean_or(self.minimum_similarity()))
+                    }
+                }
+            },
+            quote! {
+                fn similarity(&self, other: &Self, context: &mut PatchContext) -> Result<f32> {
+                    self.patch_score(other, context, crate::patch::Comparison::Similarity)
+                }
 
-    let alignment = if !alignment_fields.is_empty() {
-        quote! {
-            fn alignment(&self, other: &Self, context: &mut PatchContext) -> Result<f32> {
-                let mut fields = crate::patch::Similarity::default();
-                #alignment_fields
-                Ok(fields.mean_or(self.minimum_similarity()))
-            }
-        }
-    } else {
-        TokenStream::new()
-    };
-
-    let alignment_is_identity = if !alignment_identity_fields.is_empty() {
-        quote! {
-            fn alignment_is_identity(&self, other: &Self, context: &mut PatchContext) -> Result<bool> {
-                #alignment_identity_fields
-                Ok(false)
-            }
-        }
-    } else {
-        TokenStream::new()
-    };
-
-    let alignment_has_identity = if !alignment_has_identity_fields.is_empty() {
-        quote! {
-            fn alignment_has_identity(&self, other: &Self, context: &mut PatchContext) -> Result<bool> {
-                let _ = other;
-                #alignment_has_identity_fields
-                Ok(false)
-            }
-        }
-    } else {
-        TokenStream::new()
+                fn alignment(&self, other: &Self, context: &mut PatchContext) -> Result<f32> {
+                    self.patch_score(other, context, crate::patch::Comparison::Alignment)
+                }
+            },
+        )
     };
 
     let diff = if !diff_fields.is_empty() {
@@ -502,38 +330,18 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
         TokenStream::new()
     };
 
-    let patch = if !is_options {
-        // If no fields applied patch and has option, then fallback to trying that
-        let end = if has_options {
-            quote! { self.options.patch(patch, context) }
-        } else {
-            quote! { Ok(false) }
-        };
-
+    let match_target = (!is_options).then(|| {
         quote! {
-            fn patch(&mut self, patch: &mut Patch, context: &mut PatchContext) -> Result<bool> {
-                if let Some(node_id) = patch.node_id.as_ref() {
-                    if node_id == &self.node_id() {
-                        return patch.apply(self, context);
-                    }
-                } else {
-                    return patch.apply(self, context);
-                }
-
-                #patch_fields
-
-                #end
+            if patch.node_id.as_ref().is_none_or(|id| id == &self.node_id()) {
+                return patch.apply(self, context);
             }
         }
+    });
+
+    let unmatched = if has_options {
+        quote!(self.options.field(property))
     } else {
-        // For options, there is no node_id, so just attempt to apply patch to fields
-        quote! {
-            fn patch(&mut self, patch: &mut Patch, context: &mut PatchContext) -> Result<bool> {
-                #patch_fields
-
-                Ok(false)
-            }
-        }
+        quote!(Err(stringify!(#struct_name)))
     };
 
     let apply = {
@@ -552,55 +360,42 @@ fn derive_struct(type_attr: TypeAttr) -> TokenStream {
 
         let (call_update_authors, call_release_authors) = call_update_and_release_authors(false);
 
-        let unmatched_field = if has_options {
-            // Put the property back on to the path and try in options
-            quote! {
-                {
-                    path.push_back(NodeSlot::Property(property));
-                    self.options.apply(path, op, context)?;
-                }
-            }
-        } else {
-            quote! {
-                bail!("Invalid property `{property}` for struct `{}`", stringify!(#struct_name))
-            }
-        };
-
         quote! {
             fn apply(&mut self, path: &mut NodePath, op: PatchOp, context: &mut PatchContext) -> Result<()> {
                 #call_apply_with
-
                 #call_update_authors
-
-                if !matches!(op, PatchOp::Nothing) {
-                    let Some(NodeSlot::Property(property)) = path.pop_front() else {
-                        bail!("Invalid empty patch path for `{}`", stringify!(#struct_name));
-                    };
-
-                    match (property) {
-                        #apply_fields
-                        _ => #unmatched_field
-                    }
-                }
-
+                let result = context.apply_property(self, stringify!(#struct_name), path, op);
                 #call_release_authors
-
-                Ok(())
+                result
             }
         }
     };
 
     quote! {
+        #score
+
+        impl crate::patch::fields::PatchFields for #struct_name {
+            fn field(&mut self, property: NodeProperty) -> Result<crate::patch::fields::Field<'_>, &'static str> {
+                match property {
+                    #apply_fields
+                    _ => #unmatched,
+                }
+            }
+        }
+
         impl PatchNode for #struct_name {
             #to_from_value
             #authors
             #authorship
-            #similarity
-            #alignment
-            #alignment_is_identity
-            #alignment_has_identity
+            #comparison
+            #identity
             #diff
-            #patch
+
+            fn patch(&mut self, patch: &mut Patch, context: &mut PatchContext) -> Result<bool> {
+                #match_target
+                context.patch_children(self, patch, <Self as InspectType>::DIRECT_PROPERTIES, <Self as InspectType>::OPTION_PROPERTIES)
+            }
+
             #apply
         }
     }

@@ -1040,3 +1040,62 @@ fn relations_format_gating() -> Result<()> {
 
     Ok(())
 }
+
+#[test]
+fn flattened_option_paths_preserve_indices() -> Result<()> {
+    let mut article = Article::default();
+    article.options.alternate_names = Some(vec!["old".into()]);
+    let mut context = PatchContext::default();
+    let path = |index| {
+        NodePath::from([
+            NodeSlot::Property(NodeProperty::AlternateNames),
+            NodeSlot::Index(index),
+        ])
+    };
+    let set = || PatchOp::Set(PatchValue::String("new".into()));
+    article.apply(&mut path(0), set(), &mut context)?;
+    assert_eq!(article.options.alternate_names, Some(vec!["new".into()]));
+    assert!(context.path().is_empty());
+    assert!(article.apply(&mut path(2), set(), &mut context).is_err());
+    assert!(context.path().is_empty());
+    Ok(())
+}
+
+#[test]
+fn target_node_in_flattened_options() -> Result<()> {
+    let mut article = Article::default();
+    let text = Text::new("before".into());
+    let id = text.node_id();
+    article.options.archive = Some(vec![Node::Text(text)]);
+    patch(
+        &mut article,
+        Patch {
+            node_id: Some(id),
+            ops: vec![(
+                NodeProperty::Value.into(),
+                PatchOp::Set(PatchValue::String("after".into())),
+            )],
+            ..Default::default()
+        },
+    )?;
+    assert!(
+        matches!(article.options.archive.as_deref(), Some([Node::Text(text)]) if text.value == "after")
+    );
+    Ok(())
+}
+
+#[test]
+fn required_id_alignment() -> Result<()> {
+    let mut a = stencila_schema::GraphNode::new(String::new(), Box::new(Node::Integer(1)));
+    let mut b = a.clone();
+    b.id = "x".into();
+    let mut context = PatchContext::default();
+    assert_eq!(a.similarity(&b, &mut context)?, 1.0);
+    assert!(a.alignment(&b, &mut context)? < 1.0);
+    assert!(!a.alignment_is_identity(&b, &mut context)?);
+    a.id = "x".into();
+    b.node = Box::new(Node::Integer(2));
+    assert!(a.alignment_is_identity(&b, &mut context)?);
+    assert_eq!(a.alignment(&b, &mut context)?, 1.0);
+    Ok(())
+}

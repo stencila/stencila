@@ -15,6 +15,34 @@ use crate::{
     replicate,
 };
 
+pub(crate) mod fields;
+
+/// Alignment gives one-sided IDs a near-maximum score so an exact ID
+/// match still wins. Similarity ignores IDs that are present on only one side.
+#[derive(Clone, Copy)]
+pub(crate) enum Comparison {
+    Similarity,
+    Alignment,
+}
+
+impl Comparison {
+    pub(crate) fn score<T: PatchNode>(
+        self,
+        old: &T,
+        new: &T,
+        context: &mut PatchContext,
+    ) -> Result<f32> {
+        match self {
+            Self::Similarity => old.similarity(new, context),
+            Self::Alignment => old.alignment(new, context),
+        }
+    }
+}
+
+pub(crate) fn same_id(old: &str, new: &str) -> bool {
+    !old.is_empty() && old == new
+}
+
 /// Accumulate scores in field order without allocating a vector per comparison.
 #[derive(Default)]
 pub(crate) struct Similarity {
@@ -23,6 +51,27 @@ pub(crate) struct Similarity {
 }
 
 impl Similarity {
+    /// Return true for a durable identity match, which overrides all field scores.
+    pub(crate) fn score_id(
+        &mut self,
+        old: &str,
+        new: &str,
+        mode: Comparison,
+        min: f32,
+        max: f32,
+    ) -> bool {
+        if same_id(old, new) {
+            return true;
+        }
+        match (old.is_empty(), new.is_empty()) {
+            (false, false) => self.push(min),
+            (true, true) => {}
+            _ if matches!(mode, Comparison::Alignment) => self.push((max - min).max(min)),
+            _ => {}
+        }
+        false
+    }
+
     pub(crate) fn push(&mut self, score: f32) {
         self.sum += score;
         self.count += 1;
@@ -124,7 +173,7 @@ pub fn patch<T: PatchNode + Debug>(node: &mut T, mut patch: Patch) -> Result<()>
     //  - operations must use a path from the root node (do not use ids.)
     //  - use a new default context so that authorship of the nodes in the
     //    additional ops is unchanged
-    let additional_ops = context.ops.drain(..).collect_vec();
+    let additional_ops = context.ops;
     let mut context = PatchContext::default();
     for (mut path, op) in additional_ops {
         node.apply(&mut path, op, &mut context)?;
@@ -496,11 +545,7 @@ impl Patch {
     where
         T: PatchNode,
     {
-        // Note that this `drain`s the ops to avoid cloning ops.
-        for (mut path, op) in self.ops.drain(..) {
-            node.apply(&mut path, op, context)?;
-        }
-        Ok(true)
+        self.apply_to(node, context)
     }
 }
 
