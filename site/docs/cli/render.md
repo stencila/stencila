@@ -120,7 +120,6 @@ stencila render report.md 'report-{i}.pdf' --spread=cases --case="region=north s
 | Value         | Description                                              |
 | ------------- | -------------------------------------------------------- |
 | `authors`     | Strip authorship properties of nodes                     |
-| `provenance`  | Strip provenance properties of nodes                     |
 | `metadata`    | Strip metadata properties of nodes                       |
 | `content`     | Strip content properties of nodes                        |
 | `archive`     | Strip archive properties of nodes                        |

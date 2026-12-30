@@ -114,7 +114,6 @@ echo "# Hello" | stencila convert
 | Value         | Description                                              |
 | ------------- | -------------------------------------------------------- |
 | `authors`     | Strip authorship properties of nodes                     |
-| `provenance`  | Strip provenance properties of nodes                     |
 | `metadata`    | Strip metadata properties of nodes                       |
 | `content`     | Strip content properties of nodes                        |
 | `archive`     | Strip archive properties of nodes                        |
