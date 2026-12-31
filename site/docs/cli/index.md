@@ -38,37 +38,37 @@ stencila open document.md
 
 # Subcommands
 
-| Command                               | Description                                                          |
-| ------------------------------------- | -------------------------------------------------------------------- |
-| [`new`](new.md)                       | Create a new, tracked, document                                      |
-| [`init`](init.md)                     | Initialize a workspace with stencila.toml configuration              |
-| [`config`](config/index.md)           | Manage Stencila configuration                                        |
-| [`move`](move.md)                     | Move a tracked document                                              |
-| [`track`](track.md)                   | Start tracking a document                                            |
-| [`untrack`](untrack.md)               | Stop tracking a document                                             |
-| [`clean`](clean.md)                   | Clean the current workspace                                          |
-| [`convert`](convert.md)               | Convert a document to another format                                 |
-| [`compare`](compare.md)               | Compare two documents                                                |
-| [`merge`](merge.md)                   | Merge changes from another format                                    |
-| [`sync`](sync.md)                     | Synchronize a document between formats                               |
-| [`compile`](compile.md)               | Compile a document                                                   |
-| [`lint`](lint.md)                     | Lint one or more documents                                           |
-| [`execute`](execute.md)               | Execute a document                                                   |
-| [`render`](render.md)                 | Render a document                                                    |
-| [`graph`](graph.md)                   | Build, view, and export Stencila graphs                              |
-| [`open`](open.md)                     | Open a document in the browser                                       |
-| [`demo`](demo.md)                     | Run a terminal demonstration from a document                         |
-| [`outputs`](outputs/index.md)         | Manage workspace outputs                                             |
-| [`kernels`](kernels/index.md)         | Manage execution kernels                                             |
-| [`linters`](linters/index.md)         | Manage linters                                                       |
-| [`formats`](formats/index.md)         | List and inspect supported formats                                   |
-| [`themes`](themes/index.md)           | Manage themes                                                        |
-| [`tools`](tools/index.md)             | Manage tools and environments used by Stencila                       |
-| [`serve`](serve.md)                   | Run the HTTP/Websocket server                                        |
-| [`snap`](snap.md)                     | Capture screenshots and measurements of documents served by Stencila |
-| [`site`](site/index.md)               | Manage the workspace site                                            |
-| [`upgrade`](upgrade.md)               | Upgrade to the latest version                                        |
-| [`uninstall`](uninstall.md)           | Uninstall this command line tool                                     |
+| Command                       | Description                                                          |
+| ----------------------------- | -------------------------------------------------------------------- |
+| [`new`](new.md)               | Create a new, tracked, document                                      |
+| [`init`](init.md)             | Initialize a workspace with stencila.toml configuration              |
+| [`config`](config/index.md)   | Manage Stencila configuration                                        |
+| [`move`](move.md)             | Move a tracked document                                              |
+| [`track`](track.md)           | Start tracking a document                                            |
+| [`untrack`](untrack.md)       | Stop tracking a document                                             |
+| [`clean`](clean.md)           | Clean the current workspace                                          |
+| [`convert`](convert.md)       | Convert a document to another format                                 |
+| [`compare`](compare.md)       | Compare two documents                                                |
+| [`merge`](merge.md)           | Merge changes from another format                                    |
+| [`sync`](sync.md)             | Synchronize a document between formats                               |
+| [`compile`](compile.md)       | Compile a document                                                   |
+| [`lint`](lint.md)             | Lint one or more documents                                           |
+| [`execute`](execute.md)       | Execute a document                                                   |
+| [`render`](render.md)         | Render a document                                                    |
+| [`graph`](graph.md)           | Build, view, and export Stencila graphs                              |
+| [`open`](open.md)             | Open a document in the browser                                       |
+| [`demo`](demo.md)             | Run a terminal demonstration from a document                         |
+| [`outputs`](outputs/index.md) | Manage workspace outputs                                             |
+| [`kernels`](kernels/index.md) | Manage execution kernels                                             |
+| [`linters`](linters/index.md) | Manage linters                                                       |
+| [`formats`](formats/index.md) | List and inspect supported formats                                   |
+| [`themes`](themes/index.md)   | Manage themes                                                        |
+| [`tools`](tools/index.md)     | Manage tools and environments used by Stencila                       |
+| [`serve`](serve.md)           | Run the HTTP/Websocket server                                        |
+| [`snap`](snap.md)             | Capture screenshots and measurements of documents served by Stencila |
+| [`site`](site/index.md)       | Manage the workspace site                                            |
+| [`upgrade`](upgrade.md)       | Upgrade to the latest version                                        |
+| [`uninstall`](uninstall.md)   | Uninstall this command line tool                                     |
 
 # Options
 
