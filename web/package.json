@@ -53,7 +53,7 @@
     "@fontsource-variable/space-grotesk": "^5.2.10",
     "@iconify-json/bi": "1.2.7",
     "@iconify-json/lucide": "1.2.102",
-    "@lezer/highlight": "1.2.3",
+    "@lezer/highlight": "1.2.5",
     "@lit-labs/observers": "2.1.0",
     "@lit/context": "1.1.6",
     "@shoelace-style/shoelace": "2.20.1",
