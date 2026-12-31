@@ -44,7 +44,6 @@ jobs:
       contents: write
     steps:
       - name: Checkout repository
-        # Needed only because `gh` errors if not in a repo
         uses: actions/checkout@v4
         with:
           ref: ${{ inputs.tag }}
@@ -53,7 +52,22 @@ jobs:
         # Put `if` here (and not at higher level) because all subsequent jobs `need`
         # this one and so will not run if this one does not run
         if: ${{ inputs.create-release }}
-        run: gh release create "$RELEASE_TAG" --title "$RELEASE_TAG" --draft --prerelease=${{ contains(inputs.tag, '-') }}
+        run: |
+          python3 - <<'PY' > release-notes.md
+          import os
+          from pathlib import Path
+
+          tag = os.environ["RELEASE_TAG"]
+          entry = Path("CHANGELOG.md").read_text().split("\n# [", 1)[0]
+          heading, _, body = entry.partition("\n")
+          prefix = f"# [{tag.removeprefix('v')}]("
+          if not heading.startswith(prefix) or not body.strip():
+              raise SystemExit(f"Missing changelog entry for {tag}")
+          url = heading[len(prefix):].split(")", 1)[0]
+          print(f"{body.strip()}\n\n[Full changelog]({url})")
+          PY
+          gh release create "$RELEASE_TAG" --title "$RELEASE_TAG" --draft \
+            --notes-file release-notes.md --prerelease=${{ contains(inputs.tag, '-') }}
         env:
           RELEASE_TAG: ${{ inputs.tag }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
