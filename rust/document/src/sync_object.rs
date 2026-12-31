@@ -223,7 +223,7 @@ mod tests {
             .await?;
         let patch = out_receiver.recv().await.unwrap();
         assert_eq!(patch.version, 3);
-        if let Some(PatchOperation::Replace(ReplaceOperation { path, .. })) = &patch.ops.get(1) {
+        if let Some(PatchOperation::Replace(ReplaceOperation { path, .. })) = patch.ops.first() {
             assert_eq!(path, "/node/content/0/content/0/value");
         } else {
             bail!("unexpected patch operation {patch:?}")

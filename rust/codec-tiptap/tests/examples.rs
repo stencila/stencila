@@ -95,9 +95,7 @@ fn stencila_paragraph_json(text: &str) -> Value {
         "content": [
             {
                 "type": "Text",
-                "value": {
-                    "string": text,
-                },
+                "value": text,
             },
         ],
     })

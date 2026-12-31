@@ -118,9 +118,7 @@ async fn standalone() -> Result<()> {
       "content": [
         {{
           "type": "Text",
-          "value": {{
-            "string": "Hello world"
-          }}
+          "value": "Hello world"
         }}
       ]
     }}
