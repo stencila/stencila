@@ -31,7 +31,7 @@ use stencila_node_type::{NodeProperty, NodeType};
 use crate::{
     alignment::{
         AlgorithmInfo, Alignment, AlignmentCost, AlignmentSignal, Correspondence, EvidenceValue,
-        MatchEvidence, MatchInfo, MatchRule, NodeRef, UnmatchedReason,
+        MatchEvidence, MatchInfo, MatchRule, NodeRef, PairCost, UnmatchedReason,
     },
     anchors,
     error::{BudgetScope, CompareError, CompareResult, Side},
@@ -514,7 +514,7 @@ impl<'projection> Aligner<'projection> {
 
         // Verified unique anchors fix part of the alignment and partition the rest into
         // smaller gaps, which is what keeps the dynamic program affordable
-        let anchors = anchors::find(
+        let all_anchors = anchors::find_crossing(
             &anchor_candidates(&left_kinds),
             &anchor_candidates(&right_kinds),
             &compatible,
@@ -522,11 +522,27 @@ impl<'projection> Aligner<'projection> {
             &verified_eq,
         )?;
 
+        let anchors = anchors::non_crossing(&all_anchors);
         let segments = segments(&anchors, left_kinds.len(), right_kinds.len());
         self.charge_cells(&segments, (left_parent, left), (right_parent, right))?;
 
+        // Only non-crossing anchors delimit segments. Reserve the other
+        // verified identities for reconciliation so a similar sibling cannot
+        // consume one endpoint before its exact match is considered.
+        let mut left_anchored = vec![false; left_kinds.len()];
+        let mut right_anchored = vec![false; right_kinds.len()];
+        for anchor in &all_anchors {
+            if anchor.key.node_type.is_some() {
+                left_anchored[anchor.left] = true;
+                right_anchored[anchor.right] = true;
+            }
+        }
+
         let costs = Costs {
             pair: &|left_index, right_index| {
+                if left_anchored[left_index] || right_anchored[right_index] {
+                    return Ok(PairCost::Forbidden);
+                }
                 Ok(pair_cost(
                     left_kinds[left_index],
                     right_kinds[right_index],

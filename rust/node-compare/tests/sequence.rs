@@ -309,6 +309,27 @@ fn crossing_anchors_resolve_deterministically() -> Result<()> {
     Ok(())
 }
 
+#[test]
+fn crossing_exact_match_takes_priority_over_a_similar_sibling() -> Result<()> {
+    let left = art([
+        p([t("A distinctive opening sentence")]),
+        p([t("Repeated boilerplate")]),
+        p([t("A distinctive closing sentence")]),
+    ]);
+    let right = art([
+        p([t("Repeated boilerplate")]),
+        p([t("A distinctive opening sentence")]),
+        p([t("An entirely new sentence")]),
+    ]);
+
+    let alignment = align(&left, &right)?;
+    let mut pairs = content_pairs(&alignment);
+    pairs.sort();
+    assert_eq!(pairs, vec![(0, 1), (1, 0), (2, 2)]);
+    assert_eq!(align(&right, &left)?.invert(), alignment);
+    Ok(())
+}
+
 /// Swapping the inputs and inverting the result yields the same artifact, including
 /// for the ambiguous cases where tie-breaking decides
 #[test]

@@ -1,5 +1,6 @@
 ---
 source: rust/node-compare/tests/snapshots.rs
+assertion_line: 88
 expression: "compare(&left, &right)?"
 ---
 {
@@ -351,7 +352,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "60d72340b4d4cdcd"
+                "value": "0fc241e1670149f7"
               },
               "contribution": 0
             }
@@ -412,7 +413,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "c43bb059781f6e2a"
+                "value": "995b5d43018d2c97"
               },
               "contribution": 0
             }
@@ -538,7 +539,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "e54118073fc548e4"
+                "value": "3d4da8610884cced"
               },
               "contribution": 0
             }
@@ -660,7 +661,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "6cca01063fe650f8"
+                "value": "286940c3949aa942"
               },
               "contribution": 0
             }
@@ -721,7 +722,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "c1381408b2ae1698"
+                "value": "5432cb62062ea4eb"
               },
               "contribution": 0
             }
@@ -786,7 +787,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "1e11d778ab9cb6e9"
+                "value": "6f547309bd03abe1"
               },
               "contribution": 0
             }
@@ -855,7 +856,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "b0371ff2595f6c47"
+                "value": "198c0a1c46742ebe"
               },
               "contribution": 0
             }
@@ -993,7 +994,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "f708cfe17cf74565"
+                "value": "a1458221a6752052"
               },
               "contribution": 0
             }
@@ -1062,7 +1063,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "f7e936a95cd97dfa"
+                "value": "886913a55b6a9d87"
               },
               "contribution": 0
             }
@@ -1196,7 +1197,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "fb265079e2a7757e"
+                "value": "1d1fd19f45d02281"
               },
               "contribution": 0
             }
@@ -1261,7 +1262,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "1f6c47e887563dbf"
+                "value": "c25856ff4a40eba8"
               },
               "contribution": 0
             }
@@ -1330,7 +1331,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "12e6e5d5fcf20714"
+                "value": "df3d5324316c413d"
               },
               "contribution": 0
             }
@@ -1468,7 +1469,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "1ba25742011d5c9b"
+                "value": "7d2794f68158a929"
               },
               "contribution": 0
             }
@@ -1537,7 +1538,7 @@ expression: "compare(&left, &right)?"
               "signal": "canonicalFingerprint",
               "value": {
                 "type": "string",
-                "value": "58b8f97de17582b7"
+                "value": "396bcec534cd39ce"
               },
               "contribution": 0
             }

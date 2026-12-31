@@ -72,32 +72,10 @@ pub struct Candidate {
     pub node_type: Option<NodeType>,
 }
 
-/// Find the compulsory anchors between two sequences
+/// Find all compulsory anchors, including those that cross.
 ///
-/// `compatible` decides whether two positions may be paired at all, `corroborated`
-/// whether a shared explicit id is enough on its own to pair them, and `verified_eq`
-/// confirms that two positions with equal fingerprints really do hold equal subtrees.
-pub fn find(
-    left: &[Option<Candidate>],
-    right: &[Option<Candidate>],
-    compatible: &dyn Fn(usize, usize) -> CompareResult<bool>,
-    corroborated: &dyn Fn(usize, usize) -> CompareResult<bool>,
-    verified_eq: &dyn Fn(usize, usize) -> CompareResult<bool>,
-) -> CompareResult<Vec<Anchor>> {
-    Ok(non_crossing(find_crossing(
-        left,
-        right,
-        compatible,
-        corroborated,
-        verified_eq,
-    )?))
-}
-
-/// Find the compulsory anchors between two sequences, including any that cross
-///
-/// Used where crossing is allowed: reconciling the items a local order-preserving
-/// alignment left over, within the same sibling scope, where a strong identity that
-/// crosses the preserved order is exactly what a reorder looks like.
+/// `compatible` checks whether two positions may be paired, `corroborated`
+/// checks shared IDs, and `verified_eq` confirms equal subtrees.
 pub fn find_crossing(
     left: &[Option<Candidate>],
     right: &[Option<Candidate>],
@@ -252,7 +230,8 @@ fn hash_id(id: &str) -> u64 {
 ///
 /// Where several subsets are of maximum size, the one whose anchors have the smallest
 /// keys is chosen. Because those keys are swap invariant, so is the choice.
-fn non_crossing(anchors: Vec<Anchor>) -> Vec<Anchor> {
+/// Select the ordered anchors that partition the dynamic program.
+pub fn non_crossing(anchors: &[Anchor]) -> Vec<Anchor> {
     let positions: Vec<(usize, usize)> = anchors
         .iter()
         .map(|anchor| (anchor.left, anchor.right))

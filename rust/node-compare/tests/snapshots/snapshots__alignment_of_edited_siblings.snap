@@ -1,5 +1,6 @@
 ---
 source: rust/node-compare/tests/snapshots.rs
+assertion_line: 71
 expression: "align(&left, &right)?"
 ---
 {
@@ -88,7 +89,7 @@ expression: "align(&left, &right)?"
             "signal": "canonicalFingerprint",
             "value": {
               "type": "string",
-              "value": "0447e478bbc0f9af"
+              "value": "b544d650dea005c6"
             },
             "contribution": 0
           }
@@ -206,7 +207,7 @@ expression: "align(&left, &right)?"
             "signal": "canonicalFingerprint",
             "value": {
               "type": "string",
-              "value": "56a2abb190844e8f"
+              "value": "059146949da228a6"
             },
             "contribution": 0
           }
