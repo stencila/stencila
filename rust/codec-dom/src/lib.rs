@@ -6,7 +6,7 @@ use tokio::fs::{create_dir_all, write};
 
 use stencila_codec::{
     Codec, EncodeInfo, EncodeOptions, async_trait,
-    eyre::{Result, bail},
+    eyre::{Result, eyre},
     stencila_format::Format,
     stencila_schema::{Node, NodeType},
 };
@@ -498,27 +498,46 @@ fn view_includes_node_html(view: &str) -> bool {
 ///
 /// Originally based on https://gist.github.com/lwilli/14fb3178bd9adac3a64edfbc11f42e0d
 fn indent_html(html: &str) -> Result<String> {
-    use quick_xml::{Reader, Writer, events::Event};
+    use quick_xml::{
+        Reader, Writer,
+        events::{BytesText, Event},
+    };
 
     let mut reader = Reader::from_str(html);
-    reader.config_mut().trim_text(true);
-
-    let mut writer = Writer::new_with_indent(Vec::new(), b' ', 2);
+    let mut writer = Writer::new_with_indent(Vec::new(), ' ', 2);
+    let mut text = String::new();
 
     loop {
-        match reader.read_event() {
-            Ok(Event::Eof) => break,
-            Ok(event) => writer.write_event(event),
-            Err(error) => bail!(
+        let event = reader.read_event().map_err(|error| {
+            eyre!(
                 "Error at position {}: {error:?}\n{html}",
                 reader.buffer_position()
-            ),
-        }?;
+            )
+        })?;
+        // Entity references are separate events. Trim only the edges of the
+        // entire text run so spaces around escaped markup survive indentation.
+        match event {
+            Event::Text(value) => text.push_str(value.as_ref()),
+            Event::GeneralRef(reference) => {
+                text.push('&');
+                text.push_str(reference.as_ref());
+                text.push(';');
+            }
+            event => {
+                let trimmed = text.trim_matches([' ', '\t', '\r', '\n']);
+                if !trimmed.is_empty() {
+                    writer.write_event(Event::Text(BytesText::from_escaped(trimmed)))?;
+                }
+                text.clear();
+                if matches!(event, Event::Eof) {
+                    break;
+                }
+                writer.write_event(event)?;
+            }
+        }
     }
 
-    Ok(std::str::from_utf8(&writer.into_inner())
-        .expect("Failed to convert a slice of bytes to a string slice")
-        .to_string())
+    Ok(String::from_utf8(writer.into_inner())?)
 }
 
 /// Normalize and minify CSS

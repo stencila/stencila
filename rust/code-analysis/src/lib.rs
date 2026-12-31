@@ -15,12 +15,6 @@ mod resolve;
 mod scan;
 mod util;
 
-// Rust's bare wasm allocator does not call libc. WASI uses a different libc and
-// must not override its allocator with these symbols.
-#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
-#[allow(unsafe_code)]
-mod wasm_allocator;
-
 use serde::{Deserialize, Serialize};
 
 pub use analyze::analyze_source;

@@ -7,8 +7,8 @@ repository.workspace = true
 
 [dependencies]
 base64 = { workspace = true }
-jupyter-protocol = "1.4.0"
-nbformat = "1.2.1"
+jupyter-protocol = "2.0.4"
+nbformat = "3.0.0"
 serde_json = { workspace = true }
 stencila-codec = { path = "../codec" }
 stencila-codec-dom = { path = "../codec-dom" }

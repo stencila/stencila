@@ -112,7 +112,7 @@ fn defs_insert_position(svg_content: &str) -> Option<usize> {
             Ok(Event::Start(ref e)) => {
                 depth += 1;
                 let local = e.local_name();
-                if depth == 2 && local.as_ref() == b"defs" {
+                if depth == 2 && local.as_ref() == "defs" {
                     return Some(reader.buffer_position() as usize);
                 }
             }
@@ -134,7 +134,7 @@ fn has_existing_defs(svg_content: &str) -> bool {
             Ok(Event::Start(ref e)) => {
                 depth += 1;
                 let local = e.local_name();
-                if depth == 2 && local.as_ref() == b"defs" {
+                if depth == 2 && local.as_ref() == "defs" {
                     return true;
                 }
             }
@@ -191,7 +191,7 @@ pub fn inject_defs(svg_content: &str, defs_block: &str) -> String {
         match reader.read_event() {
             Ok(Event::Start(ref e)) => {
                 let local = e.local_name();
-                if local.as_ref() == b"svg" {
+                if local.as_ref() == "svg" {
                     let offset = reader.buffer_position() as usize;
                     let mut result =
                         String::with_capacity(svg_content.len() + defs_block.len() + 10);

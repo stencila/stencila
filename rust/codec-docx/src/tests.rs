@@ -417,7 +417,7 @@ async fn preprocessing() -> Result<()> {
             let mut file = zip.by_index(index)?;
             let mut buffer = Vec::with_capacity(file.size() as usize);
             file.read_to_end(&mut buffer)?;
-            parts.insert(file.name().to_owned(), buffer);
+            parts.insert(file.name()?.into_owned(), buffer);
         }
 
         // Strip VerbatimChar style references from document.xml and replace with

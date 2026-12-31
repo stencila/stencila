@@ -6,7 +6,7 @@ use std::{
 };
 
 use serde_json::{Map, Value};
-use zip::{ZipArchive, write::FileOptions};
+use zip::{ZipArchive, write::SimpleFileOptions};
 
 use stencila_codec::{
     Codec, DecodeInfo, DecodeOptions, EncodeInfo, EncodeOptions, async_trait,
@@ -169,7 +169,7 @@ pub fn to_path(node: &Node, path: &Path, options: Option<EncodeOptions>) -> Resu
             .unwrap_or("document");
         let filename = [filename, ".json"].concat();
 
-        let options: FileOptions<'_, ()> = FileOptions::default().unix_permissions(0o755);
+        let options = SimpleFileOptions::default().unix_permissions(0o755);
         zip.start_file(filename, options)?;
         zip.write_all(string.as_bytes())?;
         zip.finish()?;

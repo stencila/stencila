@@ -4,7 +4,7 @@
     "content": [
       {
         "type": "Text",
-        "value": "Cormen TH, Leiserson CE, Rivest RL, Stein C. Introduction to Algorithms. 3. MIT Press; 2009. 1312 p. "
+        "value": "Introduction to Algorithms. 3. MIT Press; 2009. 1312 p."
       }
     ]
   },
@@ -13,7 +13,7 @@
     "content": [
       {
         "type": "Text",
-        "value": "Donne J. The \"Anniversaries\" and the \"Epicedes and Obsequies\". Stringer GA, Pebworth TL, editors. Vol. 6. Indiana University Press; 1995. "
+        "value": "Donne J. The \"Anniversaries\" and the \"Epicedes and Obsequies\". Vol. 6. Indiana University Press; 1995."
       }
     ]
   },
@@ -22,7 +22,7 @@
     "content": [
       {
         "type": "Text",
-        "value": "Duval F. Renaissance, Les Déracinés. 1. Vol. 1. Dargaud; 2018. "
+        "value": "Renaissance, Les Déracinés. 1. Vol. 1. Dargaud; 2018."
       }
     ]
   },
@@ -31,7 +31,7 @@
     "content": [
       {
         "type": "Text",
-        "value": "Gamma E, Helm R, Johnson R, Vlissides J. Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley Professional; 1994. 395 p. "
+        "value": "Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley Professional; 1994. 395 p."
       }
     ]
   },
@@ -40,7 +40,7 @@
     "content": [
       {
         "type": "Text",
-        "value": "Günther-Haug B. Den Boden unter den Füßen verlieren. MVG; 2020. "
+        "value": "Den Boden unter den Füßen verlieren. MVG; 2020."
       }
     ]
   }

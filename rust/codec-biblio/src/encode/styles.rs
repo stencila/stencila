@@ -41,7 +41,7 @@ fn get_archived(name: String) -> Option<Style> {
 /// Memoized to avoid repeated deserialization of the CBOR representation of the
 /// style.
 #[tracing::instrument]
-#[cached(result = true)]
+#[cached]
 async fn get_csl(name: String) -> Result<Style> {
     let cache_dir = get_app_dir(DirType::Csl, true)?;
     let cache_path = cache_dir.join(format!("{name}.csl"));

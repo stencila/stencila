@@ -118,7 +118,7 @@ fn lint_to_compilation_message(lint: Lint) -> CompilationMessage {
             MessageLevel::Error
         }
         Formatting | Grammar | Nonstandard | Punctuation | Readability | Redundancy
-        | Regionalism | Repetition => MessageLevel::Warning,
+        | Regionalism | Repetition | WordOrder => MessageLevel::Warning,
         Agreement | Enhancement | Style | Usage | WordChoice | Miscellaneous => MessageLevel::Info,
     };
 

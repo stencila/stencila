@@ -6,7 +6,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-calamine = "0.32.0"
+calamine = "0.41.0"
 stencila-codec = { path = "../codec" }
 
 [dev-dependencies]

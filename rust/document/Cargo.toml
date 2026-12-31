@@ -12,7 +12,7 @@ eyre = { workspace = true }
 glob = { workspace = true }
 indexmap = { workspace = true }
 itertools = { workspace = true }
-json-patch = "1.2.0"
+json-patch = "6.0.0"
 notify = { workspace = true }
 rand = { workspace = true }
 serde = { workspace = true }

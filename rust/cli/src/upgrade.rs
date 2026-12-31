@@ -196,7 +196,7 @@ impl GithubRelease {
                         None => continue,
                     };
 
-                    if (*file.name()).ends_with('/') {
+                    if file.is_dir() {
                         create_dir_all(&out_path)?;
                     } else {
                         if let Some(parent) = out_path.parent()

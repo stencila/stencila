@@ -131,7 +131,7 @@ impl Schemas {
         loop {
             // This gives us the dependencies in reverse order.
             // So we will reverse them again below.
-            let mut deps = topo_sort.pop_all();
+            let mut deps: Vec<_> = topo_sort.pop_batch();
             if deps.is_empty() {
                 break;
             }

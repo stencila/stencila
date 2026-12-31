@@ -2,7 +2,8 @@ use std::io::Cursor;
 
 use quick_xml::{
     Reader, Writer,
-    events::{BytesEnd, BytesStart, BytesText, Event},
+    events::{BytesComment, BytesEnd, BytesStart, BytesText, Event, attributes::Attribute},
+    name::QName,
 };
 use roxmltree::{Node as XmlNode, NodeType as XmlNodeType};
 
@@ -177,12 +178,12 @@ impl XmlElement {
     fn has_mixed_content(&self) -> bool {
         // The decoder preserves the entire MathML subtree as source code,
         // including whitespace between elements, regardless of its prefix.
-        self.start.local_name().as_ref() == b"math"
+        self.start.local_name().as_ref() == "math"
             || is_mixed_content_element(self.start.name().as_ref())
             || self.children.iter().any(|child| {
                 matches!(
                     child,
-                    BufferedXmlNode::Event(Event::Text(_) | Event::CData(_))
+                    BufferedXmlNode::Event(Event::Text(_) | Event::CData(_) | Event::GeneralRef(_))
                 )
             })
     }
@@ -210,76 +211,76 @@ impl BufferedXmlNode {
 /// An element that is not listed here is only treated as mixed content when it
 /// has text of its own, so an element that may have formatting with no text
 /// around it (e.g. `<source><italic>Nature</italic></source>`) must be listed.
-fn is_mixed_content_element(name: &[u8]) -> bool {
+fn is_mixed_content_element(name: &str) -> bool {
     is_inline_element(name)
         || matches!(
             name,
-            b"alt-text"
-                | b"alt-title"
-                | b"article-title"
-                | b"attrib"
-                | b"award-id"
-                | b"chapter-title"
-                | b"collab"
-                | b"comment"
-                | b"data-title"
-                | b"funding-source"
-                | b"funding-statement"
-                | b"given-names"
-                | b"institution"
-                | b"issue-title"
-                | b"kwd"
-                | b"label"
-                | b"license-p"
-                | b"mixed-citation"
-                | b"p"
-                | b"part-title"
-                | b"publisher-loc"
-                | b"publisher-name"
-                | b"source"
-                | b"subject"
-                | b"subtitle"
-                | b"surname"
-                | b"td"
-                | b"th"
-                | b"title"
-                | b"trans-source"
-                | b"trans-title"
+            "alt-text"
+                | "alt-title"
+                | "article-title"
+                | "attri"
+                | "award-id"
+                | "chapter-title"
+                | "colla"
+                | "comment"
+                | "data-title"
+                | "funding-source"
+                | "funding-statement"
+                | "given-names"
+                | "institution"
+                | "issue-title"
+                | "kwd"
+                | "label"
+                | "license-p"
+                | "mixed-citation"
+                | "p"
+                | "part-title"
+                | "publisher-loc"
+                | "publisher-name"
+                | "source"
+                | "subject"
+                | "subtitle"
+                | "surname"
+                | "td"
+                | "th"
+                | "title"
+                | "trans-source"
+                | "trans-title"
         )
 }
 
 /// Return whether a JATS element participates in mixed inline content.
-fn is_inline_element(name: &[u8]) -> bool {
+fn is_inline_element(name: &str) -> bool {
     matches!(
         name,
-        b"abbrev"
-            | b"alternatives"
-            | b"bold"
-            | b"break"
-            | b"code"
-            | b"email"
-            | b"ext-link"
-            | b"inline-formula"
-            | b"inline-graphic"
-            | b"inline-media"
-            | b"italic"
-            | b"milestone-end"
-            | b"milestone-start"
-            | b"monospace"
-            | b"named-content"
-            | b"overline"
-            | b"private-char"
-            | b"roman"
-            | b"ruby"
-            | b"sans-serif"
-            | b"sc"
-            | b"strike"
-            | b"styled-content"
-            | b"sub"
-            | b"sup"
-            | b"underline"
-            | b"uri"
-            | b"xref"
+        "abbrev"
+            | "alternatives"
+            | "bold"
+            | "break"
+            | "code"
+            | "email"
+            | "ext-link"
+            | "inline-formula"
+            | "inline-graphic"
+            | "inline-media"
+            | "italic"
+            | "milestone-end"
+            | "milestone-start"
+            | "monospace"
+            | "named-content"
+            | "overline"
+            | "private-char"
+            | "roman"
+            | "ruby"
+            | "sans-serif"
+            | "sc"
+            | "strike"
+            | "styled-content"
+            | "su"
+            | "sup"
+            | "underline"
+            | "uri"
+            | "xref"
     )
 }
 
@@ -336,7 +337,10 @@ fn declare_namespace(
         Some(prefix) => ["xmlns:", prefix].concat(),
         None => "xmlns".to_string(),
     };
-    start.push_attribute((declaration.as_bytes(), escape(uri).as_bytes()));
+    start.push_attribute(Attribute {
+        key: QName(&declaration),
+        value: escape(uri).into(),
+    });
     namespaces.push((prefix.map(String::from), uri.to_string()));
 }
 
@@ -375,7 +379,10 @@ fn write_node<W: std::io::Write>(
                 let name = qualified_name(prefix, a.name());
                 // roxmltree has already unescaped the value. Escape it again,
                 // including character references for attribute whitespace.
-                start.push_attribute((name.as_bytes(), escape(a.value()).as_bytes()));
+                start.push_attribute(Attribute {
+                    key: QName(&name),
+                    value: escape(a.value()).into(),
+                });
             }
             w.write_event(Event::Start(start))?;
 
@@ -393,7 +400,9 @@ fn write_node<W: std::io::Write>(
         }
 
         XmlNodeType::Comment => {
-            w.write_event(Event::Comment(BytesText::new(node.text().unwrap_or(""))))?;
+            let comment = BytesComment::new(node.text().unwrap_or(""))
+                .map_err(|offset| eyre!("Invalid XML comment at offset {offset}"))?;
+            w.write_event(Event::Comment(comment))?;
         }
 
         // Skip document nodes / DTD etc. for brevity. Add if you need them.

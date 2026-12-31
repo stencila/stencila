@@ -1,12 +1,12 @@
 use eyre::{Result, eyre};
-use fastembed::{EmbeddingModel, InitOptions, TextEmbedding};
+use fastembed::{EmbeddingModel, TextEmbedding, TextInitOptions};
 use stencila_dirs::{DirType, get_app_dir};
 
 /// Generate embeddings for more that one text
 ///
 /// TODO: add model as an argument
 fn embed(texts: Vec<String>) -> Result<Vec<Vec<f32>>> {
-    let options = InitOptions::new(EmbeddingModel::BGESmallENV15)
+    let options = TextInitOptions::new(EmbeddingModel::BGESmallENV15)
         .with_cache_dir(get_app_dir(DirType::Models, true)?)
         .with_show_download_progress(false);
 

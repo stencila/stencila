@@ -58,7 +58,7 @@ impl ObjectPatch {
         ObjectPatch {
             version,
             ops: vec![PatchOperation::Replace(ReplaceOperation {
-                path: String::new(),
+                path: Default::default(),
                 value,
             })],
         }

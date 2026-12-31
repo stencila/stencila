@@ -17,14 +17,14 @@
       },
       {
         "type": "Text",
-        "value": " 102 (16): 165126–165139. https://doi.org/"
+        "value": " 102 (16): 165126–165139. "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": "10.1103/PhysRevB.102.165126"
+            "value": "https://doi.org/10.1103/PhysRevB.102.165126"
           }
         ],
         "target": "https://doi.org/10.1103/PhysRevB.102.165126"
@@ -53,14 +53,14 @@
       },
       {
         "type": "Text",
-        "value": " 13 (3). https://doi.org/"
+        "value": " 13 (3). "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": "10.1371/journal.pone.0193972"
+            "value": "https://doi.org/10.1371/journal.pone.0193972"
           }
         ],
         "target": "https://doi.org/10.1371/journal.pone.0193972"
@@ -89,14 +89,14 @@
       },
       {
         "type": "Text",
-        "value": " 18 (3): 234–245. https://doi.org/"
+        "value": " 18 (3): 234–245. "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": "10.1038/s41567-022-01234-5"
+            "value": "https://doi.org/10.1038/s41567-022-01234-5"
           }
         ],
         "target": "https://doi.org/10.1038/s41567-022-01234-5"
@@ -148,14 +148,14 @@
       },
       {
         "type": "Text",
-        "value": ", 325–341. https://doi.org/"
+        "value": ", 325–341. "
       },
       {
         "type": "Link",
         "content": [
           {
             "type": "Text",
-            "value": "10.1145/3132747.3132780"
+            "value": "https://doi.org/10.1145/3132747.3132780"
           }
         ],
         "target": "https://doi.org/10.1145/3132747.3132780"

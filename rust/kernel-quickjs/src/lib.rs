@@ -1008,7 +1008,7 @@ console.log(a, b, c, d)",
             messages[0].code_location,
             Some(CodeLocation {
                 start_line: Some(0),
-                start_column: Some(0),
+                start_column: Some(6),
                 ..Default::default()
             })
         );

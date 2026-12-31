@@ -83,8 +83,10 @@ impl Codec for IpynbCodec {
 fn node_from_notebook(notebook: Notebook) -> Result<(Node, Losses)> {
     let notebook = match notebook {
         Notebook::V4(nb) => nb,
+        Notebook::V4QuirksMode(nb) => nb.repair(),
         Notebook::V3(nb) => upgrade_v3_notebook(nb).map_err(|error| eyre!(error))?,
         Notebook::Legacy(nb) => upgrade_legacy_notebook(nb).map_err(|error| eyre!(error))?,
+        _ => bail!("Unsupported notebook format"),
     };
 
     let mut losses = Losses::default();

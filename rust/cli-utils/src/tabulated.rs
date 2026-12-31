@@ -3,10 +3,7 @@ use std::{
     fmt::Display,
 };
 
-use comfy_table::{
-    ContentArrangement, Table as ComfyTable, modifiers::UTF8_ROUND_CORNERS,
-    presets::UTF8_BORDERS_ONLY,
-};
+use comfy_table::{ContentArrangement, Table as ComfyTable, presets::UTF8_BORDERS_ONLY};
 
 // Re-exports
 pub use comfy_table::{Attribute, Cell, CellAlignment, Color};
@@ -33,8 +30,7 @@ impl Tabulated {
     pub fn new() -> Self {
         let mut inner = ComfyTable::new();
         inner
-            .load_preset(UTF8_BORDERS_ONLY)
-            .apply_modifier(UTF8_ROUND_CORNERS)
+            .load_style(UTF8_BORDERS_ONLY.with_rounded_corners())
             .set_content_arrangement(ContentArrangement::Dynamic);
 
         if let Some(cols) = var("COLUMNS").ok().and_then(|s| s.parse().ok()) {

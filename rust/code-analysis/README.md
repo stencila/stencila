@@ -132,35 +132,24 @@ Existing target CFLAGS are appended, so consumers can add their own prefix maps
 and reproducible-build options. The effective C flags are:
 
 ```text
--I <tree-sitter-language-0.1.7>/wasm/include -include <code-analysis>/include/compat.h
+-I <tree-sitter-language-0.1.9>/wasm/include -include <code-analysis>/include/compat.h
 ```
 
-The compatibility header includes boolean definitions for R, a static inline
-`strcmp` for MATLAB, and trapping assertions that avoid duplicate upstream
-`__assert_fail` definitions. It does not embed `__FILE__`, host paths, or host
-imports. Consumers must pin the compiler and remap their checkout/registry
+The compatibility header includes boolean definitions for R. The upstream
+headers provide MATLAB's string functions and inline trapping assertions.
+Consumers must pin the compiler and remap their checkout/registry
 paths in C and Rust flags (for example `-ffile-prefix-map`/`-fdebug-prefix-map`
 and `--remap-path-prefix`). The environment script does not prescribe those
 consumer-specific maps.
 
 ### Allocator and linking policy
 
-On bare wasm32 only, this crate defines the **global C ABI symbols `malloc`,
-`calloc`, `realloc`, `free`, and `abort`**. The allocation functions use Rust's
-global allocator with a 16-byte-aligned size prefix; `abort` traps. Native and
-WASI builds do not compile this replacement. Rust's bare wasm default allocator
-does not call these C symbols. A custom Rust global allocator must likewise
-avoid calling them recursively.
-
-All five symbols must be linked together. Their definitions prevent the linker
-from pulling in `tree-sitter-language`'s scanner-only `stdlib.c` bump allocator,
-which otherwise starts without heap initialization and has a 4 MiB limit. The
-remaining upstream stdio/string shims can still be linked. Consumers must not
-provide competing definitions or link that standalone scanner allocator (for
-example by calling its `reset_heap`). C pointers must be allocated, resized,
-and freed by the same allocator; pointers from Rust containers must never be
-passed to C `free`. Build a linked module and execute it: `cargo check` cannot
-detect duplicate symbols or broken C allocation.
+On bare wasm32, Tree-sitter provides the C ABI symbols `malloc`, `calloc`,
+`realloc`, `free`, and `abort`. Its allocator uses Rust's global allocator
+with eight-byte alignment and returns null for zero-size allocations.
+A custom Rust global allocator must avoid calling these symbols recursively.
+Link the Tree-sitter allocator once and use it for the lifetime of each C
+allocation. Build and run a linked module to verify the allocator and scanners.
 
 ## Verification
 
@@ -169,7 +158,7 @@ detect duplicate symbols or broken C allocation.
 check, including all 31 source fixtures, every supported language, and a repeated
 5,000-line allocator stress case. The CI workflow uses the same commands.
 
-The tested release smoke module is **13,086,299 bytes raw** and **1,760,610
+The tested release smoke module is **13,768,674 bytes raw** and **1,921,623
 bytes gzip** (level 9), below the lab's 10 MB compressed limit. These sizes
 include test-only bindings and ABI probes, and are not a prediction for a
 consumer's final module. See [verification](docs/verification.md) for the build

@@ -96,10 +96,10 @@ fn extract_viewbox_bbox(source: &str) -> Option<BBox> {
         match reader.read_event() {
             Ok(Event::Start(ref e) | Event::Empty(ref e)) => {
                 let local = e.local_name();
-                if local.as_ref() == b"svg" {
+                if local.as_ref() == "svg" {
                     for attr in e.attributes().flatten() {
-                        if attr.key.as_ref() == b"viewBox" {
-                            let value = String::from_utf8_lossy(&attr.value);
+                        if attr.key.as_ref() == "viewBox" {
+                            let value = attr.value;
                             let parts: Vec<f64> = value
                                 .split_whitespace()
                                 .filter_map(|p| p.parse().ok())
@@ -130,9 +130,9 @@ fn check_namespace(source: &str, messages: &mut Vec<CompilationMessage>) {
         match reader.read_event() {
             Ok(Event::Start(ref e) | Event::Empty(ref e)) => {
                 let local = e.local_name();
-                if local.as_ref() == b"svg" {
+                if local.as_ref() == "svg" {
                     for attr in e.attributes().flatten() {
-                        let key = String::from_utf8_lossy(attr.key.as_ref());
+                        let key = attr.key.as_ref();
                         if key == "xmlns:s" {
                             return; // Found it
                         }
@@ -174,7 +174,7 @@ fn collect_defined_anchor_ids(source: &str, defined: &mut HashSet<String>) {
 
 fn element_name(e: &quick_xml::events::BytesStart) -> String {
     let binding = e.name();
-    String::from_utf8_lossy(binding.as_ref()).to_string()
+    binding.as_ref().to_string()
 }
 
 fn parse_s_elements(
@@ -194,7 +194,7 @@ fn parse_s_elements(
 
         match reader.read_event() {
             Ok(Event::Comment(ref e)) => {
-                let text = String::from_utf8_lossy(e.as_ref());
+                let text = e.as_ref();
                 let trimmed = text.trim();
                 if trimmed == "lint-ignore collision" {
                     suppress_next_collision = true;

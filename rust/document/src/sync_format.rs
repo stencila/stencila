@@ -114,7 +114,7 @@ impl FormatOperation {
         };
 
         Self::Mapping(MappingOperation::Replace(ReplaceOperation {
-            path: String::new(),
+            path: Default::default(),
             value,
         }))
     }

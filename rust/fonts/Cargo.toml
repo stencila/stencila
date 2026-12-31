@@ -7,7 +7,7 @@ repository.workspace = true
 
 [dependencies]
 eyre = { workspace = true }
-fontdb = "0.23.0"
+fontdb = "0.24.0"
 percent-encoding = { workspace = true }
 regex = { workspace = true }
 reqwest = { workspace = true }

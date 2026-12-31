@@ -57,20 +57,17 @@ pub(super) fn encode(node: &Node, options: Option<EncodeOptions>) -> Result<(Str
 /// Indent only containers whose children are blocks. The whitespace inside
 /// paragraphs, preformatted text and custom elements belongs to the document.
 fn indent(html: &str) -> Result<String> {
-    use quick_xml::{
-        Reader, Writer,
-        events::{BytesText, Event},
-    };
+    use quick_xml::{Reader, Writer, events::Event};
 
     let mut reader = Reader::from_str(html);
-    let mut writer = Writer::new_with_indent(Vec::with_capacity(html.len()), b' ', 2);
+    let mut writer = Writer::new_with_indent(Vec::with_capacity(html.len()), ' ', 2);
     loop {
         match reader.read_event()? {
             Event::Eof => break,
             Event::Start(start) if !is_container(start.name().as_ref()) => {
                 let inner = reader.read_text(start.name())?;
                 writer.write_event(Event::Start(start.borrow()))?;
-                writer.write_event(Event::Text(BytesText::from_escaped(inner)))?;
+                writer.write_event(Event::Text(inner))?;
                 writer.write_event(Event::End(start.to_end()))?;
             }
             event => writer.write_event(event)?,
@@ -79,24 +76,24 @@ fn indent(html: &str) -> Result<String> {
     Ok(String::from_utf8(writer.into_inner())?)
 }
 
-fn is_container(name: &[u8]) -> bool {
+fn is_container(name: &str) -> bool {
     matches!(
         name,
-        b"html"
-            | b"head"
-            | b"body"
-            | b"article"
-            | b"section"
-            | b"main"
-            | b"header"
-            | b"footer"
-            | b"blockquote"
-            | b"ul"
-            | b"ol"
-            | b"table"
-            | b"thead"
-            | b"tbody"
-            | b"tfoot"
-            | b"tr"
+        "html"
+            | "head"
+            | "body"
+            | "article"
+            | "section"
+            | "main"
+            | "header"
+            | "footer"
+            | "blockquote"
+            | "ul"
+            | "ol"
+            | "table"
+            | "thead"
+            | "tbody"
+            | "tfoot"
+            | "tr"
     )
 }

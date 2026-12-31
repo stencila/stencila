@@ -24,7 +24,7 @@ def package(name, version=None):
         raise SystemExit(f"Expected one resolved {name} package, found {len(matches)}")
     return Path(matches[0]["manifest_path"]).parent
 
-include = package("tree-sitter-language", "0.1.7") / "wasm/include"
+include = package("tree-sitter-language", "0.1.9") / "wasm/include"
 compat = package("stencila-code-analysis") / "include/compat.h"
 if not include.is_dir() or not compat.is_file():
     raise SystemExit("The resolved analyzer's wasm compatibility headers are missing")

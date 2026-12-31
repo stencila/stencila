@@ -67,10 +67,10 @@ fn extract_viewbox(svg_content: &str) -> Option<(f64, f64, f64, f64)> {
         match reader.read_event() {
             Ok(Event::Start(ref e) | Event::Empty(ref e)) => {
                 let local = e.local_name();
-                if local.as_ref() == b"svg" {
+                if local.as_ref() == "svg" {
                     for attr in e.attributes().flatten() {
-                        if attr.key.as_ref() == b"viewBox" {
-                            let value = String::from_utf8_lossy(&attr.value);
+                        if attr.key.as_ref() == "viewBox" {
+                            let value = attr.value;
                             return parse_viewbox(&value);
                         }
                     }
@@ -109,9 +109,9 @@ fn collect_explicit_anchors(
         match reader.read_event() {
             Ok(Event::Start(ref e) | Event::Empty(ref e)) => {
                 let local = e.local_name();
-                let name = String::from_utf8_lossy(local.as_ref()).to_string();
+                let name = local.as_ref().to_string();
                 let full = e.name();
-                if full.as_ref() == b"s:anchor" || name == "anchor" && is_s_prefixed(e) {
+                if full.as_ref() == "s:anchor" || name == "anchor" && is_s_prefixed(e) {
                     let attrs = parse_element_attrs(e);
                     let id = attrs.get("id");
                     let x = attrs.get("x").and_then(|v| v.parse::<f64>().ok());
@@ -155,7 +155,7 @@ pub fn resolve_anchor_ref(
 
 fn is_s_prefixed(e: &BytesStart) -> bool {
     let binding = e.name();
-    let full_name = String::from_utf8_lossy(binding.as_ref());
+    let full_name = binding.as_ref();
     full_name.starts_with("s:")
 }
 

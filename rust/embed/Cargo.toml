@@ -8,7 +8,7 @@ repository.workspace = true
 [dependencies]
 eyre = { workspace = true }
 # Ensure that rustls is used to avoid adding a dependence on OpenSSL
-fastembed = { version = "5.12.0", default-features = false, features = [
+fastembed = { version = "8.1.2", default-features = false, features = [
     "hf-hub-rustls-tls",
     "ort-download-binaries",
 ] }

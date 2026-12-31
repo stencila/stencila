@@ -6,7 +6,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-harper-core = { version = "1.4.1", features = ["concurrent"] }
+harper-core = { version = "3.2.0", features = ["concurrent"] }
 itertools = { workspace = true }
 stencila-linter = { path = "../linter" }
 tokio = { workspace = true }

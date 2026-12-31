@@ -553,6 +553,7 @@ fn stencila_person_to_hayagriva_person(person: &Person) -> Option<HPerson> {
         given_name,
         prefix: None,
         suffix: None,
+        comma_suffix: false,
         alias: None,
     })
 }
@@ -566,6 +567,7 @@ fn stencila_author_to_hayagriva_person(author: &Author) -> Option<HPerson> {
             given_name: None,
             prefix: None,
             suffix: None,
+            comma_suffix: false,
             alias: None,
         }),
         _ => None,

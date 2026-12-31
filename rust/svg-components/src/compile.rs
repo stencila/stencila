@@ -78,13 +78,13 @@ pub fn compile(source: &str) -> CompilationResult {
 /// Get the element name as an owned String.
 fn element_name(e: &quick_xml::events::BytesStart) -> String {
     let binding = e.name();
-    String::from_utf8_lossy(binding.as_ref()).to_string()
+    binding.as_ref().to_string()
 }
 
 /// Get the end element name as an owned String.
 fn end_element_name(e: &quick_xml::events::BytesEnd) -> String {
     let binding = e.name();
-    String::from_utf8_lossy(binding.as_ref()).to_string()
+    binding.as_ref().to_string()
 }
 
 /// Check if the SVG contains any `s:` prefixed elements (not just refs).
@@ -185,38 +185,45 @@ fn expand_s_elements(
                     write_end_event(&mut output, e);
                 }
             }
+            Ok(Event::GeneralRef(ref e)) => {
+                if skip_depth == 0 {
+                    output.push('&');
+                    output.push_str(e.as_ref());
+                    output.push(';');
+                }
+            }
             Ok(Event::Text(ref e)) => {
                 if skip_depth == 0 {
-                    output.push_str(&String::from_utf8_lossy(e.as_ref()));
+                    output.push_str(e.as_ref());
                 }
             }
             Ok(Event::CData(ref e)) => {
                 if skip_depth == 0 {
                     output.push_str("<![CDATA[");
-                    output.push_str(&String::from_utf8_lossy(e.as_ref()));
+                    output.push_str(e.as_ref());
                     output.push_str("]]>");
                 }
             }
             Ok(Event::Comment(ref e)) => {
                 if skip_depth == 0 {
                     output.push_str("<!--");
-                    output.push_str(&String::from_utf8_lossy(e.as_ref()));
+                    output.push_str(e.as_ref());
                     output.push_str("-->");
                 }
             }
             Ok(Event::Decl(ref e)) => {
                 output.push_str("<?");
-                output.push_str(&String::from_utf8_lossy(e.as_ref()));
+                output.push_str(e.as_ref());
                 output.push_str("?>");
             }
             Ok(Event::PI(ref e)) => {
                 output.push_str("<?");
-                output.push_str(&String::from_utf8_lossy(e.as_ref()));
+                output.push_str(e.as_ref());
                 output.push_str("?>");
             }
             Ok(Event::DocType(ref e)) => {
                 output.push_str("<!DOCTYPE ");
-                output.push_str(&String::from_utf8_lossy(e.as_ref()));
+                output.push_str(e.as_ref());
                 output.push('>');
             }
             Ok(Event::Eof) => break,
@@ -236,11 +243,10 @@ pub(crate) fn parse_element_attrs(e: &quick_xml::events::BytesStart) -> Attrs {
     e.attributes()
         .flatten()
         .map(|attr| {
-            let key = String::from_utf8_lossy(attr.key.as_ref()).to_string();
-            let val = attr.unescape_value().map_or_else(
-                |_| String::from_utf8_lossy(&attr.value).to_string(),
-                |v| v.to_string(),
-            );
+            let key = attr.key.as_ref().to_string();
+            let val = attr
+                .normalized_value(quick_xml::XmlVersion::Implicit1_0)
+                .map_or_else(|_| attr.value.to_string(), |v| v.to_string());
             (key, val)
         })
         .collect()
@@ -249,12 +255,12 @@ pub(crate) fn parse_element_attrs(e: &quick_xml::events::BytesStart) -> Attrs {
 fn write_element(output: &mut String, e: &quick_xml::events::BytesStart, self_closing: bool) {
     output.push('<');
     let binding = e.name();
-    output.push_str(&String::from_utf8_lossy(binding.as_ref()));
+    output.push_str(binding.as_ref());
     for attr in e.attributes().flatten() {
         output.push(' ');
-        output.push_str(&String::from_utf8_lossy(attr.key.as_ref()));
+        output.push_str(attr.key.as_ref());
         output.push_str("=\"");
-        output.push_str(&String::from_utf8_lossy(&attr.value));
+        output.push_str(&attr.value);
         output.push('"');
     }
     if self_closing {
@@ -297,7 +303,7 @@ pub(crate) fn xml_escape(s: &str) -> String {
 fn write_end_event(output: &mut String, e: &quick_xml::events::BytesEnd) {
     output.push_str("</");
     let binding = e.name();
-    output.push_str(&String::from_utf8_lossy(binding.as_ref()));
+    output.push_str(binding.as_ref());
     output.push('>');
 }
 

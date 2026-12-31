@@ -8,7 +8,7 @@ repository.workspace = true
 [dependencies]
 Inflector = { workspace = true }
 cached = { workspace = true }
-hayagriva = { version = "0.9.1", features = ["archive"] }
+hayagriva = { version = "0.10.1", features = ["archive"] }
 itertools = { workspace = true }
 reqwest = { workspace = true }
 serde_json = { workspace = true }

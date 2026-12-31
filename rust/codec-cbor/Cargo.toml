@@ -10,7 +10,7 @@ ciborium = "0.2.2"
 serde = { workspace = true }
 stencila-codec = { path = "../codec" }
 stencila-node-media = { path = "../node-media" }
-zstd = "0.13.3"
+zstd = { workspace = true }
 
 [lints]
 workspace = true

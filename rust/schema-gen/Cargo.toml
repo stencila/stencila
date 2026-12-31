@@ -28,7 +28,7 @@ stencila-codecs = { path = "../codecs", optional = true }
 stencila-schema = { path = "../schema", optional = true }
 strum = { workspace = true }
 tokio = { workspace = true }
-topological-sort = "0.2.2"
+topological-sort = "0.3.1"
 
 [lints]
 workspace = true

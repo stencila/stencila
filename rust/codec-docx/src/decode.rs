@@ -28,7 +28,7 @@ pub(super) fn data_and_properties(
 
     for index in 0..zip.len() {
         let mut part = zip.by_index(index)?;
-        let name = part.name().to_owned();
+        let name = part.name()?.into_owned();
 
         let is_custom_props = name == "docProps/custom.xml";
         let is_custom_data =

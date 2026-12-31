@@ -1117,7 +1117,7 @@ pub async fn new(name: Option<String>, force: bool) -> Result<Option<PathBuf>> {
 /// - Walk up directory tree for `theme.css` (workspace theme)
 /// - If not found, look for `default.css` in user themes
 /// - If not found, return builtin `base.css`
-#[cached(time = 30, result = true)]
+#[cached(ttl_secs = 30)]
 pub async fn get(name: Option<String>, base_path: Option<PathBuf>) -> Result<Option<Theme>> {
     get_uncached(name.as_deref(), base_path.as_deref()).await
 }

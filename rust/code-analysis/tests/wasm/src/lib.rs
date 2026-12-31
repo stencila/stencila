@@ -59,16 +59,14 @@ mod allocator_test {
             if !calloc(usize::MAX, 2).is_null() || !malloc(usize::MAX).is_null() {
                 return Err(JsValue::from_str("overflow allocations must return null"));
             }
-            let zero = calloc(0, 8);
-            if zero.is_null() {
-                return Err(JsValue::from_str("zero-size allocation failed"));
+            if !calloc(0, 8).is_null() {
+                return Err(JsValue::from_str("zero-size allocation must return null"));
             }
-            free(zero);
             let pointer = calloc(64, 1).cast::<u8>();
             if pointer.is_null() {
                 return Err(JsValue::from_str("calloc failed"));
             }
-            if pointer as usize % 16 != 0 || (0..64).any(|index| pointer.add(index).read() != 0) {
+            if pointer as usize % 8 != 0 || (0..64).any(|index| pointer.add(index).read() != 0) {
                 free(pointer.cast());
                 return Err(JsValue::from_str(
                     "calloc alignment or zero initialization failed",

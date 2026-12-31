@@ -4,6 +4,52 @@
     "content": [
       {
         "type": "Text",
+        "value": "“Jupyter Notebook Documentation.” 2023. "
+      },
+      {
+        "type": "Link",
+        "content": [
+          {
+            "type": "Text",
+            "value": "https://jupyter-notebook.readthedocs.io/"
+          }
+        ],
+        "target": "https://jupyter-notebook.readthedocs.io/"
+      },
+      {
+        "type": "Text",
+        "value": "."
+      }
+    ]
+  },
+  {
+    "type": "Paragraph",
+    "content": [
+      {
+        "type": "Text",
+        "value": "“NASA Climate Change and Global Warming.” 2023. "
+      },
+      {
+        "type": "Link",
+        "content": [
+          {
+            "type": "Text",
+            "value": "https://climate.nasa.gov/"
+          }
+        ],
+        "target": "https://climate.nasa.gov/"
+      },
+      {
+        "type": "Text",
+        "value": "."
+      }
+    ]
+  },
+  {
+    "type": "Paragraph",
+    "content": [
+      {
+        "type": "Text",
         "value": "Allen Institute. 2024. “Allen Brain Atlas - Interactive Brain Explorer.”. "
       },
       {
@@ -50,7 +96,7 @@
     "content": [
       {
         "type": "Text",
-        "value": "Martinez, Carlos, and Team Members. 2024. “The Computational Biology Lab.” Stanford School of Medicine,. "
+        "value": "Martinez, Carlos, and Team Members (Stanford School of Medicine). 2024. “The Computational Biology Lab.”. "
       },
       {
         "type": "Link",
@@ -61,52 +107,6 @@
           }
         ],
         "target": "https://compbio.stanford.edu/"
-      },
-      {
-        "type": "Text",
-        "value": "."
-      }
-    ]
-  },
-  {
-    "type": "Paragraph",
-    "content": [
-      {
-        "type": "Text",
-        "value": "“Jupyter Notebook Documentation.” 2023. "
-      },
-      {
-        "type": "Link",
-        "content": [
-          {
-            "type": "Text",
-            "value": "https://jupyter-notebook.readthedocs.io/"
-          }
-        ],
-        "target": "https://jupyter-notebook.readthedocs.io/"
-      },
-      {
-        "type": "Text",
-        "value": "."
-      }
-    ]
-  },
-  {
-    "type": "Paragraph",
-    "content": [
-      {
-        "type": "Text",
-        "value": "“NASA Climate Change and Global Warming.” 2023. "
-      },
-      {
-        "type": "Link",
-        "content": [
-          {
-            "type": "Text",
-            "value": "https://climate.nasa.gov/"
-          }
-        ],
-        "target": "https://climate.nasa.gov/"
       },
       {
         "type": "Text",

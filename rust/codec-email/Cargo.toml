@@ -6,7 +6,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-mrml = "5.1"
+mrml = "7.0.0"
 serde_json = { workspace = true }
 stencila-codec = { path = "../codec" }
 stencila-codec-png = { path = "../codec-png" }

@@ -7,7 +7,7 @@ pub fn read<S: AutomergeRead>(store: &S, obj: &ObjId, key: &str) -> Result<Strin
     match store.get(obj, key)? {
         Some((Value::Object(ObjType::Text), id)) => Ok(store.text(&id)?),
         Some((Value::Scalar(value), _)) => value
-            .to_str()
+            .as_str()
             .map(str::to_owned)
             .ok_or_else(|| eyre::eyre!("Expected string for {key}")),
         _ => bail!("Expected text for {key}"),

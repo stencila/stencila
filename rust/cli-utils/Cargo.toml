@@ -8,7 +8,7 @@ repository.workspace = true
 [dependencies]
 clap = { workspace = true }
 color-print = "0.3"
-comfy-table = "7.2.2"
+comfy-table = "8.0.1"
 derive_more = { workspace = true }
 eyre = { workspace = true }
 indicatif = { workspace = true }
