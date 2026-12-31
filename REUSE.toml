@@ -80,6 +80,7 @@ path = [
     "python/stencila/**",
     "ts/**",
     "python/stencila_types/**",
+    "workers/**",
     "web/.dockerignore",
     "web/.gitignore",
     "web/.postcssrc",
