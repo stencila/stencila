@@ -1,3 +1,33 @@
+# [3.0.0](https://github.com/stencila/stencila/compare/v2.19.0...v3.0.0) (2026-12-31)
+
+Stencila 3.0 refocuses on core functionality: collaborating on executable document across a range of formats.
+
+### Upgrading from 2.x
+
+**Keep a copy of your original files before upgrading.** Stencila 3 reads older text and code values but discards character-level authorship and provenance. Node-level authors are preserved. Check for AI-specific nodes and review your configuration and automation before saving documents with 3.0.
+
+* **Schema and bindings** — Use plain strings for text and code in place of `Cord` in Rust, Python and TypeScript. For example, write `"value": "Hello"` in JSON. Remove `provenance` from `--strip-scopes`. The schema no longer includes chats, instructions, prompts, agents, skills or workflows.
+* **CLI and integrations** — The AI commands, terminal UI, MCP server, language server, browser editor and VS Code extension have been removed. The CLI also drops account and database commands, remote tracking, secrets management and keyring support.
+* **Publishing** — Use `stencila outputs build` for configured local outputs. Stencila Cloud integration, cloud site controls, publishing to Ghost and Zenodo, and C2PA content credentials and signing have been removed.
+* **Import** — PDF export remains available. PDF decoding, DOI lookup and built-in imports from Crossref, OpenAlex, arXiv, PubMed Central and Zenodo have been removed.
+
+### Collaboration and comparison
+
+* **Automerge** — Run `stencila convert report.smd report.automerge` and `stencila convert report.automerge report.json` to try the new format. Each export starts a new history. To retain history and merge concurrent edits in Rust, use `FromAutomerge::read` and `ToAutomerge::write` with the same `AutomergeDoc`. These traits replace `ReadNode` and `WriteNode` from `node-store`.
+* **Editing** — Automerge saves are atomic. List edits preserve concurrent changes, Unicode text edits apply correctly, and document comparison recognizes unchanged items when siblings move.
+
+### Document conversion
+
+* **Jupyter and Markdown** — Keep cell source, execution counts, tracebacks, attachments and rich outputs when saving notebooks. Preserve fenced code, repeated footnotes, nested MyST directives and figure labels in Markdown.
+* **Word and OpenDocument** — Retain DOCX styles, headers, footers and custom properties. Keep ODT images, citations, references and article metadata, and preserve the order of code outputs.
+* **LaTeX and Pandoc** — Preserve equation labels, cross-references, bibliography settings and executable code. Pandoc conversions respect separate settings for displaying code and its output.
+* **JATS and HTML** — Preserve more contributor details, references, formulas and MathML in scholarly articles. HTML import handles omitted end tags more reliably.
+
+### Since alpha.3
+
+Check scripts for the removed `stencila status`, `stencila secrets` and `stencila credentials` commands. Remove remote and cloud site settings from your configuration. Web assets now ship with Stencila. The restored stencila.org worker supports both versioned and unversioned schema and JSON-LD URLs.
+
+
 # [3.0.0-alpha.3](https://github.com/stencila/stencila/compare/v3.0.0-alpha.2...v3.0.0-alpha.3) (2026-12-30)
 
 This alpha adds Automerge file conversion and reduces the compiled size of the Rust schema. If you need character-level attribution, keep a copy of your original files before upgrading.
