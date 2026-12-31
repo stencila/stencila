@@ -9,8 +9,6 @@ Suggestions let you propose edits without immediately applying them to the docum
 
 Stencila also supports preserving suggestions during bi-directional conversion between Stencila Markdown and common authoring formats such as Microsoft Word and Google Docs. In practice, many people will review or accept suggestions in those tools rather than writing suggestion syntax by hand in Stencila Markdown, but this conversion makes it possible to exchange revised documents with collaborators while keeping tracked changes intact.
 
-This capability also provides a track-changes interface between collaborators using those formats and AI agents working in Stencila. Collaborators can request edits in familiar tools, and AI agents can contribute changes as suggestions so that their insertions, deletions, and replacements remain reviewable before being accepted.
-
 # Syntax
 
 Suggestions come in two forms:
@@ -124,11 +122,9 @@ A suggested inserted paragraph with metadata.
 
 # Track changes workflows
 
-Suggestions are the Stencila Markdown representation of tracked changes. They make proposed edits explicit and reviewable, whether those edits come from a human collaborator or an AI agent.
+Suggestions are the Stencila Markdown representation of tracked changes. They make proposed edits explicit and reviewable.
 
 Because Stencila preserves suggestions during conversion to and from formats such as Microsoft Word and Google Docs, tracked changes can move between tools without being flattened into ordinary text. This allows teams to keep using familiar review interfaces while still exchanging documents with Stencila.
-
-For AI-assisted workflows, this means agents can propose edits as suggestions instead of silently rewriting content. Human collaborators can then inspect those changes in Stencila, Microsoft Word, or Google Docs, accept or reject them, and see what the agent contributed as tracked changes.
 
 > [!tip] Tips
 >
@@ -136,7 +132,6 @@ For AI-assisted workflows, this means agents can propose edits as suggestions in
 > - Use block suggestions when the change affects one or more whole paragraphs or other block elements.
 > - Add metadata when you need to preserve who proposed a change and when.
 > - Prefer suggestions over direct edits when you want human review before a change is accepted.
-> - In AI-assisted workflows, suggestions provide a clear audit trail of agent contributions.
 
 # Related guides
 

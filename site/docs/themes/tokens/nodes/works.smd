@@ -1,7 +1,7 @@
 ---
 title: Creative Works
 description: |
-  Design tokens and examples for customizing creative work layout, title typography, and slot styling in Stencila themes. Applies to articles, skills, agents, workflows, and other creative work types.
+  Design tokens and examples for customizing creative work layout, title typography, and slot styling in Stencila themes. Applies to articles and other creative work types.
 ---
 
 # Usage
@@ -15,7 +15,7 @@ Start with these tokens when customizing creative works:
 
 Work tokens focus on the container and its major slots (title, authors, abstract, content, references). Content blocks inside the work still use their own node tokens (paragraphs, headings, figures, etc.).
 
-These tokens apply to all creative work types: `<stencila-article>`, `<stencila-skill>`, `<stencila-agent>`, and `<stencila-workflow>`.
+These tokens apply to creative works such as `<stencila-article>`.
 
 # Tokens
 
