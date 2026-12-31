@@ -4,7 +4,10 @@ use std::{
     thread,
 };
 
-use minijinja::{Environment, Error, Value, context, value::Object};
+use minijinja::{
+    Environment, Error, Value, context,
+    value::{Object, Serde},
+};
 
 use stencila_kernel::{
     Kernel, KernelInstance, KernelType, KernelVariableRequest, KernelVariableRequester,
@@ -346,7 +349,7 @@ impl Object for JinjaKernelContext {
         let name = name.to_string();
 
         if let Some(node) = self.get_variable(&name).ok().flatten() {
-            return Some(Value::from_serialize(&node));
+            return Some(Value::from(Serde(node)));
         }
 
         // If the environment this context is in has the name then return
@@ -402,7 +405,7 @@ impl Object for JinjaKernelContext {
                 tracing::error!("While receiving variable request: {error}");
                 None
             }
-            Ok(Ok(node)) => node.map(|node| Value::from_serialize(&node)),
+            Ok(Ok(node)) => node.map(|node| Value::from(Serde(node))),
         }
     }
 }

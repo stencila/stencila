@@ -8,7 +8,7 @@ version.workspace = true
 [dependencies]
 clap = { workspace = true }
 eyre = { workspace = true }
-figment = { version = "0.10.19", features = ["toml"] }
+figment = { version = "0.11.0", features = ["toml"] }
 glob = { workspace = true }
 indexmap = { workspace = true }
 notify = { workspace = true }

@@ -22,7 +22,7 @@ derive_more = { workspace = true }
 eyre = { workspace = true }
 human_name = "2.0.3"
 indexmap = { workspace = true }
-interim = { version = "0.2.1", features = ["chrono_0_4"] }
+interim = { version = "0.2.3", features = ["chrono_0_4"] }
 itertools = { workspace = true }
 monostate = { workspace = true }
 proptest = { workspace = true, optional = true }

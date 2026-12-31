@@ -10,7 +10,7 @@ async-trait = { workspace = true }
 dialoguer = { workspace = true }
 eyre = { workspace = true }
 owo-colors = "4.3.0"
-rpassword = "7.4.0"
+rpassword = "8.0.0"
 strum = { workspace = true }
 textwrap = { workspace = true }
 tokio = { workspace = true }

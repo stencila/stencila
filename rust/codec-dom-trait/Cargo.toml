@@ -7,7 +7,7 @@ repository.workspace = true
 
 [dependencies]
 Inflector = { workspace = true }
-html-escape = "0.2.13"
+html-escape = "0.3.1"
 itertools = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

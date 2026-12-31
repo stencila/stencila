@@ -7,7 +7,7 @@ repository.workspace = true
 
 [dependencies]
 eyre = { workspace = true }
-json5 = "1.3.1"
+json5 = "1.3.9"
 json5format = "0.2.6"
 serde = { workspace = true }
 

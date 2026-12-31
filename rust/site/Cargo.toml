@@ -8,7 +8,7 @@ repository.workspace = true
 [dependencies]
 chrono = { workspace = true }
 eyre = { workspace = true }
-html-escape = "0.2.13"
+html-escape = "0.3.1"
 futures = { workspace = true }
 ignore = { workspace = true }
 indexmap = { workspace = true }

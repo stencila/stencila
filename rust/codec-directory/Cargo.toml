@@ -6,7 +6,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-ignore = "0.4.25"
+ignore = "0.4.35"
 mime_guess = { workspace = true }
 stencila-codec = { path = "../codec" }
 

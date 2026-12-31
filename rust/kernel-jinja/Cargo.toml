@@ -6,7 +6,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-minijinja = { version = "2.17.1", features = ["loader", "json", "debug"] }
+minijinja = { version = "3.1.0", features = ["json", "debug", "serde"] }
 serde_json = { workspace = true }
 stencila-kernel = { path = "../kernel" }
 tokio = { workspace = true }
