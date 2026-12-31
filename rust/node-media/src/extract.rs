@@ -291,12 +291,7 @@ impl Extractor {
 }
 
 /// Node types that produce media as a side-effect of execution. Extracted
-/// media inside these is attributed to the executable so per-asset
-/// credentials carry that node's execution facts.
-///
-/// `Article` is intentionally excluded: a plain image in article body is
-/// attributed to the image itself, not the article, so the per-asset
-/// snapshot doesn't duplicate the document-level snapshot.
+/// media inside these is attributed to the executable node.
 fn is_executable(node_type: NodeType) -> bool {
     matches!(
         node_type,
@@ -313,8 +308,7 @@ fn is_executable(node_type: NodeType) -> bool {
     )
 }
 
-/// Non-executable container types whose own identity is the right credential
-/// subject for media they wrap (rendered math, table images, etc.).
+/// Non-executable container types whose own identity is the origin for media they wrap (rendered math, table images, etc.).
 fn is_media_container(node_type: NodeType) -> bool {
     matches!(
         node_type,
@@ -688,7 +682,7 @@ mod tests {
 
         extract_media(&mut first, None, media_dir.path())?;
         let media_path = media_dir.path().join("fig-1.png");
-        write(&media_path, b"previously signed bytes")?;
+        write(&media_path, b"previously exported bytes")?;
 
         let mut second = Block::Figure(Figure {
             id: Some("fig-1".to_string()),

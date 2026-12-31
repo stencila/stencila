@@ -116,7 +116,6 @@ mod tests {
             ("tools::install", stencila_tools::cli::INSTALL_AFTER_LONG_HELP),
             ("tools::env", stencila_tools::cli::ENV_AFTER_LONG_HELP),
             ("tools::run", stencila_tools::cli::RUN_AFTER_LONG_HELP),
-            // Cloud module help strings
             // Site module help strings
             ("site::cli", crate::site::AFTER_LONG_HELP),
             ("site::show", crate::site::SHOW_AFTER_LONG_HELP),

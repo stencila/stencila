@@ -34,7 +34,6 @@ stencila-cli-utils = { path = "../cli-utils" }
 stencila-codec-utils = { path = "../codec-utils" }
 stencila-codecs = { path = "../codecs" }
 stencila-config = { path = "../config" }
-stencila-content-credentials = { path = "../content-credentials", features = ["cli"] }
 stencila-dirs = { path = "../dirs" }
 stencila-document = { path = "../document" }
 stencila-format = { path = "../format" }

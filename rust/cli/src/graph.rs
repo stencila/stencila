@@ -78,10 +78,6 @@ pub struct Cli {
     #[arg(long)]
     explain: bool,
 
-    /// Do not inspect C2PA content credentials while building workspace graphs
-    #[arg(long)]
-    no_c2pa: bool,
-
     /// Do not include Git commit authors on file-backed workspace graph nodes
     #[arg(long)]
     no_git_authors: bool,
@@ -190,7 +186,7 @@ impl Cli {
             diagnostics,
             graph_diagnostics,
             path,
-        } = build_graph(&self.path, self.no_c2pa, self.no_git_authors).await?;
+        } = build_graph(&self.path, self.no_git_authors).await?;
 
         if self.explain {
             if let Some(output) = &self.output {
@@ -486,14 +482,13 @@ fn report_graph_diagnostics(diagnostics: &[GraphDiagnostic]) {
     }
 }
 
-async fn build_graph(path: &Path, no_c2pa: bool, no_git_authors: bool) -> Result<GraphSource> {
+async fn build_graph(path: &Path, no_git_authors: bool) -> Result<GraphSource> {
     let path = path.canonicalize()?;
 
     if path.is_dir() {
         let analysis = graph_from_path_with_diagnostics(
             &path,
             Some(WorkspaceOptions {
-                include_c2pa: !no_c2pa,
                 git_file_authors: !no_git_authors,
                 ..Default::default()
             }),
@@ -908,7 +903,7 @@ Participants recovered sooner.
 "#,
         )?;
 
-        let source = build_graph(&path, true, true).await?;
+        let source = build_graph(&path, true).await?;
         validate_mira_export_options(&source.graph, &GraphProjectionOptions::default(), &[])?;
         let inferred_output = temp_dir.path().join("report.mira.jsonld");
         export_graph(
@@ -981,7 +976,7 @@ Participants recovered sooner.
         let path = nested.join("report.md");
         std::fs::write(&path, "# Report\n")?;
 
-        let source = build_graph(&path, true, true).await?;
+        let source = build_graph(&path, true).await?;
 
         assert!(
             source
@@ -1012,7 +1007,7 @@ Participants recovered sooner.
         let path = nested.join("report.smd");
         std::fs::write(&path, "::: claim #claim-1\n\nClaim.\n\n:::\n")?;
 
-        let source = build_graph(&path, true, true).await?;
+        let source = build_graph(&path, true).await?;
 
         assert_eq!(
             source.graph.options.repository.as_deref(),

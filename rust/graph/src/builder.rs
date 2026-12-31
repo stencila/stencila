@@ -202,61 +202,6 @@ impl GraphBuilder {
         }
     }
 
-    /// Import a bounded signed graph occurrence without stripping its retained event metadata.
-    pub(crate) fn add_imported_node(&mut self, node: GraphNode) {
-        if let Some(stored) = self.nodes.get_mut(&node.id) {
-            stored
-                .options
-                .evidence
-                .get_or_insert_default()
-                .extend(node.options.evidence.unwrap_or_default());
-            stored
-                .options
-                .gaps
-                .get_or_insert_default()
-                .extend(node.options.gaps.unwrap_or_default());
-        } else {
-            self.nodes.insert(node.id.clone(), node);
-        }
-    }
-
-    /// Add evidence and account limitations once to the credential that carries them.
-    pub(crate) fn attest_import(&mut self, id: &str, evidence: GraphEvidence, gaps: Vec<GraphGap>) {
-        if let Some(node) = self.nodes.get_mut(id) {
-            node.options.evidence.get_or_insert_default().push(evidence);
-            node.options.gaps.get_or_insert_default().extend(gaps);
-        }
-    }
-
-    /// Import an edge without merging roles or upgrading its original evidentiary basis.
-    pub(crate) fn add_imported_edge(&mut self, edge: GraphEdge) {
-        if edge.source == edge.target {
-            return;
-        }
-        let key = EdgeKey {
-            source: edge.source,
-            target: edge.target,
-            kind: edge.kind,
-            role: edge.options.role,
-        };
-        let stored = self.edges.entry(key).or_default();
-        for evidence in edge.options.evidence.unwrap_or_default() {
-            if !stored.evidence.contains(&evidence) {
-                stored.evidence.push(evidence);
-            }
-        }
-        for action in edge.options.actions.unwrap_or_default() {
-            if !stored.actions.contains(&action) {
-                stored.actions.push(action);
-            }
-        }
-        for gap in edge.options.gaps.unwrap_or_default() {
-            if !stored.gaps.contains(&gap) {
-                stored.gaps.push(gap);
-            }
-        }
-    }
-
     /// Check whether a graph node id has already been added.
     pub fn contains_node(&self, id: &str) -> bool {
         self.nodes.contains_key(id)

@@ -24,17 +24,6 @@
           "type": "null"
         }
       ]
-    },
-    "content-credentials": {
-      "description": "Content Credentials configuration.\nhttps://stencila.io/docs/config/content-credentials",
-      "anyOf": [
-        {
-          "$ref": "#/definitions/ContentCredentialsSpec"
-        },
-        {
-          "type": "null"
-        }
-      ]
     }
   },
   "additionalProperties": false,
@@ -348,17 +337,6 @@
           "items": {
             "$ref": "#/definitions/SiteFormat"
           }
-        },
-        "content-credentials": {
-          "description": "Site Content Credentials configuration\n\nOverrides workspace-level C2PA Content Credentials defaults for rendered\nHTML and media.\nThe web metadata index is only generated for pages that have signed\nimage assets; pages without signed media do not emit an empty index.\n\nCan be a simple boolean, profile shorthand, or detailed configuration, e.g.\n```toml\n# Enable using workspace defaults\n[site]\ncontent-credentials = true\n\n# Enable and override the profile\n[site]\ncontent-credentials = \"public\"\n\n# Detailed site Content Credentials configuration\n[site.content-credentials]\nenabled = true\nprofile = \"public\"\nsigner = \"cloud\"\nsoft-binding = true\n```",
-          "anyOf": [
-            {
-              "$ref": "#/definitions/ContentCredentialsSpec"
-            },
-            {
-              "type": "null"
-            }
-          ]
         },
         "auto-index": {
           "description": "Auto-index configuration for directories without content files\n\nWhen enabled (default), directories that appear in navigation but lack\ncontent files (main.md, README.md, index.md, etc.) will have index pages\nauto-generated listing their child pages with links.\n\nCan be a simple boolean or a detailed configuration object, e.g.\n```toml\n# Enable auto-index (default)\n[site]\nauto-index = true\n\n# Disable auto-index\n[site]\nauto-index = false\n\n# Enable with exclusions\n[site.auto-index]\nenabled = true\nexclude = [\"/api/**\", \"/internal/**\"]\n```",
@@ -2397,114 +2375,6 @@
           "description": "Markdown format (generates page.md files)",
           "type": "string",
           "const": "md"
-        }
-      ]
-    },
-    "ContentCredentialsSpec": {
-      "description": "Content Credentials specification.\nhttps://stencila.io/docs/config/contentcredentialsspec",
-      "anyOf": [
-        {
-          "description": "Simple boolean: content-credentials = true/false",
-          "type": "boolean"
-        },
-        {
-          "description": "Profile shorthand: content-credentials = \"public\"",
-          "allOf": [
-            {
-              "$ref": "#/definitions/ContentCredentialsProfile"
-            }
-          ]
-        },
-        {
-          "description": "Detailed config: [content-credentials] with options",
-          "allOf": [
-            {
-              "$ref": "#/definitions/ContentCredentialsConfig"
-            }
-          ]
-        }
-      ]
-    },
-    "ContentCredentialsProfile": {
-      "description": "Content Credentials privacy projection profile.\nhttps://stencila.io/docs/config/contentcredentialsprofile",
-      "oneOf": [
-        {
-          "description": "Public-safe credential metadata.",
-          "type": "string",
-          "const": "public"
-        },
-        {
-          "description": "More local detail for internal sharing.",
-          "type": "string",
-          "const": "private"
-        },
-        {
-          "description": "Full local detail for controlled archives.",
-          "type": "string",
-          "const": "full"
-        }
-      ]
-    },
-    "ContentCredentialsConfig": {
-      "description": "Content Credentials configuration (detailed form), e.g.\nhttps://stencila.io/docs/config/contentcredentialsconfig",
-      "type": "object",
-      "properties": {
-        "enabled": {
-          "description": "Whether Content Credentials signing is enabled.\n\nIf omitted in the detailed table form, Content Credentials are enabled.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        },
-        "profile": {
-          "description": "The privacy/signing projection profile to use.\n\nDefaults to `public`.",
-          "anyOf": [
-            {
-              "$ref": "#/definitions/ContentCredentialsProfile"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "signer": {
-          "description": "The signing backend to use.\n\nDefaults to `auto`.",
-          "anyOf": [
-            {
-              "$ref": "#/definitions/ContentCredentialsSigner"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "soft-binding": {
-          "description": "Legacy soft-binding registration setting. Explicit requests emit a warning.",
-          "type": [
-            "boolean",
-            "null"
-          ]
-        }
-      },
-      "additionalProperties": false
-    },
-    "ContentCredentialsSigner": {
-      "description": "Content Credentials signing backend.\nhttps://stencila.io/docs/config/contentcredentialssigner",
-      "oneOf": [
-        {
-          "description": "Use local signing.",
-          "type": "string",
-          "const": "auto"
-        },
-        {
-          "description": "Retired hosted signing mode. Requests fail when signing is attempted.",
-          "type": "string",
-          "const": "cloud"
-        },
-        {
-          "description": "Use the local self-signed signing identity.",
-          "type": "string",
-          "const": "local"
         }
       ]
     },

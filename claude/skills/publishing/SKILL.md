@@ -1,6 +1,6 @@
 ---
 name: publishing
-description: Publishing Stencila documents - rendering to HTML/PDF/DOCX with themes, building workspace sites, and signing outputs with content credentials. Use when the user wants to publish, deploy a site, apply a theme, produce final outputs.
+description: Publishing Stencila documents - rendering to HTML/PDF/DOCX with themes, and building workspace sites. Use when the user wants to publish, deploy a site, apply a theme, produce final outputs.
 user-invocable: false
 ---
 
@@ -42,25 +42,6 @@ NO_COLOR=1 stencila site preview --yes   # local preview with live reload
 ```
 
 `site add` and `site remove` manage explicit routes.
-
-## Content credentials (C2PA signing)
-
-Rendered outputs and generated assets can carry signed content credentials.
-This is configured in `stencila.toml` rather than per-invocation:
-
-```toml
-# Simplest: enable with defaults (public profile, automatic signer)
-content-credentials = true
-
-# Or detailed configuration
-[content-credentials]
-enabled = true
-profile = "public"   # public | private | full
-signer = "auto"
-```
-
-The profile controls how much local detail (paths, environment) is embedded
-in the credential; use `public` for anything leaving the machine.
 
 ## Before publishing
 

@@ -5,11 +5,7 @@ use std::{
 
 use clap::Args;
 
-use stencila_cli_utils::message;
-use stencila_codecs::{CredentialProfile, CredentialSigningMode, PageSelector, StructuringOptions};
-use stencila_config::{
-    ContentCredentialsConfig, ContentCredentialsProfile, ContentCredentialsSigner,
-};
+use stencila_codecs::{PageSelector, StructuringOptions};
 use stencila_format::Format;
 use stencila_node_strip::StripScope;
 
@@ -249,50 +245,6 @@ pub struct EncodeOptions {
     #[arg(long, alias = "repro", help_heading = "Encoding Options")]
     reproducible: bool,
 
-    /// Sign encoded outputs with C2PA Content Credentials
-    ///
-    /// With no value, uses the public profile. Use `--credentials=private` or
-    /// `--credentials=full` to opt into more local provenance detail. The
-    /// equivalent explicit form is `--credentials-profile private`.
-    #[arg(
-        long,
-        num_args = 0..=1,
-        default_missing_value = "public",
-        require_equals = true,
-        value_name = "PROFILE",
-        help_heading = "Encoding Options"
-    )]
-    credentials: Option<CredentialProfile>,
-
-    /// Sign encoded outputs with the selected C2PA Content Credentials profile
-    #[arg(
-        long = "credentials-profile",
-        value_name = "PROFILE",
-        conflicts_with = "credentials",
-        help_heading = "Encoding Options"
-    )]
-    credentials_profile: Option<CredentialProfile>,
-
-    /// Signing backend to use for C2PA Content Credentials
-    ///
-    /// Defaults to workspace configuration or `auto`, which uses local signing.
-    #[arg(long = "credentials-signer", help_heading = "Encoding Options")]
-    credentials_signer: Option<CredentialSigningMode>,
-
-    #[arg(
-        long = "credentials-soft-binding",
-        conflicts_with = "credentials_no_soft_binding",
-        hide = true
-    )]
-    credentials_soft_binding: bool,
-
-    #[arg(
-        long = "credentials-no-soft-binding",
-        conflicts_with = "credentials_soft_binding",
-        hide = true
-    )]
-    credentials_no_soft_binding: bool,
-
     /// Highlight the rendered outputs of executable nodes
     ///
     /// Only supported by some formats (e.g. DOCX and ODT).
@@ -461,16 +413,6 @@ impl EncodeOptions {
 
         let reproducible = self.reproducible.then_some(true);
 
-        let credentials = credentials_options(
-            self.credentials
-                .clone()
-                .or_else(|| self.credentials_profile.clone()),
-            self.credentials_signer.clone(),
-            self.credentials_soft_binding
-                .then_some(true)
-                .or(self.credentials_no_soft_binding.then_some(false)),
-        );
-
         let highlight = self
             .highlight
             .then_some(true)
@@ -519,7 +461,6 @@ impl EncodeOptions {
             compact,
             highlight,
             reproducible,
-            credentials,
             template,
             standalone,
             theme: self.theme.clone(),
@@ -538,74 +479,5 @@ impl EncodeOptions {
             losses: self.output_losses.clone(),
             ..Default::default()
         }
-    }
-}
-
-fn credentials_options(
-    profile: Option<CredentialProfile>,
-    signing_mode: Option<CredentialSigningMode>,
-    soft_binding: Option<bool>,
-) -> Option<stencila_codecs::CredentialsOptions> {
-    let config = match stencila_config::get() {
-        Ok(config) => config.content_credentials.map(|spec| spec.to_config()),
-        Err(error) => {
-            tracing::warn!("Could not load Stencila config for Content Credentials: {error}");
-            message!(
-                "Warning: could not load Stencila config; Content Credentials defaults were not applied: {}",
-                error
-            );
-            None
-        }
-    };
-
-    let cli_requested = profile.is_some() || soft_binding == Some(true);
-    let config_enabled = config
-        .as_ref()
-        .is_some_and(ContentCredentialsConfig::is_enabled);
-
-    if !cli_requested && !config_enabled {
-        return None;
-    }
-
-    let profile = profile.unwrap_or_else(|| {
-        config.as_ref().map_or(CredentialProfile::Public, |config| {
-            credential_profile(config.profile())
-        })
-    });
-
-    let signing_mode = signing_mode.unwrap_or_else(|| {
-        config
-            .as_ref()
-            .map_or(CredentialSigningMode::Auto, |config| {
-                credential_signing_mode(config.signer())
-            })
-    });
-
-    let soft_binding = soft_binding.unwrap_or_else(|| {
-        config
-            .as_ref()
-            .is_some_and(ContentCredentialsConfig::soft_binding)
-    });
-
-    Some(stencila_codecs::CredentialsOptions {
-        profile,
-        signing_mode,
-        soft_binding,
-    })
-}
-
-fn credential_profile(profile: ContentCredentialsProfile) -> CredentialProfile {
-    match profile {
-        ContentCredentialsProfile::Public => CredentialProfile::Public,
-        ContentCredentialsProfile::Private => CredentialProfile::Private,
-        ContentCredentialsProfile::Full => CredentialProfile::Full,
-    }
-}
-
-fn credential_signing_mode(signer: ContentCredentialsSigner) -> CredentialSigningMode {
-    match signer {
-        ContentCredentialsSigner::Auto => CredentialSigningMode::Auto,
-        ContentCredentialsSigner::Cloud => CredentialSigningMode::Cloud,
-        ContentCredentialsSigner::Local => CredentialSigningMode::Local,
     }
 }

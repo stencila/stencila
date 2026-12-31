@@ -458,8 +458,7 @@ mod tests {
     #[test]
     #[ignore = "requires Chrome/Chromium plus PDF.js cache or network access"]
     fn render_sample_pdf_to_png() {
-        let path = Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../content-credentials/tests/fixtures/sample.pdf");
+        let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/sample.pdf");
         let bytes = pdf_to_png_bytes(
             &path,
             PdfToPngOptions {

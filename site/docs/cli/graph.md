@@ -81,7 +81,6 @@ stencila graph . --explain
 | `--no-low-confidence`     | Exclude low-confidence edges in projected graph exports. Possible values: `true`, `false`.                      |
 | `--no-collapse-citations` | Keep citation marker nodes visible in projected graph exports. Possible values: `true`, `false`.                |
 | `--explain`               | Report I/O that static analysis could not resolve, instead of serving. Possible values: `true`, `false`.        |
-| `--no-c2pa`               | Do not inspect C2PA content credentials while building workspace graphs. Possible values: `true`, `false`.      |
 | `--no-git-authors`        | Do not include Git commit authors on file-backed workspace graph nodes. Possible values: `true`, `false`.       |
 | `--connected-to`          | Filter projected graph exports to nodes connected to matching nodes.                                            |
 | `--connected-mode`        | How to traverse graph edges for connected-to filtering. Default value: `directed`.                              |

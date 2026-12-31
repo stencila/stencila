@@ -23,11 +23,10 @@ use stencila_codec::stencila_schema::{
     Article, Block, IncludeBlock, Node, VisitorAsync, WalkControl, WalkNode,
 };
 pub use stencila_codec::{
-    CitationStyle, Codec, CodecDirection, CredentialProfile, CredentialSigningMode,
-    CredentialsOptions, DecodeInfo, DecodeOptions, EncodeInfo, EncodeOptions, EncodedAsset, Losses,
-    LossesResponse, Mapping, MappingEntry, Message, MessageLevel, Messages, NodeType, PageBox,
-    PageMap, PageMapEntry, PageSelector, PoshMap, Position8, Position16, Positions, Range8,
-    Range16, StructuringOperation, StructuringOptions,
+    CitationStyle, Codec, CodecDirection, DecodeInfo, DecodeOptions, EncodeInfo, EncodeOptions,
+    EncodedAsset, Losses, LossesResponse, Mapping, MappingEntry, Message, MessageLevel, Messages,
+    NodeType, PageBox, PageMap, PageMapEntry, PageSelector, PoshMap, Position8, Position16,
+    Positions, Range8, Range16, StructuringOperation, StructuringOptions,
     eyre::{Context, OptionExt, Result, bail, eyre},
     stencila_format::Format,
     stencila_schema,
@@ -75,7 +74,6 @@ use stencila_codec_yaml::YamlCodec;
 //use stencila_codec_polars::PolarsCodec;
 
 pub mod cli;
-mod credentials;
 
 /// Get a list of all codecs
 pub fn list() -> Vec<Box<dyn Codec>> {
@@ -590,20 +588,6 @@ pub async fn to_string_with_info(
         ..options.unwrap_or_default()
     });
 
-    // Content Credentials are only produced for path-based outputs, where the
-    // signed bytes can be hashed and a manifest written next to the asset.
-    // Warn the caller rather than silently dropping the request.
-    if options
-        .as_ref()
-        .is_some_and(|options| options.credentials.is_some())
-    {
-        tracing::warn!(
-            "Content Credentials were requested but cannot be applied to a string output; \
-             only path-based exports (`to_path`) can be signed. The string will be returned \
-             unsigned."
-        );
-    }
-
     let node = relocate_for_export(node, options.as_ref(), None)?;
     let node = node.as_ref();
 
@@ -747,92 +731,28 @@ pub async fn to_path_with_info(
     clean_default_media_dir(path, &format, &options).await?;
     let relocated = relocate_for_export(node, Some(&options), Some(path))?;
     let node = relocated.as_ref();
-    let options = Some(options);
-
-    let codec_name = codec.name().to_string();
-
-    // When credentials are requested, stabilize the document tree so that
-    // every recorded `nodeId` is a deterministic structural identifier rather
-    // than the random per-load UID. Both the codec output (`info.assets[i]`)
-    // and the downstream provenance projection then see the same stable IDs,
-    // and re-rendering the same source produces byte-identical assertions.
-    let credentials_requested = options
-        .as_ref()
-        .and_then(|options| options.credentials.as_ref())
-        .is_some();
-    let strip_targets = options.as_ref().and_then(|options| {
-        let scopes = options.strip_scopes.clone();
-        let types = options.strip_types.clone();
-        let props = options.strip_props.clone();
-        (!(scopes.is_empty() && types.is_empty() && props.is_empty()))
-            .then(|| StripTargets::new(scopes, types, props))
-    });
-
-    let owned_node;
-    let node_for_export: &Node = if credentials_requested || strip_targets.is_some() {
-        let mut clone = node.clone();
-        if credentials_requested {
-            stencila_node_stabilize::stabilize(&mut clone);
-        }
-        if let Some(targets) = strip_targets {
-            clone.strip(&targets);
-        }
-        owned_node = clone;
-        &owned_node
+    let strip = !(options.strip_scopes.is_empty()
+        && options.strip_types.is_empty()
+        && options.strip_props.is_empty());
+    if strip {
+        let mut stripped = node.clone();
+        stripped.strip(&StripTargets::new(
+            options.strip_scopes.clone(),
+            options.strip_types.clone(),
+            options.strip_props.clone(),
+        ));
+        codec.to_path(&stripped, path, Some(options)).await
     } else {
-        node
-    };
-
-    let mut info = codec
-        .to_path(node_for_export, path, options.clone())
-        .await?;
-
-    credentials::sign_encoded_export(
-        node_for_export,
-        &codec_name,
-        path,
-        options.as_ref(),
-        &mut info,
-    )
-    .await?;
-
-    Ok(info)
-}
-
-/// Sign an already encoded path using the same export-signing pipeline as
-/// [`to_path_with_info`].
-///
-/// This is used by callers that need to write the final encoded bytes
-/// themselves before attaching Content Credentials.
-pub async fn sign_encoded_path(
-    node: &Node,
-    codec_name: &str,
-    path: &Path,
-    options: Option<&EncodeOptions>,
-    info: &mut EncodeInfo,
-) -> Result<()> {
-    credentials::sign_encoded_export(node, codec_name, path, options, info).await
-}
-
-/// Sign side assets from already gathered encode metadata without signing the
-/// primary encoded path.
-pub async fn sign_encoded_assets(
-    node: &Node,
-    codec_name: &str,
-    options: Option<&EncodeOptions>,
-    info: &mut EncodeInfo,
-) -> Result<()> {
-    credentials::sign_encoded_assets(node, codec_name, options, info).await
+        codec.to_path(node, path, Some(options)).await
+    }
 }
 
 /// Remove the generated `<output>.media` directory before a path export.
 ///
 /// Several codecs extract data-URI media to a default side directory derived
-/// from the output path. Those files are generated artifacts and may be
-/// mutated later in the same export, for example when Content Credentials are
-/// embedded into PNGs. Clearing the default directory prevents stale signed
-/// bytes, deleted outputs, or old collision fallbacks from influencing the next
-/// render. Custom `--extract-media <dir>` directories are left intact because
+/// from the output path. Clearing the default directory prevents stale media
+/// or old collision fallbacks from influencing the next render.
+/// Custom `--extract-media <dir>` directories are left intact because
 /// they may be shared or user-managed rather than owned by this export.
 async fn clean_default_media_dir(
     path: &Path,

@@ -64,7 +64,6 @@ stencila open document.md
 | [`formats`](formats/index.md)         | List and inspect supported formats                                   |
 | [`themes`](themes/index.md)           | Manage themes                                                        |
 | [`tools`](tools/index.md)             | Manage tools and environments used by Stencila                       |
-| [`credentials`](credentials/index.md) | Manage and inspect Stencila C2PA Content Credentials                 |
 | [`serve`](serve.md)                   | Run the HTTP/Websocket server                                        |
 | [`snap`](snap.md)                     | Capture screenshots and measurements of documents served by Stencila |
 | [`site`](site/index.md)               | Manage the workspace site                                            |

@@ -100,4 +100,4 @@ Species and island are observationally confounded: all Gentoo records are from B
 
 # Reproducibility
 
-Python 3.13 dependencies are locked by `uv.lock`. Every Python-producing workflow rule runs through `uv run python`, the executable claims above read committed CSV artifacts, and the PDF is rendered with Stencila content credentials. `astra.yaml`, the eight universe files, the Snakefile, static analysis, and the credentialed PDF are merged into `graph.yaml` by the repository's current Stencila graph exporter.
+Python 3.13 dependencies are locked by `uv.lock`. Every Python-producing workflow rule runs through `uv run python`, the executable claims above read committed CSV artifacts, and the PDF is rendered with Stencila. `astra.yaml`, the eight universe files, the Snakefile, static analysis, and the rendered PDF are merged into `graph.yaml` by the repository's current Stencila graph exporter.

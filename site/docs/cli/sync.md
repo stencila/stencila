@@ -70,9 +70,6 @@ Sync Directions
 | `-t, --to`              | The format of the output/s.                                                                                                                           |
 | `--template`            | The template document to use.                                                                                                                         |
 | `--reproducible`        | Encode executable nodes so that they are reproducible. Possible values: `true`, `false`.                                                              |
-| `--credentials`         | Sign encoded outputs with C2PA Content Credentials.                                                                                                   |
-| `--credentials-profile` | Sign encoded outputs with the selected C2PA Content Credentials profile.                                                                              |
-| `--credentials-signer`  | Signing backend to use for C2PA Content Credentials. Possible values: `auto` (Use local signing), `local` (Use a local self-signed signing identity). |
 | `--highlight`           | Highlight the rendered outputs of executable nodes. Possible values: `true`, `false`.                                                                 |
 | `--no-highlight`        | Do not highlight the rendered outputs of executable nodes. Possible values: `true`, `false`.                                                          |
 | `--standalone`          | Encode as a standalone document. Possible values: `true`, `false`.                                                                                    |
@@ -153,13 +150,6 @@ Sync Directions
 | `remove-empty-paragraphs`       | Remove empty paragraphs                                             |
 | `remove-empty-text`             | Remove empty text                                                   |
 
-**Possible values of `--credentials`, `--credentials-profile`**
-
-| Value     | Description                               |
-| --------- | ----------------------------------------- |
-| `public`  | Public-safe credential metadata           |
-| `private` | More local detail for internal sharing    |
-| `full`    | Full local detail for controlled archives |
 
 # Note
 

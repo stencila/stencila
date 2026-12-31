@@ -16,10 +16,7 @@ use crate::naming::MediaNamer;
 /// Collect local media file references without copying or rewriting URLs.
 ///
 /// Each returned [`EncodedAsset`] points at an existing local file and is
-/// annotated with the originating node's id/type and role. This is useful for
-/// follow-up systems such as Content Credentials that need to reason about
-/// static media referenced by an export, while leaving document content and
-/// media bytes untouched.
+/// annotated with the originating node’s id, type and role.
 pub fn reference_media_with_paths<T>(
     node: &T,
     document_path: Option<&Path>,

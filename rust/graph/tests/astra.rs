@@ -11,7 +11,6 @@ fn options() -> WorkspaceOptions {
     WorkspaceOptions {
         decode: false,
         analyze_environment: false,
-        include_c2pa: false,
         source_metadata: false,
         git_file_authors: false,
         ..Default::default()

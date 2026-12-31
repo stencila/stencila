@@ -1,8 +1,8 @@
 //! Build Stencila Schema graphs for workspaces and documents.
 //!
 //! The crate emits resource-flow [`stencila_schema::Graph`] values while
-//! keeping graph construction separate from any later projection into content
-//! credential assertions, reactivity plans, or code dependency graphs.
+//! keeping graph construction separate from any later projection into
+//! reactivity plans or code dependency graphs.
 //! Concrete activities can be attached to graph edges when they explain how a
 //! resource-flow relationship came about.
 //!
@@ -47,10 +47,8 @@
 //! ```
 
 mod analysis;
-mod asset;
 mod astra;
 mod builder;
-mod c2pa;
 pub mod code;
 mod document;
 pub mod dot;
@@ -64,7 +62,6 @@ mod source;
 mod workspace;
 
 pub use analysis::{GraphAnalysis, GraphDiagnostic, GraphDiagnosticKind};
-pub use asset::{AssetCredentialGraph, AssetGraphOptions, credential_graph_for_asset};
 pub use builder::GraphBuilder;
 pub use code::{StaticAnalysisDiagnostic, UnresolvedIoReason};
 pub(crate) use document::{DocumentReferenceKind, add_document_with_reference_resolver};

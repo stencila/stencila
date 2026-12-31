@@ -313,12 +313,6 @@ formats = ["md"]  # Generate page.md files, show copy-markdown button
 formats = []      # No additional formats, hide format buttons
 ```
 
-# `content-credentials`
-
-**Type:** [`ContentCredentialsConfig`](content-credentials.md) (optional)
-
-Site Content Credentials configuration
-
 # `auto-index`
 
 **Type:** [`AutoIndexConfig`](auto-index.md) (optional)

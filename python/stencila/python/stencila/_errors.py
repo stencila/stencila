@@ -2,7 +2,7 @@
 
 The native layer distinguishes only between a caller mistake (`ValueError`) and a
 failure while doing the work (`RuntimeError`). Each public module refines the latter
-into its own error so a caller can tell a comparison failure from a signing one, but
+into its own error so a caller can tell a comparison failure from a conversion failure, but
 they share a base so that code which only wants to know that Stencila failed does not
 have to name all of them.
 """

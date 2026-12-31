@@ -57,9 +57,7 @@ stencila-codec-tiptap = { path = "../codec-tiptap" }
 stencila-codec-utils = { path = "../codec-utils" }
 stencila-codec-xlsx = { path = "../codec-xlsx" }
 stencila-codec-yaml = { path = "../codec-yaml" }
-stencila-content-credentials = { path = "../content-credentials", features = ["export"] }
 stencila-node-media = { path = "../node-media" }
-stencila-node-stabilize = { path = "../node-stabilize" }
 stencila-node-strip = { path = "../node-strip" }
 stencila-node-structuring = { path = "../node-structuring" }
 strum = { workspace = true }
@@ -70,6 +68,7 @@ url = { workspace = true }
 walkdir = { workspace = true }
 
 [dev-dependencies]
+stencila-node-stabilize = { path = "../node-stabilize" }
 glob = { workspace = true }
 itertools = { workspace = true }
 json_value_merge = "2.0.1"

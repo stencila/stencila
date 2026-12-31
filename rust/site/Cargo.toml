@@ -13,14 +13,12 @@ futures = { workspace = true }
 ignore = { workspace = true }
 indexmap = { workspace = true }
 notify = { workspace = true }
-pathdiff = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 serde_yaml = { workspace = true }
 toml = { workspace = true }
 stencila-codec = { path = "../codec" }
 stencila-codec-dom = { path = "../codec-dom" }
-stencila-codec-info = { path = "../codec-info" }
 stencila-codecs = { path = "../codecs" }
 stencila-codec-markdown = { path = "../codec-markdown" }
 stencila-codec-text = { path = "../codec-text" }

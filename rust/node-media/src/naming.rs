@@ -493,9 +493,7 @@ struct LabelledMetadata {
 
 /// Build reader-facing media metadata from an optional label type, label, and caption.
 ///
-/// This mirrors how generated figures are presented in documents so Content
-/// Credentials manifests can show useful titles and descriptions instead of
-/// falling back to asset file names.
+/// Prefer the figure caption to the asset file name.
 fn labelled_metadata<T: TextCodec>(
     kind: Option<&str>,
     label: Option<&str>,

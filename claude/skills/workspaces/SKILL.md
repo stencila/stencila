@@ -29,7 +29,6 @@ file), `--outputs html,pdf` (output formats for executable documents).
 | `[outputs]` | Output files to render or copy: `"report.pdf" = "report.smd"`, static files, glob patterns, and parameter spreads like `"{region}/report.pdf" = { source = "report.smd", arguments = { region = ["north", "south"] } }` |
 | `[site]` | Site structure: `root`, routes, layout, navigation, formats |
 | `[agents]` | Defaults for Stencila's own agents (e.g. default agent, commit attribution) |
-| `[content-credentials]` | C2PA signing of rendered outputs (see the `publishing` skill) |
 
 Example:
 

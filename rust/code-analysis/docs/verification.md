@@ -49,7 +49,7 @@ module. The analyzer identity covers semantics and grammar pins separately.
 ## CLI comparison
 
 A preserved pre-extraction CLI was compared with the rebuilt CLI over
-`rust/graph/tests/fixtures`, using `--explain --no-c2pa --no-git-authors`.
+`rust/graph/tests/fixtures`, using `--explain --no-git-authors`.
 DOT and diagnostic stderr were byte-identical. JSON was equal after excluding
 volatile commit/worktree status, creation/modification dates, and start/end
 times, consistent with the existing snapshot redactions.

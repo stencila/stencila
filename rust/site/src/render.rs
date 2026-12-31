@@ -21,23 +21,18 @@ use tokio::{
     sync::mpsc,
 };
 
-use stencila_codec::{
-    CredentialProfile, CredentialSigningMode, CredentialsOptions, EncodeOptions,
-    stencila_schema::Node,
-};
+use stencila_codec::{EncodeOptions, stencila_schema::Node};
 use stencila_codec_markdown::to_markdown;
 use stencila_codec_utils::git_repo_info;
-use stencila_config::{
-    Config, ContentCredentialsProfile, ContentCredentialsSigner, NavItem, RedirectStatus,
-    SiteConfig, SiteFormat,
-};
+use stencila_config::{NavItem, RedirectStatus, SiteConfig, SiteFormat};
 use stencila_format::Format;
+use stencila_node_media::{collect_media_with_paths, extract_media_with_paths};
 use stencila_node_stabilize::stabilize;
+use walkdir::WalkDir;
 
 use crate::{
     RouteEntry, RouteType,
     auto_index::{find_nav_group_children, generate_auto_index_article, get_child_pages_from_nav},
-    content_credentials,
     glide::render_glide,
     layout::render_layout,
     links::{build_routes_set, rewrite_links},
@@ -286,14 +281,15 @@ where
     // filename collision handling. Incremental renders keep the directory so
     // unchanged pages continue to serve their existing media.
     if source_files.is_none() {
-        content_credentials::clean_generated_media_dirs(output_dir).await?;
+        let media_dir = output_dir.join("media");
+        if media_dir.exists() {
+            tokio::fs::remove_dir_all(&media_dir).await?;
+        }
     }
 
     // Render glide attributes (used for all document routes)
     let glide_config = config.site.as_ref().and_then(|site| site.glide.as_ref());
     let glide_attrs = render_glide(glide_config);
-
-    let credentials = site_credentials(&config);
 
     // Get site configuration (used for all document routes)
     let site_config = config.site.unwrap_or_default();
@@ -361,7 +357,6 @@ where
     let source_dir = Arc::new(source_dir.to_path_buf());
     let base_url = Arc::new(base_url.to_string());
     let web_base = Arc::new(web_base.map(|s| s.to_string()));
-    let credentials = Arc::new(credentials);
     let glide_attrs = Arc::new(glide_attrs);
     let site_config = Arc::new(site_config);
     let output_dir = Arc::new(output_dir.to_path_buf());
@@ -394,7 +389,6 @@ where
         let source_dir = Arc::clone(&source_dir);
         let base_url = Arc::clone(&base_url);
         let web_base = Arc::clone(&web_base);
-        let credentials = Arc::clone(&credentials);
         let glide_attrs = Arc::clone(&glide_attrs);
         let site_config = Arc::clone(&site_config);
         let output_dir = Arc::clone(&output_dir);
@@ -440,7 +434,6 @@ where
                     node,
                     &base_url,
                     web_base.as_deref(),
-                    credentials.as_ref().clone(),
                     &glide_attrs,
                     &site_config,
                     &source_path,
@@ -525,7 +518,6 @@ where
             &entry.route,
             &base_url,
             web_base.as_deref(),
-            credentials.as_ref().clone(),
             &glide_attrs,
             &site_config,
             &output_dir,
@@ -621,7 +613,11 @@ where
     let copied_files: Vec<PathBuf> = try_join_all(copy_futures).await?;
 
     // Count unique media files
-    let media_files_count = content_credentials::count_media_files(&output_dir);
+    let media_files_count = WalkDir::new(output_dir.join("media"))
+        .into_iter()
+        .filter_map(std::result::Result::ok)
+        .filter(|entry| entry.file_type().is_file())
+        .count();
 
     // Generate search index if enabled in config
     // Entries were extracted from each document after stabilization (node IDs assigned)
@@ -675,7 +671,6 @@ async fn render_document_route(
     mut node: Node,
     base_url: &str,
     web_base: Option<&str>,
-    credentials: Option<CredentialsOptions>,
     glide_attrs: &str,
     site_config: &SiteConfig,
     source_file: &Path,
@@ -735,31 +730,17 @@ async fn render_document_route(
         base_url: Some(base_url.to_string()),
         web_base: web_base.map(|s| s.to_string()),
         view: Some("site".to_string()),
-        credentials,
         format: Some(Format::Html),
         from_path: Some(source_file.to_path_buf()),
         to_path: Some(html_file.clone()),
         ..Default::default()
     };
 
-    let media_dir = content_credentials::media_dir_for_page(
-        output_dir,
-        &html_file,
-        encode_options.credentials.is_some(),
-    );
-    let mut encode_info = content_credentials::prepare_media(
-        &mut node,
-        source_file,
-        &html_file,
-        &media_dir,
-        &encode_options,
-    )
-    .await?;
-
-    let (html, mut dom_info) =
-        stencila_codec_dom::encode(&node, Some(encode_options.clone()), Some(site)).await?;
-    dom_info.assets.append(&mut encode_info.assets);
-    let encode_info = dom_info;
+    let media_dir = output_dir.join("media");
+    create_dir_all(&media_dir).await?;
+    collect_media_with_paths(&mut node, Some(source_file), &html_file, &media_dir)?;
+    extract_media_with_paths(&mut node, Some(&html_file), &media_dir)?;
+    let (html, _) = stencila_codec_dom::encode(&node, Some(encode_options), Some(site)).await?;
 
     // Inject spread-args attribute on root element if this is a spread route.
     // The root element has a boolean `root` attribute (e.g., `<stencila-article root ...>`).
@@ -784,7 +765,6 @@ async fn render_document_route(
     } else {
         html
     };
-    let html = content_credentials::annotate_html(html, &html_file, &encode_info);
 
     // Write to output HTML file
     if let Some(parent) = html_file.parent() {
@@ -814,7 +794,6 @@ async fn render_auto_index_route(
     route: &str,
     base_url: &str,
     web_base: Option<&str>,
-    credentials: Option<CredentialsOptions>,
     glide_attrs: &str,
     site_config: &SiteConfig,
     output_dir: &Path,
@@ -871,7 +850,6 @@ async fn render_auto_index_route(
         base_url: Some(base_url.to_string()),
         web_base: web_base.map(|s| s.to_string()),
         view: Some("site".to_string()),
-        credentials,
         format: Some(Format::Html),
         to_path: Some(html_file.clone()),
         ..Default::default()
@@ -945,39 +923,6 @@ fn extract_search_entries(
 
     let breadcrumbs = get_breadcrumbs(route, breadcrumbs_map);
     extract_entries_with_config(node, route, breadcrumbs, &search_spec.to_config())
-}
-
-fn site_credentials(config: &Config) -> Option<CredentialsOptions> {
-    let root_config = config
-        .content_credentials
-        .as_ref()
-        .map(|spec| spec.to_config());
-    let site_config = config
-        .site
-        .as_ref()
-        .and_then(|site| site.content_credentials.as_ref())
-        .map(|spec| spec.to_config());
-
-    let config = match (root_config, site_config) {
-        (Some(root), Some(site)) => root.merge_override(&site),
-        (Some(root), None) => root,
-        (None, Some(site)) => site,
-        (None, None) => return None,
-    };
-
-    config.is_enabled().then(|| CredentialsOptions {
-        profile: match config.profile() {
-            ContentCredentialsProfile::Public => CredentialProfile::Public,
-            ContentCredentialsProfile::Private => CredentialProfile::Private,
-            ContentCredentialsProfile::Full => CredentialProfile::Full,
-        },
-        signing_mode: match config.signer() {
-            ContentCredentialsSigner::Auto => CredentialSigningMode::Auto,
-            ContentCredentialsSigner::Cloud => CredentialSigningMode::Cloud,
-            ContentCredentialsSigner::Local => CredentialSigningMode::Local,
-        },
-        soft_binding: config.soft_binding(),
-    })
 }
 
 /// Load a user-defined redirect file from a directory if one exists

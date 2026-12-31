@@ -1,17 +1,11 @@
 ---
 source: rust/graph/tests/fixtures.rs
+assertion_line: 46
 expression: graph
 ---
 type: Graph
 subject: "fixture:document-figures-code-and-ai-generated"
 nodes:
-  - type: GraphNode
-    id: "credential:image%3Aai-generated.png#urn%3Ac2pa%3Ae6a59343-b349-40c9-a3e7-121b02edac9a"
-    node:
-      type: CreativeWork
-      id: "credential:image%3Aai-generated.png#urn%3Ac2pa%3Ae6a59343-b349-40c9-a3e7-121b02edac9a"
-      description: Embedded C2PA content credential
-      name: image.png
   - type: GraphNode
     id: "datatable:outcome-summaries.tsv"
     node:
@@ -198,13 +192,6 @@ nodes:
               value: Static AI-generated image.
       content: []
   - type: GraphNode
-    id: "software:image%3Aai-generated.png#gpt-image"
-    node:
-      type: SoftwareApplication
-      id: "software:image%3Aai-generated.png#gpt-image"
-      name: gpt-image
-      softwareVersion: "2.0"
-  - type: GraphNode
     id: "symbol:article.smd:r:cell_counts"
     node:
       type: Variable
@@ -240,19 +227,6 @@ nodes:
       name: summaries
       programmingLanguage: R
 edges:
-  - type: GraphEdge
-    source: "credential:image%3Aai-generated.png#urn%3Ac2pa%3Ae6a59343-b349-40c9-a3e7-121b02edac9a"
-    target: "image:ai-generated.png"
-    kind: PartOf
-    evidence:
-      - type: GraphEvidence
-        kind: Attested
-        confidence: Certain
-        details:
-          activeManifest: "urn:c2pa:e6a59343-b349-40c9-a3e7-121b02edac9a"
-          sourceKind: embedded
-          assetNodeId: "image:ai-generated.png"
-        description: Projected from C2PA manifest
   - type: GraphEdge
     source: "datatable:outcome-summaries.tsv"
     target: "dir:."
@@ -294,41 +268,6 @@ edges:
     evidence:
       - type: GraphEvidence
         kind: Observed
-  - type: GraphEdge
-    source: "image:ai-generated.png"
-    target: "credential:image%3Aai-generated.png#urn%3Ac2pa%3Ae6a59343-b349-40c9-a3e7-121b02edac9a"
-    kind: LinkedBy
-    evidence:
-      - type: GraphEvidence
-        kind: Attested
-        confidence: Certain
-        details:
-          credentialId: "credential:image%3Aai-generated.png#urn%3Ac2pa%3Ae6a59343-b349-40c9-a3e7-121b02edac9a"
-          sourceKind: embedded
-          verification:
-            manifest:
-              present: true
-              valid: true
-              active: true
-              fromSidecar: false
-            signature:
-              valid: true
-              trusted: false
-              signer: OpenAI Media Service
-            assetBinding:
-              valid: true
-            provenance:
-              assertionPresent: false
-              attested: false
-              schemaUrl: ~
-              schemaKnown: false
-              assertion: ~
-              raw: ~
-            reproducibility: not-checked
-            problems: []
-          reader: "[c2pa-reader]"
-          assetNodeId: "image:ai-generated.png"
-        description: Raw C2PA manifest inspection
   - type: GraphEdge
     source: "image:ai-generated.png"
     target: "dir:."
@@ -413,23 +352,6 @@ edges:
     evidence:
       - type: GraphEvidence
         kind: Computed
-  - type: GraphEdge
-    source: "software:image%3Aai-generated.png#gpt-image"
-    target: "image:ai-generated.png"
-    kind: Generated
-    evidence:
-      - type: GraphEvidence
-        kind: Attested
-        confidence: Certain
-        details:
-          activeManifest: "urn:c2pa:e6a59343-b349-40c9-a3e7-121b02edac9a"
-          sourceKind: embedded
-          assetNodeId: "image:ai-generated.png"
-        description: Projected from C2PA manifest
-    actions:
-      - type: CreateAction
-        id: "action:c2pa:image:ai-generated.png:0"
-        name: c2pa.created
   - type: GraphEdge
     source: "symbol:article.smd:r:cell_counts"
     target: "node:article.smd#cdc_content-6"

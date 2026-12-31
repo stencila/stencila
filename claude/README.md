@@ -34,7 +34,7 @@ Loaded automatically by Claude when relevant.
 | `authoring` | Stencila Markdown syntax: executable code, math, figures, control flow, metadata |
 | `execution` | Kernels, staleness-driven execution, and debugging chunks that don't re-run |
 | `conversion` | Format conversion, lossless vs lossy targets, and ingesting by DOI/arXiv/PMC id |
-| `publishing` | Rendering to sites, themes, PDF/DOCX, Ghost/Zenodo, and content credentials |
+| `publishing` | Rendering to sites, themes, PDF/DOCX, and document exports |
 | `workspaces` | `stencila.toml` configuration, document tracking, and the `.stencila/` directory |
 
 ### Action commands

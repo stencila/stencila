@@ -636,8 +636,7 @@ impl Document {
     ///
     /// Same encoding behaviour as [`export`](Self::export), but returns the
     /// [`EncodeInfo`] from `to_path_with_info` so callers can see which side
-    /// assets were emitted, whether Content Credentials were attached, and
-    /// where any sidecar manifests landed.
+    /// assets were emitted.
     ///
     /// Returns `Ok(None)` when the export was skipped (e.g. the
     /// reproducibility precheck failed), mirroring the `Ok(false)` skip case

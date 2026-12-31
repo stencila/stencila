@@ -1,5 +1,4 @@
 mod auto_index;
-mod content_credentials;
 mod glide;
 mod layout;
 mod links;

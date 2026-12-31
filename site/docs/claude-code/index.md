@@ -45,7 +45,7 @@ needed:
 | `authoring` | Stencila Markdown syntax: executable chunks, inline expressions, parameters, figures, math, metadata |
 | `execution` | Kernels, staleness-driven execution, and debugging chunks that don't re-run |
 | `conversion` | Format conversion, lossless vs lossy targets, importing papers by DOI/arXiv/PMC id |
-| `publishing` | Themes, sites, Ghost/Zenodo publishing, content credentials |
+| `publishing` | Themes, sites, and document exports |
 | `workspaces` | `stencila.toml`, document tracking, the `.stencila/` directory |
 
 The `authoring` skill's reference files are generated from this

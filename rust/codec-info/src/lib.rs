@@ -63,8 +63,7 @@ pub struct EncodeInfo {
     /// Additional filesystem assets written while encoding.
     ///
     /// Examples include extracted media files written next to Markdown, HTML,
-    /// or LaTeX outputs. Dispatchers can use this to perform follow-up actions
-    /// such as signing side assets without guessing from directory contents.
+    /// or LaTeX outputs.
     pub assets: Vec<EncodedAsset>,
 }
 
@@ -81,11 +80,7 @@ impl EncodeInfo {
 
 /// A filesystem asset emitted alongside an encoded document.
 ///
-/// Carries the originating node's identity so dispatchers can attach
-/// per-node provenance (e.g. Content Credentials) to extracted figures,
-/// table images, or other side assets. After Content Credentials signing
-/// runs, `signed`, manifest fields, and signing warnings describe what the
-/// signing layer attached to this asset.
+/// Records the originating node and its role in the exported document.
 #[skip_serializing_none]
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -103,13 +98,13 @@ pub struct EncodedAsset {
 
     /// Role of the asset relative to its source. Conventional values include
     /// `"computational-output"`, `"math-image"`, `"table-image"`, `"figure"`,
-    /// `"document"`, and `"sidecar"`.
+    /// and `"document"`.
     pub role: Option<String>,
 
     /// Human-readable title for this asset, when known.
     ///
     /// For generated media this is usually derived from the nearest labelled
-    /// Figure or CodeChunk caption, so downstream manifest metadata can show a
+    /// Figure or CodeChunk caption, so downstream consumers can show a
     /// useful title instead of falling back to the file name.
     pub title: Option<String>,
 
@@ -118,49 +113,6 @@ pub struct EncodedAsset {
     /// For generated media this is usually the full nearest labelled Figure or
     /// CodeChunk caption, while `title` may be shortened for display.
     pub description: Option<String>,
-
-    /// Whether Content Credentials were attached to this asset.
-    ///
-    /// `false` for plain side assets, originating sidecar files, or assets
-    /// emitted with credentials disabled. `true` when the signing layer
-    /// produced a manifest for this asset.
-    #[serde(default, skip_serializing_if = "is_false")]
-    pub signed: bool,
-
-    /// Where the C2PA manifest for this asset was written.
-    ///
-    /// Values are `"embedded"` when the manifest sits inside the asset
-    /// bytes (PNG, JPEG, WebP, SVG) and `"sidecar"` when it was detached
-    /// to a `.c2pa` file. Absent when this asset is not signed.
-    pub manifest_kind: Option<String>,
-
-    /// Active C2PA manifest identifier, when it could be read after signing.
-    pub manifest_id: Option<String>,
-
-    /// Path to this asset's `.c2pa` sidecar manifest, when one was written.
-    ///
-    /// Distinct from sidecar role entries, which represent the sidecar
-    /// file itself as its own asset row.
-    pub sidecar_path: Option<PathBuf>,
-
-    /// Content Credentials projection profile used when signing this asset.
-    pub credential_profile: Option<String>,
-
-    /// User-facing C2PA manifest summary for this signed asset.
-    ///
-    /// This is a compact projection of standard C2PA fields such as actions,
-    /// ingredients, signature issuer/time, and claim generator. It is intended
-    /// for display surfaces, not as a verification substitute.
-    pub c2pa: Option<serde_json::Value>,
-
-    /// Non-fatal warnings from the signing layer.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub signing_warnings: Vec<String>,
-}
-
-#[allow(clippy::trivially_copy_pass_by_ref)]
-fn is_false(value: &bool) -> bool {
-    !*value
 }
 
 impl EncodedAsset {
@@ -168,15 +120,6 @@ impl EncodedAsset {
     pub fn new(path: PathBuf) -> Self {
         Self {
             path,
-            ..Default::default()
-        }
-    }
-
-    /// Build a sidecar asset record.
-    pub fn sidecar(path: PathBuf) -> Self {
-        Self {
-            path,
-            role: Some("sidecar".to_string()),
             ..Default::default()
         }
     }

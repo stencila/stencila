@@ -91,13 +91,6 @@ enum Position {
     /// R's `cat(x, y, file = "out")` takes variadic content first, so only the
     /// keyword identifies the path.
     KeywordOnly,
-
-    /// The final positional argument.
-    ///
-    /// Some APIs are overloaded on arity — `credentials.sign(path)` and
-    /// `credentials.sign(figure, path)` both write their last argument — which
-    /// one rule expresses and a fixed index cannot.
-    Last,
 }
 
 /// Where in a call the path expression is found.
@@ -181,22 +174,6 @@ impl IoSignature {
             mode: None,
             captures_target: false,
             value: ValueSource::None,
-            requires_mode: false,
-        }
-    }
-
-    /// A write whose path is the last positional argument.
-    const fn write_last(callee: &'static str, keyword: &'static str) -> Self {
-        Self {
-            callee,
-            source: PathSource::Argument {
-                position: Position::Last,
-                keyword,
-            },
-            direction: IoDirection::Write,
-            mode: None,
-            captures_target: false,
-            value: ValueSource::Receiver,
             requires_mode: false,
         }
     }
@@ -326,8 +303,6 @@ const PYTHON: &[IoSignature] = &[
     IoSignature::write("torch.save", 1, "f").with_value(0),
     IoSignature::write("tofile", 0, "fid"),
     IoSignature::write("dump", 1, "fp").with_value(0),
-    // One line replaces the four hand-written `credentials.sign` permutations.
-    IoSignature::write_last("sign", "output").with_value(0),
     IoSignature::write("to_netcdf", 0, "path"),
     IoSignature::write("to_zarr", 0, "store"),
     // Images, plots, and media.
@@ -594,7 +569,6 @@ fn collect_signature(
         PathSource::Argument { position, keyword } => {
             let index = match position {
                 Position::Index(index) => index,
-                Position::Last => arguments.positional.len().saturating_sub(1),
                 Position::KeywordOnly => usize::MAX,
             };
             arguments.for_parameter(index, keyword)

@@ -19,7 +19,6 @@ static DOMAIN_REGEX: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(DOMAIN_PATTERN).expect("Invalid regex"));
 
 pub mod cli;
-mod content_credentials;
 mod init;
 mod layout;
 mod outputs;
@@ -29,11 +28,6 @@ mod utils;
 mod watch;
 
 pub use {
-    content_credentials::{
-        ContentCredentialsConfig, ContentCredentialsProfile, ContentCredentialsSigner,
-        ContentCredentialsSpec, SiteContentCredentialsConfig, SiteContentCredentialsProfile,
-        SiteContentCredentialsSigner, SiteContentCredentialsSpec,
-    },
     layout::{
         ColorModeStyle, ComponentConfig, ComponentSpec, ContentPadding, ContentWidth,
         CopyMarkdownStyle, CustomSocialLink, EditSourceStyle, LayoutConfig, LayoutOverride,
@@ -102,34 +96,6 @@ pub struct Config {
 
     /// Site configuration.
     pub site: Option<SiteConfig>,
-
-    /// Content Credentials configuration.
-    ///
-    /// Defines workspace-level defaults for signing rendered outputs and
-    /// generated assets. Commands and site-specific configuration can override
-    /// these values.
-    ///
-    /// Can be a simple boolean, profile shorthand, or detailed configuration, e.g.
-    /// ```toml
-    /// # Enable with the default public profile and automatic signer
-    /// content-credentials = true
-    ///
-    /// # Enable with a specific profile
-    /// content-credentials = "public"
-    ///
-    /// # Detailed Content Credentials configuration
-    /// [content-credentials]
-    /// enabled = true
-    /// profile = "public"
-    /// signer = "auto"
-    /// soft-binding = true
-    /// ```
-    #[serde(
-        rename = "content-credentials",
-        alias = "content_credentials",
-        alias = "contentCredentials"
-    )]
-    pub content_credentials: Option<ContentCredentialsSpec>,
 }
 
 impl Config {

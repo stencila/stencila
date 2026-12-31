@@ -86,7 +86,7 @@ rule render_article:
         article="article.myst", executed=".stencila/cache/penguins/article.executed",
         theme="theme.css"
     output: "article.pdf"
-    shell: STENCILA + " render {input.article} {output} --credentials"
+    shell: STENCILA + " render {input.article} {output}"
 
 rule graph:
     input: "astra.yaml", "Snakefile", "article.pdf"

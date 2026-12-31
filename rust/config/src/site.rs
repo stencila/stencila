@@ -14,8 +14,8 @@ use strum::Display;
 use toml_edit::{DocumentMut, InlineTable, Item, Table, value};
 
 use crate::{
-    CONFIG_FILENAME, DOMAIN_REGEX, SpreadMode, content_credentials::SiteContentCredentialsSpec,
-    find_config_file, layout::LayoutConfig, validate_placeholders,
+    CONFIG_FILENAME, DOMAIN_REGEX, SpreadMode, find_config_file, layout::LayoutConfig,
+    validate_placeholders,
 };
 
 /// Additional formats to generate alongside HTML during site rendering
@@ -717,37 +717,6 @@ pub struct SiteConfig {
     /// formats = []      # No additional formats, hide format buttons
     /// ```
     pub formats: Option<Vec<SiteFormat>>,
-
-    /// Site Content Credentials configuration
-    ///
-    /// Overrides workspace-level C2PA Content Credentials defaults for rendered
-    /// HTML and media.
-    /// The web metadata index is only generated for pages that have signed
-    /// image assets; pages without signed media do not emit an empty index.
-    ///
-    /// Can be a simple boolean, profile shorthand, or detailed configuration, e.g.
-    /// ```toml
-    /// # Enable using workspace defaults
-    /// [site]
-    /// content-credentials = true
-    ///
-    /// # Enable and override the profile
-    /// [site]
-    /// content-credentials = "public"
-    ///
-    /// # Detailed site Content Credentials configuration
-    /// [site.content-credentials]
-    /// enabled = true
-    /// profile = "public"
-    /// signer = "cloud"
-    /// soft-binding = true
-    /// ```
-    #[serde(
-        rename = "content-credentials",
-        alias = "content_credentials",
-        alias = "contentCredentials"
-    )]
-    pub content_credentials: Option<SiteContentCredentialsSpec>,
 
     /// Auto-index configuration for directories without content files
     ///
@@ -2012,70 +1981,6 @@ mod tests {
         let search = config.search.as_ref().expect("search should be Some");
         assert!(search.is_enabled());
         assert!(!search.is_fuzzy_enabled());
-    }
-
-    #[test]
-    fn test_content_credentials_spec_toml_boolean() {
-        let toml_str = r#"
-            [site]
-            content-credentials = true
-        "#;
-        let config: SiteConfig = toml::from_str::<HashMap<String, SiteConfig>>(toml_str)
-            .expect("Failed to parse TOML")
-            .remove("site")
-            .expect("Missing site key");
-
-        let credentials = config
-            .content_credentials
-            .as_ref()
-            .expect("content credentials should be Some");
-        assert!(credentials.is_enabled());
-    }
-
-    #[test]
-    fn test_content_credentials_spec_toml_profile() {
-        let toml_str = r#"
-            [site]
-            content-credentials = "public"
-        "#;
-        let config: SiteConfig = toml::from_str::<HashMap<String, SiteConfig>>(toml_str)
-            .expect("Failed to parse TOML")
-            .remove("site")
-            .expect("Missing site key");
-
-        let credentials = config
-            .content_credentials
-            .as_ref()
-            .expect("content credentials should be Some");
-        assert!(credentials.is_enabled());
-        assert_eq!(
-            credentials.to_config().profile(),
-            crate::SiteContentCredentialsProfile::Public
-        );
-    }
-
-    #[test]
-    fn test_content_credentials_spec_toml_detailed_profile_only() {
-        let toml_str = r#"
-            [site.content-credentials]
-            profile = "public"
-            soft-binding = true
-        "#;
-        let config: SiteConfig = toml::from_str::<HashMap<String, SiteConfig>>(toml_str)
-            .expect("Failed to parse TOML")
-            .remove("site")
-            .expect("Missing site key");
-
-        let credentials = config
-            .content_credentials
-            .as_ref()
-            .expect("content credentials should be Some");
-        assert!(credentials.is_enabled());
-        assert_eq!(
-            credentials.to_config().profile(),
-            crate::SiteContentCredentialsProfile::Public
-        );
-        assert!(credentials.to_config().soft_binding());
     }
 
     #[test]

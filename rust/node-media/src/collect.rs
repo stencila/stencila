@@ -698,7 +698,7 @@ mod tests {
 
         let hash = format!("{:x}", hash_bytes(&[0u8]));
         let media_path = media_dir.join(format!("fig-1-{hash}.png"));
-        write(&media_path, b"previously signed bytes")?;
+        write(&media_path, b"previously exported bytes")?;
 
         let mut second = ImageObject::new("plot.png".to_string());
         second.id = Some("fig-1".to_string());

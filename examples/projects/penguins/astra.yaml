@@ -31,7 +31,7 @@ inputs:
   - id: article_theme
     label: ASTRA-inspired article theme
     type: data
-    description: Local Stencila CSS theme for screen and credentialed PDF rendering.
+    description: Local Stencila CSS theme for screen and PDF rendering.
     source: theme.css
 
 prior_insights:
@@ -246,10 +246,10 @@ outputs:
     target: article.myst
     inputs: [measurement_schematic, audit_table, dimorphism_table, isotope_models, sensitivity_summary, dimorphism_figure, isotope_figure, sensitivity_figure]
   - id: article_pdf
-    label: Credentialed mini-article PDF
+    label: Mini-article PDF
     type: report
-    description: Rendered PDF carrying C2PA content credentials.
+    description: Rendered PDF of the mini-article.
     target: article.pdf
     inputs: [article, article_theme]
     recipe:
-      command: stencila render {inputs.article} {output} --credentials
+      command: stencila render {inputs.article} {output}
